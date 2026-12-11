@@ -49,7 +49,7 @@ function setup(){
     molstarGeneration:0,molstarAbort:null,molstarPendingPdbId:'',
     document:{getElementById:id=>id==='molstarStatus'?status:null,querySelectorAll:q=>['[data-requires-selection]','.viewer-display-actions button'].includes(q)?controls:[]},
     currentMolstarViewerElement:()=>live,
-    currentMolstarRecord:()=>({pdb_id:ctx.state.selected,rnas:[{chains:'A'}]}),
+    currentMolstarRecord:()=>({pdb_id:ctx.state.selected,rnas:[{chains:'A; B'}]}),
     clearMolstarLegendActive:()=>{},
     SpliceVisInteractions:{select:(_instance,q)=>calls.push(['select',q[0].auth_asym_id]),clear:()=>new Promise(resolve=>resolveClear=resolve)},
     loadMolstarForSelected:()=>{
@@ -61,34 +61,35 @@ function setup(){
       return ctx.molstarLoadTask;
     }
   });
-  install(ctx,['refreshMolstarVisibilityControls','prepareMolstarSelection','molstarSelectionIsCurrent','markMolstarSelection','selectMolstarFeature','selectMolstarFeatureFromButton','clearMolstarFeature','disposeMolstar','compactNumericRanges','focusMolstarAlignmentSelection']);
+  install(ctx,['refreshMolstarVisibilityControls','focusMolstarQueries','prepareMolstarSelection','molstarSelectionIsCurrent','markMolstarSelection','selectMolstarFeatureFromButton','clearMolstarFeature','disposeMolstar','compactNumericRanges','focusMolstarAlignmentSelection']);
   return {ctx,calls,controls,status,finishLoad:()=>resolveLoad(),finishClear:()=>resolveClear(),instance};
 }
+const payload=chain=>({pdb_id:'a',chain,auth_residues:[1],label:chain});
 const feature=chain=>({label:chain,chain,residue_ranges:'1',queries:[{auth_asym_id:chain,beg_auth_seq_id:1,end_auth_seq_id:1}]});
 
 test('reset while loading cancels pending feature selection',async()=>{
-  const t=setup();const pending=t.ctx.selectMolstarFeature(feature('A'));
+  const t=setup();const pending=t.ctx.focusMolstarAlignmentSelection(payload('A'));
   await t.ctx.clearMolstarFeature();t.finishLoad();await pending;
   assert.equal(t.calls.some(c=>Array.isArray(c)&&c[0]==='select'),false);
   assert.equal(t.ctx.molstarSelectionQueries.length,0);assert.equal(t.controls[0].disabled,true);
 });
 
 test('newest selection wins when multiple clicks share one model load',async()=>{
-  const t=setup();const old=t.ctx.selectMolstarFeature(feature('A')),latest=t.ctx.selectMolstarFeature(feature('B'));
+  const t=setup();const old=t.ctx.focusMolstarAlignmentSelection(payload('A')),latest=t.ctx.focusMolstarAlignmentSelection(payload('B'));
   t.finishLoad();await Promise.all([old,latest]);
   assert.deepEqual(t.calls.filter(Array.isArray),[['select','B']]);
   assert.equal(t.ctx.molstarSelectionQueries[0].auth_asym_id,'B');assert.equal(t.controls[0].disabled,false);
 });
 
 test('late reset completion cannot clear a newer selection or move its camera',async()=>{
-  const t=setup();const first=t.ctx.selectMolstarFeature(feature('A'));t.finishLoad();await first;
-  const reset=t.ctx.clearMolstarFeature();await t.ctx.selectMolstarFeature(feature('B'));t.finishClear();await reset;
+  const t=setup();const first=t.ctx.focusMolstarAlignmentSelection(payload('A'));t.finishLoad();await first;
+  const reset=t.ctx.clearMolstarFeature();await t.ctx.focusMolstarAlignmentSelection(payload('B'));t.finishClear();await reset;
   assert.equal(t.ctx.molstarSelectionQueries[0].auth_asym_id,'B');assert.equal(t.controls[0].disabled,false);
   assert.equal(t.calls.includes('camera-reset'),false);
 });
 
 test('model disposal invalidates pending intents even if selected PDB later matches',async()=>{
-  const t=setup();const pending=t.ctx.selectMolstarFeature(feature('A'));t.ctx.disposeMolstar();t.finishLoad();await pending;
+  const t=setup();const pending=t.ctx.focusMolstarAlignmentSelection(payload('A'));t.ctx.disposeMolstar();t.finishLoad();await pending;
   assert.equal(t.calls.some(Array.isArray),false);
 });
 

@@ -1,9 +1,24 @@
+    const copyFeedback = new WeakMap();
+    function scriptButtonFeedback(button){
+      if(!copyFeedback.has(button))copyFeedback.set(button,{label:button.textContent,title:button.title,timer:null});
+      const feedback=copyFeedback.get(button);
+      clearTimeout(feedback.timer);
+      return feedback;
+    }
     async function copyText(text, button){
-      await navigator.clipboard.writeText(text);
-      if(button){ button.classList.add("copied"); const old=button.textContent; button.textContent="Copied"; setTimeout(()=>{button.classList.remove("copied"); button.textContent=old;},1400); }
+      const feedback=button && scriptButtonFeedback(button);
+      try{
+        await navigator.clipboard.writeText(text);
+        if(button){
+          clearTimeout(feedback.timer);
+          button.classList.add("copied");button.textContent="Copied";button.title=feedback.title;
+          feedback.timer=setTimeout(()=>{button.classList.remove("copied");button.textContent=feedback.label;},1400);
+        }
+        return true;
+      }catch(error){reportScriptError(error,button);return false;}
     }
     async function scriptFor(r, mode="no_maps"){
-      if (!r) return "";
+      if (!r) throw new Error("This structure is no longer available. Select it again and retry.");
       const systematic = state.chainMode === "systematic";
       const path = mode === "primary_map"
         ? (systematic ? r.primary_map_script_systematic_path : r.primary_map_script_path)
@@ -28,7 +43,7 @@
       });
     }
     function reportScriptError(error, button){
-      if(button){ button.textContent="Copy failed - retry"; button.title=error.message; }
+      if(button){ scriptButtonFeedback(button);button.classList.remove("copied");button.textContent="Copy failed - retry";button.title=error.message; }
       const status=document.getElementById("molstarStatus");
       if(status) status.textContent=`ChimeraX script: ${error.message}`;
     }
@@ -47,6 +62,6 @@
     }
     async function copyUniversalSystematicColoring(button){
       const text = DATA.universal_systematic_coloring_script || "";
-      if(!text) throw new Error("Universal systematic coloring script is not available in this build.");
+      if(!text){reportScriptError(new Error("Universal systematic coloring script is not available in this build."),button);return;}
       await copyText(text, button);
     }

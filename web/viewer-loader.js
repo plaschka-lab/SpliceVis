@@ -19,9 +19,11 @@
       subscription = instance.events.loadComplete.subscribe(success => {
         finish(success ? null : new Error('Coordinates or representation could not be loaded.'));
       });
+      // Some observable adapters emit immediately while subscribing.
+      if(settled){subscription?.unsubscribe();return;}
       timer = setTimeout(() => finish(new Error('Model loading timed out. Retry when the connection is available.')), timeoutMs);
       // Subscribe before rendering: cached/local structures may finish quickly.
-      Promise.resolve().then(() => instance.render(element, options)).then(() => {
+      Promise.resolve().then(() => {if(!settled)return instance.render(element, options);}).then(() => {
         if (signal?.aborted) instance.plugin?.dispose();
       }).catch(finish);
     });

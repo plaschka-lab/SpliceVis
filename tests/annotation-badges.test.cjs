@@ -11,7 +11,7 @@ const context = vm.createContext({});
 for (const name of ['esc', 'attr', 'formatResolution', 'initBadgeHelp', 'annotationBadge', 'rnaAnnotationHelp',
   'evidenceHelp', 'curationTagHelp', 'rnaAnnotationBadges', 'isMinorSpliceosome',
   'minorSpliceosomeBadge', 'flagSupportingMetric', 'flagBadge', 'curationBadges',
-  'confidenceBadge', 'curationPanel', 'rnaConsistencyBadge']) {
+  'confidenceBadge', 'curationPanel']) {
   const match = source.match(new RegExp(`^    function ${name}\\([\\s\\S]*?(?=^    (?:async )?function |^    init\\()`, 'm'));
   assert.ok(match, name);
   vm.runInContext(match[0], context);
@@ -42,13 +42,9 @@ test('every curation and RNA badge has help, including missing metadata', () => 
   }
 });
 
-test('confidence, minor, and consistency badges explain their scope', () => {
+test('confidence and minor badges explain their scope', () => {
   for (const level of ['high', 'medium', 'low', 'review', undefined]) checkBadges(context.confidenceBadge(level));
   checkBadges(context.minorSpliceosomeBadge({title:'Minor spliceosome'}));
-  for (const status of ['consistent', 'partial_resolved', 'not_resolved', 'inconsistent', undefined]) {
-    checkBadges(context.rnaConsistencyBadge(status));
-  }
-  assert.match(context.rnaConsistencyBadge('not_resolved'), /may still be visible/);
   assert.match(context.confidenceBadge('high', 'Color coverage'), /do not confirm protein identity/);
   assert.match(context.rnaAnnotationBadges({substrate_features:[{}]}), /not RNA molecules/);
 });

@@ -29,6 +29,7 @@ EMDB_MAP_URL = "https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-{emd}/ma
 
 COPIED_DIRS = [
     "data",
+    "docs",
     "scripts",
     "scripts_with_primary_maps",
     "scripts_systematic",

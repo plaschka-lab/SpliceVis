@@ -65,8 +65,11 @@ representation control.
 **Open in new tab** gives the selected structure its own tab with RNA/protein controls.
 Protein search accepts canonical names and aliases. Check several protein boxes to
 build a display selection, then use Hide selection or Show only selection. Filtering
-the protein list retains the checked set. Clicking a protein name replaces that set
-and focuses the named protein; Clear selection removes the group. Feature labels are clickable;
+the protein list retains the checked set. Clicking a protein or RNA name zooms without changing that set or applied highlights.
+The shared **Clear selection** control shared by both tabs clears both protein and RNA
+checkboxes without changing visibility or transparency. **Show all** restores full
+visibility and opacity; **Reset view** resets the camera and clears the selection,
+but leaves visibility unchanged. Feature labels are clickable;
 when several chains match, choose a chain explicitly. A compact tooltip appears immediately on hover, keyboard focus or touch.
 It shows the deposited residue number (when available), modelled status and features
 at that aligned position. Feature bars inherit the sequence font so their coordinate
@@ -211,6 +214,8 @@ separate selection checkboxes and **Zoom to feature**. **Highlight selected**
 can apply matching annotated components across all compared models; missing or
 unmodelled features are reported. Expanding groups and zooming do not change
 highlights. **Show all / clear** restores component visibility and colours.
+The **Cartoon** menu switches between **Thin ribbons** and **Thick ribbons** for
+all exported models without changing the camera, colours or transparency.
 Nucleotide bases use filled rings with stick edges, retaining component colours
 and transparency when highlights change. Explicit show-only selections still hide
 unselected residues.
@@ -234,7 +239,7 @@ Single-structure viewers (including standalone tabs) offer Highlight selected,
 Hide selection, Show only selection, Show all, and Export to ChimeraX. Protein
 and RNA checkboxes can be combined; clicking a name only focuses the camera.
 Protein group checkboxes select the entire group, including members hidden by a
-search, and show a mixed state for partial selections. These group controls are
+search, and show a mixed state for partial selections. Small dots show each member protein’s colour; hover over a dot for its name. These group controls are
 also present in comparisons and exported ChimeraX component panels.
 
 Single-scene exports preserve camera framing, component colours, filled bases,

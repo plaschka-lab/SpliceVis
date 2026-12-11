@@ -7,7 +7,7 @@
   <title>SpliceVis | Spliceosome Structure Atlas</title>
   <link rel="stylesheet" href="web/vendor/pdbe-molstar.css">
   <script src="web/vendor/pdbe-molstar-plugin.js"></script>
-  <link rel="stylesheet" href="web/dashboard.css?v=20261211-group-colours">
+  <link rel="stylesheet" href="web/dashboard.css?v=20261211-maintenance">
 </head>
 <body>
   <div class="app">
@@ -132,6 +132,7 @@
         <section class="panel"><div class="panel-head"><h2>Dashboard Documentation</h2><span class="subtle">features, UI, and curation methodology</span></div><div class="panel-body"><div class="doc-grid">
           <div class="doc-section"><h3>Scope</h3><p>SpliceVis is a public atlas of deposited spliceosome and spliceosomal snRNP structures. It combines an interactive, consistently colored 3D viewer with RNA annotations, reference alignments, literature links, and ready-to-run ChimeraX scripts.</p><ul><li>The web viewer retrieves deposited coordinates on demand; large coordinate and map files are not bundled with the web interface.</li><li>The primary-map ChimeraX script can request the associated primary EMDB map.</li><li>Entries are organized by pathway state, species, publication, resolved components, pre-mRNA substrate, RNA annotations, validation data, and homolog/color metadata.</li></ul></div>
           <div class="doc-section"><h3>Atlas Workflow</h3><p>The Atlas is the main structure-browsing workspace.</p><ul><li>Search by PDB accession, title, state, author, species, or component; use Filters for state, species, pre-mRNA substrate, RNA-feature, and sorting controls.</li><li>Click a pathway sector to restrict the associated-structure table, then select a row to load its Mol* model and RNA alignment.</li><li>Use the RNA-element and protein controls to focus the 3D model. Paper and database links, curation and validation details, and RNA files remain available below. Add entries using the Compare column, then open Compare selected beside the structure list to compare proteins, RNA/substrate annotations, metadata and evidence.</li><li>On small screens, switch explicitly between Cycle, Structures, and Selected structure views.</li></ul></div>
+          <div class="doc-section"><h3>Selections and Scene Export</h3><p>Tick proteins, whole RNAs or annotated regions, then use Highlight selected to fade the rest. Clicking a name zooms without changing the checked set or applied highlights. Protein group checkboxes include all members, even those hidden by search; small colour dots identify the members on hover.</p><p>The shared Clear selection control clears both protein and RNA checkboxes and leaves visibility unchanged. Show all restores hidden or transparent components. Reset view resets the camera and clears selection but leaves visibility unchanged.</p><p>Export to ChimeraX downloads a Python script that restores the scene and component controls; open it with File → Open in ChimeraX. The Cartoon menu offers thin and thick ribbons. Comparison exports open as an overlay with Toggle models controls. In comparisons, apply Highlight selected before exporting: unchecked or unapplied choices are not part of the rendered scene. See <a href="docs/COMPARISON.md" target="_blank" rel="noopener">comparison and export documentation</a> for limitations.</p></div>
           <div class="doc-section"><h3>RNA Features</h3><p>Resolved substrate and snRNA features are assigned from deposited sequences and coordinates, reference alignments, state-specific interaction evidence, and documented manual curation.</p><ul><li>Use Filters to filter the atlas by annotation coverage or a specific RNA feature.</li><li>The selected-structure alignment places all deposited substrate chains against the assigned annotated reference and distinguishes modelled residues from unresolved sequence.</li><li>Named ChimeraX selectors follow `stage_PDB_feature`, for example `pre_Bact_7AAV_5exon`; segments belonging to one biological feature are combined into one selection.</li><li>A missing selector means no resolved interval met the current annotation rules, not necessarily that the biological feature is absent.</li></ul></div>
           <div class="doc-section"><h3>Pre-mRNA Substrates</h3><p>Construct identities use an evidence hierarchy: explicit deposited names and manual curation, exact full-sequence or annotated-intron propagation, then high-identity alignment to literature-defined reference constructs. Weak calls remain unspecified and review-required. Recurrent named families provide an annotated GenBank reference, a reference-anchored multiple-sequence alignment showing which residues are modelled in each structure, and a table projecting each reference feature onto deposited polymer sequences. These projections are exposed for audit and manual curation; they do not silently overwrite structure-level feature annotations.</p></div>
           <div class="doc-section"><h3>Components and Colors</h3><p>This reference view exposes the universal color table, preferred component names, aliases, homolog mappings, systematic chain IDs, and provenance metadata.</p><ul><li>Its search is independent of the Atlas search and accepts protein names, homologs, aliases, and systematic chain IDs.</li><li>Curated high-level component groups replace raw, overlapping source classifications in the filter.</li><li>The dashboard defaults to deposited chain IDs and can optionally rename chains in-session before coloring, alignment, and named selections are applied.</li></ul></div>
@@ -164,7 +165,7 @@ python3 tools/setup_offline.py --dest ~/Documents/SpliceVis</pre></div>
       </div>
     </main>
   </div>
-  <script src="web/viewer-loader.js"></script>
+  <script src="web/viewer-loader.js?v=20261211-maintenance"></script>
   <script src="web/viewer-interactions.js?v=20261211-single-scene"></script>
   <script src="web/vendor/molstar-alignment.js?v=5.8.0"></script>
   <script src="web/protein-alignment.js?v=20261211-stable-core"></script>
@@ -172,9 +173,9 @@ python3 tools/setup_offline.py --dest ~/Documents/SpliceVis</pre></div>
     <script src="web/comparison-selection.js?v=20261211-single-scene"></script>
   <script src="web/single-viewer-export.js?v=20261211-single-scene"></script>
   <script src="web/comparison-export.js?v=20261211-single-scene"></script>
-  <script src="web/script-actions.js"></script>
+  <script src="web/script-actions.js?v=20261211-maintenance"></script>
   <script src="web/popovers.js?v=20261103"></script>
     <script src="web/rna-tab-link.js?v=20261211"></script>
-    <script src="web/dashboard.js?v=20261211-group-colours"></script>
+    <script src="web/dashboard.js?v=20261211-maintenance"></script>
 </body>
 </html>

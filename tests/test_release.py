@@ -35,7 +35,7 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(path, offline.script_paths(root))
 
     def test_offline_includes_reference_and_viewer_assets(self):
-        self.assertTrue({'web', 'rna_references', 'assets'} <= set(module('setup_offline').COPIED_DIRS))
+        self.assertTrue({'web', 'rna_references', 'assets', 'docs'} <= set(module('setup_offline').COPIED_DIRS))
 
 
 if __name__ == '__main__':

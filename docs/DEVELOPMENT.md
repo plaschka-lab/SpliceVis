@@ -110,3 +110,8 @@ The curation workspace's `build_comparison_alignments.py` generates
 `data/comparison-alignments.json`; the public client does not fit structures itself.
 RNA alignment HTML is refreshed from its existing embedded scientific payload.
 Template changes must not alter sequences, annotations or residue correspondences.
+
+## Maintenance history
+
+See [the December 2026 maintenance audit](MAINTENANCE_AUDIT.md) for removed paths,
+regression coverage, and intentionally deferred structural changes.

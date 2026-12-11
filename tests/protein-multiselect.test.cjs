@@ -20,7 +20,7 @@ function setup(loading=false){
  SpliceVisInteractions:{focus:(_i,q)=>calls.push({kind:'focus',queries:q}),select:(_instance,queries,options)=>calls.push({kind:'mark',queries,options}),clear:async()=>calls.push('clear'),hide:async(_i,queries)=>calls.push({kind:'hide',queries}),showOnly:async(_i,queries)=>calls.push({kind:'showOnly',queries})},
  loadMolstarForSelected:()=>{if(ctx.molstarLoadTask)return ctx.molstarLoadTask;ctx.disposeMolstar();ctx.molstarLoadTask=new Promise(resolve=>ready=()=>{viewer={viewerInstance:instance};ctx.state.molstarViewer=viewer;ctx.state.molstarPdbId=ctx.state.selected;ctx.molstarLoadTask=null;resolve();});return ctx.molstarLoadTask;}
  });
- install(ctx,['proteinHierarchy','molstarLegendItems','molstarLegend','searchMolstarProteins','refreshMolstarProteinSelection','clearMolstarLegendActive','molstarProteinQueries','toggleMolstarProtein','prepareMolstarSelection','molstarSelectionIsCurrent','markMolstarSelection','clearMolstarFeature','disposeMolstar','refreshMolstarVisibilityControls','changeMolstarVisibility','selectMolstarComponentFromLegend']);
+ install(ctx,['proteinHierarchy','molstarLegendItems','molstarLegend','searchMolstarProteins','refreshMolstarProteinSelection','clearMolstarLegendActive','molstarProteinQueries','toggleMolstarProtein','focusMolstarQueries','prepareMolstarSelection','molstarSelectionIsCurrent','markMolstarSelection','clearMolstarFeature','disposeMolstar','refreshMolstarVisibilityControls','changeMolstarVisibility','selectMolstarComponentFromLegend']);
  return {ctx,calls,record,status,count,clear,list,controls,checkboxes,finish:()=>ready(),toggle:(index,checked)=>ctx.toggleMolstarProtein({dataset:{proteinIndex:String(index)},checked})};
 }
 test('multiple proteins select all constituent chains with canonical colours and no camera jump; Display uses the union',async()=>{
@@ -35,7 +35,7 @@ test('unchecking removes the whole component; removing last clears marks without
  const t=setup();await t.toggle(0,true);await t.toggle(1,true);await t.toggle(0,false);
  assert.equal(t.ctx.molstarSelectionQueries.map(q=>q.auth_asym_id).join(','),'Z');assert.equal(t.checkboxes[0].checked,false);assert.equal(t.count.textContent,'1 protein selected');
  await t.toggle(1,false);assert.equal(t.ctx.molstarSelectionQueries.length,0);assert.equal(t.ctx.molstarProteinSelection.size,0);assert.equal(t.controls[0].disabled,true);
- assert.ok(t.calls.includes('clear'));assert.ok(!t.calls.includes('camera-reset'));assert.equal(t.count.textContent,'0 proteins selected');
+ assert.ok(t.calls.includes('clear'));assert.ok(!t.calls.includes('camera-reset'));assert.equal(t.count.textContent,'No components selected');
 });
 test('search hides rows without dropping checked selections and restores their checked state',async()=>{
  const t=setup();await t.toggle(0,true);t.ctx.searchMolstarProteins({value:'Z protein'});
@@ -91,4 +91,13 @@ test('group checkbox applies all members in one selection and preserves RNA chec
  assert.equal(t.ctx.molstarSelectionQueries.map(q=>q.auth_asym_id).join(','),'A,B,Z,R');
  await t.ctx.toggleMolstarProtein({dataset:{proteinGroupIndices:'0,1'},checked:false});
  assert.equal(t.ctx.molstarSelectionQueries.map(q=>q.auth_asym_id).join(','),'R');
+});
+
+test('unmodelled component focus reports a useful error without changing the selection',async()=>{
+ const t=setup();await t.toggle(0,true);
+ t.ctx.SpliceVisInteractions.focus=()=>{throw Error('No modelled atoms match this selection.');};
+ await t.ctx.selectMolstarComponentFromLegend({dataset:{legendIndex:'1'}});
+ assert.match(t.status.textContent,/Could not focus.*No modelled atoms/);
+ assert.equal(t.ctx.molstarProteinSelection.size,1);
+ assert.equal(t.ctx.molstarSelectionQueries.map(q=>q.auth_asym_id).join(','),'A,B');
 });
