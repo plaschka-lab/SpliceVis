@@ -1796,9 +1796,10 @@ ${await scriptFor(record,"no_maps")}
       return (r.molstar_feature_selections||[]).map(x=>({...x,label:(x.label||x.feature)+(x.confidence&&x.confidence!=='high'?' ?':''),detail:[x.chain,x.residue_ranges].filter(Boolean).join(': ')+(x.confidence&&x.confidence!=='high'?' · provisional annotation':'')}));
     }
     function comparisonSelectionPanel(r,index){
-      return `<aside class="comparison-components" data-view-index="${index}" aria-label="${attr(r.pdb_id.toUpperCase())} components"><h4>${esc(r.pdb_id.toUpperCase())} components</h4><div class="molstar-selection-tabs" role="group" aria-label="Component type"><button type="button" data-component-kind="protein" aria-pressed="true" class="molstar-selection-tab active">Proteins</button><button type="button" data-component-kind="rna" aria-pressed="false" class="molstar-selection-tab">RNA elements</button></div><input type="search" aria-label="Find component in ${attr(r.pdb_id.toUpperCase())}" placeholder="Find protein, RNA feature or chain"><div class="comparison-component-actions"><button type="button" data-component-action="only" disabled>Show only selected</button><button type="button" data-component-action="all">Show all / clear</button><span class="subtle" data-component-count>0 selected</span></div><div class="comparison-component-list"></div><p class="subtle">Click a name to focus; tick entries to combine selections.</p></aside>`;
+      return `<aside class="comparison-components" data-view-index="${index}" aria-label="${attr(r.pdb_id.toUpperCase())} components"><h4>${esc(r.pdb_id.toUpperCase())} components</h4><div class="molstar-selection-tabs" role="group" aria-label="Component type"><button type="button" data-component-kind="protein" aria-pressed="true" class="molstar-selection-tab active">Proteins</button><button type="button" data-component-kind="rna" aria-pressed="false" class="molstar-selection-tab">RNA elements</button></div><input type="search" aria-label="Find component in ${attr(r.pdb_id.toUpperCase())}" placeholder="Find protein, RNA feature or chain"><div class="comparison-component-actions"><button type="button" data-component-action="only" disabled title="Highlight matching components across viewers and fade the rest">Highlight selected</button><button type="button" data-component-action="all">Show all / clear</button><span class="subtle" data-component-count>0 selected</span></div><div class="comparison-component-list"></div><p class="subtle">Click a name to focus; tick entries to combine. Highlight selected fades the rest in all matching viewers.</p></aside>`;
     }
     function bindComparisonComponents(){
+      const bindings=[];let linking=false;
       for(const previous of document.querySelectorAll('.comparison-components')){
         const panel=previous.cloneNode(true);previous.replaceWith(panel);
         const index=Number(panel.dataset.viewIndex),record=comparison3dRecords()[index];
@@ -1811,13 +1812,30 @@ ${await scriptFor(record,"no_maps")}
           panel.querySelector('[data-component-action="only"]').disabled=!selected.size;
         };
         const apply=async(options={})=>{
-          const controller=comparison3d.controller;if(!controller)return;
+          const controller=comparison3d.controller;if(!controller||linking)return;
           document.getElementById('comparisonSharedProtein').value='';document.getElementById('comparisonOnlyProtein').checked=false;
           const items=comparisonSelectionItems(record,kind),queries=[...selected].flatMap(i=>items[i]?.queries||[]);
           panel.querySelectorAll('button,input').forEach(el=>el.disabled=true);
-          try{await controller.selectInView(index,queries,options);}
+          try{
+            if(options.highlight){
+              linking=true;
+              bindings.forEach(b=>b.panel.querySelectorAll('button,input').forEach(el=>el.disabled=true));
+              const chosen=[...selected].map(i=>items[i]).filter(Boolean),skipped=[],partial=[];let applied=0;
+              for(const b of bindings){
+                if(controller!==comparison3d.controller)return;
+                const targetItems=comparisonSelectionItems(b.record,kind);
+                const match=b.index===index?{indices:[...selected],queries,partial:false}:SpliceVisComparisonSelection.match(record,kind,chosen,b.record,targetItems);
+                if(!match.queries.length){skipped.push(b.record.pdb_id.toUpperCase());continue;}
+                await controller.selectInView(b.index,match.queries,{highlight:true,focus:b.index===index});
+                if(controller!==comparison3d.controller)return;
+                b.setSelection(kind,match.indices);applied++;
+                if(match.partial)partial.push(b.record.pdb_id.toUpperCase());
+              }
+              document.getElementById('comparison3dStatus').textContent=`Highlighting selected components in ${applied} of ${bindings.length} viewers.`+(partial.length?` Available matches only: ${partial.join(', ')}.`:'')+(skipped.length?` No matching component or annotation in ${skipped.join(', ')}; those views were left unchanged.`:'');
+            }else await controller.selectInView(index,queries,options);
+          }
           catch(error){if(controller===comparison3d.controller)document.getElementById('comparison3dStatus').textContent=error.message;}
-          finally{if(panel.isConnected){panel.querySelectorAll('button,input').forEach(el=>el.disabled=false);update();}}
+          finally{if(options.highlight){linking=false;bindings.forEach(b=>{if(b.panel.isConnected){b.panel.querySelectorAll('button,input').forEach(el=>el.disabled=false);b.update();}});}else if(panel.isConnected){panel.querySelectorAll('button,input').forEach(el=>el.disabled=false);update();}}
         };
         panel.querySelectorAll('[data-component-kind]').forEach(button=>button.addEventListener('click',()=>{
           kind=button.dataset.componentKind;selected.clear();search.value='';
@@ -1827,9 +1845,10 @@ ${await scriptFor(record,"no_maps")}
         search.addEventListener('input',update);
         list.addEventListener('click',event=>{const button=event.target.closest('button[data-item]');if(!button)return;selected=new Set([Number(button.dataset.item)]);update();void apply();});
         list.addEventListener('change',event=>{const input=event.target.closest('input[data-item]');if(!input)return;const i=Number(input.dataset.item);if(input.checked)selected.add(i);else selected.delete(i);update();void apply({focus:false});});
-        panel.querySelector('[data-component-action="only"]').addEventListener('click',()=>void apply({only:true}));
+        panel.querySelector('[data-component-action="only"]').addEventListener('click',()=>void apply({highlight:true}));
         panel.querySelector('[data-component-action="all"]').addEventListener('click',()=>{selected.clear();update();void apply({focus:false});});
         panel.addEventListener('comparison-clear',()=>{selected.clear();update();});
+        bindings.push({panel,index,record,update,setSelection:(nextKind,indices)=>{if(kind!==nextKind)search.value='';kind=nextKind;selected=new Set(indices);panel.querySelectorAll('[data-component-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.componentKind===kind);b.setAttribute('aria-pressed',String(b.dataset.componentKind===kind));});update();}});
         update();
       }
     }

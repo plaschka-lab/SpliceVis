@@ -150,7 +150,7 @@
       if(overlay)await instances[0].visual.select({structureNumber:2,data:[{color:null,opacity:.55}],keepColors:true,keepRepresentations:true});
       active=0;if(!overlay&&sync)synchronize(0);remember();
     }
-    async function selectInView(index,queries,{only=false,focus=true}={}){
+    async function selectInView(index,queries,{only=false,highlight=false,focus=true}={}){
       guard();
       const view=targets()[index];
       if(!view||!Array.isArray(queries)||queries.some(q=>!q?.auth_asym_id))throw new Error('Choose a valid component in this structure.');
@@ -162,7 +162,7 @@
       instance.plugin.managers.interactivity.lociSelects.deselect({loci:modelLoci});
       await instance.visual.clearSelection(number,{keepColors:true,keepRepresentations:true});guard();
       if(loci)instance.plugin.managers.interactivity.lociSelects.select({loci},false);
-      if(only&&queries.length)await instance.visual.select({structureNumber:number,data:queries.map(q=>({...q,color:null,opacity:overlay&&index===1?.55:1,focus:false})),nonSelectedOpacity:0,keepColors:true,keepRepresentations:true});
+      if((only||highlight)&&queries.length)await instance.visual.select({structureNumber:number,data:queries.map(q=>({...q,color:null,opacity:highlight?1:overlay&&index===1?.55:1,focus:false})),nonSelectedOpacity:highlight?.15:0,keepColors:true,keepRepresentations:true});
       else if(overlay&&index===1)await instance.visual.select({structureNumber:number,data:[{color:null,opacity:.55}],keepColors:true,keepRepresentations:true});
       guard();
       if(loci&&focus){

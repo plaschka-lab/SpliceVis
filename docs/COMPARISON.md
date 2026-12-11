@@ -81,6 +81,14 @@ and leave unrelated models and maps unchanged.
 
 Each aligned model has a searchable **Proteins / RNA elements** panel. Click a
 name to focus its deposited chains or annotated residues; tick multiple entries
-and choose **Show only selected** to isolate them in that model. **Show all / clear**
-restores the model. Camera synchronization also applies when focusing selections.
-In overlay mode, panels are labelled by PDB ID and act on that model only.
+and choose **Highlight selected** to keep them fully visible while fading the rest
+of the structure to 15% opacity. Matching components are highlighted across all
+active viewers (including overlay models). Proteins match by curated component
+identity, preserving distinctions such as Sm-ring context; RNA elements match by
+annotation identifier and use each model’s own residue ranges. Matching does not
+use colours, display labels or deposited chain IDs. Multiple selections are
+combined. Partial matches highlight what is available; models with no match remain
+unchanged and are named in the status message. The selection checkboxes update in
+each affected panel. **Show all / clear** restores that panel’s model; **Reset views**
+restores the whole comparison. Name clicks and ordinary checkbox selections still
+act locally. Camera synchronization also applies when focusing selections.

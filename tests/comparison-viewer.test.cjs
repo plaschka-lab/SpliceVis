@@ -142,3 +142,14 @@ test('per-model overlay selection addresses the second model and restores transp
  assert.equal(f.calls.filter(x=>x[0]==='select').at(-1)[2].data[0].opacity,.55);
  c.dispose();
 });
+
+test('highlight retains target colours and opacity while fading surrounding structure, including overlay',async()=>{
+ for(const overlay of [false,true]){
+  const f=fixture(),c=await api.create({...f.options,overlay},f.runtime);
+  await c.selectInView(1,[{auth_asym_id:'R',beg_auth_seq_id:3,end_auth_seq_id:5}],{highlight:true,focus:false});
+  const last=f.calls.filter(x=>x[0]==='select').at(-1)[2];
+  assert.equal(last.nonSelectedOpacity,.15);assert.equal(last.data[0].opacity,1);assert.equal(last.data[0].color,null);assert.equal(last.keepColors,true);
+  assert.equal(last.structureNumber,overlay?2:1);
+  await c.selectInView(1,[],{focus:false});c.dispose();
+ }
+});
