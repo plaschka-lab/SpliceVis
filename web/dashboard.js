@@ -1132,7 +1132,7 @@ ${await scriptFor(record,"no_maps")}
       try{
         const scene=SpliceVisSingleExport.scene(instance,record,SpliceVisInteractions.snapshot(instance));
         scene.entries[0].components=SpliceVisComparisonExport.components(record,proteinLookup);
-        const response=await fetch('web/comparison-scene.py?v=20261211-single-scene');
+        const response=await fetch('web/comparison-scene.py?v=20261211-cartoon-presets');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(viewer!==currentMolstarViewerElement()||record.pdb_id!==state.selected)return;
@@ -2042,7 +2042,7 @@ ${await scriptFor(record,"no_maps")}
         for(const entry of scene.entries)entry.components=SpliceVisComparisonExport.components(records.find(r=>r.pdb_id===entry.pdb_id),proteinLookup);
         const order=comparison3d.mode==='side'?comparisonWindowIds(comparison3dRecords()):comparison3dRecords().map(r=>r.pdb_id);
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
-        const response=await fetch('web/comparison-scene.py?v=20261211-single-scene');
+        const response=await fetch('web/comparison-scene.py?v=20261211-cartoon-presets');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;

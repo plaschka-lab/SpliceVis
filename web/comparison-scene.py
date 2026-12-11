@@ -188,6 +188,18 @@ def _focus_component(session, model, component):
     return 'Focused ' + component['label']
 
 
+def _cartoon_preset(session, models, preset):
+    """Change ribbon geometry only, preserving scene visibility and highlights."""
+    if preset not in ('thin', 'thick'):
+        raise ValueError('Unknown cartoon preset: ' + preset)
+    live = [m for m in models if not m.deleted]
+    if not live:
+        return
+    spec = '#' + ','.join(m.id_string for m in live)
+    width, thickness = (2, 1) if preset == 'thin' else (4, 3)
+    run(session, 'cartoon style %s width %s thickness %s arrows true arrowScale 1.5; cartoon style %s & ~(nucleic|strand) xsection round; cartoon style %s & (nucleic|strand) xsection rectangle; cartoon style %s & nucleic xsection round width 4 thickness 4' % (spec, width, thickness, spec, spec, spec), log=False)
+
+
 def _scene_controls(session, models, entries):
     if not session.ui.is_gui:
         return
@@ -221,6 +233,15 @@ def _scene_controls(session, models, entries):
             layout.addLayout(row)
             self.visible_label.setVisible(len(models)>1)
             layout.addWidget(self.visible_label)
+            ribbon_row = QHBoxLayout()
+            ribbon_row.addWidget(QLabel('Cartoon'))
+            self.cartoon_preset = QComboBox()
+            self.cartoon_preset.addItem('Thin ribbons', 'thin')
+            self.cartoon_preset.addItem('Thick ribbons', 'thick')
+            self.cartoon_preset.setToolTip('Change ribbons for all exported models; keeps highlights, visibility and view')
+            self.cartoon_preset.currentIndexChanged.connect(lambda *_: _cartoon_preset(session, models, self.cartoon_preset.currentData()))
+            ribbon_row.addWidget(self.cartoon_preset)
+            layout.addLayout(ribbon_row)
             self.model_choice = QComboBox()
             for entry in entries:
                 self.model_choice.addItem(entry['pdb_id'].upper() + ' · ' + entry['state'])
@@ -423,7 +444,8 @@ def restore_scene(session, scene):
         session.models.add(opened)
         spec = '#' + ','.join(m.id_string for m in opened)
         # Thin_ribbons.cxc-inspired detail style, scoped to this comparison.
-        run(session, 'cartoon %s; cartoon style %s width 2 thickness 1 arrows true arrowScale 1.5; cartoon style %s & nucleic xsection round width 4 thickness 4' % (spec, spec, spec), log=False)
+        run(session, 'cartoon %s' % spec, log=False)
+        _cartoon_preset(session, opened, 'thin')
         run(session, 'nucleotides %s fill' % spec, log=False)
         for model, entry in zip(opened, scene['entries']):
             _style(model, entry)

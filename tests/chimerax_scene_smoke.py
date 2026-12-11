@@ -64,6 +64,18 @@ try:
     camera_before = session.main_view.camera.position.matrix.copy()
     field_before = getattr(session.main_view.camera, 'field_width', None)
     pivot_before = session.main_view.center_of_rotation.copy()
+    # Cartoon presets must not reset exported visibility, highlights or camera.
+    for preset in ('thick', 'thin'):
+        control = next(t for t in session.tools.list() if hasattr(t, 'cartoon_preset'))
+        control.cartoon_preset.setCurrentIndex(1 if preset == 'thick' else 0)
+        for model, (colors, shown) in zip(models, styles):
+            np.testing.assert_allclose(model.ribbon_xs_mgr.scale_helix, (2, 1.5) if preset == 'thick' else (1, .5))
+            np.testing.assert_allclose(model.ribbon_xs_mgr.scale_nucleic, (2, 2))
+            np.testing.assert_array_equal(model.residues.ribbon_colors, colors)
+            np.testing.assert_array_equal(model.residues.ribbon_displays, shown)
+            check_bases(model)
+        np.testing.assert_allclose(session.main_view.camera.position.matrix, camera_before, atol=1e-8)
+        assert getattr(session.main_view.camera, 'field_width', None) == field_before
     for _ in range(2):
         for expected in models:
             namespace['_show_scene_models'](models, toggle=True)
