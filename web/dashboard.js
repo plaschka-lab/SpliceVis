@@ -1960,7 +1960,7 @@ ${await scriptFor(record,"no_maps")}
       document.getElementById('comparisonOnlyProtein').checked=false;
       try{
         if(!comparison3d.manifest){
-          const response=await fetch('data/comparison-alignments.json?v=20261211-9fmd-revision',{signal:abort.signal,cache:'no-cache'});
+          const response=await fetch('data/comparison-alignments.json?v=20261211-stable-core',{signal:abort.signal,cache:'no-cache'});
           if(!response.ok) throw new Error('Alignment evidence is unavailable in this release. Use the tables or ChimeraX scripts below.');
           comparison3d.manifest=await response.json();
         }
@@ -1997,7 +1997,7 @@ ${await scriptFor(record,"no_maps")}
         for(const entry of scene.entries)entry.components=SpliceVisComparisonExport.components(records.find(r=>r.pdb_id===entry.pdb_id));
         const order=comparison3d.mode==='side'?comparisonWindowIds(comparison3dRecords()):comparison3dRecords().map(r=>r.pdb_id);
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
-        const response=await fetch('web/comparison-scene.py?v=20261211-scene-components');
+        const response=await fetch('web/comparison-scene.py?v=20261211-export-dependencies');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;

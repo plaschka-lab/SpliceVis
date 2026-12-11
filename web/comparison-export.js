@@ -1,10 +1,13 @@
 /* Portable ChimeraX script generation. No commands are interpolated from labels. */
 (function(root,factory){
-  const api=factory(typeof module==='object'&&module.exports?require('./comparison-viewer.js'):root.SpliceVisComparisonViewer,typeof module==='object'&&module.exports?require('./comparison-selection.js'):root.SpliceVisComparisonSelection);
+  const api=factory(typeof module==='object'&&module.exports?require('./comparison-viewer.js'):root.SpliceVisComparisonViewer,typeof module==='object'&&module.exports?()=>require('./comparison-selection.js'):()=>root.SpliceVisComparisonSelection);
   if(typeof module==='object'&&module.exports)module.exports=api;else root.SpliceVisComparisonExport=api;
-})(typeof globalThis!=='undefined'?globalThis:this,function(viewer,selection){
+})(typeof globalThis!=='undefined'?globalThis:this,function(viewer,getSelection){
   'use strict';
   function components(record){
+    const selection=getSelection();
+    if(!selection?.rnaItems||!selection?.keys)throw new Error('RNA component controls have not loaded. Reload SpliceVis and retry the export.');
+    if(!record)throw new Error('A compared structure is no longer available. Reload the comparison before exporting.');
     const proteins=(record.comparison_components||[]).filter(c=>c.type==='protein'&&c.chains?.length).map(c=>({
       label:c.label,color:c.color_hex,keys:c.matched?[c.key]:[],queries:c.chains.map(auth_asym_id=>({auth_asym_id})),detail:'chain '+c.chains.join(', ')
     })).sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true,sensitivity:'base'}));

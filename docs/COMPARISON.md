@@ -36,7 +36,7 @@ displacement outside the fitted core, rather than rejecting an otherwise sound
 core alignment. Existing accepted fits are preserved. If the initial monotone-trimmed fit is rejected, refinement retries and re-evaluates
 all matched residues so positions displaced by the initial fit can rejoin the core.
 The 60% retained fraction is checked after convergence, not during intermediate
-fits in this retry. Retry refinement stops after at most 30 iterations; non-convergent fits are rejected.
+fits in this retry. Retry refinement stops after at most 60 iterations. If borderline residues repeat a membership cycle, the fit retains the intersection of that cycle and finishes with monotone trimming. All coverage and RMSD thresholds still apply; other non-convergent fits are rejected.
 If whole-anchor starts still fail, the fitter tries sequence-contiguous windows
 of 200, 400 and 800 matched positions, at half-window strides. Each seed is refined
 over all matched positions; the largest converged acceptable core is selected,
@@ -225,3 +225,5 @@ an output JSON path, then run `ChimeraX --exit tests/chimerax_scene_smoke.py`.
 The fixture should include an applied selection in each model. It checks exact
 alignment restoration, selection/opacity, toggling without camera changes, individual
 cameras, preservation of existing models and coordinate-mismatch cleanup.
+
+Export regression tests execute scripts in the order declared by the page, verify late dependency loading, and validate component metadata for every published structure. The 8C6J/8I0W coordinate fixture covers borderline-residue convergence in both fitting directions.

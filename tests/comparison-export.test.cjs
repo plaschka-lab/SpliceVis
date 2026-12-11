@@ -34,3 +34,35 @@ test('exported component controls retain whole RNAs, subfeatures, colours and cu
  const s=scene();s.entries[0].components=items;assert.doesNotThrow(()=>api.script(s,template));
  s.entries[0].components[0].queries[0].residue_number=12;assert.throws(()=>api.script(s,template),/cannot yet be exported/);
 });
+
+test('browser script order initializes export with its RNA dependency',()=>{
+ const vm=require('node:vm');
+ const html=fs.readFileSync(path.join(root,'web/index.html'),'utf8');
+ const context=vm.createContext({});
+ const scripts=[...html.matchAll(/<script\s+src="([^"?]+)(?:\?[^\"]*)?"/g)].map(m=>m[1]);
+ for(const source of scripts.filter(p=>/web\/comparison-(viewer|export|selection)\.js$/.test(p))){
+  vm.runInContext(fs.readFileSync(path.join(root,source),'utf8'),context,{filename:source});
+ }
+ const components=context.SpliceVisComparisonExport.components({comparison_components:[],molstar_feature_selections:[]});
+ assert.equal(components.length,0);
+ const s=scene();s.entries.forEach(e=>e.components=components);
+ assert.ok(context.SpliceVisComparisonExport.script(s,template).includes('restore_scene'));
+});
+
+test('export resolves late-loaded RNA controls and reports missing dependencies clearly',()=>{
+ const vm=require('node:vm'),context=vm.createContext({});
+ for(const source of ['comparison-viewer','comparison-export'])vm.runInContext(fs.readFileSync(path.join(root,'web',source+'.js'),'utf8'),context);
+ assert.throws(()=>context.SpliceVisComparisonExport.components({}),/RNA component controls have not loaded/);
+ vm.runInContext(fs.readFileSync(path.join(root,'web/comparison-selection.js'),'utf8'),context);
+ assert.equal(context.SpliceVisComparisonExport.components({}).length,0);
+ assert.throws(()=>context.SpliceVisComparisonExport.components(undefined),/structure is no longer available/);
+});
+
+test('all published structures have exportable component metadata',{skip:!fs.existsSync(path.join(root,'data/structures.json'))},()=>{
+ const records=JSON.parse(fs.readFileSync(path.join(root,'data/structures.json'),'utf8')).records;
+ for(const record of records){
+  const s=scene();s.entries[0].pdb_id=record.pdb_id;s.reference=record.pdb_id;s.entries[1].pdb_id='0xxx';
+  s.entries[0].components=api.components(record);
+  assert.doesNotThrow(()=>api.script(s,template),record.pdb_id);
+ }
+});

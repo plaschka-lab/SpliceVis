@@ -45,3 +45,12 @@ test('real PRPF8 moving-domain case remains fit-able in-browser with a visible c
  assert.equal(fit.fitResidues,reverse.fitResidues);
  reference.slice(0,20).forEach(p=>assert.ok(Math.hypot(...transform(fit.matrix,transform(reverse.matrix,p)).map((v,i)=>v-p[i]))<1e-4));
 });
+
+test('PRPF8 borderline-residue cycles converge for 8C6J / 8I0W',()=>{
+ const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/8c6j-8i0w-ca.json'),'utf8'));
+ for(const [a,b] of [[fixture.reference,fixture.mobile],[fixture.mobile,fixture.reference]]){
+  const fit=api.fitCoordinates(a,b);
+  assert.ok(fit.fitResidues>=1400);assert.ok(fit.rmsd<1.4);assert.ok(fit.warning.includes('displacement'));
+  assert.ok(fit.allRmsd>30);assert.ok(fit.matrix.every(Number.isFinite));
+ }
+});

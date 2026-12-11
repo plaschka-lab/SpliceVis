@@ -65,11 +65,20 @@
   function distances(a,b,m){return a.map((p,i)=>Math.hypot(...p.map((v,r)=>m[12+r]+b[i][0]*m[r]+b[i][1]*m[4+r]+b[i][2]*m[8+r]-v)));}
   const median=values=>{const v=values.slice().sort((a,b)=>a-b),mid=Math.floor(v.length/2);return v.length%2?v[mid]:(v[mid-1]+v[mid])/2;};
   function refine(a,b,seed){
-    let keep=seed;const minimum=Math.max(10,Math.ceil(a.length*.4));
-    for(let n=0;n<40;n++){
+    let keep=seed,stableCycle=false;const history=[seed];const minimum=Math.max(10,Math.ceil(a.length*.4));
+    for(let n=0;n<60;n++){
       const matrix=rigid(a,b,keep),residuals=distances(a,b,matrix),med=median(keep.map(i=>residuals[i]));
       const cutoff=Math.max(2,Math.min(5,med+3*1.4826*median(keep.map(i=>Math.abs(residuals[i]-med)))));
-      const next=residuals.flatMap((d,i)=>d<=cutoff?[i]:[]);
+      let next=stableCycle?keep.filter(i=>residuals[i]<=cutoff):residuals.flatMap((d,i)=>d<=cutoff?[i]:[]);
+      if(!stableCycle&&!(next.length===keep.length&&next.every((v,i)=>v===keep[i]))){
+        const repeated=history.findIndex(prior=>prior.length===next.length&&prior.every((v,i)=>v===next[i]));
+        if(repeated>=0){
+          const shared=new Set(history[repeated]);
+          for(const prior of history.slice(repeated+1)){const members=new Set(prior);for(const i of shared)if(!members.has(i))shared.delete(i);}
+          next=[...shared];stableCycle=true;
+        }
+        history.push(next);
+      }
       if(next.length<10)throw new Error('Too few consistent residues.');
       if(next.length===keep.length&&next.every((v,i)=>v===keep[i])){
         const rmsd=Math.sqrt(keep.reduce((s,i)=>s+residuals[i]**2,0)/keep.length);
