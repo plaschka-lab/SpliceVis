@@ -105,3 +105,19 @@ U6atac remain distinct. Search includes all regions, automatically expands match
 groups, and retains the parent for context. Clearing search restores the previous
 expansion state. The same hierarchy is available in the main and standalone 3D
 viewers, where clicking an RNA name focuses its complete modelled chain.
+
+### Zoom without replacing highlights
+
+Checkboxes stage the components to highlight; press **Highlight selected** to apply
+that set across matching viewers. Protein and RNA checks are retained when
+switching categories and can be combined in one highlight set. Clicking a name
+only zooms the camera and keeps the current highlights, opacity and checked items.
+Expanding/collapsing groups and searching do not change the selection. With camera
+synchronization enabled, the other cameras follow that zoom in the common aligned
+coordinate frame.
+
+Each viewer reports requested components or zoom targets that were not found or
+not annotated. This is not a claim of biological absence. Partial matches still
+highlight the available components; a viewer with no matches is left unchanged.
+**Show all / clear** restores one viewer and clears its checks and messages;
+**Reset views** restores all viewers.

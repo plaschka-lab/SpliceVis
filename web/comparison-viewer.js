@@ -144,6 +144,16 @@
       frame=raf(tick);
     }
     const targets=()=>overlay?[{instance:instances[0],number:1},{instance:instances[0],number:2}]:instances.map(instance=>({instance,number:1}));
+    function focusInView(index,queries){
+      guard();
+      const view=targets()[index];
+      if(!view||!Array.isArray(queries)||!queries.length||queries.some(q=>!q?.auth_asym_id))throw new Error('Choose a valid component in this structure.');
+      const loci=view.instance.getLociForParams(queries,view.number);
+      if(loci?.kind!=='element-loci'||!loci.elements?.length)throw new Error('No modelled atoms found for this feature.');
+      // Camera-only navigation must not clear markers, colours or transparency.
+      view.instance.plugin.managers.camera.focusLoci(loci,{minRadius:15,extraRadius:8,durationMs:0});
+      active=overlay?0:index;if(!overlay&&sync)synchronize(active);remember();
+    }
     async function reset(){
       guard();
       for(const instance of instances){await instance.visual.clearSelection(undefined,{keepColors:true,keepRepresentations:true});instance.plugin.managers.interactivity.lociSelects.deselectAll();await instance.visual.reset({camera:true});guard();}
@@ -200,7 +210,7 @@
       remember();frame=raf(tick);
       elements.forEach((element,index)=>element.style.visibility=visibility[index]);
       onStatus(overlay?'Aligned overlay. The second structure is semi-transparent.':'Aligned models ready. Rotate or zoom any view.');
-      return Object.freeze({dispose,resize(){guard();for(const instance of instances)instance.plugin.handleResize?.();},setSync(value){guard();sync=Boolean(value);if(sync&&!overlay)synchronize(active);remember();},reset,selectComponent,selectInView});
+      return Object.freeze({dispose,resize(){guard();for(const instance of instances)instance.plugin.handleResize?.();},setSync(value){guard();sync=Boolean(value);if(sync&&!overlay)synchronize(active);remember();},reset,selectComponent,selectInView,focusInView});
     }catch(error){dispose();throw error;}
   }
   return Object.freeze({create,validateMatrix,invertMatrix,validateProbes,coordinateSource,palette});

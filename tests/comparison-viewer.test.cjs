@@ -153,3 +153,23 @@ test('highlight retains target colours and opacity while fading surrounding stru
   await c.selectInView(1,[],{focus:false});c.dispose();
  }
 });
+
+test('zooming into a subfeature never changes existing highlights or transparency',async()=>{
+ for(const overlay of [false,true]){
+  const f=fixture(),c=await api.create({...f.options,overlay},f.runtime);
+  await c.selectInView(1,[{auth_asym_id:'R'},{auth_asym_id:'S'}],{highlight:true,focus:false});
+  const before=f.calls.length;
+  c.focusInView(1,[{auth_asym_id:'R',beg_auth_seq_id:3,end_auth_seq_id:5}]);
+  const calls=f.calls.slice(before);
+  assert.equal(calls.filter(x=>x[0]==='focus').length,1);
+  assert.equal(calls.find(x=>x[0]==='focus')[1].elements[0].number,overlay?2:1);
+  assert.ok(calls.every(x=>['focus','camera'].includes(x[0])),JSON.stringify(calls));
+  assert.throws(()=>c.focusInView(9,[{auth_asym_id:'R'}]),/valid component/);
+  const instance=f.instances[overlay?0:1];
+  instance.getLociForParams=()=>({kind:'element-loci',elements:[]});
+  const beforeEmpty=f.calls.length;
+  assert.throws(()=>c.focusInView(1,[{auth_asym_id:'R'}]),/No modelled atoms/);
+  assert.equal(f.calls.length,beforeEmpty);
+  c.dispose();
+ }
+});

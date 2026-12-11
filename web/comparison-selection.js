@@ -16,12 +16,13 @@
         queries.push(...(item.queries||[]).filter(q=>chains.has(q.auth_asym_id)));
       }
     });
-    return {indices,queries:[...new Map(queries.map(q=>[JSON.stringify(q),q])).values()],partial:found.size<wanted.size||selected.some(item=>!keys(source,kind,item).length)};
+    const missing=selected.filter(item=>{const ids=keys(source,kind,item);return !ids.length||ids.some(id=>!found.has(id));}).map(item=>item.label||item.feature||'Selected component');
+    return {indices,queries:[...new Map(queries.map(q=>[JSON.stringify(q),q])).values()],partial:missing.length>0,missing};
   }
   // Whole-chain queries deliberately include modelled residues outside annotations.
   function rnaItems(record){
     const parents=(record.comparison_components||[]).filter(c=>c.type==='rna'&&c.chains?.length).map(c=>({
-      wholeRna:true,componentKey:c.key,matched:c.matched,parentKey:c.key,label:c.label,
+      wholeRna:true,componentKey:c.key,matched:c.matched,parentKey:c.key,label:c.label==='mRNA'?'(pre-)mRNA':c.label,
       color:c.color_hex,chain:c.chains.join(', '),chains:c.chains,
       detail:'whole RNA · chain '+c.chains.join(', '),queries:c.chains.map(auth_asym_id=>({auth_asym_id}))
     }));

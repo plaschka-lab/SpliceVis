@@ -1715,7 +1715,7 @@ ${await scriptFor(record,"no_maps")}
       const rows = new Map();
       for(const record of selected){
         for(const component of record.comparison_components || []){
-          if(!rows.has(component.key)) rows.set(component.key, {...component, entries: new Map(), colors: new Map()});
+          if(!rows.has(component.key)) rows.set(component.key, {...component, label:component.type==='rna'&&component.label==='mRNA'?'(pre-)mRNA':component.label, entries: new Map(), colors: new Map()});
           const row = rows.get(component.key);
           row.colors.set(record.pdb_id, component.color_hex || '');
           const previous = row.entries.get(record.pdb_id) || [];
@@ -1808,61 +1808,97 @@ ${await scriptFor(record,"no_maps")}
       return SpliceVisComparisonSelection.rnaItems(r);
     }
     function comparisonSelectionPanel(r,index){
-      return `<aside class="comparison-components" data-view-index="${index}" aria-label="${attr(r.pdb_id.toUpperCase())} components"><h4>${esc(r.pdb_id.toUpperCase())} components</h4><div class="molstar-selection-tabs" role="group" aria-label="Component type"><button type="button" data-component-kind="protein" aria-pressed="true" class="molstar-selection-tab active">Proteins</button><button type="button" data-component-kind="rna" aria-pressed="false" class="molstar-selection-tab">RNA elements</button></div><input type="search" aria-label="Find component in ${attr(r.pdb_id.toUpperCase())}" placeholder="Find protein, RNA feature or chain"><div class="comparison-component-actions"><button type="button" data-component-action="only" disabled title="Highlight matching components across viewers and fade the rest">Highlight selected</button><button type="button" data-component-action="all">Show all / clear</button><span class="subtle" data-component-count>0 selected</span></div><div class="comparison-component-list"></div><p class="subtle">Click a name to focus; tick entries to combine. Highlight selected fades the rest in all matching viewers.</p></aside>`;
+      return `<aside class="comparison-components" data-view-index="${index}" aria-label="${attr(r.pdb_id.toUpperCase())} components"><h4>${esc(r.pdb_id.toUpperCase())} components</h4><div class="molstar-selection-tabs" role="group" aria-label="Component type"><button type="button" data-component-kind="protein" aria-pressed="true" class="molstar-selection-tab active">Proteins</button><button type="button" data-component-kind="rna" aria-pressed="false" class="molstar-selection-tab">RNA elements</button></div><input type="search" aria-label="Find component in ${attr(r.pdb_id.toUpperCase())}" placeholder="Find protein, RNA feature or chain"><div class="comparison-component-actions"><button type="button" data-component-action="only" disabled title="Highlight matching components across viewers and fade the rest">Highlight selected</button><button type="button" data-component-action="all">Show all / clear</button><span class="subtle" data-component-count>0 selected</span></div><div class="comparison-component-list"></div><p class="subtle">Tick boxes, then Highlight selected. Click names to zoom; highlights stay unchanged.</p><p class="comparison-component-message" data-component-message role="status" hidden></p></aside>`;
     }
     function bindComparisonComponents(){
       const bindings=[];let linking=false;
       for(const previous of document.querySelectorAll('.comparison-components')){
         const panel=previous.cloneNode(true);previous.replaceWith(panel);
         const index=Number(panel.dataset.viewIndex),record=comparison3dRecords()[index];
-        let kind='protein',selected=new Set();
+        let kind='protein';
+        const selected={protein:new Set(),rna:new Set()},messages={highlight:'',focus:''};
         const list=panel.querySelector('.comparison-component-list'),search=panel.querySelector('input[type="search"]');
+        const notice=(type,text)=>{
+          messages[type]=text;
+          const el=panel.querySelector('[data-component-message]');
+          el.textContent=[messages.highlight,messages.focus].filter(Boolean).join(' ');el.hidden=!el.textContent;
+        };
         const update=()=>{
           const items=comparisonSelectionItems(record,kind);
-          const row=(item,i)=>`<div class="molstar-protein-row"><input type="checkbox" data-item="${i}" ${selected.has(i)?'checked':''} aria-label="${attr('Include '+item.label+' in selection')}"><button type="button" class="molstar-legend-chip ${selected.has(i)?'active':''}" data-item="${i}" title="${attr(item.detail||'')}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span><span>${esc(item.label)} <small>${esc(item.detail||'')}</small></span></button></div>`;
+          const row=(item,i)=>`<div class="molstar-protein-row"><input type="checkbox" data-item="${i}" ${selected[kind].has(i)?'checked':''} aria-label="${attr('Include '+item.label+' in selection')}"><button type="button" class="molstar-legend-chip ${selected[kind].has(i)?'active':''}" data-item="${i}" title="${attr('Zoom to '+item.label+' without changing highlights. '+(item.detail||''))}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span><span>${esc(item.label)} <small>${esc(item.detail||'')}</small></span></button></div>`;
           if(kind==='rna')renderRnaHierarchy(list,items,search.value,row);
           else list.innerHTML=items.map((item,i)=>({item,i})).filter(({item})=>matchesSearch(search.value,`${item.label} ${item.detail} ${item.searchText||''}`)).map(({item,i})=>row(item,i)).join('')||'<p class="subtle">No matching components.</p>';
-          panel.querySelector('[data-component-count]').textContent=`${selected.size} selected`;
-          panel.querySelector('[data-component-action="only"]').disabled=!selected.size;
+          const count=selected.protein.size+selected.rna.size;
+          panel.querySelector('[data-component-count]').textContent=`${count} selected`;
+          panel.querySelector('[data-component-action="only"]').disabled=!count;
         };
-        const apply=async(options={})=>{
+        const resetSharedChooser=()=>{document.getElementById('comparisonSharedProtein').value='';document.getElementById('comparisonOnlyProtein').checked=false;};
+        const highlight=async()=>{
           const controller=comparison3d.controller;if(!controller||linking)return;
-          document.getElementById('comparisonSharedProtein').value='';document.getElementById('comparisonOnlyProtein').checked=false;
-          const items=comparisonSelectionItems(record,kind),queries=[...selected].flatMap(i=>items[i]?.queries||[]);
-          panel.querySelectorAll('button,input').forEach(el=>el.disabled=true);
+          resetSharedChooser();linking=true;
+          bindings.forEach(b=>b.panel.querySelectorAll('button,input').forEach(el=>el.disabled=true));
+          const chosen=Object.fromEntries(['protein','rna'].map(k=>{const items=comparisonSelectionItems(record,k);return [k,[...selected[k]].map(i=>items[i]).filter(Boolean)];}));
+          let applied=0;
           try{
-            if(options.highlight){
-              linking=true;
-              bindings.forEach(b=>b.panel.querySelectorAll('button,input').forEach(el=>el.disabled=true));
-              const chosen=[...selected].map(i=>items[i]).filter(Boolean),skipped=[],partial=[];let applied=0;
-              for(const b of bindings){
+            for(const b of bindings){
+              if(controller!==comparison3d.controller)return;
+              b.notice('focus','');
+              const matches=Object.fromEntries(['protein','rna'].map(k=>[k,b.index===index?{indices:[...selected[k]],queries:chosen[k].flatMap(x=>x.queries||[]),missing:[]}:SpliceVisComparisonSelection.match(record,k,chosen[k],b.record,comparisonSelectionItems(b.record,k))]));
+              const queries=[...matches.protein.queries,...matches.rna.queries],missing=[...new Set([...matches.protein.missing,...matches.rna.missing])];
+              const message=missing.length?`Not found or not annotated: ${missing.join(', ')}.`:'';
+              if(!queries.length){b.notice('highlight',message+' Existing highlights unchanged.');continue;}
+              try{
+                await controller.selectInView(b.index,queries,{highlight:true,focus:false});
                 if(controller!==comparison3d.controller)return;
-                const targetItems=comparisonSelectionItems(b.record,kind);
-                const match=b.index===index?{indices:[...selected],queries,partial:false}:SpliceVisComparisonSelection.match(record,kind,chosen,b.record,targetItems);
-                if(!match.queries.length){skipped.push(b.record.pdb_id.toUpperCase());continue;}
-                await controller.selectInView(b.index,match.queries,{highlight:true,focus:b.index===index});
-                if(controller!==comparison3d.controller)return;
-                b.setSelection(kind,match.indices);applied++;
-                if(match.partial)partial.push(b.record.pdb_id.toUpperCase());
-              }
-              document.getElementById('comparison3dStatus').textContent=`Highlighting selected components in ${applied} of ${bindings.length} viewers.`+(partial.length?` Available matches only: ${partial.join(', ')}.`:'')+(skipped.length?` No matching component or annotation in ${skipped.join(', ')}; those views were left unchanged.`:'');
-            }else await controller.selectInView(index,queries,options);
+                b.setSelections(matches);applied++;
+                b.notice('highlight',message);
+              }catch(error){b.notice('highlight',message+' '+error.message);}
+            }
+            document.getElementById('comparison3dStatus').textContent=`Highlighting selected components in ${applied} of ${bindings.length} viewers. Click names to zoom without changing highlights.`;
+          }finally{
+            linking=false;
+            bindings.forEach(b=>{if(b.panel.isConnected){b.panel.querySelectorAll('button,input').forEach(el=>el.disabled=false);b.update();}});
           }
-          catch(error){if(controller===comparison3d.controller)document.getElementById('comparison3dStatus').textContent=error.message;}
-          finally{if(options.highlight){linking=false;bindings.forEach(b=>{if(b.panel.isConnected){b.panel.querySelectorAll('button,input').forEach(el=>el.disabled=false);b.update();}});}else if(panel.isConnected){panel.querySelectorAll('button,input').forEach(el=>el.disabled=false);update();}}
+        };
+        const focus=async(item)=>{
+          const controller=comparison3d.controller;if(!controller||linking||!item)return;
+          for(const b of bindings){
+            const missing=b.index===index?[]:SpliceVisComparisonSelection.match(record,kind,[item],b.record,comparisonSelectionItems(b.record,kind)).missing;
+            b.notice('focus',missing.length?`Zoom target not found or not annotated: ${missing.join(', ')}.`:'');
+          }
+          try{await controller.focusInView(index,item.queries||[]);}
+          catch(error){notice('focus',error.message);}
         };
         panel.querySelectorAll('[data-component-kind]').forEach(button=>button.addEventListener('click',()=>{
-          kind=button.dataset.componentKind;selected.clear();search.value='';
+          kind=button.dataset.componentKind;search.value='';
           panel.querySelectorAll('[data-component-kind]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
-          update();void apply({focus:false});
+          update();
         }));
         search.addEventListener('input',update);
-        list.addEventListener('click',event=>{const button=event.target.closest('button[data-item]');if(!button)return;selected=new Set([Number(button.dataset.item)]);update();void apply();});
-        list.addEventListener('change',event=>{const input=event.target.closest('input[data-item]');if(!input)return;const i=Number(input.dataset.item);if(input.checked)selected.add(i);else selected.delete(i);update();void apply({focus:false});});
-        panel.querySelector('[data-component-action="only"]').addEventListener('click',()=>void apply({highlight:true}));
-        panel.querySelector('[data-component-action="all"]').addEventListener('click',()=>{selected.clear();update();void apply({focus:false});});
-        panel.addEventListener('comparison-clear',()=>{selected.clear();update();});
-        bindings.push({panel,index,record,update,setSelection:(nextKind,indices)=>{if(kind!==nextKind)search.value='';kind=nextKind;selected=new Set(indices);if(kind==='rna'){if(!list._expandedRnaGroups)list._expandedRnaGroups=new Set();const nextItems=comparisonSelectionItems(record,kind);indices.forEach(i=>{const item=nextItems[i];if(item&&!item.wholeRna)list._expandedRnaGroups.add(item.parentKey);});}panel.querySelectorAll('[data-component-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.componentKind===kind);b.setAttribute('aria-pressed',String(b.dataset.componentKind===kind));});update();}});
+        list.addEventListener('click',event=>{const button=event.target.closest('button[data-item]');if(button)void focus(comparisonSelectionItems(record,kind)[Number(button.dataset.item)]);});
+        list.addEventListener('change',event=>{const input=event.target.closest('input[data-item]');if(!input)return;const i=Number(input.dataset.item);if(input.checked)selected[kind].add(i);else selected[kind].delete(i);update();});
+        panel.querySelector('[data-component-action="only"]').addEventListener('click',()=>void highlight());
+        const clear=()=>{selected.protein.clear();selected.rna.clear();notice('highlight','');notice('focus','');update();};
+        panel.querySelector('[data-component-action="all"]').addEventListener('click',async()=>{
+          const controller=comparison3d.controller;if(!controller||linking)return;
+          resetSharedChooser();
+          try{await controller.selectInView(index,[],{focus:false});if(controller===comparison3d.controller)clear();}
+          catch(error){notice('highlight',error.message);}
+        });
+        panel.addEventListener('comparison-clear',clear);
+        bindings.push({panel,index,record,update,notice,setSelections:matches=>{
+          for(const k of ['protein','rna'])selected[k]=new Set(matches[k].indices);
+          if(!list._expandedRnaGroups)list._expandedRnaGroups=new Set();
+          const items=comparisonSelectionItems(record,'rna');
+          selected.rna.forEach(i=>{if(items[i]&&!items[i].wholeRna)list._expandedRnaGroups.add(items[i].parentKey);});
+          // Reveal the active category in peers without losing either category's checks.
+          if(selected[kind].size===0){
+            const nextKind=selected.rna.size?'rna':'protein';
+            if(nextKind!==kind){kind=nextKind;search.value='';}
+          }
+          panel.querySelectorAll('[data-component-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.componentKind===kind);b.setAttribute('aria-pressed',String(b.dataset.componentKind===kind));});
+          update();
+        }});
         update();
       }
     }

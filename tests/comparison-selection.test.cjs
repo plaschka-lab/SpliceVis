@@ -56,3 +56,16 @@ test('local fallback RNA has no guessed cross-structure identity; orphan feature
  assert.deepEqual(match(r,'rna',[items[0]],r,items).queries,[]);
  assert.equal(rnaGroups(items,()=>true).length,2);
 });
+
+test('missing feature notices name only unmatched selections, including partial matches',()=>{
+ const source=rnaRecord(),target=rnaRecord('Z');
+ source.molstar_feature_selections.push({kind:'substrate',feature:'exon_5',label:"5' exon",queries:[{auth_asym_id:'G',beg_auth_seq_id:1,end_auth_seq_id:10}]});
+ const result=match(source,'rna',rnaItems(source),target,rnaItems(target));
+ assert.deepEqual(result.missing,["5' exon"]);assert.equal(result.partial,true);
+ assert.deepEqual(match(source,'rna',[],target,rnaItems(target)).missing,[]);
+});
+test('pre-mRNA display name changes without changing its matching identity',()=>{
+ const r={comparison_components:[{key:'rna:mRNA',label:'mRNA',type:'rna',chains:['G'],matched:true}]};
+ const [item]=rnaItems(r);assert.equal(item.label,'(pre-)mRNA');
+ assert.equal(item.componentKey,'rna:mRNA');assert.deepEqual(match(r,'rna',[item],r,[item]).missing,[]);
+});
