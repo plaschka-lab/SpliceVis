@@ -974,9 +974,9 @@ ${await scriptFor(record,"no_maps")}
       document.getElementById("molstarProteinList").innerHTML=molstarLegend(currentMolstarRecord(),input.value);
     }
     function molstarFeatureBrowser(r){
-      const features = r.molstar_feature_selections || [];
+      const features = SpliceVisComparisonSelection.rnaItems(r);
       if(!features.length) return '<div class="subtle">No RNA feature selections are available for this structure.</div>';
-      const groups = unique(features.map(x=>x.group));
+      const groups = unique(features.map(x=>x.group).filter(Boolean));
       return `<div class="molstar-feature-box"><div class="molstar-feature-controls"><div class="field"><label for="molstarFeatureGroup">Feature group</label><select id="molstarFeatureGroup" onchange="renderMolstarFeatureButtons()"><option value="all">All feature groups</option>${groups.map(g=>`<option value="${attr(g)}">${esc(g)}</option>`).join("")}</select></div><div class="field"><label for="molstarFeatureSearch">Find feature</label><input id="molstarFeatureSearch" type="search" placeholder="branch, 5SS, U6" oninput="renderMolstarFeatureButtons()"></div></div><div class="molstar-feature-list" id="molstarFeatureList"></div></div>`;
     }
     function structureAlignmentItems(r){
@@ -1060,9 +1060,9 @@ ${await scriptFor(record,"no_maps")}
     function molstarPanel(r){
       const count = (r.molstar_color_selections||[]).length;
       const legend = molstarLegend(r);
-      const hasFeatures = Boolean((r.molstar_feature_selections || []).length);
+      const hasFeatures = Boolean(SpliceVisComparisonSelection.rnaItems(r).length);
       const hasLegend = Boolean(legend);
-      const features = hasFeatures ? `<section class="molstar-selection-section" id="selection-rna" role="tabpanel" aria-labelledby="selection-tab-rna" data-molstar-section="rna"><h3>RNA elements</h3><p class="section-note">Click a feature to zoom and highlight it in the 3D model.</p>${molstarFeatureBrowser(r)}</section>` : "";
+      const features = hasFeatures ? `<section class="molstar-selection-section" id="selection-rna" role="tabpanel" aria-labelledby="selection-tab-rna" data-molstar-section="rna"><h3>RNA elements</h3><p class="section-note">Click an RNA to select its whole chain, or expand it to choose an annotated region.</p>${molstarFeatureBrowser(r)}</section>` : "";
       const legendBlock = hasLegend ? `<section class="molstar-selection-section" id="selection-protein" role="tabpanel" aria-labelledby="selection-tab-protein" data-molstar-section="protein" ${hasFeatures?'hidden':''}><h3>Proteins</h3><p class="section-note">Tick proteins to combine them for Display actions. Click a name to select only that protein and zoom.</p><label for="molstarProteinSearch">Find protein or chain</label><input id="molstarProteinSearch" type="search" placeholder="PRPF8, chain ID" oninput="searchMolstarProteins(this)"><div class="molstar-protein-selection"><span id="molstarProteinCount" role="status" aria-live="polite">0 proteins selected</span><button type="button" id="molstarProteinClear" disabled onclick="clearMolstarFeature(false)">Clear selection</button></div><div class="molstar-legend" id="molstarProteinList">${legend}</div></section>` : "";
       const sidebar = features || legendBlock ? `<aside class="molstar-selection-sidebar"><div class="molstar-selection-tabs" role="tablist" aria-label="Model components">${[["rna","RNA elements",hasFeatures],["protein","Proteins",hasLegend]].filter(x=>x[2]).map(([id,label],index)=>`<button class="molstar-selection-tab ${index===0?'active':''}" type="button" role="tab" id="selection-tab-${id}" aria-controls="selection-${id}" aria-selected="${index===0}" tabindex="${index===0?'0':'-1'}" data-selection-tab="${id}" onclick="switchMolstarSelectionTab('${id}')" onkeydown="selectionTabKey(event,this)">${label}</button>`).join('')}</div>${features}${legendBlock}</aside>` : "";
       return `<div class="molstar-panel"><div class="molstar-workbench"><div class="molstar-viewer" id="molstarViewer" aria-label="3D structure viewer" tabindex="0" aria-describedby="molstarGestureHint"></div>${sidebar}</div><div class="molstar-toolbar"><span id="molstarGestureHint" class="subtle">${state.panelOnly?'Drag to rotate · scroll to zoom':'Drag to rotate · Alt + scroll to zoom'}</span><button type="button" onclick="zoomMolstar(.8)" aria-label="Zoom in">+</button><button type="button" onclick="zoomMolstar(1.25)" aria-label="Zoom out">−</button><button type="button" onclick="clearMolstarFeature()">Reset view</button><div class="viewer-display" role="group" aria-label="Display controls"><div class="viewer-display-actions"><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('hide')">Hide selection</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('showOnly')">Show only selection</button><button type="button" onclick="changeMolstarVisibility('showAll')">Show all</button></div><label><input id="molstarDepthCue" type="checkbox" ${state.depthCue?'checked':''} disabled onchange="setMolstarDepthCue(this)">Depth cue (fade distant parts)</label></div><span class="molstar-status" id="molstarStatus" role="status" aria-live="polite">${count ? `${count} chain-color selections are applied automatically.` : "No chain-color selections are available for this entry."}</span></div>${rnaAlignmentPanel(r)}${snrnaAlignmentControl(r)}</div>`;
@@ -1339,13 +1339,25 @@ ${await scriptFor(record,"no_maps")}
       const r = currentMolstarRecord();
       const group = document.getElementById("molstarFeatureGroup")?.value || "all";
       const query = (document.getElementById("molstarFeatureSearch")?.value || "").trim().toLowerCase();
-      const features = (r?.molstar_feature_selections || []).filter((item, index)=>{
-        const hay = [item.label,item.feature,item.group,item.kind,item.chain,item.residue_ranges,item.confidence].join(" ").toLowerCase();
-        return (group==="all" || item.group===group) && matchesSearch(query,hay);
-      });
-      list.innerHTML = features.length ? features.slice(0,70).map((item,index)=>`<button type="button" class="molstar-feature-button" data-feature-index="${index}" onclick="selectMolstarFeatureFromButton(this)" title="${attr(`${item.group}: ${item.label} chain ${item.chain} residues ${item.residue_ranges}; ${item.confidence || "unrated"} confidence; ${item.method || "see RNA annotations"}`)}"><span class="component-swatch" style="background:${attr(item.color)}"></span>${esc(item.label)}${item.confidence !== "high" ? '<span class="feature-confidence" aria-label="Provisional annotation">?</span>' : ""} <span class="subtle">${esc(item.residue_ranges)}</span></button>`).join("") + (features.length>70 ? `<span class="subtle">+${features.length-70} more</span>` : "") : '<span class="subtle">No matching feature selections.</span>';
+      const features = SpliceVisComparisonSelection.rnaItems(r||{});
+      renderRnaHierarchy(list,features,query,(item,index)=>`<button type="button" class="molstar-feature-button" data-feature-index="${index}" onclick="selectMolstarFeatureFromButton(this)" title="${attr(item.detail)}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span>${esc(item.label)} <span class="subtle">${esc(item.wholeRna?'whole RNA':item.residue_ranges||'')}</span></button>`,group);
       list._molstarFeatures = features;
     }
+    function renderRnaHierarchy(list,items,query,row,featureGroup="all"){
+      if(!list._expandedRnaGroups)list._expandedRnaGroups=new Set();
+      const filtering=Boolean(query.trim())||featureGroup!=="all";
+      const groups=SpliceVisComparisonSelection.rnaGroups(items,item=>(featureGroup==="all"||item.group===featureGroup)&&matchesSearch(query,[item.label,item.feature,item.parentLabel,item.group,item.kind,item.chain,item.detail].join(' ')));
+      list.innerHTML=groups.map(g=>{
+        const open=filtering||list._expandedRnaGroups.has(g.key),label=g.parent?.item.label||'Other RNA features';
+        return `<div class="rna-selection-group"><div class="rna-group-heading">${g.children.length?`<button type="button" class="rna-group-toggle" data-rna-group="${attr(g.key)}" aria-expanded="${open}" aria-label="${attr('Expand annotated regions of '+label)}">${open?'▾':'▸'}</button>`:'<span class="rna-group-spacer"></span>'}${g.parent?row(g.parent.item,g.parent.index):`<strong>${esc(label)}</strong>`}</div>${g.children.length?`<div class="rna-group-children" ${open?'':'hidden'}>${g.children.map(e=>row(e.item,e.index)).join('')}</div>`:''}</div>`;
+      }).join('')||'<p class="subtle">No matching RNA components or annotations.</p>';
+      list.querySelectorAll('[data-rna-group]').forEach(button=>button.addEventListener('click',()=>{
+        const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.textContent=open?'▾':'▸';
+        button.closest('.rna-selection-group').querySelector('.rna-group-children').hidden=!open;
+        if(!filtering){if(open)list._expandedRnaGroups.add(button.dataset.rnaGroup);else list._expandedRnaGroups.delete(button.dataset.rnaGroup);}
+      }));
+    }
+
     async function selectMolstarFeatureFromButton(button){
       const list = document.getElementById("molstarFeatureList");
       const featureIndex = Number(button.dataset.featureIndex);
@@ -1407,7 +1419,7 @@ ${await scriptFor(record,"no_maps")}
       const queries = (feature.queries || []).map(q=>({...q, color: feature.color || "#FFFF00", focus: true}));
       if(!queries.length){ if(status) status.textContent = "This feature has no selectable Mol* residue ranges."; return; }
       if(!await markMolstarSelection(selection,queries) || !molstarSelectionIsCurrent(selection)) return;
-      if(status) status.textContent = `Focused ${feature.label} (${feature.chain}:${feature.residue_ranges}).`;
+      if(status) status.textContent = `Focused ${feature.label} (${feature.wholeRna?"whole RNA · chain "+feature.chain:feature.chain+":"+feature.residue_ranges}).`;
       return selection.intent;
     }
     function compactNumericRanges(values){
@@ -1793,7 +1805,7 @@ ${await scriptFor(record,"no_maps")}
     }
     function comparisonSelectionItems(r,kind){
       if(kind==='protein') return molstarLegendItems(r).map(x=>({...x,detail:'chain '+x.chains.join(', '),queries:x.chains.map(auth_asym_id=>({auth_asym_id}))}));
-      return (r.molstar_feature_selections||[]).map(x=>({...x,label:(x.label||x.feature)+(x.confidence&&x.confidence!=='high'?' ?':''),detail:[x.chain,x.residue_ranges].filter(Boolean).join(': ')+(x.confidence&&x.confidence!=='high'?' · provisional annotation':'')}));
+      return SpliceVisComparisonSelection.rnaItems(r);
     }
     function comparisonSelectionPanel(r,index){
       return `<aside class="comparison-components" data-view-index="${index}" aria-label="${attr(r.pdb_id.toUpperCase())} components"><h4>${esc(r.pdb_id.toUpperCase())} components</h4><div class="molstar-selection-tabs" role="group" aria-label="Component type"><button type="button" data-component-kind="protein" aria-pressed="true" class="molstar-selection-tab active">Proteins</button><button type="button" data-component-kind="rna" aria-pressed="false" class="molstar-selection-tab">RNA elements</button></div><input type="search" aria-label="Find component in ${attr(r.pdb_id.toUpperCase())}" placeholder="Find protein, RNA feature or chain"><div class="comparison-component-actions"><button type="button" data-component-action="only" disabled title="Highlight matching components across viewers and fade the rest">Highlight selected</button><button type="button" data-component-action="all">Show all / clear</button><span class="subtle" data-component-count>0 selected</span></div><div class="comparison-component-list"></div><p class="subtle">Click a name to focus; tick entries to combine. Highlight selected fades the rest in all matching viewers.</p></aside>`;
@@ -1807,7 +1819,9 @@ ${await scriptFor(record,"no_maps")}
         const list=panel.querySelector('.comparison-component-list'),search=panel.querySelector('input[type="search"]');
         const update=()=>{
           const items=comparisonSelectionItems(record,kind);
-          list.innerHTML=items.map((item,i)=>({item,i})).filter(({item})=>matchesSearch(search.value,`${item.label} ${item.detail} ${item.searchText||''}`)).map(({item,i})=>`<div class="molstar-protein-row"><input type="checkbox" data-item="${i}" ${selected.has(i)?'checked':''} aria-label="${attr('Include '+item.label+' in selection')}"><button type="button" class="molstar-legend-chip ${selected.has(i)?'active':''}" data-item="${i}" title="${attr(item.detail||'')}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span><span>${esc(item.label)} <small>${esc(item.detail||'')}</small></span></button></div>`).join('')||'<p class="subtle">No matching components or annotations.</p>';
+          const row=(item,i)=>`<div class="molstar-protein-row"><input type="checkbox" data-item="${i}" ${selected.has(i)?'checked':''} aria-label="${attr('Include '+item.label+' in selection')}"><button type="button" class="molstar-legend-chip ${selected.has(i)?'active':''}" data-item="${i}" title="${attr(item.detail||'')}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span><span>${esc(item.label)} <small>${esc(item.detail||'')}</small></span></button></div>`;
+          if(kind==='rna')renderRnaHierarchy(list,items,search.value,row);
+          else list.innerHTML=items.map((item,i)=>({item,i})).filter(({item})=>matchesSearch(search.value,`${item.label} ${item.detail} ${item.searchText||''}`)).map(({item,i})=>row(item,i)).join('')||'<p class="subtle">No matching components.</p>';
           panel.querySelector('[data-component-count]').textContent=`${selected.size} selected`;
           panel.querySelector('[data-component-action="only"]').disabled=!selected.size;
         };
@@ -1848,7 +1862,7 @@ ${await scriptFor(record,"no_maps")}
         panel.querySelector('[data-component-action="only"]').addEventListener('click',()=>void apply({highlight:true}));
         panel.querySelector('[data-component-action="all"]').addEventListener('click',()=>{selected.clear();update();void apply({focus:false});});
         panel.addEventListener('comparison-clear',()=>{selected.clear();update();});
-        bindings.push({panel,index,record,update,setSelection:(nextKind,indices)=>{if(kind!==nextKind)search.value='';kind=nextKind;selected=new Set(indices);panel.querySelectorAll('[data-component-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.componentKind===kind);b.setAttribute('aria-pressed',String(b.dataset.componentKind===kind));});update();}});
+        bindings.push({panel,index,record,update,setSelection:(nextKind,indices)=>{if(kind!==nextKind)search.value='';kind=nextKind;selected=new Set(indices);if(kind==='rna'){if(!list._expandedRnaGroups)list._expandedRnaGroups=new Set();const nextItems=comparisonSelectionItems(record,kind);indices.forEach(i=>{const item=nextItems[i];if(item&&!item.wholeRna)list._expandedRnaGroups.add(item.parentKey);});}panel.querySelectorAll('[data-component-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.componentKind===kind);b.setAttribute('aria-pressed',String(b.dataset.componentKind===kind));});update();}});
         update();
       }
     }

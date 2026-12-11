@@ -623,3 +623,15 @@
 .comparison-components h4{font-size:13px;margin:0 0 8px}
 
 .rna-2d-viewer{display:block;width:100%;height:620px;max-height:80vh;min-height:350px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* Compact RNA hierarchy: whole-chain selection stays visible when collapsed. */
+.rna-selection-group{width:100%;min-width:0}
+.rna-group-heading{display:flex;align-items:center;gap:3px}
+.rna-group-heading>.molstar-protein-row{flex:1;min-width:0}
+.rna-group-toggle,.rna-group-spacer{flex:0 0 24px;width:24px}
+.rna-group-toggle{padding:4px 0;border:0;background:transparent;color:inherit;cursor:pointer;font-size:16px}
+.rna-group-toggle:focus-visible{outline:2px solid #2878c8;outline-offset:1px}
+.rna-group-children{margin:3px 0 8px 26px;padding-left:7px;border-left:2px solid #dfe5eb}
+.rna-group-children[hidden]{display:none}
+.rna-group-children>.molstar-feature-button{display:flex;width:100%;margin-bottom:4px;text-align:left}
+.rna-group-heading>.molstar-feature-button{flex:1;text-align:left}

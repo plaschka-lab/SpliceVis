@@ -28,3 +28,31 @@ test('a colour/label group containing several identities selects only matching t
  const group={chains:['X','Y'],queries:[{auth_asym_id:'X'},{auth_asym_id:'Y'}]};
  assert.deepEqual(match(record('protein:A','A'),'protein',[protein('A')],target,[group]).queries,[{auth_asym_id:'X'}]);
 });
+
+const {rnaItems,rnaGroups}=require(path.join(__dirname,root,'web/comparison-selection.js'));
+const rnaRecord=(chain='F')=>({comparison_components:[{key:'rna:U6 snRNA',label:'U6 snRNA',type:'rna',matched:true,chains:[chain],color_hex:'#EF4444'}],molstar_feature_selections:[{kind:'snRNA',feature:'U6_ISL',label:'U6 internal stem-loop',chain,queries:[{auth_asym_id:chain,beg_auth_seq_id:56,end_auth_seq_id:79}]}]});
+test('whole RNA selects complete chains and matching target RNA uses its own chains',()=>{
+ const source=rnaRecord(),target=rnaRecord('Z'),a=rnaItems(source),b=rnaItems(target);
+ assert.deepEqual(a[0].queries,[{auth_asym_id:'F'}]);
+ assert.equal(a[1].parentKey,a[0].parentKey);
+ assert.deepEqual(match(source,'rna',[a[0]],target,b).queries,[{auth_asym_id:'Z'}]);
+ assert.deepEqual(match(source,'rna',[a[1]],target,b).queries,b[1].queries);
+});
+test('whole RNA with no annotations remains selectable; minor RNAs are distinct',()=>{
+ const target=rnaRecord('X');target.molstar_feature_selections=[];
+ assert.equal(rnaItems(target).length,1);
+ target.comparison_components[0].key='rna:U6atac snRNA';
+ assert.deepEqual(match(rnaRecord(),'rna',[rnaItems(rnaRecord())[0]],target,rnaItems(target)).queries,[]);
+});
+test('child search retains the parent context without suppressing matching regions',()=>{
+ const items=rnaItems(rnaRecord()),groups=rnaGroups(items,item=>item.label.includes('stem-loop'));
+ assert.equal(groups.length,1);assert.equal(groups[0].parent.item.wholeRna,true);
+ assert.equal(groups[0].children.length,1);assert.equal(groups[0].children[0].index,1);
+ assert.equal(rnaGroups(items,()=>false).length,0);
+});
+test('local fallback RNA has no guessed cross-structure identity; orphan features survive',()=>{
+ const r={rnas:[{name:'RNA',chains:'X; Y'}],molstar_feature_selections:[{feature:'orphan',queries:[{auth_asym_id:'Z'}]}]};
+ const items=rnaItems(r);assert.deepEqual(items[0].queries,[{auth_asym_id:'X'},{auth_asym_id:'Y'}]);
+ assert.deepEqual(match(r,'rna',[items[0]],r,items).queries,[]);
+ assert.equal(rnaGroups(items,()=>true).length,2);
+});

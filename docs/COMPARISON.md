@@ -92,3 +92,16 @@ unchanged and are named in the status message. The selection checkboxes update i
 each affected panel. **Show all / clear** restores that panel’s model; **Reset views**
 restores the whole comparison. Name clicks and ordinary checkbox selections still
 act locally. Camera synchronization also applies when focusing selections.
+
+### Whole RNAs and annotated regions
+
+The RNA elements list groups annotated regions beneath their whole RNA (for
+example, U6 snRNA). Use the arrow to expand regions; the parent checkbox selects
+all deposited chains belonging to that RNA, including modelled residues outside
+annotated regions. Whole RNAs remain selectable even without feature annotations.
+Highlight selected matches whole RNAs by curated component identity and regions
+by feature identity, using each target's own chains and residue ranges. U6 and
+U6atac remain distinct. Search includes all regions, automatically expands matching
+groups, and retains the parent for context. Clearing search restores the previous
+expansion state. The same hierarchy is available in the main and standalone 3D
+viewers, where clicking an RNA name focuses its complete modelled chain.
