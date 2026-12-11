@@ -121,14 +121,25 @@ def _scene_controls(session, overlay_name, tiled_name):
     SceneControls()
 
 
+def _open_coordinates(session, pdb):
+    local = Path(__file__).resolve().parent / 'pdb' / (pdb + '.cif')
+    if local.is_file():
+        source = str(local)
+    else:
+        # open_data treats https: as a database prefix when a format is
+        # supplied. Fetch bytes first, then parse the resulting local file.
+        from chimerax.core.fetch import fetch_file
+        url = 'https://www.ebi.ac.uk/pdbe/entry-files/download/' + pdb + '.cif'
+        source = fetch_file(session, url, 'PDB ' + pdb.upper(), pdb + '.cif', 'SpliceVis', timeout=120)
+    return session.open_command.open_data(source, format='mmCIF')
+
+
 def restore_scene(session, scene):
     opened = []
     try:
         for entry in scene['entries']:
             pdb = entry['pdb_id'].lower()
-            local = Path(__file__).resolve().parent / 'pdb' / (pdb + '.cif')
-            source = str(local) if local.is_file() else 'https://www.ebi.ac.uk/pdbe/entry-files/download/' + pdb + '.cif'
-            models, _ = session.open_command.open_data(source, format='mmCIF')
+            models, _ = _open_coordinates(session, pdb)
             atomic = [m for m in models if isinstance(m, AtomicStructure)]
             if not atomic:
                 for model in models:

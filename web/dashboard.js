@@ -1998,7 +1998,7 @@ ${await scriptFor(record,"no_maps")}
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
         const windows=[...document.getElementById('comparisonCanvases').children];
         scene.columns=comparison3d.mode==='overlay'?2:Math.max(1,windows.filter(el=>Math.abs(el.getBoundingClientRect().top-windows[0].getBoundingClientRect().top)<2).length);
-        const response=await fetch('web/comparison-scene.py?v=20261211-scene-export');
+        const response=await fetch('web/comparison-scene.py?v=20261211-scene-fetch');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;
