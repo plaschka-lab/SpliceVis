@@ -647,3 +647,4 @@
 .comparison-window-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:400;color:var(--muted)}
 .protein-complex-group>summary{cursor:pointer;padding:7px 5px;font-weight:600;border-bottom:1px solid #e1e6eb;overflow-wrap:anywhere}
 .protein-complex-group>summary:focus-visible{outline:2px solid #315d9f;outline-offset:-2px}
+.protein-complex-group>summary>input[type="checkbox"]{display:inline-block;width:14px;height:14px;min-width:0;min-height:0;margin:0 6px 0 0;padding:0;vertical-align:middle;accent-color:#0b5cab}
