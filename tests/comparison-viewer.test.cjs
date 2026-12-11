@@ -173,3 +173,55 @@ test('zooming into a subfeature never changes existing highlights or transparenc
   c.dispose();
  }
 });
+
+function fittingFixture(overlay=false){
+ const f=fixture(),key='protein:BUD31';
+ for(const r of [f.options.reference,f.options.mobile])r.comparison_components=[{type:'protein',key,label:'BUD31',matched:true,chains:['A']}];
+ const result={matrix:[...I.slice(0,12),11,22,33,1],rmsd:.8,allRmsd:2,fitResidues:35,matchedResidues:40,sequenceIdentity:1};
+ f.runtime.alignment={chainData:()=>({}),fitChains:()=>result};
+ const prepare=()=>{
+  for(const instance of f.instances){
+   instance.plugin.managers.structure.hierarchy.current.structures.forEach((s,i)=>s.transform={cell:{transform:{ref:'transform-'+i},params:{values:{}}}});
+   instance.plugin.state={data:{build(){return {to(ref){return {update(params){return {async commit(){f.calls.push(['transform',f.instances.indexOf(instance),ref,params.transform.params.data]);}};}};}};}}};
+  }
+ };
+ return {...f,key,result,prepare,options:{...f.options,overlay}};
+}
+test('selected-protein alignment replaces transforms, preserves highlights and restores defaults in side/overlay',async()=>{
+ for(const overlay of [false,true]){
+  const f=fittingFixture(overlay),c=await api.create(f.options,f.runtime);f.prepare();
+  await c.selectInView(1,[{auth_asym_id:'A'}],{highlight:true,focus:false});
+  const result=await c.alignOnProtein(f.key);
+  assert.equal(result.protein,'BUD31');assert.equal(result.fits.length,1);
+  assert.deepEqual(f.calls.filter(x=>x[0]==='transform').at(-1)[3],f.result.matrix);
+  assert.equal(f.calls.filter(x=>x[0]==='select').at(-1)[2].nonSelectedOpacity,.15);
+  await c.alignOnProtein(f.key);
+  assert.deepEqual(f.calls.filter(x=>x[0]==='transform').at(-1)[3],f.result.matrix);
+  await c.restoreAlignment();assert.deepEqual(f.calls.filter(x=>x[0]==='transform').at(-1)[3],f.options.matrix);
+  c.dispose();
+ }
+});
+test('ambiguous and failed selected-protein fits leave original transforms untouched',async()=>{
+ const f=fittingFixture(),c=await api.create(f.options,f.runtime);f.prepare();
+ f.options.mobile.comparison_components[0].chains.push('B');
+ await assert.rejects(c.alignOnProtein(f.key),/uniquely assigned/);
+ f.options.mobile.comparison_components[0].chains.pop();f.runtime.alignment.fitChains=()=>{throw new Error('Insufficient modelled residues');};
+ await assert.rejects(c.alignOnProtein(f.key),/6ID1.*Insufficient/);
+ assert.equal(f.calls.filter(x=>x[0]==='transform').length,0);c.dispose();
+});
+test('all additional viewers receive their own selected-protein transform',async()=>{
+ const f=fittingFixture(),extra={element:{...f.options.rightElement,style:{visibility:''},events:new Map()},record:{...record('6icz'),comparison_components:f.options.reference.comparison_components},transform:I,probes};
+ const c=await api.create({...f.options,additional:[extra]},f.runtime);f.prepare();
+ const result=await c.alignOnProtein(f.key);assert.equal(result.fits.length,2);
+ assert.equal(f.calls.filter(x=>x[0]==='transform').length,2);c.dispose();
+});
+
+test('a transform update failure restores the previous alignment and selection',async()=>{
+ const f=fittingFixture(),c=await api.create(f.options,f.runtime);f.prepare();
+ await c.selectInView(1,[{auth_asym_id:'A'}],{highlight:true,focus:false});
+ const normal=f.instances[1].plugin.state.data.build;let fail=true;
+ f.instances[1].plugin.state.data.build=()=>{if(!fail)return normal();fail=false;return {to(){return {update(){return {async commit(){throw new Error('test transform failure');}};}};}};};
+ await assert.rejects(c.alignOnProtein(f.key),/test transform failure/);
+ assert.deepEqual(f.calls.filter(x=>x[0]==='transform').at(-1)[3],f.options.matrix);
+ assert.equal(f.calls.filter(x=>x[0]==='select').at(-1)[2].nonSelectedOpacity,.15);c.dispose();
+});

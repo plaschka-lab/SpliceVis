@@ -123,14 +123,15 @@ def validate(root):
     for name in ('index.html', 'dashboard.js', 'dashboard.css', 'viewer-loader.js', 'script-actions.js'):
         if not (root / 'web' / name).is_file():
             errors.append(f'Missing UI source: {name}')
-    manifest = root / 'web/vendor/manifest.json'
-    if not manifest.exists():
-        errors.append('Missing viewer dependency manifest')
-    else:
-        for name, expected in json.loads(manifest.read_text())['sha256'].items():
-            path = manifest.parent / name
-            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-                errors.append(f'Bundled viewer checksum mismatch: {name}')
+    for manifest_name in ('manifest.json', 'alignment-manifest.json'):
+        manifest = root / 'web/vendor' / manifest_name
+        if not manifest.exists():
+            errors.append(f'Missing viewer dependency manifest: {manifest_name}')
+        else:
+            for name, expected in json.loads(manifest.read_text())['sha256'].items():
+                path = manifest.parent / name
+                if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                    errors.append(f'Bundled viewer checksum mismatch: {name}')
     if payload.get('offline'):
         for record in payload['records']:
             path = root / 'pdb' / (record['pdb_id'].lower() + '.cif')

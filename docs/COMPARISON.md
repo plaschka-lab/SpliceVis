@@ -130,3 +130,36 @@ not annotated. This is not a claim of biological absence. Partial matches still
 highlight the available components; a viewer with no matches is left unchanged.
 **Show all / clear** restores one viewer and clears its checks and messages;
 **Reset views** restores all viewers.
+
+### Align on a selected shared protein
+
+Choose **Shared protein**, then press **Align on selected protein** to replace the
+current alignment using that protein's sequence-matched Cα atoms. Every active
+mobile structure is fitted independently to the reference. This works in side-by-side
+and overlay views. **Default alignment** restores the precomputed anchor fit.
+The current alignment protein is shown next to the button. Repeated fitting uses
+original deposited coordinates, so rotations do not accumulate; highlight/display
+selections are reapplied after the transform changes. Reset views clears selections
+and resets cameras, but does not change the alignment protein.
+
+Interactive fitting uses Mol* 5.8.0 sequence alignment (BLOSUM62, gap opening −10,
+extension −0.5) and minimum-RMSD rotation/translation routines. Modelled Cα atoms
+are mapped through deposited polymer sequence positions, never author residue
+numbers. Iterative outlier rejection includes residue re-entry and alternative
+sequence-window starts. Fits require at least 10 matched modelled residues, 35%
+sequence identity, 25% shared modelled coverage, a converged core retaining at least
+40% of matched positions, and core RMSD ≤3 Å. Core counts, RMSD and all-matched
+RMSD are reported; partial cores and large displaced domains receive warnings.
+These interactive limits allow small proteins and deliberately differ from the
+stricter default-anchor minimum counts. Every fit must pass before any model moves.
+
+Only uniquely assigned single-copy proteins can be used as interactive anchors.
+If a selected protein has multiple chains in any structure, alignment is disabled
+with an explanation; the selection/show-only controls remain available. Use
+ChimeraX for choosing particular copies or fitting custom domains. No other protein
+is silently substituted when the requested fit is unavailable.
+
+The small math bundle is built separately from the existing PDBe viewer, with
+pinned versions and an MIT licence in `web/vendor/alignment-manifest.json` and
+`web/vendor/molstar-alignment.LICENSE`. Rebuild with
+`sh tools/build_alignment_math.sh` (Node/npm and curl required).

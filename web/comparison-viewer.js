@@ -1,4 +1,4 @@
-/* Deposited models in one coordinate frame. No fit is inferred in the viewer. */
+/* Deposited models in a shared frame: validated defaults and explicit protein fits. */
 (function(root,factory){
   const api=factory(root);
   if(typeof module==='object'&&module.exports) module.exports=api;
@@ -154,8 +154,60 @@
       view.instance.plugin.managers.camera.focusLoci(loci,{minRadius:15,extraRadius:8,durationMs:0});
       active=overlay?0:index;if(!overlay&&sync)synchronize(active);remember();
     }
-    async function reset(){
+    const selectionState=new Map();
+    const defaultTransforms=entries.map(e=>e.transform.slice());
+    const structureInView=index=>{const view=targets()[index];return {view,structure:view.instance.plugin.managers.structure.hierarchy.current.structures[view.number-1]};};
+    async function applyTransforms(matrices){
       guard();
+      matrices.forEach(validateMatrix);
+      const previousTransforms=entries.map(e=>e.transform.slice()),savedSelections=new Map(selectionState),wasSync=sync;
+      sync=false;
+      const update=async(index,matrix)=>{
+        const {view,structure}=structureInView(index),cell=structure?.transform?.cell;
+        if(!cell?.transform?.ref)throw new Error('The model transform is unavailable. Reload the aligned views.');
+        await view.instance.plugin.state.data.build().to(cell.transform.ref).update({...cell.params?.values,transform:{name:'matrix',params:{data:matrix,transpose:false}}}).commit({revertOnError:true});
+        guard();
+      };
+      try{
+        for(let i=1;i<entries.length;i++)await update(i,matrices[i]);
+        for(let i=0;i<entries.length;i++)entries[i].transform=matrices[i].slice();
+        for(const [i,s] of savedSelections)await selectInView(i,s.queries,{...s.options,focus:false});
+      }catch(error){
+        if(!disposed&&!signal?.aborted){
+          try{
+            for(let i=1;i<entries.length;i++)await update(i,previousTransforms[i]);
+            for(let i=0;i<entries.length;i++)entries[i].transform=previousTransforms[i];
+            for(const [i,s] of savedSelections)await selectInView(i,s.queries,{...s.options,focus:false});
+          }catch{
+            const failure=new Error('The previous alignment could not be restored. Reload aligned views before continuing.');
+            failure.alignmentMayHaveChanged=true;throw failure;
+          }
+        }
+        throw error;
+      }finally{sync=wasSync;if(!disposed){if(sync&&!overlay)synchronize(0);remember();}}
+    }
+    async function alignOnProtein(key){
+      guard();
+      const alignment=runtime.alignment||root.SpliceVisProteinAlignment;
+      if(!alignment)throw new Error('Protein fitting is unavailable. Reload this page.');
+      const components=entries.map(e=>(e.record.comparison_components||[]).find(c=>c.type==='protein'&&c.matched&&c.key===key));
+      if(components.some(c=>!c||c.chains.length!==1))throw new Error('Choose a shared protein with one uniquely assigned chain per structure. Multiple copies require a custom fit in ChimeraX.');
+      const data=entries.map((e,i)=>alignment.chainData(structureInView(i).structure.cell.obj.data,components[i].chains[0]));
+      const fits=[];
+      // Validate every fit before moving any model. Fits use deposited coordinates,
+      // so repeated clicks replace transforms rather than accumulating rotations.
+      for(let i=1;i<entries.length;i++){
+        await new Promise(resolve=>setTimeout(resolve,0));guard();
+        try{fits.push({...alignment.fitChains(data[0],data[i]),pdbId:entries[i].record.pdb_id});}
+        catch(error){throw new Error(`${entries[i].record.pdb_id.toUpperCase()}: ${error.message}`);}
+      }
+      await applyTransforms([identity(),...fits.map(f=>validateMatrix(f.matrix))]);
+      focusInView(0,[{auth_asym_id:components[0].chains[0]}]);
+      return {protein:components[0].label,fits};
+    }
+    async function restoreAlignment(){await applyTransforms(defaultTransforms);}
+    async function reset(){
+      guard();selectionState.clear();
       for(const instance of instances){await instance.visual.clearSelection(undefined,{keepColors:true,keepRepresentations:true});instance.plugin.managers.interactivity.lociSelects.deselectAll();await instance.visual.reset({camera:true});guard();}
       if(overlay)await instances[0].visual.select({structureNumber:2,data:[{color:null,opacity:.55}],keepColors:true,keepRepresentations:true});
       active=0;if(!overlay&&sync)synchronize(0);remember();
@@ -175,6 +227,7 @@
       if((only||highlight)&&queries.length)await instance.visual.select({structureNumber:number,data:queries.map(q=>({...q,color:null,opacity:highlight?1:overlay&&index===1?.55:1,focus:false})),nonSelectedOpacity:highlight?.15:0,keepColors:true,keepRepresentations:true});
       else if(overlay&&index===1)await instance.visual.select({structureNumber:number,data:[{color:null,opacity:.55}],keepColors:true,keepRepresentations:true});
       guard();
+      selectionState.set(index,{queries:queries.map(q=>({...q})),options:{only,highlight}});
       if(loci&&focus){
         instance.plugin.managers.camera.focusLoci(loci,{minRadius:15,extraRadius:8,durationMs:0});
         active=overlay?0:index;if(!overlay&&sync)synchronize(active);remember();
@@ -194,7 +247,7 @@
         if(only)await instance.visual.select({structureNumber:number,data:queries[i].map(q=>({...q,color:null,opacity:overlay&&i===1?.55:1,focus:false})),nonSelectedOpacity:0,keepColors:true,keepRepresentations:true});
         else if(overlay&&i===1)await instance.visual.select({structureNumber:number,data:[{color:null,opacity:.55}],keepColors:true,keepRepresentations:true});
       }
-      active=0;
+      selectionState.clear();queries.forEach((q,i)=>selectionState.set(i,{queries:q.map(x=>({...x})),options:{only}}));active=0;
       instances[0].plugin.managers.camera.focusLoci(overlay?loci:loci[0],{minRadius:15,extraRadius:8,durationMs:0});
       if(!overlay){if(sync)synchronize(0);else for(let i=1;i<instances.length;i++)instances[i].plugin.managers.camera.focusLoci(loci[i],{minRadius:15,extraRadius:8,durationMs:0});}remember();
     }
@@ -210,7 +263,7 @@
       remember();frame=raf(tick);
       elements.forEach((element,index)=>element.style.visibility=visibility[index]);
       onStatus(overlay?'Aligned overlay. The second structure is semi-transparent.':'Aligned models ready. Rotate or zoom any view.');
-      return Object.freeze({dispose,resize(){guard();for(const instance of instances)instance.plugin.handleResize?.();},setSync(value){guard();sync=Boolean(value);if(sync&&!overlay)synchronize(active);remember();},reset,selectComponent,selectInView,focusInView});
+      return Object.freeze({dispose,resize(){guard();for(const instance of instances)instance.plugin.handleResize?.();},setSync(value){guard();sync=Boolean(value);if(sync&&!overlay)synchronize(active);remember();},reset,selectComponent,selectInView,focusInView,alignOnProtein,restoreAlignment});
     }catch(error){dispose();throw error;}
   }
   return Object.freeze({create,validateMatrix,invertMatrix,validateProbes,coordinateSource,palette});

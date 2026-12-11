@@ -1,0 +1,14 @@
+{
+  "package": "molstar",
+  "version": "5.8.0",
+  "source": "https://registry.npmjs.org/molstar/-/molstar-5.8.0.tgz",
+  "bundler": "esbuild 0.25.0",
+  "modules": [
+    "mol-model/sequence/alignment/alignment",
+    "mol-math/linear-algebra/3d/minimize-rmsd"
+  ],
+  "sha256": {
+    "molstar-alignment.js": "c41621011621a376d5b68b644de352a0eabe3e0e0bdb4f1aec3b59c2c69b48ce",
+    "molstar-alignment.LICENSE": "aa42900c6ea7bfcf22d25a4c369025e01a526c66501fd9193f9a8aecee7a0753"
+  }
+}

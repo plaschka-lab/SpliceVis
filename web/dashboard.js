@@ -1832,7 +1832,7 @@ ${await scriptFor(record,"no_maps")}
           panel.querySelector('[data-component-count]').textContent=`${count} selected`;
           panel.querySelector('[data-component-action="only"]').disabled=!count;
         };
-        const resetSharedChooser=()=>{document.getElementById('comparisonSharedProtein').value='';document.getElementById('comparisonOnlyProtein').checked=false;};
+        const resetSharedChooser=()=>{document.getElementById('comparisonSharedProtein').value='';document.getElementById('comparisonOnlyProtein').checked=false;updateComparisonAlignmentControl();};
         const highlight=async()=>{
           const controller=comparison3d.controller;if(!controller||linking)return;
           resetSharedChooser();linking=true;
@@ -1908,7 +1908,7 @@ ${await scriptFor(record,"no_maps")}
       const chooser=(id,value,label)=>`<label>${label}<select id="${id}">${selected.map(r=>`<option value="${attr(r.pdb_id)}" ${r.pdb_id===value?'selected':''}>${esc(r.pdb_id.toUpperCase())} · ${esc(r.state)} · ${esc(r.species)}</option>`).join('')}</select></label>`;
       const compared=comparison3dRecords(),[reference,mobile]=compared;
       const common=componentDifferenceRows(compared).filter(row=>row.type==='protein' && row.matched && row.entries.size===compared.length);
-      return `<p class="comparison-note">Align deposited models using a shared protein anchor. This helps inspect structural changes; the Proteins tab remains the quickest way to identify reported gains or losses.</p><div class="comparison-3d-controls">${chooser('compare3dReference',comparison3d.reference,'Reference')}${comparison3d.mode==='overlay'?chooser('compare3dMobile',comparison3d.mobile,'Compare with'):''}<label>View<select id="compare3dMode"><option value="side" ${comparison3d.mode==='side'?'selected':''}>Side by side</option><option value="overlay" ${comparison3d.mode==='overlay'?'selected':''}>Overlay</option></select></label>${comparison3d.mode==='side'?`<label>Columns<select id="compare3dColumns">${['auto','1','2','3','4','5'].map(value=>`<option value="${value}" ${comparison3d.columns===value?'selected':''}>${value==='auto'?'Auto':value}</option>`).join('')}</select></label>`:''}<button class="comparison-load-primary" type="button" id="loadComparison3d">Align and view</button></div><p id="comparison3dStatus" role="status">Loading the selected structures automatically…</p><div id="comparison3dTools" class="comparison-3d-tools" hidden><label><input id="comparisonCameraSync" type="checkbox" checked>Synchronize views</label><label>Shared protein<select id="comparisonSharedProtein"><option value="">Choose a protein</option>${common.map(row=>`<option value="${attr(row.key)}">${esc(row.label)}</option>`).join('')}</select></label><label><input id="comparisonOnlyProtein" type="checkbox">Show only this protein</label><button type="button" id="resetComparison3d">Reset views</button></div><div class="comparison-canvases ${comparison3d.mode==='overlay'?'overlay':''}" id="comparisonCanvases" hidden>${(comparison3d.mode==='overlay'?[reference]:compared).map((r,i)=>`<section><h3>${esc(r.pdb_id.toUpperCase())}${comparison3d.mode==='side' && r.title ? ` · ${esc(r.title)}` : ''} · ${esc(r.state || "State unspecified")}${comparison3d.mode==='overlay'?` + ${esc(mobile.pdb_id.toUpperCase())} · ${esc(mobile.state || "State unspecified")}`:i===0?' · reference':''}</h3><div id="${i===0?'comparisonLeft':i===1?'comparisonRight':`comparisonExtra${i}`}" class="comparison-canvas"></div>${comparison3d.mode==='overlay'?compared.map((entry,index)=>comparisonSelectionPanel(entry,index)).join(''):comparisonSelectionPanel(r,i)}</section>`).join('')}</div><p class="subtle">For detailed fitting, maps and measurements, use ChimeraX: ${compared.map(r=>`<a href="${attr(r.script_path || '')}" download>${esc(r.pdb_id.toUpperCase())} script</a>`).join(' · ')}. Side-by-side shows all selected structures (up to five), each fitted to the reference. Overlay retains component colours; use Show only this protein to reduce overlap.</p>`;
+      return `<p class="comparison-note">Align deposited models using a shared protein anchor. This helps inspect structural changes; the Proteins tab remains the quickest way to identify reported gains or losses.</p><div class="comparison-3d-controls">${chooser('compare3dReference',comparison3d.reference,'Reference')}${comparison3d.mode==='overlay'?chooser('compare3dMobile',comparison3d.mobile,'Compare with'):''}<label>View<select id="compare3dMode"><option value="side" ${comparison3d.mode==='side'?'selected':''}>Side by side</option><option value="overlay" ${comparison3d.mode==='overlay'?'selected':''}>Overlay</option></select></label>${comparison3d.mode==='side'?`<label>Columns<select id="compare3dColumns">${['auto','1','2','3','4','5'].map(value=>`<option value="${value}" ${comparison3d.columns===value?'selected':''}>${value==='auto'?'Auto':value}</option>`).join('')}</select></label>`:''}<button class="comparison-load-primary" type="button" id="loadComparison3d">Align and view</button></div><p id="comparison3dStatus" role="status">Loading the selected structures automatically…</p><div id="comparison3dTools" class="comparison-3d-tools" hidden><label><input id="comparisonCameraSync" type="checkbox" checked>Synchronize views</label><label>Shared protein<select id="comparisonSharedProtein"><option value="">Choose a protein</option>${common.map(row=>`<option value="${attr(row.key)}">${esc(row.label)}</option>`).join('')}</select></label><button type="button" id="alignComparisonProtein" disabled>Align on selected protein</button><button type="button" id="restoreComparisonAlignment" hidden>Default alignment</button><span id="comparisonAlignmentLabel" class="subtle">Alignment: automatic</span><span id="comparisonAlignmentHint" class="subtle"></span><label><input id="comparisonOnlyProtein" type="checkbox">Show only this protein</label><button type="button" id="resetComparison3d">Reset views</button></div><div class="comparison-canvases ${comparison3d.mode==='overlay'?'overlay':''}" id="comparisonCanvases" hidden>${(comparison3d.mode==='overlay'?[reference]:compared).map((r,i)=>`<section><h3>${esc(r.pdb_id.toUpperCase())}${comparison3d.mode==='side' && r.title ? ` · ${esc(r.title)}` : ''} · ${esc(r.state || "State unspecified")}${comparison3d.mode==='overlay'?` + ${esc(mobile.pdb_id.toUpperCase())} · ${esc(mobile.state || "State unspecified")}`:i===0?' · reference':''}</h3><div id="${i===0?'comparisonLeft':i===1?'comparisonRight':`comparisonExtra${i}`}" class="comparison-canvas"></div>${comparison3d.mode==='overlay'?compared.map((entry,index)=>comparisonSelectionPanel(entry,index)).join(''):comparisonSelectionPanel(r,i)}</section>`).join('')}</div><p class="subtle">For detailed fitting, maps and measurements, use ChimeraX: ${compared.map(r=>`<a href="${attr(r.script_path || '')}" download>${esc(r.pdb_id.toUpperCase())} script</a>`).join(' · ')}. Side-by-side shows all selected structures (up to five), each fitted to the reference. Overlay retains component colours; use Show only this protein to reduce overlap.</p>`;
     }
     async function loadComparison3d(){
       disposeComparison3d();
@@ -1939,25 +1939,56 @@ ${await scriptFor(record,"no_maps")}
         if(abort.signal.aborted){controller.dispose();return;}
         comparison3d.controller=controller;
         bindComparisonComponents();
+        comparison3d.defaultEvidence=evidence;
         status.textContent=evidence;
+        document.getElementById('comparisonAlignmentLabel').textContent='Alignment: automatic';
+        document.getElementById('restoreComparisonAlignment').hidden=true;
+        updateComparisonAlignmentControl();
         document.getElementById('comparison3dTools').hidden=false;
         document.getElementById('comparisonCameraSync').closest('label').hidden=comparison3d.mode==='overlay';
       }catch(error){
         if(!abort.signal.aborted){status.textContent=error.message;document.getElementById('comparisonCanvases').hidden=true;document.getElementById('comparison3dTools').hidden=true;}
       }finally{if(!abort.signal.aborted){button.disabled=false;button.textContent=comparison3d.controller?"Reload aligned views":"Retry alignment";}}
     }
+    function updateComparisonAlignmentControl(){
+      const button=document.getElementById('alignComparisonProtein');if(!button)return;
+      const key=document.getElementById('comparisonSharedProtein').value;
+      const row=componentDifferenceRows(comparison3dRecords()).find(r=>r.key===key);
+      const unique=row&&comparison3dRecords().every(r=>row.entries.get(r.pdb_id)?.length===1);
+      button.disabled=!comparison3d.controller||!unique;
+      button.title=!key?'Choose a shared protein first':!unique?'Alignment needs one uniquely assigned chain per structure; use ChimeraX for multiple copies.':'Re-align every model on sequence-matched Cα atoms of this protein';
+      const hint=document.getElementById('comparisonAlignmentHint');
+      hint.textContent=key&&!unique?'Multiple copies: choose a protein with one chain per structure.':'';
+    }
+    async function realignComparisonProtein(useDefault=false){
+      const controller=comparison3d.controller;if(!controller)return;
+      const key=document.getElementById('comparisonSharedProtein').value;
+      const status=document.getElementById('comparison3dStatus');
+      const controls=[...document.querySelectorAll('.comparison-3d-controls button,.comparison-3d-controls select,.comparison-3d-tools button,.comparison-3d-tools input,.comparison-3d-tools select,.comparison-components button,.comparison-components input')].map(el=>[el,el.disabled]);
+      controls.forEach(([el])=>el.disabled=true);
+      status.textContent=useDefault?'Restoring the default alignment…':'Fitting the selected protein in all structures…';
+      try{
+        const result=useDefault?await controller.restoreAlignment():await controller.alignOnProtein(key);
+        if(controller!==comparison3d.controller)return;
+        document.getElementById('comparisonAlignmentLabel').textContent=useDefault?'Alignment: automatic':`Alignment: ${result.protein}`;
+        document.getElementById('restoreComparisonAlignment').hidden=useDefault;
+        status.textContent=useDefault?comparison3d.defaultEvidence:result.fits.map(f=>`${f.pdbId.toUpperCase()}: ${result.protein} · ${f.fitResidues}/${f.matchedResidues} Cα atoms · RMSD ${f.rmsd.toFixed(2)} Å (all matched ${f.allRmsd.toFixed(2)} Å; ${(f.sequenceIdentity*100).toFixed(0)}% identity)${f.warning?' — '+f.warning:''}`).join(' | ')+' Each model is fitted to the reference using the selected protein.';
+      }catch(error){if(controller===comparison3d.controller)status.textContent=`${error.alignmentMayHaveChanged?"Alignment update failed.":"Alignment unchanged."} ${error.message}`;}
+      finally{if(controller===comparison3d.controller){controls.forEach(([el,disabled])=>{if(el.isConnected)el.disabled=disabled;});updateComparisonAlignmentControl();}}
+    }
     async function selectComparisonProtein(){
+      updateComparisonAlignmentControl();
       const controller=comparison3d.controller;if(!controller)return;
       const compared=comparison3dRecords(),[reference,mobile]=compared,key=document.getElementById('comparisonSharedProtein').value;
       const row=componentDifferenceRows(compared).find(r=>r.key===key);
       if(!row)return;
       const queries=r=>row.entries.get(r.pdb_id).map(auth_asym_id=>({auth_asym_id}));
-      const controls=[document.getElementById('comparisonSharedProtein'),document.getElementById('comparisonOnlyProtein'),document.getElementById('resetComparison3d')];
+      const controls=[document.getElementById('comparisonSharedProtein'),document.getElementById('comparisonOnlyProtein'),document.getElementById('resetComparison3d'),document.getElementById('alignComparisonProtein')];
       const only=controls[1].checked;controls.forEach(control=>control.disabled=true);
       document.querySelectorAll('.comparison-components').forEach(panel=>panel.dispatchEvent(new Event('comparison-clear')));
       try{await controller.selectComponent(queries(reference),queries(mobile),{only,additionalQueries:compared.slice(2).map(queries)});}
       catch(error){if(controller===comparison3d.controller){const status=document.getElementById('comparison3dStatus');if(status)status.textContent=error.message;}}
-      finally{if(controller===comparison3d.controller)controls.forEach(control=>control.disabled=false);}
+      finally{if(controller===comparison3d.controller){controls.forEach(control=>control.disabled=false);updateComparisonAlignmentControl();}}
     }
     function applyComparisonColumns(){
       const grid=document.getElementById('comparisonCanvases');
@@ -1975,6 +2006,8 @@ ${await scriptFor(record,"no_maps")}
       document.getElementById('loadComparison3d')?.addEventListener('click',loadComparison3d);
       if(state.activeTab==='comparison' && document.getElementById('loadComparison3d'))void loadComparison3d();
       document.getElementById('comparisonCameraSync')?.addEventListener('change',event=>comparison3d.controller?.setSync(event.target.checked));
+      document.getElementById('alignComparisonProtein')?.addEventListener('click',()=>void realignComparisonProtein());
+      document.getElementById('restoreComparisonAlignment')?.addEventListener('click',()=>void realignComparisonProtein(true));
       document.getElementById('comparisonSharedProtein')?.addEventListener('change',selectComparisonProtein);
       document.getElementById('comparisonOnlyProtein')?.addEventListener('change',selectComparisonProtein);
       document.getElementById('resetComparison3d')?.addEventListener('click',async()=>{
