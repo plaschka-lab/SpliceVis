@@ -1381,7 +1381,8 @@ ${await scriptFor(record,"no_maps")}
         const open=filtering||host?._expandedProteinGroups?.has(group.label);
         const members=group.children.map(c=>c.index),count=members.filter(i=>selected.has(i)).length;
         const checkbox=`<input type="checkbox" data-protein-group-indices="${members.join(',')}" ${count===members.length?'checked':''} data-mixed="${count>0&&count<members.length}" aria-checked="${count>0&&count<members.length?'mixed':count===members.length}" aria-label="${attr('Select all proteins in '+group.label)}" onclick="event.stopPropagation()" ${main?'onchange="toggleMolstarProtein(this)"':''}>`;
-        return `<details class="rna-selection-group protein-complex-group" data-protein-group="${attr(group.label)}" ${open?'open':''}><summary>${checkbox} ${esc(group.label)} <small class="subtle">(${children.length})</small></summary><div class="rna-group-children">${children.map(({item,index})=>row(item,index)).join('')}</div></details>`;
+        const dots=group.children.map(({item})=>`<span class="protein-group-dot" style="background:${attr(item.color||'#999999')}" title="${attr(item.label)}" aria-label="${attr(item.label)}"></span>`).join('');
+        return `<details class="rna-selection-group protein-complex-group" data-protein-group="${attr(group.label)}" ${open?'open':''}><summary class="rna-group-heading"><span class="molstar-protein-row">${checkbox}<span class="${main?'molstar-feature-button':'molstar-legend-chip'} protein-group-label"><span>${esc(group.label)} <small class="subtle">(${children.length})</small></span><span class="protein-group-colors" aria-label="Member protein colours">${dots}</span></span></span></summary><div class="rna-group-children">${children.map(({item,index})=>row(item,index)).join('')}</div></details>`;
       }).join('')||'<p class="subtle">No matching proteins.</p>';
     }
 

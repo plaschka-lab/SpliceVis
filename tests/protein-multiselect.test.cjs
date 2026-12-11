@@ -39,7 +39,8 @@ test('unchecking removes the whole component; removing last clears marks without
 });
 test('search hides rows without dropping checked selections and restores their checked state',async()=>{
  const t=setup();await t.toggle(0,true);t.ctx.searchMolstarProteins({value:'Z protein'});
- assert.ok(!t.list.innerHTML.includes('A protein'));assert.equal(t.ctx.molstarProteinSelection.size,1);
+ // Group colour dots describe all members, but nonmatching selectable rows stay hidden.
+ assert.ok(!t.list.innerHTML.includes('data-protein-index="0"'));assert.equal(t.ctx.molstarProteinSelection.size,1);
  t.ctx.searchMolstarProteins({value:''});assert.match(t.list.innerHTML,/data-protein-index="0" checked/);assert.match(t.list.innerHTML,/background:#112233/);
 });
 test('protein name focuses without changing checked components; explicit new selection replaces checks',async()=>{
