@@ -96,3 +96,38 @@ test('typing a trailing space preserves raw input while queries remain case inse
   // The production matching path, unlike input storage, normalizes the query.
   assert.match(source, /const q = state\.proteinQuery\.trim\(\)\.toLowerCase\(\)/);
 });
+
+function orderingContext(rows, extras={}){
+  const ctx=vm.createContext({records:rows,state:{compareIds:rows.map(r=>r.pdb_id)},comparison3d:{mode:'side',reference:rows[0].pdb_id,windowOrder:'cycle',customOrder:[]},...extras});
+  vm.runInContext(source.match(/^    const STAGES = .*$/m)[0]+'\n'+source.match(/^    const ORDER = .*$/m)[0],ctx);
+  for(const name of ['comparisonWindowIds','comparison3dRecords','moveComparisonWindow','applyComparisonWindowOrder'])vm.runInContext(source.match(new RegExp(`^    function ${name}\\([\\s\\S]*?(?=^    (?:async )?function )`,'m'))[0],ctx);
+  return ctx;
+}
+test('cycle window order is independent of the reference; ties retain basket order and unknown states go last',()=>{
+  const rows=[{pdb_id:'p',state:'P'},{pdb_id:'b',state:'B'},{pdb_id:'b2',state:'B'},{pdb_id:'c',state:'C*'},{pdb_id:'u',state:'Unspecified'}];
+  const ctx=orderingContext(rows);
+  ctx.comparison3d.reference='b2';
+  assert.deepEqual(Array.from(ctx.comparisonWindowIds(ctx.comparison3dRecords())),['b','b2','c','p','u']);
+  assert.equal(ctx.comparison3dRecords()[0].pdb_id,'b2');
+  ctx.comparison3d.windowOrder='custom';ctx.comparison3d.customOrder=['gone','u','p'];
+  assert.deepEqual(Array.from(ctx.comparisonWindowIds(rows)),['u','p','b','b2','c']);
+});
+test('moving windows keeps existing viewer nodes, model indices and reference, with bounded keyboard-accessible controls',()=>{
+  const rows=[{pdb_id:'p',state:'P'},{pdb_id:'b',state:'B'},{pdb_id:'c',state:'C'}];
+  const sections=rows.map((r,index)=>({dataset:{windowPdb:r.pdb_id},modelIndex:index,highlight:'retained',buttons:[{dataset:{moveWindow:'-1'}},{dataset:{moveWindow:'1'}}],querySelectorAll(){return this.buttons;}}));
+  const grid={children:[...sections],appendChild(node){this.children=this.children.filter(x=>x!==node);this.children.push(node);}};
+  const chooser={value:''};let resizes=0;
+  const ctx=orderingContext(rows,{document:{getElementById:id=>id==='comparisonCanvases'?grid:chooser}});
+  ctx.comparison3d.controller={resize(){resizes++;}};
+  ctx.applyComparisonWindowOrder();
+  assert.deepEqual(grid.children.map(s=>s.dataset.windowPdb),['b','c','p']);
+  ctx.moveComparisonWindow('p',-1);
+  assert.deepEqual(grid.children.map(s=>s.dataset.windowPdb),['b','p','c']);
+  assert.equal(chooser.value,'custom');assert.equal(ctx.comparison3d.reference,'p');
+  assert.equal(grid.children[1],sections[0]);assert.equal(grid.children[1].highlight,'retained');assert.equal(grid.children[1].modelIndex,0);
+  assert.equal(grid.children[0].buttons[0].disabled,true);assert.equal(grid.children[2].buttons[1].disabled,true);
+  ctx.moveComparisonWindow('b',-1);assert.equal(resizes,2);
+  ctx.comparison3d.windowOrder='cycle';ctx.applyComparisonWindowOrder();
+  assert.deepEqual(grid.children.map(s=>s.dataset.windowPdb),['b','c','p']);
+  ctx.comparison3d.mode='overlay';ctx.moveComparisonWindow('p',-1);assert.equal(resizes,3);
+});

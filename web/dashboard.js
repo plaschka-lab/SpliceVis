@@ -906,6 +906,8 @@ ${await scriptFor(record,"no_maps")}
       refreshComparisonControls();
     }
     function refreshComparisonControls(){
+      if(!state.compareIds.length){comparison3d.windowOrder='cycle';comparison3d.customOrder=[];comparison3d.reference='';comparison3d.mobile='';}
+      else comparison3d.customOrder=comparison3d.customOrder.filter(id=>state.compareIds.includes(id));
       renderComparison();
       for(const button of els.rows.querySelectorAll('[data-compare]')){
         const selected = state.compareIds.includes(button.dataset.compare);
@@ -1792,12 +1794,48 @@ ${await scriptFor(record,"no_maps")}
       ];
       return '<p class="comparison-note">Use these values and source links to assess comparability. Missing metrics are unavailable, not zero; annotation confidence is not experimental model quality.</p>' + comparisonTable(selected,'Evidence & links',fields.map(([label,read])=>({label:esc(label),values:selected.map(read)})));
     }
-    const comparison3d = {reference:'',mobile:'',mode:'side',columns:'auto',manifest:null,controller:null,abort:null};
+    const comparison3d = {reference:'',mobile:'',mode:'side',columns:'auto',windowOrder:'cycle',customOrder:[],manifest:null,controller:null,abort:null};
     function disposeComparison3d(){
       comparison3d.abort?.abort();
       comparison3d.controller?.dispose();
       comparison3d.controller=null;
       comparison3d.abort=null;
+    }
+    // Display order is independent of model indices and the fitting reference.
+    function comparisonWindowIds(selected){
+      const cycle=[...selected].sort((a,b)=>(ORDER[a.state] ?? Infinity)-(ORDER[b.state] ?? Infinity)||state.compareIds.indexOf(a.pdb_id)-state.compareIds.indexOf(b.pdb_id));
+      if(comparison3d.windowOrder==='cycle')return cycle.map(r=>r.pdb_id);
+      const ids=new Set(selected.map(r=>r.pdb_id));
+      return [...comparison3d.customOrder.filter(id=>ids.has(id)),...cycle.map(r=>r.pdb_id).filter(id=>!comparison3d.customOrder.includes(id))];
+    }
+    function moveComparisonWindow(id,direction){
+      if(comparison3d.mode!=='side')return;
+      const ids=comparisonWindowIds(comparison3dRecords()),index=ids.indexOf(id),next=index+direction;
+      if(index<0||next<0||next>=ids.length||Math.abs(direction)!==1)return;
+      [ids[index],ids[next]]=[ids[next],ids[index]];
+      comparison3d.windowOrder='custom';comparison3d.customOrder=ids;
+      applyComparisonWindowOrder();
+    }
+    function applyComparisonWindowOrder(){
+      const grid=document.getElementById('comparisonCanvases');
+      if(!grid||comparison3d.mode!=='side')return;
+      const ids=comparisonWindowIds(comparison3dRecords());
+      const sections=new Map([...grid.children].map(section=>[section.dataset.windowPdb,section]));
+      const active=document.activeElement;
+      ids.forEach((id,index)=>{
+        const section=sections.get(id);if(!section)return;
+        // Move the existing viewer, including component controls, without reloading it.
+        grid.appendChild(section);
+        section.querySelectorAll('[data-move-window]').forEach(button=>{
+          button.disabled=Number(button.dataset.moveWindow)<0?index===0:index===ids.length-1;
+        });
+      });
+      const chooser=document.getElementById('compare3dWindowOrder');if(chooser)chooser.value=comparison3d.windowOrder;
+      if(active?.isConnected&&grid.contains(active)){
+        const focusTarget=active.disabled?active.parentElement.querySelector('button:not(:disabled)'):active;
+        focusTarget?.focus({preventScroll:true});
+      }
+      comparison3d.controller?.resize();
     }
     function comparison3dRecords(){
       const ids=comparison3d.mode==='overlay'?[comparison3d.reference,comparison3d.mobile]:[comparison3d.reference,...state.compareIds.filter(id=>id!==comparison3d.reference)];
@@ -1908,7 +1946,7 @@ ${await scriptFor(record,"no_maps")}
       const chooser=(id,value,label)=>`<label>${label}<select id="${id}">${selected.map(r=>`<option value="${attr(r.pdb_id)}" ${r.pdb_id===value?'selected':''}>${esc(r.pdb_id.toUpperCase())} · ${esc(r.state)} · ${esc(r.species)}</option>`).join('')}</select></label>`;
       const compared=comparison3dRecords(),[reference,mobile]=compared;
       const common=componentDifferenceRows(compared).filter(row=>row.type==='protein' && row.matched && row.entries.size===compared.length);
-      return `<p class="comparison-note">Align deposited models using a shared protein anchor. This helps inspect structural changes; the Proteins tab remains the quickest way to identify reported gains or losses.</p><div class="comparison-3d-controls">${chooser('compare3dReference',comparison3d.reference,'Reference')}${comparison3d.mode==='overlay'?chooser('compare3dMobile',comparison3d.mobile,'Compare with'):''}<label>View<select id="compare3dMode"><option value="side" ${comparison3d.mode==='side'?'selected':''}>Side by side</option><option value="overlay" ${comparison3d.mode==='overlay'?'selected':''}>Overlay</option></select></label>${comparison3d.mode==='side'?`<label>Columns<select id="compare3dColumns">${['auto','1','2','3','4','5'].map(value=>`<option value="${value}" ${comparison3d.columns===value?'selected':''}>${value==='auto'?'Auto':value}</option>`).join('')}</select></label>`:''}<button class="comparison-load-primary" type="button" id="loadComparison3d">Align and view</button></div><p id="comparison3dStatus" role="status">Loading the selected structures automatically…</p><div id="comparison3dTools" class="comparison-3d-tools" hidden><label><input id="comparisonCameraSync" type="checkbox" checked>Synchronize views</label><label>Shared protein<select id="comparisonSharedProtein"><option value="">Choose a protein</option>${common.map(row=>`<option value="${attr(row.key)}">${esc(row.label)}</option>`).join('')}</select></label><button type="button" id="alignComparisonProtein" disabled>Align on selected protein</button><button type="button" id="restoreComparisonAlignment" hidden>Default alignment</button><span id="comparisonAlignmentLabel" class="subtle">Alignment: automatic</span><span id="comparisonAlignmentHint" class="subtle"></span><label><input id="comparisonOnlyProtein" type="checkbox">Show only this protein</label><button type="button" id="resetComparison3d">Reset views</button></div><div class="comparison-canvases ${comparison3d.mode==='overlay'?'overlay':''}" id="comparisonCanvases" hidden>${(comparison3d.mode==='overlay'?[reference]:compared).map((r,i)=>`<section><h3>${esc(r.pdb_id.toUpperCase())}${comparison3d.mode==='side' && r.title ? ` · ${esc(r.title)}` : ''} · ${esc(r.state || "State unspecified")}${comparison3d.mode==='overlay'?` + ${esc(mobile.pdb_id.toUpperCase())} · ${esc(mobile.state || "State unspecified")}`:i===0?' · reference':''}</h3><div id="${i===0?'comparisonLeft':i===1?'comparisonRight':`comparisonExtra${i}`}" class="comparison-canvas"></div>${comparison3d.mode==='overlay'?compared.map((entry,index)=>comparisonSelectionPanel(entry,index)).join(''):comparisonSelectionPanel(r,i)}</section>`).join('')}</div><p class="subtle">For detailed fitting, maps and measurements, use ChimeraX: ${compared.map(r=>`<a href="${attr(r.script_path || '')}" download>${esc(r.pdb_id.toUpperCase())} script</a>`).join(' · ')}. Side-by-side shows all selected structures (up to five), each fitted to the reference. Overlay retains component colours; use Show only this protein to reduce overlap.</p>`;
+      return `<p class="comparison-note">Align deposited models using a shared protein anchor. This helps inspect structural changes; the Proteins tab remains the quickest way to identify reported gains or losses.</p><div class="comparison-3d-controls">${chooser('compare3dReference',comparison3d.reference,'Reference')}${comparison3d.mode==='overlay'?chooser('compare3dMobile',comparison3d.mobile,'Compare with'):''}<label>View<select id="compare3dMode"><option value="side" ${comparison3d.mode==='side'?'selected':''}>Side by side</option><option value="overlay" ${comparison3d.mode==='overlay'?'selected':''}>Overlay</option></select></label>${comparison3d.mode==='side'?`<label>Columns<select id="compare3dColumns">${['auto','1','2','3','4','5'].map(value=>`<option value="${value}" ${comparison3d.columns===value?'selected':''}>${value==='auto'?'Auto':value}</option>`).join('')}</select></label><label>Window order<select id="compare3dWindowOrder"><option value="cycle" ${comparison3d.windowOrder==='cycle'?'selected':''}>Cycle order</option><option value="custom" ${comparison3d.windowOrder==='custom'?'selected':''}>Custom order</option></select></label>`:''}<button class="comparison-load-primary" type="button" id="loadComparison3d">Align and view</button></div><p id="comparison3dStatus" role="status">Loading the selected structures automatically…</p><div id="comparison3dTools" class="comparison-3d-tools" hidden><label><input id="comparisonCameraSync" type="checkbox" checked>Synchronize views</label><label>Shared protein<select id="comparisonSharedProtein"><option value="">Choose a protein</option>${common.map(row=>`<option value="${attr(row.key)}">${esc(row.label)}</option>`).join('')}</select></label><button type="button" id="alignComparisonProtein" disabled>Align on selected protein</button><button type="button" id="restoreComparisonAlignment" hidden>Default alignment</button><span id="comparisonAlignmentLabel" class="subtle">Alignment: automatic</span><span id="comparisonAlignmentHint" class="subtle"></span><label><input id="comparisonOnlyProtein" type="checkbox">Show only this protein</label><button type="button" id="resetComparison3d">Reset views</button></div><div class="comparison-canvases ${comparison3d.mode==='overlay'?'overlay':''}" id="comparisonCanvases" hidden>${(comparison3d.mode==='overlay'?[reference]:compared).map((r,i)=>`<section data-window-pdb="${attr(r.pdb_id)}"><div class="comparison-window-heading"><h3 title="${attr(r.title||r.pdb_id.toUpperCase())}">${esc(r.pdb_id.toUpperCase())} · ${esc(r.state || "State unspecified")}${comparison3d.mode==='overlay'?` + ${esc(mobile.pdb_id.toUpperCase())} · ${esc(mobile.state || "State unspecified")}`:i===0?' · reference':''}<span class="comparison-window-title">${esc(r.title||'')}</span></h3>${comparison3d.mode==='side'?`<span class="comparison-window-moves">${[-1,1].map(direction=>`<button type="button" data-window-id="${attr(r.pdb_id)}" data-move-window="${direction}" aria-label="Move ${attr(r.pdb_id.toUpperCase())} ${direction<0?'earlier':'later'}" title="Move ${direction<0?'left / earlier':'right / later'} without changing alignment">${direction<0?'←':'→'}</button>`).join('')}</span>`:''}</div><div id="${i===0?'comparisonLeft':i===1?'comparisonRight':`comparisonExtra${i}`}" class="comparison-canvas"></div>${comparison3d.mode==='overlay'?compared.map((entry,index)=>comparisonSelectionPanel(entry,index)).join(''):comparisonSelectionPanel(r,i)}</section>`).join('')}</div><p class="subtle">For detailed fitting, maps and measurements, use ChimeraX: ${compared.map(r=>`<a href="${attr(r.script_path || '')}" download>${esc(r.pdb_id.toUpperCase())} script</a>`).join(' · ')}. Side-by-side shows all selected structures (up to five), each fitted to the reference. Windows follow atlas cycle order by default; use the header arrows to rearrange them without changing alignment or highlights. Same-state entries keep their selection order; unassigned states appear last. Overlay retains component colours; use Show only this protein to reduce overlap.</p>`;
     }
     async function loadComparison3d(){
       disposeComparison3d();
@@ -1999,6 +2037,12 @@ ${await scriptFor(record,"no_maps")}
     }
     function bindComparison3d(){
       applyComparisonColumns();
+      applyComparisonWindowOrder();
+      document.querySelectorAll('[data-move-window]').forEach(button=>button.addEventListener('click',()=>moveComparisonWindow(button.dataset.windowId,Number(button.dataset.moveWindow))));
+      document.getElementById('compare3dWindowOrder')?.addEventListener('change',event=>{
+        if(event.target.value==='custom')comparison3d.customOrder=comparisonWindowIds(comparison3dRecords());
+        comparison3d.windowOrder=event.target.value;applyComparisonWindowOrder();
+      });
       document.getElementById('compare3dColumns')?.addEventListener('change',event=>{comparison3d.columns=event.target.value;applyComparisonColumns();});
       for(const [id,key] of [['compare3dReference','reference'],['compare3dMobile','mobile'],['compare3dMode','mode']]){
         document.getElementById(id)?.addEventListener('change',event=>{comparison3d[key]=event.target.value;renderComparison();});

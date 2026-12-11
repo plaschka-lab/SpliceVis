@@ -163,3 +163,19 @@ The small math bundle is built separately from the existing PDBe viewer, with
 pinned versions and an MIT licence in `web/vendor/alignment-manifest.json` and
 `web/vendor/molstar-alignment.LICENSE`. Rebuild with
 `sh tools/build_alignment_math.sh` (Node/npm and curl required).
+
+### Window order
+
+Side-by-side windows default to the atlas splicing-cycle order (earlier states
+first, left to right and then top to bottom). Entries in the same state keep
+their basket order; unassigned states appear last. This is the atlas stage
+grouping, not a claim that isolated particles or discard branches form one
+linear reaction trajectory.
+
+Use the left/right arrows in a viewer header to move that structure. This
+switches Window order to Custom order. Choose Cycle order to restore the
+default. Reordering moves the existing viewer and its component controls: it
+does not reload models, change the reference, refit coordinates, or clear
+highlights. The reference label stays with its structure in any position.
+Custom order is retained across comparison tabs and view modes within the
+current basket; clearing the basket resets it.
