@@ -970,7 +970,8 @@ ${await scriptFor(record,"no_maps")}
       return `<a class="report-link" href="${attr(reportIssueUrl(r))}" target="_blank" rel="noreferrer" title="Open a prefilled GitHub issue for reporting annotation, homolog, RNA-feature, pathway, or coloring errors">Report annotation/coloring error</a>`;
     }
     function molstarLegend(r, query=""){
-      return molstarLegendItems(r).map((x,index)=>({x,index})).filter(({x})=>matchesSearch(query,`${x.label} ${x.searchText || ""} ${x.chains.join(" ")}`)).map(({x,index})=>`<div class="molstar-protein-row"><input type="checkbox" data-protein-index="${index}" ${molstarProteinSelection.has(index)?'checked':''} onchange="toggleMolstarProtein(this)" aria-label="${attr(`Include ${x.label} in display selection`)}"><button type="button" class="molstar-legend-chip ${molstarProteinSelection.has(index)?'active':''}" data-legend-index="${index}" onclick="selectMolstarComponentFromLegend(this)" title="${attr(`Focus ${x.label}; deposited chains ${x.chains.join(', ')}. Replaces the current selection.`)}"><span class="component-swatch" style="background:${attr(x.color)}"></span><span>${esc(x.label)} <small>chain ${esc(x.chains.join(', '))}</small></span></button></div>`).join("") || '<span class="subtle">No matching components.</span>';
+      const items=molstarLegendItems(r);
+      return proteinHierarchy(r,items,query,(x,index)=>`<div class="molstar-protein-row"><input type="checkbox" data-protein-index="${index}" ${molstarProteinSelection.has(index)?'checked':''} onchange="toggleMolstarProtein(this)" aria-label="${attr(`Include ${x.label} in display selection`)}"><button type="button" class="molstar-legend-chip ${molstarProteinSelection.has(index)?'active':''}" data-legend-index="${index}" onclick="selectMolstarComponentFromLegend(this)" title="${attr(`Focus ${x.label}; deposited chains ${x.chains.join(', ')}. Replaces the current selection.`)}"><span class="component-swatch" style="background:${attr(x.color)}"></span><span>${esc(x.label)} <small>chain ${esc(x.chains.join(', '))}</small></span></button></div>`,document.getElementById('molstarProteinList'));
     }
     function searchMolstarProteins(input){
       document.getElementById("molstarProteinList").innerHTML=molstarLegend(currentMolstarRecord(),input.value);
@@ -1345,6 +1346,23 @@ ${await scriptFor(record,"no_maps")}
       renderRnaHierarchy(list,features,query,(item,index)=>`<button type="button" class="molstar-feature-button" data-feature-index="${index}" onclick="selectMolstarFeatureFromButton(this)" title="${attr(item.detail)}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span>${esc(item.label)} <span class="subtle">${esc(item.wholeRna?'whole RNA':item.residue_ranges||'')}</span></button>`,group);
       list._molstarFeatures = features;
     }
+    function proteinHierarchy(record,items,query,row,host){
+      if(host){
+        if(!host._expandedProteinGroups)host._expandedProteinGroups=new Set();
+        if(!host._proteinFiltering)for(const detail of host.querySelectorAll('details[data-protein-group]')){
+          if(detail.open)host._expandedProteinGroups.add(detail.dataset.proteinGroup);else host._expandedProteinGroups.delete(detail.dataset.proteinGroup);
+        }
+      }
+      const filtering=Boolean(query.trim());
+      if(host)host._proteinFiltering=filtering;
+      return SpliceVisComparisonSelection.proteinGroups(record,items,proteinLookup).map(group=>{
+        const children=group.children.filter(({item})=>matchesSearch(query,[group.label,item.label,item.detail,item.searchText,...(item.chains||[])].join(' ')));
+        if(!children.length)return '';
+        const open=filtering||host?._expandedProteinGroups?.has(group.label);
+        return `<details class="rna-selection-group protein-complex-group" data-protein-group="${attr(group.label)}" ${open?'open':''}><summary>${esc(group.label)} <small class="subtle">(${children.length})</small></summary><div class="rna-group-children">${children.map(({item,index})=>row(item,index)).join('')}</div></details>`;
+      }).join('')||'<p class="subtle">No matching proteins.</p>';
+    }
+
     function renderRnaHierarchy(list,items,query,row,featureGroup="all"){
       if(!list._expandedRnaGroups)list._expandedRnaGroups=new Set();
       const filtering=Boolean(query.trim())||featureGroup!=="all";
@@ -1865,7 +1883,7 @@ ${await scriptFor(record,"no_maps")}
           const items=comparisonSelectionItems(record,kind);
           const row=(item,i)=>`<div class="molstar-protein-row"><input type="checkbox" data-item="${i}" ${selected[kind].has(i)?'checked':''} aria-label="${attr('Include '+item.label+' in selection')}"><button type="button" class="molstar-legend-chip ${selected[kind].has(i)?'active':''}" data-item="${i}" title="${attr('Zoom to '+item.label+' without changing highlights. '+(item.detail||''))}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span><span>${esc(item.label)} <small>${esc(item.detail||'')}</small></span></button></div>`;
           if(kind==='rna')renderRnaHierarchy(list,items,search.value,row);
-          else list.innerHTML=items.map((item,i)=>({item,i})).filter(({item})=>matchesSearch(search.value,`${item.label} ${item.detail} ${item.searchText||''}`)).map(({item,i})=>row(item,i)).join('')||'<p class="subtle">No matching components.</p>';
+          else list.innerHTML=proteinHierarchy(record,items,search.value,row,list);
           const count=selected.protein.size+selected.rna.size;
           panel.querySelector('[data-component-count]').textContent=`${count} selected`;
           panel.querySelector('[data-component-action="only"]').disabled=!count;
@@ -1994,10 +2012,10 @@ ${await scriptFor(record,"no_maps")}
       button.disabled=true;
       try{
         const scene=controller.exportScene();
-        for(const entry of scene.entries)entry.components=SpliceVisComparisonExport.components(records.find(r=>r.pdb_id===entry.pdb_id));
+        for(const entry of scene.entries)entry.components=SpliceVisComparisonExport.components(records.find(r=>r.pdb_id===entry.pdb_id),proteinLookup);
         const order=comparison3d.mode==='side'?comparisonWindowIds(comparison3dRecords()):comparison3dRecords().map(r=>r.pdb_id);
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
-        const response=await fetch('web/comparison-scene.py?v=20261211-export-dependencies');
+        const response=await fetch('web/comparison-scene.py?v=20261211-protein-groups');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;

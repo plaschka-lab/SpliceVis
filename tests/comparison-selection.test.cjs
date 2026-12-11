@@ -69,3 +69,17 @@ test('pre-mRNA display name changes without changing its matching identity',()=>
  const [item]=rnaItems(r);assert.equal(item.label,'(pre-)mRNA');
  assert.equal(item.componentKey,'rna:mRNA');assert.deepEqual(match(r,'rna',[item],r,[item]).missing,[]);
 });
+
+test('protein complex groups use curated identity and keep Sm-ring context',()=>{
+ const {proteinGroups}=require(path.join(__dirname,root,'web/comparison-selection.js'));
+ const lookup=[{class_family:'U5 snRNP',canonical_chain_ids:[{identity:'PRPF8',subcomplex:'U5 snRNP'}]},{class_family:'Sm',canonical_chain_ids:[{identity:'U2:SNRPD1',subcomplex:'U2 Sm ring'},{identity:'U5:SNRPD1',subcomplex:'U5 Sm ring'}]},{class_family:'PRP19 complex',canonical_chain_ids:[{identity:'PRPF19',subcomplex:'NTC/PRP19'}]}];
+ const ids=['PRPF8','U2:SNRPD1','U5:SNRPD1','PRPF19','unknown'];
+ const r={comparison_components:ids.map((id,i)=>({key:'protein:'+id,type:'protein',chains:[String(i)],matched:id!=='unknown'}))};
+ const items=ids.map((id,i)=>protein(String(i),id)),groups=proteinGroups(r,items,lookup);
+ assert.deepEqual(groups.find(g=>g.label==='U5 snRNP').children.map(c=>c.index),[0,2]);
+ assert.deepEqual(groups.find(g=>g.label==='U2 snRNP').children.map(c=>c.index),[1]);
+ assert.equal(groups.find(g=>g.label==='NTC / PRP19 complex').children[0].index,3);
+ assert.equal(groups.at(-1).label,'Other / unclassified');
+ assert.equal(groups.flatMap(g=>g.children).length,items.length);
+ assert.equal(proteinGroups(record('protein:PRPF8','A',false),[protein('A')],lookup)[0].label,'Other / unclassified');
+});

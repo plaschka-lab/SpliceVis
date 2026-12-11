@@ -276,6 +276,7 @@ def _scene_controls(session, models, entries):
             self.loading = True
             index = self.model_choice.currentIndex()
             self.rows = {}
+            self.protein_groups = []
             for kind, tree in self.trees.items():
                 tree.clear()
                 components = [c for c in entries[index].get('components', []) if c['kind'] == kind]
@@ -283,6 +284,14 @@ def _scene_controls(session, models, entries):
                 # Parents precede children in exported RNA controls.
                 for component in components:
                     parent = parents.get(component.get('parentKey')) if not component.get('wholeRna') else None
+                    if kind == 'protein' and component.get('proteinGroup'):
+                        label = component['proteinGroup']
+                        if label not in parents:
+                            heading = QTreeWidgetItem(tree, [label, ''])
+                            heading.setFlags(Qt.ItemIsEnabled)
+                            parents[label] = heading
+                            self.protein_groups.append(heading)
+                        parent = parents[label]
                     item = QTreeWidgetItem(parent if parent is not None else tree, [component['label'], ''])
                     item.setData(0, Qt.UserRole, component['id'])
                     item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsUserCheckable)
@@ -311,8 +320,10 @@ def _scene_controls(session, models, entries):
 
         def filter(self, *_):
             query = self.search.text().strip().casefold()
+            for heading in self.protein_groups:
+                heading.setHidden(True)
             for item, component in self.rows.values():
-                text = ' '.join([component['label'], component.get('detail', '')]).casefold()
+                text = ' '.join([component['label'], component.get('detail', ''), component.get('proteinGroup', '')]).casefold()
                 item.setHidden(bool(query) and query not in text)
             # Keep matching children visible even when the group label does not match.
             for item, component in self.rows.values():
@@ -328,7 +339,7 @@ def _scene_controls(session, models, entries):
             self.count.setText(str(len(self.selected[self.model_choice.currentIndex()])) + ' selected')
             self.highlight.setEnabled(bool(self.selected[self.model_choice.currentIndex()]))
             item = self.tabs.currentWidget().currentItem()
-            self.zoom.setEnabled(item is not None and not item.isHidden())
+            self.zoom.setEnabled(item is not None and not item.isHidden() and item.data(0, Qt.UserRole) in self.rows)
 
         def apply_highlights(self):
             index = self.model_choice.currentIndex()
@@ -354,7 +365,7 @@ def _scene_controls(session, models, entries):
 
         def focus(self):
             item = self.tabs.currentWidget().currentItem()
-            if item is None or item.isHidden():
+            if item is None or item.isHidden() or item.data(0, Qt.UserRole) not in self.rows:
                 return
             index = self.model_choice.currentIndex()
             component = self.rows[item.data(0, Qt.UserRole)][1]

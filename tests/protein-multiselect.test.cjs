@@ -6,7 +6,7 @@ const source=fs.readFileSync(path.join(root,'web/dashboard.js'),'utf8');
 function install(ctx,names){for(const name of names){const match=source.match(new RegExp(`^    (?:async )?function ${name}\\([\\s\\S]*?(?=^    (?:async )?function |^    let |^    window\\.)`,'m'));assert.ok(match,`missing ${name}`);vm.runInContext(match[0],ctx);}}
 function setup(loading=false){
  const record={pdb_id:'a',molstar_color_selections:[{label:'A protein',auth_asym_id:'A',color:'#112233'},{label:'A protein',auth_asym_id:'B',color:'#112233'},{label:'Z protein',auth_asym_id:'Z',color:'#abcdef'}]};
- const calls=[],status={textContent:''},count={textContent:''},clear={},list={innerHTML:''},controls=[{disabled:true,hasAttribute:()=>true}];
+ const calls=[],status={textContent:''},count={textContent:''},clear={},list={innerHTML:'',querySelectorAll:()=>[]},controls=[{disabled:true,hasAttribute:()=>true}];
  const checkboxes=[0,1].map(index=>({dataset:{proteinIndex:String(index)},checked:false}));
  let ready;
  const instance={plugin:{canvas3d:{},dispose:()=>calls.push('dispose')},visual:{reset:async()=>calls.push('camera-reset')}};
@@ -14,13 +14,13 @@ function setup(loading=false){
  const ctx=vm.createContext({state:{selected:'a',molstarPdbId:loading?'':'a',molstarViewer:viewer},molstarSelectionIntent:0,molstarProteinSelection:new Set(),molstarSelectionQueries:[],molstarVisibilityOperation:null,
  molstarGeneration:0,molstarAbort:null,molstarLoadTask:null,molstarPendingPdbId:'',
  currentMolstarRecord:()=>record,currentMolstarViewerElement:()=>viewer,
- esc:v=>String(v),attr:v=>String(v),matchesSearch:(q,value)=>value.includes(q),
+ proteinLookup:[],SpliceVisComparisonSelection:require(path.join(root,'web/comparison-selection.js')),esc:v=>String(v),attr:v=>String(v),matchesSearch:(q,value)=>value.includes(q),
  document:{getElementById:id=>({molstarStatus:status,molstarProteinCount:count,molstarProteinClear:clear,molstarProteinList:list})[id]||null,
  querySelectorAll:q=>q==='[data-protein-index]'?checkboxes:q==='.viewer-display-actions button'?controls:[]},
  SpliceVisInteractions:{select:(_instance,queries,options)=>calls.push({kind:'mark',queries,options}),clear:async()=>calls.push('clear'),hide:async(_i,queries)=>calls.push({kind:'hide',queries}),showOnly:async(_i,queries)=>calls.push({kind:'showOnly',queries})},
  loadMolstarForSelected:()=>{if(ctx.molstarLoadTask)return ctx.molstarLoadTask;ctx.disposeMolstar();ctx.molstarLoadTask=new Promise(resolve=>ready=()=>{viewer={viewerInstance:instance};ctx.state.molstarViewer=viewer;ctx.state.molstarPdbId=ctx.state.selected;ctx.molstarLoadTask=null;resolve();});return ctx.molstarLoadTask;}
  });
- install(ctx,['molstarLegendItems','molstarLegend','searchMolstarProteins','refreshMolstarProteinSelection','clearMolstarLegendActive','molstarProteinQueries','toggleMolstarProtein','prepareMolstarSelection','molstarSelectionIsCurrent','markMolstarSelection','clearMolstarFeature','disposeMolstar','refreshMolstarVisibilityControls','changeMolstarVisibility','selectMolstarComponentFromLegend']);
+ install(ctx,['proteinHierarchy','molstarLegendItems','molstarLegend','searchMolstarProteins','refreshMolstarProteinSelection','clearMolstarLegendActive','molstarProteinQueries','toggleMolstarProtein','prepareMolstarSelection','molstarSelectionIsCurrent','markMolstarSelection','clearMolstarFeature','disposeMolstar','refreshMolstarVisibilityControls','changeMolstarVisibility','selectMolstarComponentFromLegend']);
  return {ctx,calls,record,status,count,clear,list,controls,checkboxes,finish:()=>ready(),toggle:(index,checked)=>ctx.toggleMolstarProtein({dataset:{proteinIndex:String(index)},checked})};
 }
 test('multiple proteins select all constituent chains with canonical colours and no camera jump; Display uses the union',async()=>{
@@ -69,4 +69,15 @@ test('failed marking clears the checked set and old outlines; failed loading can
  assert.equal(t.ctx.molstarProteinSelection.size,0);assert.equal(t.ctx.molstarSelectionQueries.length,0);assert.ok(t.calls.includes('clear'));assert.equal(t.status.textContent,'No modelled atoms');
  const failed=setup();failed.ctx.prepareMolstarSelection=async()=>{throw new Error('Loading failed');};await failed.toggle(0,true);
  assert.equal(failed.ctx.molstarProteinSelection.size,0);assert.equal(failed.ctx.molstarSelectionQueries.length,0);assert.match(failed.status.textContent,/Loading failed/);
+});
+
+test('complex expansion survives searches without changing protein selections',async()=>{
+ const t=setup();await t.toggle(0,true);
+ t.list.querySelectorAll=()=>[{open:true,dataset:{proteinGroup:'Other / unclassified'}}];
+ t.ctx.searchMolstarProteins({value:'Z protein'});
+ t.list.querySelectorAll=()=>[];
+ t.ctx.searchMolstarProteins({value:''});
+ assert.match(t.list.innerHTML,/data-protein-group="Other \/ unclassified" open/);
+ assert.equal(t.ctx.molstarProteinSelection.size,1);
+ assert.match(t.list.innerHTML,/data-protein-index="0" checked/);
 });

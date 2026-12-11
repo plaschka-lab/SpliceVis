@@ -227,3 +227,5 @@ alignment restoration, selection/opacity, toggling without camera changes, indiv
 cameras, preservation of existing models and coordinate-mismatch cleanup.
 
 Export regression tests execute scripts in the order declared by the page, verify late dependency loading, and validate component metadata for every published structure. The 8C6J/8I0W coordinate fixture covers borderline-residue convergence in both fitting directions.
+
+Protein lists in the main viewer, comparison panels and exported ChimeraX controls are grouped by curated complex membership (including U5 snRNP and NTC/PRP19). Context-specific Sm proteins remain in their corresponding snRNP. Unassigned proteins remain visible under Other / unclassified. Group expansion is independent of selection; search reveals matching proteins within collapsed groups. Individual protein colours and cross-model identity matching are unchanged.

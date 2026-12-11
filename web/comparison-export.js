@@ -4,17 +4,18 @@
   if(typeof module==='object'&&module.exports)module.exports=api;else root.SpliceVisComparisonExport=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(viewer,getSelection){
   'use strict';
-  function components(record){
+  function components(record,lookup=[]){
     const selection=getSelection();
     if(!selection?.rnaItems||!selection?.keys)throw new Error('RNA component controls have not loaded. Reload SpliceVis and retry the export.');
     if(!record)throw new Error('A compared structure is no longer available. Reload the comparison before exporting.');
     const proteins=(record.comparison_components||[]).filter(c=>c.type==='protein'&&c.chains?.length).map(c=>({
-      label:c.label,color:c.color_hex,keys:c.matched?[c.key]:[],queries:c.chains.map(auth_asym_id=>({auth_asym_id})),detail:'chain '+c.chains.join(', ')
+      label:c.label,color:c.color_hex,chains:c.chains,keys:c.matched?[c.key]:[],queries:c.chains.map(auth_asym_id=>({auth_asym_id})),detail:'chain '+c.chains.join(', ')
     })).sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true,sensitivity:'base'}));
+    for(const group of selection.proteinGroups(record,proteins,lookup))for(const child of group.children)child.item.proteinGroup=group.label;
     const rnas=selection.rnaItems(record).map(item=>({...item,keys:selection.keys(record,'rna',item)}));
     return [['protein',proteins],['rna',rnas]].flatMap(([kind,items])=>items.map((item,index)=>({
       id:`${kind}:${index}`,kind,label:item.label||'Component',color:item.color||'#D8DDE4',keys:item.keys,
-      parentKey:item.parentKey||'',wholeRna:Boolean(item.wholeRna),detail:item.detail||'',
+      proteinGroup:item.proteinGroup||'',parentKey:item.parentKey||'',wholeRna:Boolean(item.wholeRna),detail:item.detail||'',
       queries:(item.queries||[]).map(q=>Object.fromEntries(Object.entries(q).filter(([k])=>['auth_asym_id','beg_auth_seq_id','end_auth_seq_id'].includes(k))))
     })));
   }

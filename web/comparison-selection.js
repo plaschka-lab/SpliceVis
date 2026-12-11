@@ -49,5 +49,27 @@
     });
     return [...groups.values()].filter(g=>g.children.length||(g.parent&&accept(g.parent.item)));
   }
-  return {keys,match,rnaItems,rnaGroups};
+  function proteinGroups(record,items,lookup=[]){
+    const identities=new Map();
+    const rename={'U2/SF3B':'U2 snRNP','17S U2 snRNP':'U2 snRNP','17S U2 snRNP associated':'U2-associated factors','NTC/PRP19':'NTC / PRP19 complex','PRP19 complex':'NTC / PRP19 complex','NTC/NTR related':'NTC/NTR-associated factors','PRP19 related':'NTC/NTR-associated factors','U6 LSm':'U6 / LSm ring','EJC/mRNP':'EJC / mRNP','Sm ring':'Unassigned Sm ring'};
+    for(const protein of lookup)for(const id of protein.canonical_chain_ids||[]){
+      let label=id.subcomplex;
+      if(label==='other'||!label)label=protein.class_family;
+      const sm=/^(U1|U2|U4|U5) Sm ring$/.exec(label||'');
+      if(sm)label=sm[1]==='U4'?'U4/U6 snRNP':sm[1]+' snRNP';
+      label=rename[label]||label;
+      if(!label||['other','unclassified'].includes(label)||/misc\.|occasionally|linked to splicing|other rna/i.test(label))label='Other / unclassified';
+      identities.set('protein:'+id.identity,label);
+    }
+    const groups=new Map();
+    items.forEach((item,index)=>{
+      const related=(record.comparison_components||[]).filter(c=>c.type==='protein'&&c.matched&&c.chains.some(chain=>(item.chains||[]).includes(chain)));
+      const labels=[...new Set(related.map(c=>identities.get(c.key)).filter(Boolean))];
+      const label=labels.length===1?labels[0]:'Other / unclassified';
+      if(!groups.has(label))groups.set(label,{label,children:[]});
+      groups.get(label).children.push({item,index});
+    });
+    return [...groups.values()].sort((a,b)=>(a.label==='Other / unclassified')-(b.label==='Other / unclassified')||a.label.localeCompare(b.label,undefined,{numeric:true}));
+  }
+  return {keys,match,rnaItems,rnaGroups,proteinGroups};
 });
