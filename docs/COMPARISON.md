@@ -206,6 +206,15 @@ Existing models remain open, and the saved comparison views do not reposition
 them. Internet access is required, or put original deposited `pdb/<id>.cif`
 files alongside the exported script. Renamed-chain files are not suitable.
 
+The component panel provides searchable Protein and hierarchical RNA lists with
+separate selection checkboxes and **Zoom to feature**. **Highlight selected**
+can apply matching annotated components across all compared models; missing or
+unmodelled features are reported. Expanding groups and zooming do not change
+highlights. **Show all / clear** restores component visibility and colours.
+Nucleotide bases use filled rings with stick edges, retaining component colours
+and transparency when highlights change. Explicit show-only selections still hide
+unselected residues.
+
 Save a `.cxs` ChimeraX session to retain models, native named views and command
 aliases. The temporary button panel is not saved; use the aliases after reopening
 (the Log lists their names, such as `sv1_overlay` and `sv1_7aav`).

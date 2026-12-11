@@ -88,9 +88,15 @@ def _style(model, entry):
     residues.ring_colors = colors
     residues.ribbon_displays = alpha > 0
     model.atoms.displays = False
+    from chimerax.atomic import Residue, Atom
+    nucleic = residues.polymer_types == Residue.PT_NUCLEIC
+    residues.ring_displays = nucleic & (alpha > 0)
     # Native selection outline is different from Mol* but marks the same residues.
     for i, residue in enumerate(residues):
         residue.atoms.colors = colors[i]
+        if nucleic[i]:
+            residue.atoms.displays = bool(alpha[i] > 0)
+            residue.atoms.draw_modes = Atom.STICK_STYLE
         residue.atoms.selected = bool(chosen[i])
 
 
@@ -106,12 +112,85 @@ def _show_scene_models(models, toggle=False):
     return active[index].name if toggle else 'All models'
 
 
-def _scene_controls(session, models):
+def _query_key(query):
+    return (query['auth_asym_id'], query.get('beg_auth_seq_id'), query.get('end_auth_seq_id'))
+
+
+def _initial_component_ids(entry):
+    applied = {_query_key(q) for q in entry['selection']['queries']}
+    return {c['id'] for c in entry.get('components', [])
+            if c['queries'] and all(_query_key(q) in applied for q in c['queries'])}
+
+
+def _match_components(source, selected, target):
+    chosen = [c for c in source.get('components', []) if c['id'] in selected]
+    result, missing = {}, []
+    for component in chosen:
+        matches = [c for c in target.get('components', [])
+                   if (source is target and c['id'] == component['id']) or
+                   (source is not target and set(c['keys']).intersection(component['keys']))]
+        if not matches:
+            missing.append(component['label'])
+        for match in matches:
+            result[match['id']] = match
+    return list(result.values()), missing
+
+
+def _highlight_components(models, entries, source_index, selected, across=True):
+    """Apply curated matches; never infer equivalence from colours or chain IDs."""
+    results, messages = {}, []
+    source = entries[source_index]
+    for index, (model, entry) in enumerate(zip(models, entries)):
+        if model.deleted or (not across and index != source_index):
+            continue
+        components, missing = _match_components(source, selected, entry)
+        queries, found_ids = {}, set()
+        for component in components:
+            observed = [q for q in component['queries'] if any(_matches(r, q) for r in model.residues)]
+            if not observed:
+                missing.append(component['label'] + ' (not modelled)')
+            else:
+                found_ids.add(component['id'])
+            for query in observed:
+                queries[_query_key(query)] = query
+        _style(model, dict(entry, selection={'queries': list(queries.values()), 'options': {'highlight': True}}))
+        results[index] = found_ids
+        if missing:
+            messages.append(entry['pdb_id'].upper() + ': not found / annotated — ' + ', '.join(dict.fromkeys(missing)))
+    return results, '; '.join(messages)
+
+
+def _focus_component(session, model, component):
+    if model.deleted:
+        return 'This model has been closed.'
+    from chimerax.atomic import Residues
+    residues = Residues([r for r in model.residues if any(_matches(r, q) for q in component['queries'])])
+    if not len(residues):
+        return component['label'] + ': no modelled residues found.'
+    coords = residues.atoms.scene_coords
+    # Keep one-residue features comfortably framed; avoid aggressive clipping.
+    from chimerax.geometry import Bounds
+    low, high = coords.min(axis=0), coords.max(axis=0)
+    center = (low + high) / 2
+    half = np.maximum((high - low) / 2, 8.0)
+    model.display = True
+    view = session.main_view
+    view.clip_planes.clear()
+    view.view_all(Bounds(center - half, center + half), pad=.15)
+    view.center_of_rotation = center
+    return 'Focused ' + component['label']
+
+
+def _scene_controls(session, models, entries):
     if not session.ui.is_gui:
         return
     from chimerax.core.tools import ToolInstance
     from chimerax.ui import MainToolWindow
-    from Qt.QtWidgets import QHBoxLayout, QPushButton, QLabel
+    from Qt.QtCore import Qt
+    from Qt.QtGui import QColor, QIcon, QPixmap
+    from Qt.QtWidgets import (QHBoxLayout, QVBoxLayout, QPushButton, QLabel,
+                              QComboBox, QLineEdit, QTabWidget, QTreeWidget,
+                              QTreeWidgetItem, QCheckBox, QHeaderView)
 
     class SceneControls(ToolInstance):
         SESSION_SAVE = False
@@ -119,21 +198,169 @@ def _scene_controls(session, models):
         def __init__(self):
             super().__init__(session, 'SpliceVis comparison')
             self.tool_window = MainToolWindow(self)
-            layout = QHBoxLayout(self.tool_window.ui_area)
-            status = QLabel('All models')
+            layout = QVBoxLayout(self.tool_window.ui_area)
+            row = QHBoxLayout()
+            self.visible_label = QLabel('All models')
+            self.visible_label.setTextFormat(Qt.PlainText)
             for label, toggle, tip in [
                 ('Overlay', False, 'Show all aligned models, keeping the current zoom and orientation'),
                 ('Toggle models', True, 'Show the next model, keeping the current zoom and orientation'),
             ]:
                 button = QPushButton(label)
                 button.setToolTip(tip)
-                button.clicked.connect(lambda checked=False, cycle=toggle: status.setText(_show_scene_models(models, cycle)))
-                layout.addWidget(button)
-            layout.addWidget(status)
+                button.clicked.connect(lambda checked=False, cycle=toggle: self.change_visibility(cycle))
+                row.addWidget(button)
+            layout.addLayout(row)
+            layout.addWidget(self.visible_label)
+            self.model_choice = QComboBox()
+            for entry in entries:
+                self.model_choice.addItem(entry['pdb_id'].upper() + ' · ' + entry['state'])
+            layout.addWidget(self.model_choice)
+            self.search = QLineEdit()
+            self.search.setPlaceholderText('Find protein, RNA or annotated feature')
+            layout.addWidget(self.search)
+            self.tabs = QTabWidget()
+            self.trees = {}
+            for kind, label in [('protein', 'Proteins'), ('rna', 'RNA')]:
+                tree = QTreeWidget()
+                tree.setColumnCount(2)
+                tree.setHeaderLabels(['Component', 'Select'])
+                tree.header().setStretchLastSection(False)
+                tree.header().setSectionResizeMode(0, QHeaderView.Stretch)
+                tree.header().setSectionResizeMode(1, QHeaderView.ResizeToContents)
+                tree.setMinimumHeight(220)
+                tree.itemChanged.connect(self.checked)
+                tree.currentItemChanged.connect(lambda *_: self.update_count())
+                self.trees[kind] = tree
+                self.tabs.addTab(tree, label)
+            layout.addWidget(self.tabs)
+            self.across = QCheckBox('Apply highlights across models')
+            self.across.setChecked(True)
+            layout.addWidget(self.across)
+            row = QHBoxLayout()
+            self.highlight = QPushButton('Highlight selected')
+            self.highlight.clicked.connect(self.apply_highlights)
+            self.zoom = QPushButton('Zoom to feature')
+            self.zoom.setToolTip('Zoom to the active row without changing checked components or highlights')
+            self.zoom.clicked.connect(self.focus)
+            clear = QPushButton('Show all / clear')
+            clear.clicked.connect(self.clear)
+            for button in (self.highlight, self.zoom, clear):
+                row.addWidget(button)
+            layout.addLayout(row)
+            self.count = QLabel()
+            layout.addWidget(self.count)
+            hint = QLabel('Tick Select boxes, then Highlight selected. Choose a row and Zoom to feature to inspect it without changing highlights.')
+            hint.setWordWrap(True)
+            layout.addWidget(hint)
+            self.message = QLabel()
+            self.message.setTextFormat(Qt.PlainText)
+            self.message.setWordWrap(True)
+            layout.addWidget(self.message)
+            self.selected = {i: _initial_component_ids(e) for i, e in enumerate(entries)}
+            self.loading = False
+            self.model_choice.currentIndexChanged.connect(self.populate)
+            self.search.textChanged.connect(self.filter)
+            self.tabs.currentChanged.connect(lambda *_: self.update_count())
+            self.populate()
             self.tool_window.manage(placement='side')
 
-    SceneControls()
+        def change_visibility(self, toggle):
+            self.visible_label.setText(_show_scene_models(models, toggle))
+            if toggle:
+                index = next((i for i, m in enumerate(models) if not m.deleted and m.display), None)
+                if index is not None:
+                    self.model_choice.setCurrentIndex(index)
 
+        def populate(self, *_):
+            self.loading = True
+            index = self.model_choice.currentIndex()
+            self.rows = {}
+            for kind, tree in self.trees.items():
+                tree.clear()
+                components = [c for c in entries[index].get('components', []) if c['kind'] == kind]
+                parents = {}
+                # Parents precede children in exported RNA controls.
+                for component in components:
+                    parent = parents.get(component.get('parentKey')) if not component.get('wholeRna') else None
+                    item = QTreeWidgetItem(parent if parent is not None else tree, [component['label'], ''])
+                    item.setData(0, Qt.UserRole, component['id'])
+                    item.setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable | Qt.ItemIsUserCheckable)
+                    item.setCheckState(1, Qt.Checked if component['id'] in self.selected[index] else Qt.Unchecked)
+                    item.setToolTip(0, component.get('detail', ''))
+                    pixmap = QPixmap(12, 12)
+                    pixmap.fill(QColor(component['color']))
+                    item.setIcon(0, QIcon(pixmap))
+                    self.rows[component['id']] = (item, component)
+                    if component.get('wholeRna'):
+                        parents[component['parentKey']] = item
+            self.loading = False
+            self.filter()
+            self.update_count()
+
+        def checked(self, item, column):
+            if self.loading or column != 1:
+                return
+            selected = self.selected[self.model_choice.currentIndex()]
+            key = item.data(0, Qt.UserRole)
+            if item.checkState(1) == Qt.Checked:
+                selected.add(key)
+            else:
+                selected.discard(key)
+            self.update_count()
+
+        def filter(self, *_):
+            query = self.search.text().strip().casefold()
+            for item, component in self.rows.values():
+                text = ' '.join([component['label'], component.get('detail', '')]).casefold()
+                item.setHidden(bool(query) and query not in text)
+            # Keep matching children visible even when the group label does not match.
+            for item, component in self.rows.values():
+                if item.parent() is not None and not item.isHidden():
+                    item.parent().setHidden(False)
+                    if query:
+                        item.parent().setExpanded(True)
+            self.update_count()
+
+        def update_count(self):
+            if self.loading:
+                return
+            self.count.setText(str(len(self.selected[self.model_choice.currentIndex()])) + ' selected')
+            self.highlight.setEnabled(bool(self.selected[self.model_choice.currentIndex()]))
+            item = self.tabs.currentWidget().currentItem()
+            self.zoom.setEnabled(item is not None and not item.isHidden())
+
+        def apply_highlights(self):
+            index = self.model_choice.currentIndex()
+            if models[index].deleted:
+                self.message.setText('This model has been closed.')
+                return
+            results, message = _highlight_components(models, entries, index, self.selected[index], self.across.isChecked())
+            # Retain source checkboxes even if a selected feature is unmodelled.
+            for target, selected in results.items():
+                if target != index:
+                    self.selected[target] = selected
+            self.message.setText(message or 'Highlights updated.')
+
+        def clear(self):
+            current = self.model_choice.currentIndex()
+            for index, (model, entry) in enumerate(zip(models, entries)):
+                if model.deleted or (not self.across.isChecked() and index != current):
+                    continue
+                self.selected[index] = set()
+                _style(model, dict(entry, selection={'queries': [], 'options': {}}))
+            self.populate()
+            self.message.setText('Component highlights cleared; model visibility is unchanged.')
+
+        def focus(self):
+            item = self.tabs.currentWidget().currentItem()
+            if item is None or item.isHidden():
+                return
+            index = self.model_choice.currentIndex()
+            component = self.rows[item.data(0, Qt.UserRole)][1]
+            self.message.setText(_focus_component(session, models[index], component))
+
+    SceneControls()
 
 def _open_coordinates(session, pdb):
     local = Path(__file__).resolve().parent / 'pdb' / (pdb + '.cif')
@@ -173,6 +400,7 @@ def restore_scene(session, scene):
         spec = '#' + ','.join(m.id_string for m in opened)
         # Thin_ribbons.cxc-inspired detail style, scoped to this comparison.
         run(session, 'cartoon %s; cartoon style %s width 2 thickness 1 arrows true arrowScale 1.5; cartoon style %s & nucleic xsection round width 4 thickness 4' % (spec, spec, spec), log=False)
+        run(session, 'nucleotides %s fill' % spec, log=False)
         for model, entry in zip(opened, scene['entries']):
             _style(model, entry)
             model.update_graphics_if_needed()
@@ -204,10 +432,10 @@ def restore_scene(session, scene):
             command += '; mouse left rotate'
         create_alias(overlay_name, command, user=True, logger=session.logger)
         run(session, overlay_name, log=False)
-        _scene_controls(session, opened)
+        _scene_controls(session, opened, scene['entries'])
         from html import escape
         buttons = ' · '.join('<a href="cxcmd:%s">%s</a>' % (name, escape(label)) for label, name in [('Reset aligned overlay', overlay_name)] + links)
-        session.logger.info('<b>SpliceVis scene restored</b><br>' + buttons + '<br>Use Toggle models to cycle through aligned structures, or Overlay to show them together. Both buttons preserve your current zoom and orientation. The Log links reset to the exported views. Individual views retain each browser panel’s orientation and horizontal framing. Save a ChimeraX session (.cxs) to retain the named views and command aliases (the temporary button panel is not saved). Separate browser windows, shading and clipping are not reproduced.', is_html=True)
+        session.logger.info('<b>SpliceVis scene restored</b><br>' + buttons + '<br>Use Toggle models to cycle through aligned structures, or Overlay to show them together. Both buttons preserve your current zoom and orientation. Use the Protein/RNA checkboxes and Highlight selected to change components; Zoom to feature keeps those highlights. Nucleotide bases use filled rings. The Log links reset to the exported views. Individual views retain each browser panel’s orientation and horizontal framing. Save a ChimeraX session (.cxs) to retain the named views and command aliases (the temporary button panel is not saved). Separate browser windows, shading and clipping are not reproduced.', is_html=True)
         return opened
     except Exception:
         for model in opened:

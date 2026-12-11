@@ -1994,9 +1994,10 @@ ${await scriptFor(record,"no_maps")}
       button.disabled=true;
       try{
         const scene=controller.exportScene();
+        for(const entry of scene.entries)entry.components=SpliceVisComparisonExport.components(records.find(r=>r.pdb_id===entry.pdb_id));
         const order=comparison3d.mode==='side'?comparisonWindowIds(comparison3dRecords()):comparison3dRecords().map(r=>r.pdb_id);
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
-        const response=await fetch('web/comparison-scene.py?v=20261211-scene-toggle');
+        const response=await fetch('web/comparison-scene.py?v=20261211-scene-components');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;

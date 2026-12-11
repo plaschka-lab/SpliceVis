@@ -27,6 +27,16 @@ try:
         np.testing.assert_allclose(model.position.matrix, matrix, atol=1e-8)
     from chimerax.geometry import translation
     unrelated.position = translation((50, 60, 70))
+    def check_bases(model):
+        from chimerax.atomic import Residue, Atom
+        for residue in model.residues:
+            if residue.polymer_type != Residue.PT_NUCLEIC:
+                continue
+            visible = residue.ribbon_color[3] > 0
+            assert residue.ring_display == visible
+            assert (residue.atoms.displays == visible).all()
+            assert (residue.atoms.draw_modes == Atom.STICK_STYLE).all()
+            assert (residue.atoms.colors[:, 3] == residue.ribbon_color[3]).all()
     styles = []
     for model, entry in zip(models, scene['entries']):
         chosen = np.asarray([any(namespace['_matches'](r, q) for q in entry['selection']['queries']) for r in model.residues])
@@ -38,6 +48,7 @@ try:
             assert (alpha[chosen] == 255).all() and (alpha[~chosen] == 38).all()
         if entry['selection']['options'].get('only'):
             assert not model.residues.ribbon_displays[~chosen].any()
+        check_bases(model)
         styles.append((model.residues.ribbon_colors.copy(), model.residues.ribbon_displays.copy()))
     # Zoom in before toggling: visibility must not reset the view or shift models.
     run(session, 'zoom 2')
@@ -73,6 +84,27 @@ try:
     assert all(m.display for m in models)
     assert not unrelated.deleted
     np.testing.assert_allclose(unrelated.position.origin(), [50, 60, 70])
+    if all(e.get('components') for e in scene['entries']):
+        # Whole RNA highlight followed by feature focus must retain all highlights.
+        first = scene['entries'][0]
+        group = next(c for c in first['components'] if c.get('wholeRna') and any(namespace['_matches'](r,q) for r in models[0].residues for q in c['queries']))
+        feature = next(c for c in first['components'] if c['kind']=='rna' and not c.get('wholeRna') and any(namespace['_matches'](r,q) for r in models[0].residues for q in c['queries']))
+        results, message = namespace['_highlight_components'](models, scene['entries'], 0, {group['id']})
+        assert 0 in results and group['id'] in results[0]
+        before = [(m.residues.ribbon_colors.copy(),m.atoms.selected.copy()) for m in models]
+        assert namespace['_focus_component'](session, models[0], feature).startswith('Focused ')
+        for model,(colors,selected) in zip(models,before):
+            np.testing.assert_array_equal(model.residues.ribbon_colors,colors)
+            np.testing.assert_array_equal(model.atoms.selected,selected)
+        # Exercise additional protein selection on the same loaded scene.
+        protein = next(c for c in first['components'] if c['kind']=='protein' and c['keys'])
+        results, message = namespace['_highlight_components'](models,scene['entries'],0,{group['id'],protein['id']})
+        assert protein['id'] in results[0] and group['id'] in results[0]
+        assert all(not m.deleted for m in models)
+        for model, entry in zip(models, scene['entries']):
+            check_bases(model)
+            namespace['_style'](model, dict(entry, selection={'queries': [], 'options': {}}))
+            check_bases(model)
     # Refuse changed coordinates and remove only the failed import.
     count = len(session.models.list())
     bad = json.loads(json.dumps(scene));bad['entries'][0]['probes'][0]['x'] += 10
@@ -85,7 +117,7 @@ try:
     if os.environ.get('SPLICEVIS_TEST_IMAGE'):
         run(session, 'wait 2')
         run(session, 'save ' + os.environ['SPLICEVIS_TEST_IMAGE'] + ' width 1200 height 900')
-    report.write_text(json.dumps({'passed': True, 'structures': [e['pdb_id'] for e in scene['entries']], 'checks': ['alignment', 'selected residues', 'opacity', 'hidden residues', 'toggle/overlay without changing zoom, camera or alignment', 'individual cameras', 'unrelated model retained', 'coordinate mismatch cleanup']}))
+    report.write_text(json.dumps({'passed': True, 'structures': [e['pdb_id'] for e in scene['entries']], 'checks': ['alignment', 'selected residues', 'filled nucleotide bases retain visibility and opacity', 'opacity', 'hidden residues', 'toggle/overlay without changing zoom, camera or alignment', 'individual cameras', 'unrelated model retained', 'coordinate mismatch cleanup', 'RNA/protein controls and independent feature focus']}))
 except Exception:
     report.write_text(json.dumps({'passed': False, 'traceback': traceback.format_exc()}))
     raise
