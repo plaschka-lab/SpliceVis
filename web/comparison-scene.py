@@ -1,6 +1,6 @@
 # SpliceVis comparison scene. Open this .py file in UCSF ChimeraX (File > Open).
 # Loads deposited coordinates, checks their version, and restores the exact fits.
-# No matchmaker is run. Overlay is the default; optional tiles keep a separate fit.
+# No matchmaker is run. Overlay is the default; toggle models without changing the camera.
 # Internet required unless pdb/<pdb_id>.cif is next to this script.
 # Ribbons, lighting and selection outlines differ between Mol* and ChimeraX.
 import json
@@ -94,12 +94,24 @@ def _style(model, entry):
         residue.atoms.selected = bool(chosen[i])
 
 
-def _scene_controls(session, overlay_name, tiled_name):
+def _show_scene_models(models, toggle=False):
+    """Change visibility only: retain current zoom, orientation and alignment."""
+    active = [m for m in models if not m.deleted]
+    if not active:
+        return 'Models closed'
+    visible = [i for i, model in enumerate(active) if model.display]
+    index = (visible[0] + 1) % len(active) if len(visible) == 1 else 0
+    for i, model in enumerate(active):
+        model.display = not toggle or i == index
+    return active[index].name if toggle else 'All models'
+
+
+def _scene_controls(session, models):
     if not session.ui.is_gui:
         return
     from chimerax.core.tools import ToolInstance
     from chimerax.ui import MainToolWindow
-    from Qt.QtWidgets import QHBoxLayout, QPushButton
+    from Qt.QtWidgets import QHBoxLayout, QPushButton, QLabel
 
     class SceneControls(ToolInstance):
         SESSION_SAVE = False
@@ -108,14 +120,16 @@ def _scene_controls(session, overlay_name, tiled_name):
             super().__init__(session, 'SpliceVis comparison')
             self.tool_window = MainToolWindow(self)
             layout = QHBoxLayout(self.tool_window.ui_area)
-            for label, command, tip in [
-                ('Overlay', overlay_name, 'Restore the exported alignment and reference camera'),
-                ('Tiled', tiled_name, 'Separate models; left-drag rotates each model around its own centre'),
+            status = QLabel('All models')
+            for label, toggle, tip in [
+                ('Overlay', False, 'Show all aligned models, keeping the current zoom and orientation'),
+                ('Toggle models', True, 'Show the next model, keeping the current zoom and orientation'),
             ]:
                 button = QPushButton(label)
                 button.setToolTip(tip)
-                button.clicked.connect(lambda checked=False, cmd=command: run(session, cmd))
+                button.clicked.connect(lambda checked=False, cycle=toggle: status.setText(_show_scene_models(models, cycle)))
                 layout.addWidget(button)
+            layout.addWidget(status)
             self.tool_window.manage(placement='side')
 
     SceneControls()
@@ -189,27 +203,11 @@ def restore_scene(session, scene):
         if session.ui.is_gui:
             command += '; mouse left rotate'
         create_alias(overlay_name, command, user=True, logger=session.logger)
-        # Tiling uses each panel's orientation, but never changes stored alignment.
-        reference_camera = _camera_place(reference['camera'])
-        for model, entry in zip(opened, scene['entries']):
-            model.position = reference_camera * _camera_place(entry['camera']).inverse() * _place(entry['transform'])
-        from chimerax.std_commands.tile import tile
-        session.main_view.camera = OrthographicCamera(field_width=reference['camera']['fieldWidth'])
-        session.main_view.camera.position = reference_camera
-        tile(session, models=opened, columns=scene.get('columns', 2), spacing_factor=2.4,
-             view_all=False, independent_rotation=False)
-        run(session, 'view %s clip false' % spec, log=False)
-        tiled_name = prefix + '_tiled'
-        _save_view(session, tiled_name, opened)
-        tile_command = '; '.join('show %s models' % m.atomspec for m in opened) + '; camera ortho; view ' + tiled_name
-        if session.ui.is_gui:
-            tile_command += '; mouse left "rotate independent"'
-        create_alias(tiled_name, tile_command, user=True, logger=session.logger)
         run(session, overlay_name, log=False)
-        _scene_controls(session, overlay_name, tiled_name)
+        _scene_controls(session, opened)
         from html import escape
-        buttons = ' · '.join('<a href="cxcmd:%s">%s</a>' % (name, escape(label)) for label, name in [('Aligned overlay', overlay_name), ('Tiled', tiled_name)] + links)
-        session.logger.info('<b>SpliceVis scene restored</b><br>' + buttons + '<br>Use Overlay / Tiled to switch layouts. Tiled mode uses independent rotation and a common display scale; the original alignment is restored by Overlay. Individual views retain each browser panel’s orientation and horizontal framing. Save a ChimeraX session (.cxs) to retain the named views and command aliases (the temporary button panel is not saved). Separate browser windows, shading and clipping are not reproduced.', is_html=True)
+        buttons = ' · '.join('<a href="cxcmd:%s">%s</a>' % (name, escape(label)) for label, name in [('Reset aligned overlay', overlay_name)] + links)
+        session.logger.info('<b>SpliceVis scene restored</b><br>' + buttons + '<br>Use Toggle models to cycle through aligned structures, or Overlay to show them together. Both buttons preserve your current zoom and orientation. The Log links reset to the exported views. Individual views retain each browser panel’s orientation and horizontal framing. Save a ChimeraX session (.cxs) to retain the named views and command aliases (the temporary button panel is not saved). Separate browser windows, shading and clipping are not reproduced.', is_html=True)
         return opened
     except Exception:
         for model in opened:

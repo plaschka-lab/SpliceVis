@@ -79,7 +79,7 @@ test('coordinate probes use original atom positions and reject revised, missing 
 });
 test('coordinate version mismatch clears both hidden canvases before exposing the result',async()=>{
  const f=fixture();
- await assert.rejects(api.create({...f.options,mobileProbes:probes.map(p=>({...p,x:p.x+1}))},f.runtime),/coordinates differ/);
+ await assert.rejects(api.create({...f.options,mobileProbes:probes.map(p=>({...p,x:p.x+1}))},f.runtime),/6ID1: The downloaded coordinates differ/);
  assert.ok(f.options.leftElement.cleared);assert.ok(f.options.rightElement.cleared);
  assert.equal(f.options.leftElement.style.visibility,'');assert.equal(f.options.rightElement.style.visibility,'');
 });

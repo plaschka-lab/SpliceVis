@@ -1960,7 +1960,7 @@ ${await scriptFor(record,"no_maps")}
       document.getElementById('comparisonOnlyProtein').checked=false;
       try{
         if(!comparison3d.manifest){
-          const response=await fetch('data/comparison-alignments.json?v=20261211-seeded',{signal:abort.signal,cache:'no-cache'});
+          const response=await fetch('data/comparison-alignments.json?v=20261211-9fmd-revision',{signal:abort.signal,cache:'no-cache'});
           if(!response.ok) throw new Error('Alignment evidence is unavailable in this release. Use the tables or ChimeraX scripts below.');
           comparison3d.manifest=await response.json();
         }
@@ -1996,16 +1996,14 @@ ${await scriptFor(record,"no_maps")}
         const scene=controller.exportScene();
         const order=comparison3d.mode==='side'?comparisonWindowIds(comparison3dRecords()):comparison3dRecords().map(r=>r.pdb_id);
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
-        const windows=[...document.getElementById('comparisonCanvases').children];
-        scene.columns=comparison3d.mode==='overlay'?2:Math.max(1,windows.filter(el=>Math.abs(el.getBoundingClientRect().top-windows[0].getBoundingClientRect().top)<2).length);
-        const response=await fetch('web/comparison-scene.py?v=20261211-scene-fetch');
+        const response=await fetch('web/comparison-scene.py?v=20261211-scene-toggle');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;
         const url=URL.createObjectURL(new Blob([script],{type:'text/x-python;charset=utf-8'}));
         const link=document.createElement('a');link.href=url;link.download='SpliceVis_'+order.join('_')+'_scene.py';
         document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-        document.getElementById('comparisonExportStatus').textContent='Open the downloaded .py file in ChimeraX (File → Open). It opens an aligned overlay with Overlay / Tiled controls; the ChimeraX Log links restore individual camera views. Applied highlights are exported; ticked boxes awaiting Highlight selected are not.';
+        document.getElementById('comparisonExportStatus').textContent='Open the downloaded .py file in ChimeraX (File → Open). It opens an aligned overlay with Overlay / Toggle models controls; the ChimeraX Log links restore individual camera views. Applied highlights are exported; ticked boxes awaiting Highlight selected are not.';
       }catch(error){if(controller===comparison3d.controller)document.getElementById('comparisonExportStatus').textContent='Export failed: '+error.message;}
       finally{if(button.isConnected)button.disabled=false;}
     }

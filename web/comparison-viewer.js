@@ -124,7 +124,8 @@
       const structures=instance.plugin.managers.structure.hierarchy.current.structures;
       if(structures.length!==entries.length||structures.some(s=>!s.cell?.obj?.data?.elementCount)) throw new Error('One or more coordinate models could not be loaded.');
       for(let i=0;i<entries.length;i++){
-        validateProbes(structures[i].cell.obj.data,entries[i].probes);
+        try{validateProbes(structures[i].cell.obj.data,entries[i].probes);}
+        catch(error){throw new Error(`${String(entries[i].record.pdb_id).toUpperCase()}: ${error.message}`);}
         const colors=palette(entries[i].record);
         await instance.visual.select({structureNumber:i+1,data:colors,nonSelectedColor:'#D8DDE4'});guard();
         if(overlay&&i===1)await instance.visual.select({structureNumber:i+1,data:[{color:null,opacity:.55}],keepColors:true,keepRepresentations:true});

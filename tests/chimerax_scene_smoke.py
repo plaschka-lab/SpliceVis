@@ -39,17 +39,25 @@ try:
         if entry['selection']['options'].get('only'):
             assert not model.residues.ribbon_displays[~chosen].any()
         styles.append((model.residues.ribbon_colors.copy(), model.residues.ribbon_displays.copy()))
-    run(session, prefix + '_tiled')
-    assert session.ui.mouse_modes.mode('left').name == 'rotate independent'
-    assert all(m in session.ui.mouse_modes.mode('left').models() for m in models)
-    assert any(not np.allclose(m.position.matrix, a) for m, a in zip(models, aligned))
-    for model, (colors, shown) in zip(models, styles):
-        np.testing.assert_array_equal(model.residues.ribbon_colors, colors)
-        np.testing.assert_array_equal(model.residues.ribbon_displays, shown)
-    run(session, prefix + '_overlay')
-    assert session.ui.mouse_modes.mode('left').name == 'rotate'
-    for model, matrix in zip(models, aligned):
-        np.testing.assert_allclose(model.position.matrix, matrix, atol=1e-8)
+    # Zoom in before toggling: visibility must not reset the view or shift models.
+    run(session, 'zoom 2')
+    camera_before = session.main_view.camera.position.matrix.copy()
+    field_before = getattr(session.main_view.camera, 'field_width', None)
+    pivot_before = session.main_view.center_of_rotation.copy()
+    for _ in range(2):
+        for expected in models:
+            namespace['_show_scene_models'](models, toggle=True)
+            assert expected.display and sum(m.display for m in models) == 1
+            np.testing.assert_allclose(session.main_view.camera.position.matrix, camera_before, atol=1e-8)
+            assert getattr(session.main_view.camera, 'field_width', None) == field_before
+            np.testing.assert_allclose(session.main_view.center_of_rotation, pivot_before, atol=1e-8)
+            for model, matrix, (colors, shown) in zip(models, aligned, styles):
+                np.testing.assert_allclose(model.position.matrix, matrix, atol=1e-8)
+                np.testing.assert_array_equal(model.residues.ribbon_colors, colors)
+                np.testing.assert_array_equal(model.residues.ribbon_displays, shown)
+    namespace['_show_scene_models'](models)
+    assert all(m.display for m in models)
+    np.testing.assert_allclose(session.main_view.camera.position.matrix, camera_before, atol=1e-8)
     for entry, model in zip(scene['entries'], models):
         run(session, prefix + '_' + entry['pdb_id'])
         assert model.display and all(not m.display for m in models if m is not model)
@@ -77,7 +85,7 @@ try:
     if os.environ.get('SPLICEVIS_TEST_IMAGE'):
         run(session, 'wait 2')
         run(session, 'save ' + os.environ['SPLICEVIS_TEST_IMAGE'] + ' width 1200 height 900')
-    report.write_text(json.dumps({'passed': True, 'structures': [e['pdb_id'] for e in scene['entries']], 'checks': ['alignment', 'selected residues', 'opacity', 'hidden residues', 'tile/overlay round trip', 'independent rotation', 'individual cameras', 'unrelated model retained', 'coordinate mismatch cleanup']}))
+    report.write_text(json.dumps({'passed': True, 'structures': [e['pdb_id'] for e in scene['entries']], 'checks': ['alignment', 'selected residues', 'opacity', 'hidden residues', 'toggle/overlay without changing zoom, camera or alignment', 'individual cameras', 'unrelated model retained', 'coordinate mismatch cleanup']}))
 except Exception:
     report.write_text(json.dumps({'passed': False, 'traceback': traceback.format_exc()}))
     raise

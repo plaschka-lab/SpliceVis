@@ -53,7 +53,10 @@ that every other protein or domain shares the same conformation.
 Sampled raw-coordinate probes check the downloaded model against the fitted
 coordinate frame before displaying it. A mismatch, insufficient coverage or a
 missing shared anchor leaves the alignment unavailable with a reason. Probes are
-not an atom-for-atom model checksum. Rebuild fits after updating coordinate sources.
+not an atom-for-atom model checksum. Errors identify the affected PDB entry.
+After a deposition revision, update the original and canonical-chain coordinate
+caches and rebuild every comparison involving that entry, together with its probes.
+Changing probes alone would leave stale alignment matrices.
 Use ChimeraX for custom anchors, local-domain fits, map inspection and advanced
 representation control.
 
@@ -190,28 +193,26 @@ uses the current alignment matrices directly, including a selected-protein fit.
 The export retains component/feature colours, applied selected residues,
 show-only visibility, highlight transparency and per-view camera poses. Ticked
 boxes that have not yet been applied with Highlight selected are not exported.
-It opens an aligned overlay using the reference camera. **Overlay / Tiled**
-buttons in the ChimeraX comparison panel switch between the original fit and a
-tiled layout. Tiled mode binds **left-drag to independent rotation** around each
-model's centre. Overlay restores the saved alignment and ordinary rotation.
-The links in ChimeraX's Log also restore layouts and individual camera views.
-
-Tiles follow the browser window order and column count. They preserve each
-panel's orientation but use a common display scale; the individual views retain
-that panel's original camera and horizontal framing. Canvas aspect ratio,
-ribbons, lighting, clipping and selection outlines differ between renderers.
-The buttons restore the exported views; they do not capture later ChimeraX edits.
+It opens an aligned overlay using the reference camera. **Toggle models** cycles
+through the structures in browser window order; **Overlay** shows them together.
+Both buttons change only visibility, keeping the current camera, zoom, model
+positions and highlights. The current model name appears beside the buttons.
+This avoids the empty-space zoom problem of placing models in a tiled scene.
+The links in ChimeraX's Log restore the original overlay or individual camera
+views, including each panel's original orientation and horizontal framing.
+Canvas aspect ratio, ribbons, lighting, clipping and selection outlines differ
+between renderers.
 Existing models remain open, and the saved comparison views do not reposition
 them. Internet access is required, or put original deposited `pdb/<id>.cif`
 files alongside the exported script. Renamed-chain files are not suitable.
 
 Save a `.cxs` ChimeraX session to retain models, native named views and command
 aliases. The temporary button panel is not saved; use the aliases after reopening
-(the Log lists their names, such as `sv1_overlay` and `sv1_tiled`).
+(the Log lists their names, such as `sv1_overlay` and `sv1_7aav`).
 
 Development: `tests/chimerax_scene_smoke.py` runs inside graphical ChimeraX.
 Set `SPLICEVIS_TEST_SCENE` to a generated export and `SPLICEVIS_TEST_REPORT` to
 an output JSON path, then run `ChimeraX --exit tests/chimerax_scene_smoke.py`.
 The fixture should include an applied selection in each model. It checks exact
-alignment restoration, selection/opacity, independent rotation, individual
+alignment restoration, selection/opacity, toggling without camera changes, individual
 cameras, preservation of existing models and coordinate-mismatch cleanup.
