@@ -6,6 +6,10 @@
     let rnaFeatureDefinitions = [];
     let rnaFeatureConsistency = [];
     const state = { activeTab:"structures", structureQuery:"", proteinQuery:"", mode:"all", family:"all", species:"all", substrateType:"all", rnaFeature:"all", rnaFeatureSearch:"", cyclePdbIds:[], cyclePdbLabel:"", rnaDefinitionQuery:"", proteinComplex:"all", helperSource:"github", localRepoPath:"", proximityResults:[], proximityQuerySummary:"", sortBy:"pathway", sortDir:"asc", chainMode:"original", selected: records[0]?.pdb_id || "", compareIds: [], molstarPdbId:"", molstarViewer:null, sidebarCollapsed:false, depthCue:true, panelOnly:false, mobilePane:"cycle" };
+    const rnaTabToken = crypto.randomUUID();
+    const rnaTabHost = SpliceVisRnaTabLink.host({token:rnaTabToken,
+      current:()=>({pdb:state.selected,active:state.activeTab==='structures'}),
+      focus:focusMolstarAlignmentSelection});
     const comparisonView = { onlyDifferences: true, tab: '3d' };
     const els = {};
     for (const id of ["sidebarToggle","atlasNavButton","componentsNavButton","mobileViewSwitch","search","searchMode","family","species","substrateTypeFilter","rnaFeatureFilter","rnaFeatureQuickSearch","rnaFeatureQuickResults","rnaQuickFilters","activeFilterPanel","activeFilterChips","filterHint","rnaDefinitionSearch","rnaDefinitionRows","cycleStateGuide","rnaElementGuide","proteinComplexGuide","proteinComplexFilter","helperSource","localRepoPath","proximityView","proximityProtein","proximityProteinOptions","proximityStart","proximityEnd","proximityScope","proximityDistance","proximitySpecies","runProximitySearch","downloadProximityCsv","copyProximityCxc","proximityDeduplicate","proximityCoverage","proximityStatus","proximityRows","localCopyView","sortBy","reset","tabs","structuresView","rnaFeaturesView","cycleStatesView","rnaElementsView","complexesView","proteinsView","documentationView","helpView","stats","cycle","cycleContext","rows","detail","tableCount","resultSubtitle","selectedId","selectedScriptActions","proteinRows","proteinCount"]) els[id] = document.getElementById(id);
@@ -1652,7 +1656,7 @@ ${await scriptFor(record,"no_maps")}
       if(!item || (!item.png && !item.svg)) return "";
       const links = item.png ? [`<a href="${attr(item.png)}">PNG</a>`] : [];
       const interactiveUrl=item.svg?`web/rna-viewer.html?svg=${encodeURIComponent("../"+item.svg)}&pdb=${encodeURIComponent(pdbId)}`:"";
-      if(interactiveUrl) links.unshift(`<a href="${attr(interactiveUrl)}" target="_blank" rel="noopener">Open interactive viewer ↗</a>`);
+      if(interactiveUrl) links.unshift(`<a href="${attr(interactiveUrl+"&link="+encodeURIComponent(rnaTabToken))}" target="_blank" rel="noopener">Open interactive viewer ↗</a>`);
       if(item.svg) links.push(`<a href="${attr(item.svg)}">SVG</a>`);
       const counts = [item.rna_chain_count ? `${item.rna_chain_count} RNA chains` : "", item.r2dt_chain_count ? `${item.r2dt_chain_count} R2DT layouts` : "", item.failed_chain_count && item.failed_chain_count !== "0" ? `${item.failed_chain_count} failed` : ""].filter(Boolean).join("; ");
       const r2dt=Boolean(item.r2dt_chain_count && item.r2dt_chain_count!=="0");

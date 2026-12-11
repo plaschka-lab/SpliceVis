@@ -111,12 +111,19 @@
           }else{const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent='No verified residue mapping for this saved annotation. Individual modelled nucleotides remain selectable.';el.append(title);}
         }
       }catch(error){status.textContent='Nucleotide clicks available; feature mapping could not be loaded.';}
+      const connection=document.getElementById('connection');
+      const token=new URLSearchParams(location.search).get('link');
+      const tabLink=self===top&&token?SpliceVisRnaTabLink.client({token,pdb,clientId:crypto.randomUUID(),
+        onState:connected=>{connection.textContent=connected?`Connected to ${pdb.toUpperCase()} in the original Mol* tab`:'Not connected — keep the original page open on this structure.';},
+        onResult:message=>{status.textContent=message;}}):null;
+      if(self===top){connection.hidden=false;if(!tabLink)connection.textContent='Local selection only — open this viewer from a structure page to connect to Mol*.';}
       function select(el){
         const payload=el?._selection;if(!payload)return;
         drawing.querySelectorAll('[data-selected]').forEach(node=>{node.removeAttribute('data-selected');node.style.removeProperty('paint-order');node.style.removeProperty('stroke');node.style.removeProperty('stroke-width');});
         for(const b of bases)if(b.target?.chain===payload.chain&&payload.auth_residues.includes(b.target.auth)){b.el.dataset.selected='true';b.el.style.paintOrder='stroke';b.el.style.stroke='#00a6c8';b.el.style.strokeWidth='2px';}
         if(self!==top){parent.postMessage(payload,location.origin);status.textContent=`Focusing ${payload.label} in 3D…`;}
-        else status.textContent=`${payload.label}: ${payload.auth_residues.length} modelled residues selected. Use the embedded viewer on the structure page to focus Mol*.`;
+        else if(tabLink){status.textContent=`Focusing ${payload.label} in the original Mol* tab…`;tabLink.select(payload);}
+        else status.textContent=`${payload.label}: ${payload.auth_residues.length} modelled residues selected locally.`;
       }
       window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===parent&&event.data?.source==='splicevis-rna-secondary-result'&&event.data.pdb_id===pdb)status.textContent=event.data.message;});
       let view,baseline,drag=null,suppressClick=false;

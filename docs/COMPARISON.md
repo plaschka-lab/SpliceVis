@@ -3,8 +3,8 @@
 Select up to five atlas rows, then choose **Compare selected**. Selection is retained
 when filtering. The compact atlas basket shows selected PDB IDs, individual remove
 buttons and Clear all. Remove individual entries or clear the set in the comparison
-workspace. **Proteins** opens first and highlights component presence and copy-count
-differences. Chain-ID changes alone are not differences. Component colours match
+workspace. **Aligned 3D** opens first. Choose **Proteins** to inspect component
+presence and copy-count differences. Chain-ID changes alone are not differences. Component colours match
 the structure viewer; colours are not used to establish identity.
 
 **RNA & substrate** compares annotated RNA, construct assignments and feature
