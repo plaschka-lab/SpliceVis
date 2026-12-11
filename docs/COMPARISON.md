@@ -179,3 +179,39 @@ does not reload models, change the reference, refit coordinates, or clear
 highlights. The reference label stays with its structure in any position.
 Custom order is retained across comparison tabs and view modes within the
 current basket; clearing the basket resets it.
+
+### Export a comparison scene to ChimeraX
+
+Use **Export to ChimeraX** after loading Aligned 3D. Open the downloaded `.py`
+script with **File → Open** in desktop ChimeraX. No separate Python installation
+is needed. It loads the deposited models, checks coordinate-version probes and
+uses the current alignment matrices directly, including a selected-protein fit.
+
+The export retains component/feature colours, applied selected residues,
+show-only visibility, highlight transparency and per-view camera poses. Ticked
+boxes that have not yet been applied with Highlight selected are not exported.
+It opens an aligned overlay using the reference camera. **Overlay / Tiled**
+buttons in the ChimeraX comparison panel switch between the original fit and a
+tiled layout. Tiled mode binds **left-drag to independent rotation** around each
+model's centre. Overlay restores the saved alignment and ordinary rotation.
+The links in ChimeraX's Log also restore layouts and individual camera views.
+
+Tiles follow the browser window order and column count. They preserve each
+panel's orientation but use a common display scale; the individual views retain
+that panel's original camera and horizontal framing. Canvas aspect ratio,
+ribbons, lighting, clipping and selection outlines differ between renderers.
+The buttons restore the exported views; they do not capture later ChimeraX edits.
+Existing models remain open, and the saved comparison views do not reposition
+them. Internet access is required, or put original deposited `pdb/<id>.cif`
+files alongside the exported script. Renamed-chain files are not suitable.
+
+Save a `.cxs` ChimeraX session to retain models, native named views and command
+aliases. The temporary button panel is not saved; use the aliases after reopening
+(the Log lists their names, such as `sv1_overlay` and `sv1_tiled`).
+
+Development: `tests/chimerax_scene_smoke.py` runs inside graphical ChimeraX.
+Set `SPLICEVIS_TEST_SCENE` to a generated export and `SPLICEVIS_TEST_REPORT` to
+an output JSON path, then run `ChimeraX --exit tests/chimerax_scene_smoke.py`.
+The fixture should include an applied selection in each model. It checks exact
+alignment restoration, selection/opacity, independent rotation, individual
+cameras, preservation of existing models and coordinate-mismatch cleanup.

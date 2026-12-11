@@ -88,6 +88,8 @@
     const raf=runtime.requestAnimationFrame||root.requestAnimationFrame.bind(root),caf=runtime.cancelAnimationFrame||root.cancelAnimationFrame.bind(root);
     let disposed=false,frame=null,sync=true,active=0,previous=[];
     const guard=()=>{if(disposed||signal?.aborted)throw abortError();};
+    let sceneUpdates=0;
+    const updating=fn=>async(...args)=>{sceneUpdates++;try{return await fn(...args);}finally{sceneUpdates--;}};
     function dispose(){
       if(disposed)return;
       disposed=true;
@@ -206,6 +208,23 @@
       return {protein:components[0].label,fits};
     }
     async function restoreAlignment(){await applyTransforms(defaultTransforms);}
+    function exportScene(){
+      guard();if(sceneUpdates)throw new Error('Wait for the current selection or alignment update to finish, then export again.');
+      const clone=value=>JSON.parse(JSON.stringify(value));
+      return {version:1,mode:overlay?'overlay':'side',reference:reference.pdb_id,entries:entries.map((entry,index)=>{
+        const camera=targets()[index].instance.plugin.canvas3d.camera,pose=cameraPose(camera);
+        const viewport=camera.viewport||{width:entry.element?.clientWidth||600,height:entry.element?.clientHeight||600};
+        const aspect=viewport.width/Math.max(1,viewport.height);
+        const distance=Math.hypot(...pose.position.map((v,i)=>v-pose.target[i]));
+        return {pdb_id:entry.record.pdb_id,title:entry.record.title||'',state:entry.record.state||'',
+          transform:entry.transform.slice(),probes:clone(entry.probes),palette:clone(palette(entry.record)),
+          selection:clone(selectionState.get(index)||{queries:[],options:{}}),
+          baseOpacity:overlay&&index===1?.55:1,
+          camera:{...pose,width:viewport.width,height:viewport.height,
+            fieldWidth:pose.mode==='orthographic'&&camera.projection?.[0]>0?2/camera.projection[0]:2*distance*Math.tan(pose.fov/2)*aspect,
+            horizontalFov:2*Math.atan(Math.tan(pose.fov/2)*aspect)*180/Math.PI}};
+      })};
+    }
     async function reset(){
       guard();selectionState.clear();
       for(const instance of instances){await instance.visual.clearSelection(undefined,{keepColors:true,keepRepresentations:true});instance.plugin.managers.interactivity.lociSelects.deselectAll();await instance.visual.reset({camera:true});guard();}
@@ -263,7 +282,7 @@
       remember();frame=raf(tick);
       elements.forEach((element,index)=>element.style.visibility=visibility[index]);
       onStatus(overlay?'Aligned overlay. The second structure is semi-transparent.':'Aligned models ready. Rotate or zoom any view.');
-      return Object.freeze({dispose,resize(){guard();for(const instance of instances)instance.plugin.handleResize?.();},setSync(value){guard();sync=Boolean(value);if(sync&&!overlay)synchronize(active);remember();},reset,selectComponent,selectInView,focusInView,alignOnProtein,restoreAlignment});
+      return Object.freeze({dispose,resize(){guard();for(const instance of instances)instance.plugin.handleResize?.();},setSync(value){guard();sync=Boolean(value);if(sync&&!overlay)synchronize(active);remember();},reset:updating(reset),selectComponent:updating(selectComponent),selectInView:updating(selectInView),focusInView,alignOnProtein:updating(alignOnProtein),restoreAlignment:updating(restoreAlignment),exportScene});
     }catch(error){dispose();throw error;}
   }
   return Object.freeze({create,validateMatrix,invertMatrix,validateProbes,coordinateSource,palette});

@@ -1,0 +1,83 @@
+"""Run inside graphical ChimeraX with SPLICEVIS_TEST_SCENE pointing at an export.
+
+ChimeraX --exit tools/tests/chimerax_scene_smoke.py
+Reports to SPLICEVIS_TEST_REPORT; optional SPLICEVIS_TEST_IMAGE renders a PNG.
+This integration test requires downloaded coordinates (or network access).
+"""
+import os
+import json
+import traceback
+from pathlib import Path
+import numpy as np
+from chimerax.core.commands import run
+from chimerax.core.models import Model
+
+report = Path(os.environ['SPLICEVIS_TEST_REPORT'])
+try:
+    path = Path(os.environ['SPLICEVIS_TEST_SCENE'])
+    unrelated = Model('Unrelated existing model', session)
+    session.models.add([unrelated])
+    namespace = {'session': session, '__file__': str(path), '__name__': '__main__'}
+    exec(compile(path.read_text(), str(path), 'exec'), namespace)
+    scene = namespace['SCENE']
+    models = namespace['RESTORED_MODELS']
+    prefix = 'sv' + models[0].id_string.replace('.', '_')
+    aligned = [namespace['_place'](e['transform']).matrix for e in scene['entries']]
+    for model, matrix in zip(models, aligned):
+        np.testing.assert_allclose(model.position.matrix, matrix, atol=1e-8)
+    from chimerax.geometry import translation
+    unrelated.position = translation((50, 60, 70))
+    styles = []
+    for model, entry in zip(models, scene['entries']):
+        chosen = np.asarray([any(namespace['_matches'](r, q) for q in entry['selection']['queries']) for r in model.residues])
+        assert chosen.any(), 'Test scene must include an applied selection'
+        selected = np.asarray([r.atoms.selected.all() for r in model.residues])
+        np.testing.assert_array_equal(chosen, selected)
+        alpha = model.residues.ribbon_colors[:, 3]
+        if entry['selection']['options'].get('highlight'):
+            assert (alpha[chosen] == 255).all() and (alpha[~chosen] == 38).all()
+        if entry['selection']['options'].get('only'):
+            assert not model.residues.ribbon_displays[~chosen].any()
+        styles.append((model.residues.ribbon_colors.copy(), model.residues.ribbon_displays.copy()))
+    run(session, prefix + '_tiled')
+    assert session.ui.mouse_modes.mode('left').name == 'rotate independent'
+    assert all(m in session.ui.mouse_modes.mode('left').models() for m in models)
+    assert any(not np.allclose(m.position.matrix, a) for m, a in zip(models, aligned))
+    for model, (colors, shown) in zip(models, styles):
+        np.testing.assert_array_equal(model.residues.ribbon_colors, colors)
+        np.testing.assert_array_equal(model.residues.ribbon_displays, shown)
+    run(session, prefix + '_overlay')
+    assert session.ui.mouse_modes.mode('left').name == 'rotate'
+    for model, matrix in zip(models, aligned):
+        np.testing.assert_allclose(model.position.matrix, matrix, atol=1e-8)
+    for entry, model in zip(scene['entries'], models):
+        run(session, prefix + '_' + entry['pdb_id'])
+        assert model.display and all(not m.display for m in models if m is not model)
+        camera = entry['camera']
+        np.testing.assert_allclose(session.main_view.camera.position.matrix, namespace['_camera_place'](camera).matrix, atol=1e-8)
+        if camera['mode'] == 'orthographic':
+            assert session.main_view.camera.name == 'orthographic'
+            assert abs(session.main_view.camera.field_width - camera['fieldWidth']) < 1e-7
+        else:
+            assert session.main_view.camera.name == 'mono'
+            assert abs(session.main_view.camera.field_of_view - camera['horizontalFov']) < 1e-7
+    run(session, prefix + '_overlay')
+    assert all(m.display for m in models)
+    assert not unrelated.deleted
+    np.testing.assert_allclose(unrelated.position.origin(), [50, 60, 70])
+    # Refuse changed coordinates and remove only the failed import.
+    count = len(session.models.list())
+    bad = json.loads(json.dumps(scene));bad['entries'][0]['probes'][0]['x'] += 10
+    try:
+        namespace['restore_scene'](session, bad)
+        raise AssertionError('Changed coordinates were accepted')
+    except Exception as error:
+        assert 'differ from the exported scene' in str(error), str(error)
+    assert len(session.models.list()) == count
+    if os.environ.get('SPLICEVIS_TEST_IMAGE'):
+        run(session, 'wait 2')
+        run(session, 'save ' + os.environ['SPLICEVIS_TEST_IMAGE'] + ' width 1200 height 900')
+    report.write_text(json.dumps({'passed': True, 'structures': [e['pdb_id'] for e in scene['entries']], 'checks': ['alignment', 'selected residues', 'opacity', 'hidden residues', 'tile/overlay round trip', 'independent rotation', 'individual cameras', 'unrelated model retained', 'coordinate mismatch cleanup']}))
+except Exception:
+    report.write_text(json.dumps({'passed': False, 'traceback': traceback.format_exc()}))
+    raise

@@ -192,6 +192,7 @@ test('selected-protein alignment replaces transforms, preserves highlights and r
   const f=fittingFixture(overlay),c=await api.create(f.options,f.runtime);f.prepare();
   await c.selectInView(1,[{auth_asym_id:'A'}],{highlight:true,focus:false});
   const result=await c.alignOnProtein(f.key);
+  assert.deepEqual(c.exportScene().entries[1].transform,f.result.matrix);
   assert.equal(result.protein,'BUD31');assert.equal(result.fits.length,1);
   assert.deepEqual(f.calls.filter(x=>x[0]==='transform').at(-1)[3],f.result.matrix);
   assert.equal(f.calls.filter(x=>x[0]==='select').at(-1)[2].nonSelectedOpacity,.15);
@@ -224,4 +225,27 @@ test('a transform update failure restores the previous alignment and selection',
  await assert.rejects(c.alignOnProtein(f.key),/test transform failure/);
  assert.deepEqual(f.calls.filter(x=>x[0]==='transform').at(-1)[3],f.options.matrix);
  assert.equal(f.calls.filter(x=>x[0]==='select').at(-1)[2].nonSelectedOpacity,.15);c.dispose();
+});
+
+test('scene export preserves applied styles, independent cameras and matrices without exposing mutable state',async()=>{
+ const f=fixture(),c=await api.create(f.options,f.runtime);
+ await c.selectInView(0,[{auth_asym_id:'A',beg_auth_seq_id:1,end_auth_seq_id:2}],{highlight:true,focus:false});
+ c.setSync(false);f.instances[1].plugin.canvas3d.camera.setState({position:[40,50,60]});
+ const scene=c.exportScene();
+ assert.equal(scene.reference,'6id0');assert.equal(scene.mode,'side');
+ assert.deepEqual(scene.entries[1].transform,f.options.matrix);
+ assert.equal(scene.entries[0].selection.options.highlight,true);
+ assert.deepEqual(scene.entries[1].camera.position,[40,50,60]);
+ assert.equal(scene.entries[0].baseOpacity,1);assert.equal(scene.entries[0].palette[0].color,'#123456');
+ scene.entries[0].selection.queries[0].auth_asym_id='BAD';scene.entries[1].transform[12]=999;
+ assert.equal(c.exportScene().entries[0].selection.queries[0].auth_asym_id,'A');assert.equal(c.exportScene().entries[1].transform[12],1);
+ await c.reset();assert.deepEqual(c.exportScene().entries[0].selection.queries,[]);
+ c.dispose();assert.throws(()=>c.exportScene(),/cancelled/);
+});
+test('overlay export retains its base transparency and blocks a snapshot during updates',async()=>{
+ const f=fixture(),c=await api.create({...f.options,overlay:true},f.runtime);
+ assert.equal(c.exportScene().entries[1].baseOpacity,.55);
+ const update=c.selectComponent([{auth_asym_id:'A'}],[{auth_asym_id:'B'}],{only:true});
+ assert.throws(()=>c.exportScene(),/Wait for/);await update;
+ assert.equal(c.exportScene().entries[1].selection.options.only,true);c.dispose();
 });
