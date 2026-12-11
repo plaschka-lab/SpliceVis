@@ -22,7 +22,7 @@
   function script(scene,template){
     const marker='__SPLICEVIS_SCENE_JSON__';
     if(typeof template!=='string'||template.split(marker).length!==2)throw new Error('The ChimeraX export template is unavailable. Reload SpliceVis.');
-    if(scene?.version!==1||!Array.isArray(scene.entries)||scene.entries.length<2||scene.entries.length>5)throw new Error('Load a comparison before exporting.');
+    if(scene?.version!==1||!Array.isArray(scene.entries)||scene.entries.length<1||scene.entries.length>5)throw new Error('Load a structure before exporting.');
     if(scene.columns!==undefined&&(!Number.isInteger(scene.columns)||scene.columns<1||scene.columns>5))throw new Error('Invalid comparison column count.');
     const ids=scene.entries.map(e=>e.pdb_id);
     if(new Set(ids).size!==ids.length||!ids.includes(scene.reference))throw new Error('Invalid comparison structures.');
@@ -37,7 +37,8 @@
       if(!Array.isArray(entry.probes)||entry.probes.length<3||entry.probes.some(p=>!p.chain||!Number.isFinite(p.auth_seq_id)||![p.x,p.y,p.z].every(Number.isFinite)))throw new Error('Coordinate-version checks are unavailable.');
       if(!Array.isArray(entry.palette)||!Array.isArray(entry.selection?.queries)||!entry.selection.options||![.55,1].includes(entry.baseOpacity))throw new Error('Scene styling is unavailable.');
       if(entry.components!==undefined&&(!Array.isArray(entry.components)||new Set(entry.components.map(c=>c.id)).size!==entry.components.length||entry.components.some(c=>typeof c.id!=='string'||typeof c.label!=='string'||!['protein','rna'].includes(c.kind)||!/^#[0-9a-f]{6}$/i.test(c.color)||!Array.isArray(c.keys)||c.keys.some(k=>typeof k!=='string')||!Array.isArray(c.queries))))throw new Error('Invalid component controls.');
-      for(const q of [...entry.palette,...entry.selection.queries,...(entry.components||[]).flatMap(c=>c.queries)]){
+      if(entry.opacityOperations!==undefined&&(!Array.isArray(entry.opacityOperations)||entry.opacityOperations.some(op=>!['hide','only','highlight'].includes(op.action)||!Array.isArray(op.queries))))throw new Error('Invalid scene visibility.');
+      for(const q of [...(entry.opacityOperations||[]).flatMap(op=>op.queries),...entry.palette,...entry.selection.queries,...(entry.components||[]).flatMap(c=>c.queries)]){
         if(typeof q.auth_asym_id!=='string'||!q.auth_asym_id||Object.keys(q).some(k=>!['auth_asym_id','beg_auth_seq_id','end_auth_seq_id','color','focus'].includes(k))||['beg_auth_seq_id','end_auth_seq_id'].some(k=>q[k]!==undefined&&!Number.isInteger(q[k]))||(q.beg_auth_seq_id!==undefined&&q.end_auth_seq_id!==undefined&&q.beg_auth_seq_id>q.end_auth_seq_id))throw new Error('This residue selection cannot yet be exported faithfully.');
       }
       if(entry.palette.some(q=>!/^#[0-9a-f]{6}$/i.test(q.color)))throw new Error('Invalid component colour.');

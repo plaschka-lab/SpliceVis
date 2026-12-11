@@ -11,13 +11,13 @@ function setup(loading=false){
  let ready;
  const instance={plugin:{canvas3d:{},dispose:()=>calls.push('dispose')},visual:{reset:async()=>calls.push('camera-reset')}};
  let viewer=loading?null:{viewerInstance:instance};
- const ctx=vm.createContext({state:{selected:'a',molstarPdbId:loading?'':'a',molstarViewer:viewer},molstarSelectionIntent:0,molstarProteinSelection:new Set(),molstarSelectionQueries:[],molstarVisibilityOperation:null,
+ const ctx=vm.createContext({state:{selected:'a',molstarPdbId:loading?'':'a',molstarViewer:viewer},molstarSelectionIntent:0,molstarProteinSelection:new Set(),molstarRnaSelection:new Set(),molstarSelectionQueries:[],molstarVisibilityOperation:null,
  molstarGeneration:0,molstarAbort:null,molstarLoadTask:null,molstarPendingPdbId:'',
  currentMolstarRecord:()=>record,currentMolstarViewerElement:()=>viewer,
  proteinLookup:[],SpliceVisComparisonSelection:require(path.join(root,'web/comparison-selection.js')),esc:v=>String(v),attr:v=>String(v),matchesSearch:(q,value)=>value.includes(q),
  document:{getElementById:id=>({molstarStatus:status,molstarProteinCount:count,molstarProteinClear:clear,molstarProteinList:list})[id]||null,
  querySelectorAll:q=>q==='[data-protein-index]'?checkboxes:q==='.viewer-display-actions button'?controls:[]},
- SpliceVisInteractions:{select:(_instance,queries,options)=>calls.push({kind:'mark',queries,options}),clear:async()=>calls.push('clear'),hide:async(_i,queries)=>calls.push({kind:'hide',queries}),showOnly:async(_i,queries)=>calls.push({kind:'showOnly',queries})},
+ SpliceVisInteractions:{focus:(_i,q)=>calls.push({kind:'focus',queries:q}),select:(_instance,queries,options)=>calls.push({kind:'mark',queries,options}),clear:async()=>calls.push('clear'),hide:async(_i,queries)=>calls.push({kind:'hide',queries}),showOnly:async(_i,queries)=>calls.push({kind:'showOnly',queries})},
  loadMolstarForSelected:()=>{if(ctx.molstarLoadTask)return ctx.molstarLoadTask;ctx.disposeMolstar();ctx.molstarLoadTask=new Promise(resolve=>ready=()=>{viewer={viewerInstance:instance};ctx.state.molstarViewer=viewer;ctx.state.molstarPdbId=ctx.state.selected;ctx.molstarLoadTask=null;resolve();});return ctx.molstarLoadTask;}
  });
  install(ctx,['proteinHierarchy','molstarLegendItems','molstarLegend','searchMolstarProteins','refreshMolstarProteinSelection','clearMolstarLegendActive','molstarProteinQueries','toggleMolstarProtein','prepareMolstarSelection','molstarSelectionIsCurrent','markMolstarSelection','clearMolstarFeature','disposeMolstar','refreshMolstarVisibilityControls','changeMolstarVisibility','selectMolstarComponentFromLegend']);
@@ -42,9 +42,9 @@ test('search hides rows without dropping checked selections and restores their c
  assert.ok(!t.list.innerHTML.includes('A protein'));assert.equal(t.ctx.molstarProteinSelection.size,1);
  t.ctx.searchMolstarProteins({value:''});assert.match(t.list.innerHTML,/data-protein-index="0" checked/);assert.match(t.list.innerHTML,/background:#112233/);
 });
-test('protein name selects only that component and focuses it; RNA selection clears protein checks',async()=>{
+test('protein name focuses without changing checked components; explicit new selection replaces checks',async()=>{
  const t=setup();await t.toggle(0,true);await t.toggle(1,true);await t.ctx.selectMolstarComponentFromLegend({dataset:{legendIndex:'0'}});
- assert.equal(t.ctx.molstarProteinSelection.size,1);assert.equal(t.ctx.molstarSelectionQueries.map(q=>q.auth_asym_id).join(','),'A,B');assert.equal(t.calls.filter(c=>c.kind==='mark').at(-1).options.focus,true);
+ assert.equal(t.ctx.molstarProteinSelection.size,2);assert.equal(t.ctx.molstarSelectionQueries.map(q=>q.auth_asym_id).join(','),'A,B,Z');assert.equal(t.calls.filter(c=>c.kind==='focus').at(-1).queries.map(q=>q.auth_asym_id).join(','),'A,B');
  const selection=await t.ctx.prepareMolstarSelection('a');await t.ctx.markMolstarSelection(selection,[{auth_asym_id:'RNA',beg_auth_seq_id:1,end_auth_seq_id:2}]);
  assert.equal(t.ctx.molstarProteinSelection.size,0);assert.equal(t.checkboxes.some(c=>c.checked),false);
 });
@@ -80,4 +80,14 @@ test('complex expansion survives searches without changing protein selections',a
  assert.match(t.list.innerHTML,/data-protein-group="Other \/ unclassified" open/);
  assert.equal(t.ctx.molstarProteinSelection.size,1);
  assert.match(t.list.innerHTML,/data-protein-index="0" checked/);
+});
+
+test('group checkbox applies all members in one selection and preserves RNA checks',async()=>{
+ const t=setup();t.record.rnas=[{name:'U6',chains:'R'}];
+ await t.ctx.toggleMolstarProtein({dataset:{rnaIndex:'0'},checked:true});
+ await t.ctx.toggleMolstarProtein({dataset:{proteinGroupIndices:'0,1'},checked:true});
+ assert.equal(t.ctx.molstarProteinSelection.size,2);assert.equal(t.ctx.molstarRnaSelection.size,1);
+ assert.equal(t.ctx.molstarSelectionQueries.map(q=>q.auth_asym_id).join(','),'A,B,Z,R');
+ await t.ctx.toggleMolstarProtein({dataset:{proteinGroupIndices:'0,1'},checked:false});
+ assert.equal(t.ctx.molstarSelectionQueries.map(q=>q.auth_asym_id).join(','),'R');
 });

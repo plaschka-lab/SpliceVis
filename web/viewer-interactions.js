@@ -5,6 +5,9 @@
   else root.SpliceVisInteractions = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function(){
   'use strict';
+  const states=new WeakMap();
+  const state=instance=>{if(!states.has(instance))states.set(instance,{queries:[],opacityOperations:[]});return states.get(instance);};
+  const clone=value=>JSON.parse(JSON.stringify(value));
 
   function ready(instance){
     if(!instance?.plugin?.canvas3d || typeof instance.getLociForParams !== 'function'){
@@ -44,12 +47,16 @@
     // false prevents granularity settings from expanding a residue to its chain.
     plugin.managers.interactivity.lociSelects.selectOnly({loci}, false);
     if(options.focus !== false) plugin.managers.camera.focusLoci(loci,{minRadius:15,extraRadius:8,durationMs:250});
+    state(instance).queries=clone(queries);
     return loci;
   }
+
+  function focus(instance,queries){const loci=resolve(instance,queries);ready(instance).managers.camera.focusLoci(loci,{minRadius:15,extraRadius:8,durationMs:250});}
 
   async function clear(instance, options = {}){
     const plugin = ready(instance);
     plugin.managers?.interactivity?.lociSelects?.deselectAll();
+    state(instance).queries=[];
     if(instance.visual?.clearHighlight) await instance.visual.clearHighlight();
     if(options.resetCamera !== false && instance.visual?.reset) await instance.visual.reset({camera:true});
   }
@@ -64,19 +71,28 @@
     };
     if(only) options.nonSelectedOpacity=0;
     await instance.visual.select(options);
+    const operation={action:only?'only':'hide',queries:clone(queries)};
+    if(only)state(instance).opacityOperations=[operation];else state(instance).opacityOperations.push(operation);
   }
 
+  async function highlight(instance,queries){
+    resolve(instance,queries);
+    await instance.visual.select({data:queries.map(q=>({...q,color:null,opacity:1,focus:false})),nonSelectedOpacity:.15,keepColors:true,keepRepresentations:true,keepOpacity:false});
+    state(instance).opacityOperations=[{action:'highlight',queries:clone(queries)}];
+  }
+  function snapshot(instance){ready(instance);return clone(state(instance));}
   function hide(instance, queries){ return visibility(instance, queries, false); }
   function showOnly(instance, queries){ return visibility(instance, queries, true); }
   async function showAll(instance){
     ready(instance);
     if(typeof instance.visual?.clearSelection !== 'function') throw new Error('Visibility controls are unavailable in this viewer.');
     await instance.visual.clearSelection(undefined,{keepColors:true,keepRepresentations:true});
+    state(instance).opacityOperations=[];
   }
   function setDepthCue(instance, enabled){
     const plugin=ready(instance);
     plugin.canvas3d.setProps({cameraFog:enabled ? {name:'on',params:{intensity:60}} : {name:'off',params:{}}});
   }
 
-  return Object.freeze({select,clear,hide,showOnly,showAll,setDepthCue});
+  return Object.freeze({select,focus,clear,hide,showOnly,showAll,highlight,snapshot,setDepthCue});
 });

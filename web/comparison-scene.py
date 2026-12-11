@@ -83,6 +83,13 @@ def _style(model, entry):
     if selection['queries'] and (options.get('only') or options.get('highlight')):
         alpha[:] = .15 if options.get('highlight') else 0
         alpha[chosen] = 1 if options.get('highlight') else entry['baseOpacity']
+    for operation in entry.get('opacityOperations', []):
+        mask = np.asarray([any(_matches(r, q) for q in operation['queries']) for r in residues])
+        if operation['action'] == 'hide':
+            alpha[mask] = 0
+        else:
+            alpha[:] = .15 if operation['action'] == 'highlight' else 0
+            alpha[mask] = 1
     colors[:, 3] = np.rint(255 * alpha).astype(np.uint8)
     residues.ribbon_colors = colors
     residues.ring_colors = colors
@@ -153,7 +160,7 @@ def _highlight_components(models, entries, source_index, selected, across=True):
                 found_ids.add(component['id'])
             for query in observed:
                 queries[_query_key(query)] = query
-        _style(model, dict(entry, selection={'queries': list(queries.values()), 'options': {'highlight': True}}))
+        _style(model, dict(entry, opacityOperations=[], selection={'queries': list(queries.values()), 'options': {'highlight': True}}))
         results[index] = found_ids
         if missing:
             messages.append(entry['pdb_id'].upper() + ': not found / annotated — ' + ', '.join(dict.fromkeys(missing)))
@@ -196,7 +203,7 @@ def _scene_controls(session, models, entries):
         SESSION_SAVE = False
 
         def __init__(self):
-            super().__init__(session, 'SpliceVis comparison')
+            super().__init__(session, 'SpliceVis components' if len(models)==1 else 'SpliceVis comparison')
             self.tool_window = MainToolWindow(self)
             layout = QVBoxLayout(self.tool_window.ui_area)
             row = QHBoxLayout()
@@ -209,8 +216,10 @@ def _scene_controls(session, models, entries):
                 button = QPushButton(label)
                 button.setToolTip(tip)
                 button.clicked.connect(lambda checked=False, cycle=toggle: self.change_visibility(cycle))
+                button.setVisible(len(models)>1)
                 row.addWidget(button)
             layout.addLayout(row)
+            self.visible_label.setVisible(len(models)>1)
             layout.addWidget(self.visible_label)
             self.model_choice = QComboBox()
             for entry in entries:
@@ -236,6 +245,7 @@ def _scene_controls(session, models, entries):
             layout.addWidget(self.tabs)
             self.across = QCheckBox('Apply highlights across models')
             self.across.setChecked(True)
+            self.across.setVisible(len(models)>1)
             layout.addWidget(self.across)
             row = QHBoxLayout()
             self.highlight = QPushButton('Highlight selected')
@@ -288,7 +298,8 @@ def _scene_controls(session, models, entries):
                         label = component['proteinGroup']
                         if label not in parents:
                             heading = QTreeWidgetItem(tree, [label, ''])
-                            heading.setFlags(Qt.ItemIsEnabled)
+                            heading.setFlags(Qt.ItemIsEnabled | Qt.ItemIsUserCheckable | Qt.ItemIsAutoTristate)
+                            heading.setCheckState(1, Qt.Unchecked)
                             parents[label] = heading
                             self.protein_groups.append(heading)
                         parent = parents[label]
@@ -312,6 +323,8 @@ def _scene_controls(session, models, entries):
                 return
             selected = self.selected[self.model_choice.currentIndex()]
             key = item.data(0, Qt.UserRole)
+            if key is None:
+                return  # Qt propagates group checks to the child rows.
             if item.checkState(1) == Qt.Checked:
                 selected.add(key)
             else:
@@ -359,7 +372,7 @@ def _scene_controls(session, models, entries):
                 if model.deleted or (not self.across.isChecked() and index != current):
                     continue
                 self.selected[index] = set()
-                _style(model, dict(entry, selection={'queries': [], 'options': {}}))
+                _style(model, dict(entry, opacityOperations=[], selection={'queries': [], 'options': {}}))
             self.populate()
             self.message.setText('Component highlights cleared; model visibility is unchanged.')
 
@@ -445,8 +458,9 @@ def restore_scene(session, scene):
         run(session, overlay_name, log=False)
         _scene_controls(session, opened, scene['entries'])
         from html import escape
-        buttons = ' · '.join('<a href="cxcmd:%s">%s</a>' % (name, escape(label)) for label, name in [('Reset aligned overlay', overlay_name)] + links)
-        session.logger.info('<b>SpliceVis scene restored</b><br>' + buttons + '<br>Use Toggle models to cycle through aligned structures, or Overlay to show them together. Both buttons preserve your current zoom and orientation. Use the Protein/RNA checkboxes and Highlight selected to change components; Zoom to feature keeps those highlights. Nucleotide bases use filled rings. The Log links reset to the exported views. Individual views retain each browser panel’s orientation and horizontal framing. Save a ChimeraX session (.cxs) to retain the named views and command aliases (the temporary button panel is not saved). Separate browser windows, shading and clipping are not reproduced.', is_html=True)
+        buttons = ' · '.join('<a href="cxcmd:%s">%s</a>' % (name, escape(label)) for label, name in [('Reset view' if len(opened)==1 else 'Reset aligned overlay', overlay_name)] + links)
+        model_help = 'Use Toggle models to cycle through aligned structures, or Overlay to show them together. Both buttons preserve your current zoom and orientation. ' if len(opened)>1 else ''
+        session.logger.info('<b>SpliceVis scene restored</b><br>' + buttons + '<br>' + model_help + 'Use the Protein/RNA checkboxes and Highlight selected to change components; Zoom to feature keeps those highlights. Nucleotide bases use filled rings. The Log links reset to the exported views. Individual views retain each browser panel’s orientation and horizontal framing. Save a ChimeraX session (.cxs) to retain the named views and command aliases (the temporary button panel is not saved). Separate browser windows, shading and clipping are not reproduced.', is_html=True)
         return opened
     except Exception:
         for model in opened:

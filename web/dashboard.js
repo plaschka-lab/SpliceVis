@@ -971,7 +971,7 @@ ${await scriptFor(record,"no_maps")}
     }
     function molstarLegend(r, query=""){
       const items=molstarLegendItems(r);
-      return proteinHierarchy(r,items,query,(x,index)=>`<div class="molstar-protein-row"><input type="checkbox" data-protein-index="${index}" ${molstarProteinSelection.has(index)?'checked':''} onchange="toggleMolstarProtein(this)" aria-label="${attr(`Include ${x.label} in display selection`)}"><button type="button" class="molstar-legend-chip ${molstarProteinSelection.has(index)?'active':''}" data-legend-index="${index}" onclick="selectMolstarComponentFromLegend(this)" title="${attr(`Focus ${x.label}; deposited chains ${x.chains.join(', ')}. Replaces the current selection.`)}"><span class="component-swatch" style="background:${attr(x.color)}"></span><span>${esc(x.label)} <small>chain ${esc(x.chains.join(', '))}</small></span></button></div>`,document.getElementById('molstarProteinList'));
+      return proteinHierarchy(r,items,query,(x,index)=>`<div class="molstar-protein-row"><input type="checkbox" data-protein-index="${index}" ${molstarProteinSelection.has(index)?'checked':''} onchange="toggleMolstarProtein(this)" aria-label="${attr(`Include ${x.label} in display selection`)}"><button type="button" class="molstar-legend-chip ${molstarProteinSelection.has(index)?'active':''}" data-legend-index="${index}" onclick="selectMolstarComponentFromLegend(this)" title="${attr(`Focus ${x.label}; deposited chains ${x.chains.join(', ')}. Keeps the current selection.`)}"><span class="component-swatch" style="background:${attr(x.color)}"></span><span>${esc(x.label)} <small>chain ${esc(x.chains.join(', '))}</small></span></button></div>`,document.getElementById('molstarProteinList'));
     }
     function searchMolstarProteins(input){
       document.getElementById("molstarProteinList").innerHTML=molstarLegend(currentMolstarRecord(),input.value);
@@ -1065,10 +1065,10 @@ ${await scriptFor(record,"no_maps")}
       const legend = molstarLegend(r);
       const hasFeatures = Boolean(SpliceVisComparisonSelection.rnaItems(r).length);
       const hasLegend = Boolean(legend);
-      const features = hasFeatures ? `<section class="molstar-selection-section" id="selection-rna" role="tabpanel" aria-labelledby="selection-tab-rna" data-molstar-section="rna"><h3>RNA elements</h3><p class="section-note">Click an RNA to select its whole chain, or expand it to choose an annotated region.</p>${molstarFeatureBrowser(r)}</section>` : "";
-      const legendBlock = hasLegend ? `<section class="molstar-selection-section" id="selection-protein" role="tabpanel" aria-labelledby="selection-tab-protein" data-molstar-section="protein" ${hasFeatures?'hidden':''}><h3>Proteins</h3><p class="section-note">Tick proteins to combine them for Display actions. Click a name to select only that protein and zoom.</p><label for="molstarProteinSearch">Find protein or chain</label><input id="molstarProteinSearch" type="search" placeholder="PRPF8, chain ID" oninput="searchMolstarProteins(this)"><div class="molstar-protein-selection"><span id="molstarProteinCount" role="status" aria-live="polite">0 proteins selected</span><button type="button" id="molstarProteinClear" disabled onclick="clearMolstarFeature(false)">Clear selection</button></div><div class="molstar-legend" id="molstarProteinList">${legend}</div></section>` : "";
+      const features = hasFeatures ? `<section class="molstar-selection-section" id="selection-rna" role="tabpanel" aria-labelledby="selection-tab-rna" data-molstar-section="rna"><h3>RNA elements</h3><p class="section-note">Tick whole RNAs or annotated regions to combine selections. Click a name to zoom without changing highlights.</p>${molstarFeatureBrowser(r)}</section>` : "";
+      const legendBlock = hasLegend ? `<section class="molstar-selection-section" id="selection-protein" role="tabpanel" aria-labelledby="selection-tab-protein" data-molstar-section="protein" ${hasFeatures?'hidden':''}><h3>Proteins</h3><p class="section-note">Tick proteins or groups for display actions. Click a name to zoom without changing your selection.</p><label for="molstarProteinSearch">Find protein or chain</label><input id="molstarProteinSearch" type="search" placeholder="PRPF8, chain ID" oninput="searchMolstarProteins(this)"><div class="molstar-protein-selection"><span id="molstarProteinCount" role="status" aria-live="polite">0 proteins selected</span><button type="button" id="molstarProteinClear" disabled onclick="clearMolstarFeature(false)">Clear selection</button></div><div class="molstar-legend" id="molstarProteinList">${legend}</div></section>` : "";
       const sidebar = features || legendBlock ? `<aside class="molstar-selection-sidebar"><div class="molstar-selection-tabs" role="tablist" aria-label="Model components">${[["rna","RNA elements",hasFeatures],["protein","Proteins",hasLegend]].filter(x=>x[2]).map(([id,label],index)=>`<button class="molstar-selection-tab ${index===0?'active':''}" type="button" role="tab" id="selection-tab-${id}" aria-controls="selection-${id}" aria-selected="${index===0}" tabindex="${index===0?'0':'-1'}" data-selection-tab="${id}" onclick="switchMolstarSelectionTab('${id}')" onkeydown="selectionTabKey(event,this)">${label}</button>`).join('')}</div>${features}${legendBlock}</aside>` : "";
-      return `<div class="molstar-panel"><div class="molstar-workbench"><div class="molstar-viewer" id="molstarViewer" aria-label="3D structure viewer" tabindex="0" aria-describedby="molstarGestureHint"></div>${sidebar}</div><div class="molstar-toolbar"><span id="molstarGestureHint" class="subtle">${state.panelOnly?'Drag to rotate · scroll to zoom':'Drag to rotate · Alt + scroll to zoom'}</span><button type="button" onclick="zoomMolstar(.8)" aria-label="Zoom in">+</button><button type="button" onclick="zoomMolstar(1.25)" aria-label="Zoom out">−</button><button type="button" onclick="clearMolstarFeature()">Reset view</button><div class="viewer-display" role="group" aria-label="Display controls"><div class="viewer-display-actions"><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('hide')">Hide selection</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('showOnly')">Show only selection</button><button type="button" onclick="changeMolstarVisibility('showAll')">Show all</button></div><label><input id="molstarDepthCue" type="checkbox" ${state.depthCue?'checked':''} disabled onchange="setMolstarDepthCue(this)">Depth cue (fade distant parts)</label></div><span class="molstar-status" id="molstarStatus" role="status" aria-live="polite">${count ? `${count} chain-color selections are applied automatically.` : "No chain-color selections are available for this entry."}</span></div>${rnaAlignmentPanel(r)}${snrnaAlignmentControl(r)}</div>`;
+      return `<div class="molstar-panel"><div class="molstar-workbench"><div class="molstar-viewer" id="molstarViewer" aria-label="3D structure viewer" tabindex="0" aria-describedby="molstarGestureHint"></div>${sidebar}</div><div class="molstar-toolbar"><span id="molstarGestureHint" class="subtle">${state.panelOnly?'Drag to rotate · scroll to zoom':'Drag to rotate · Alt + scroll to zoom'}</span><button type="button" onclick="zoomMolstar(.8)" aria-label="Zoom in">+</button><button type="button" onclick="zoomMolstar(1.25)" aria-label="Zoom out">−</button><button type="button" onclick="clearMolstarFeature()">Reset view</button><div class="viewer-display" role="group" aria-label="Display controls"><div class="viewer-display-actions"><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('highlight')">Highlight selected</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('hide')">Hide selection</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('showOnly')">Show only selection</button><button type="button" onclick="changeMolstarVisibility('showAll')">Show all</button><button type="button" onclick="exportSingleChimeraX(this)">Export to ChimeraX</button></div><label><input id="molstarDepthCue" type="checkbox" ${state.depthCue?'checked':''} disabled onchange="setMolstarDepthCue(this)">Depth cue (fade distant parts)</label></div><span class="molstar-status" id="molstarStatus" role="status" aria-live="polite">${count ? `${count} chain-color selections are applied automatically.` : "No chain-color selections are available for this entry."}</span></div>${rnaAlignmentPanel(r)}${snrnaAlignmentControl(r)}</div>`;
     }
     function switchMolstarSelectionTab(tab){
       const value = tab === "protein" ? "protein" : "rna";
@@ -1105,7 +1105,7 @@ ${await scriptFor(record,"no_maps")}
     }
     async function changeMolstarVisibility(action){
       const viewer=currentMolstarViewerElement(),instance=viewer?.viewerInstance;
-      if(!['hide','showOnly','showAll'].includes(action))return;
+      if(!['hide','showOnly','showAll','highlight'].includes(action))return;
       if(molstarLoadTask)return;
       // Controls are disabled while mutating opacity. Also guard duplicate
       // calls so a second action cannot race a pending transparency update.
@@ -1118,12 +1118,31 @@ ${await scriptFor(record,"no_maps")}
         if(action==='showAll')await SpliceVisInteractions.showAll(instance);
         else await SpliceVisInteractions[action](instance,queries);
         if(viewer!==currentMolstarViewerElement() || operation.intent!==molstarSelectionIntent)return;
-        document.getElementById('molstarStatus').textContent=action==='showAll'?'Showing all components.':action==='hide'?'Selection hidden. Use Show all to restore.':'Showing only the selected component or residues. Use Show all to restore.';
+        document.getElementById('molstarStatus').textContent=action==='highlight'?'Selected components highlighted; the rest is transparent.':action==='showAll'?'Showing all components.':action==='hide'?'Selection hidden. Use Show all to restore.':'Showing only the selected component or residues. Use Show all to restore.';
       }catch(error){if(viewer===currentMolstarViewerElement() && operation.intent===molstarSelectionIntent)document.getElementById('molstarStatus').textContent=error.message;}
       finally{
         if(molstarVisibilityOperation===operation){molstarVisibilityOperation=null;refreshMolstarVisibilityControls();}
       }
     }
+    async function exportSingleChimeraX(button){
+      const viewer=currentMolstarViewerElement(),instance=viewer?.viewerInstance,record=currentMolstarRecord();
+      const status=document.getElementById('molstarStatus');
+      if(molstarLoadTask||molstarVisibilityOperation)return;
+      button.disabled=true;
+      try{
+        const scene=SpliceVisSingleExport.scene(instance,record,SpliceVisInteractions.snapshot(instance));
+        scene.entries[0].components=SpliceVisComparisonExport.components(record,proteinLookup);
+        const response=await fetch('web/comparison-scene.py?v=20261211-single-scene');
+        if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
+        const script=SpliceVisComparisonExport.script(scene,await response.text());
+        if(viewer!==currentMolstarViewerElement()||record.pdb_id!==state.selected)return;
+        const url=URL.createObjectURL(new Blob([script],{type:'text/x-python'})),link=document.createElement('a');
+        link.href=url;link.download=`SpliceVis_${record.pdb_id}_scene.py`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        status.textContent='Open the downloaded .py in ChimeraX to restore this view, visibility, highlights and component controls.';
+      }catch(error){if(viewer===currentMolstarViewerElement())status.textContent='Export failed: '+error.message;}
+      finally{if(viewer===currentMolstarViewerElement())refreshMolstarVisibilityControls();}
+    }
+
     function pdbeMolstarReady(){
       return typeof PDBeMolstarPlugin === "function";
     }
@@ -1218,6 +1237,7 @@ ${await scriptFor(record,"no_maps")}
       molstarSelectionIntent++;
       molstarSelectionQueries=[];
       molstarProteinSelection=new Set();
+      molstarRnaSelection=new Set();
       refreshMolstarProteinSelection();
       molstarVisibilityOperation=null;
       molstarGeneration++;
@@ -1343,10 +1363,10 @@ ${await scriptFor(record,"no_maps")}
       const group = document.getElementById("molstarFeatureGroup")?.value || "all";
       const query = (document.getElementById("molstarFeatureSearch")?.value || "").trim().toLowerCase();
       const features = SpliceVisComparisonSelection.rnaItems(r||{});
-      renderRnaHierarchy(list,features,query,(item,index)=>`<button type="button" class="molstar-feature-button" data-feature-index="${index}" onclick="selectMolstarFeatureFromButton(this)" title="${attr(item.detail)}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span>${esc(item.label)} <span class="subtle">${esc(item.wholeRna?'whole RNA':item.residue_ranges||'')}</span></button>`,group);
+      renderRnaHierarchy(list,features,query,(item,index)=>`<div class="molstar-protein-row"><input type="checkbox" data-rna-index="${index}" ${molstarRnaSelection.has(index)?'checked':''} onchange="toggleMolstarProtein(this)" aria-label="${attr('Include '+item.label+' in display selection')}"><button type="button" class="molstar-feature-button" data-feature-index="${index}" onclick="selectMolstarFeatureFromButton(this)" title="${attr(item.detail)}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span>${esc(item.label)} <span class="subtle">${esc(item.wholeRna?'whole RNA':item.residue_ranges||'')}</span></button></div>`,group);
       list._molstarFeatures = features;
     }
-    function proteinHierarchy(record,items,query,row,host){
+    function proteinHierarchy(record,items,query,row,host,selected=molstarProteinSelection,main=true){
       if(host){
         if(!host._expandedProteinGroups)host._expandedProteinGroups=new Set();
         if(!host._proteinFiltering)for(const detail of host.querySelectorAll('details[data-protein-group]')){
@@ -1359,7 +1379,9 @@ ${await scriptFor(record,"no_maps")}
         const children=group.children.filter(({item})=>matchesSearch(query,[group.label,item.label,item.detail,item.searchText,...(item.chains||[])].join(' ')));
         if(!children.length)return '';
         const open=filtering||host?._expandedProteinGroups?.has(group.label);
-        return `<details class="rna-selection-group protein-complex-group" data-protein-group="${attr(group.label)}" ${open?'open':''}><summary>${esc(group.label)} <small class="subtle">(${children.length})</small></summary><div class="rna-group-children">${children.map(({item,index})=>row(item,index)).join('')}</div></details>`;
+        const members=group.children.map(c=>c.index),count=members.filter(i=>selected.has(i)).length;
+        const checkbox=`<input type="checkbox" data-protein-group-indices="${members.join(',')}" ${count===members.length?'checked':''} data-mixed="${count>0&&count<members.length}" aria-checked="${count>0&&count<members.length?'mixed':count===members.length}" aria-label="${attr('Select all proteins in '+group.label)}" onclick="event.stopPropagation()" ${main?'onchange="toggleMolstarProtein(this)"':''}>`;
+        return `<details class="rna-selection-group protein-complex-group" data-protein-group="${attr(group.label)}" ${open?'open':''}><summary>${checkbox} ${esc(group.label)} <small class="subtle">(${children.length})</small></summary><div class="rna-group-children">${children.map(({item,index})=>row(item,index)).join('')}</div></details>`;
       }).join('')||'<p class="subtle">No matching proteins.</p>';
     }
 
@@ -1379,18 +1401,14 @@ ${await scriptFor(record,"no_maps")}
     }
 
     async function selectMolstarFeatureFromButton(button){
-      const list = document.getElementById("molstarFeatureList");
-      const featureIndex = Number(button.dataset.featureIndex);
-      const feature = list?._molstarFeatures?.[featureIndex];
-      if(!feature) return;
-      const intent=await selectMolstarFeature(feature);
-      if(!intent || intent!==molstarSelectionIntent) return;
-      const currentList = document.getElementById("molstarFeatureList");
-      if(currentList) for(const item of currentList.querySelectorAll(".molstar-feature-button")) item.classList.toggle("active", currentList._molstarFeatures?.[Number(item.dataset.featureIndex)] === feature);
-      clearMolstarLegendActive();
+      const feature=document.getElementById('molstarFeatureList')?._molstarFeatures?.[Number(button.dataset.featureIndex)];
+      if(!feature)return;
+      const selection=await prepareMolstarSelection(state.selected);
+      if(molstarSelectionIsCurrent(selection))SpliceVisInteractions.focus(selection.instance,feature.queries);
     }
     let molstarSelectionQueries=[];
     let molstarProteinSelection=new Set();
+    let molstarRnaSelection=new Set();
     let molstarSelectionIntent=0;
     let molstarVisibilityOperation=null;
     async function prepareMolstarSelection(requested){
@@ -1411,12 +1429,13 @@ ${await scriptFor(record,"no_maps")}
     function molstarSelectionIsCurrent(selection){
       return Boolean(selection && selection.intent===molstarSelectionIntent && state.selected===selection.requested && state.molstarPdbId===selection.requested && currentMolstarViewerElement()?.viewerInstance===selection.instance);
     }
-    async function markMolstarSelection(selection,queries,{focus=true,proteinIndices=null}={}){
+    async function markMolstarSelection(selection,queries,{focus=true,proteinIndices=null,rnaIndices=null}={}){
       if(!molstarSelectionIsCurrent(selection)) return false;
       try{
         SpliceVisInteractions.select(selection.instance,queries,{focus});
         molstarSelectionQueries=queries.map(q=>({...q}));
         molstarProteinSelection=proteinIndices ? new Set(proteinIndices) : new Set();
+        molstarRnaSelection=rnaIndices ? new Set(rnaIndices) : new Set();
         refreshMolstarProteinSelection();
         refreshMolstarVisibilityControls();
         return true;
@@ -1516,12 +1535,15 @@ ${await scriptFor(record,"no_maps")}
       for(const checkbox of document.querySelectorAll('[data-protein-index]')) checkbox.checked=molstarProteinSelection.has(Number(checkbox.dataset.proteinIndex));
       for(const chip of document.querySelectorAll('.molstar-legend-chip')) chip.classList.toggle('active',molstarProteinSelection.has(Number(chip.dataset.legendIndex)));
       const count=document.getElementById('molstarProteinCount');
-      if(count) count.textContent=`${molstarProteinSelection.size} protein${molstarProteinSelection.size===1?'':'s'} selected`;
+      if(count) count.textContent=`${molstarProteinSelection.size} protein${molstarProteinSelection.size===1?'':'s'} selected${molstarRnaSelection.size?' · '+molstarRnaSelection.size+' RNA selections':''}`;
+      for(const box of document.querySelectorAll('[data-rna-index]'))box.checked=molstarRnaSelection.has(Number(box.dataset.rnaIndex));
+      for(const box of document.querySelectorAll('#molstarProteinList [data-protein-group-indices]')){const ids=box.dataset.proteinGroupIndices.split(',').map(Number),n=ids.filter(i=>molstarProteinSelection.has(i)).length;box.checked=n===ids.length;box.indeterminate=n>0&&n<ids.length;box.setAttribute('aria-checked',box.indeterminate?'mixed':String(box.checked));}
       const clear=document.getElementById('molstarProteinClear');
-      if(clear) clear.disabled=!molstarProteinSelection.size;
+      if(clear) clear.disabled=!molstarProteinSelection.size&&!molstarRnaSelection.size;
     }
     function clearMolstarLegendActive(){
       molstarProteinSelection=new Set();
+      molstarRnaSelection=new Set();
       refreshMolstarProteinSelection();
     }
     function molstarProteinQueries(r,indices){
@@ -1534,14 +1556,18 @@ ${await scriptFor(record,"no_maps")}
       return queries;
     }
     async function toggleMolstarProtein(checkbox){
-      const r=currentMolstarRecord(),index=Number(checkbox.dataset.proteinIndex);
-      if(!r || !Number.isInteger(index) || !molstarLegendItems(r)[index]) return;
-      const selected=new Set(molstarProteinSelection);
-      if(checkbox.checked) selected.add(index); else selected.delete(index);
-      if(!selected.size){ await clearMolstarFeature(false); return; }
+      const r=currentMolstarRecord();if(!r)return;
+      const isRna=checkbox.dataset.rnaIndex!==undefined;
+      const indices=isRna?[Number(checkbox.dataset.rnaIndex)]:checkbox.dataset.proteinGroupIndices?checkbox.dataset.proteinGroupIndices.split(',').map(Number):[Number(checkbox.dataset.proteinIndex)];
+      const items=isRna?SpliceVisComparisonSelection.rnaItems(r):molstarLegendItems(r);
+      if(indices.some(i=>!Number.isInteger(i)||!items[i]))return;
+      const selected=new Set(molstarProteinSelection),rnaSelected=new Set(molstarRnaSelection),target=isRna?rnaSelected:selected;
+      for(const i of indices){if(checkbox.checked)target.add(i);else target.delete(i);}
+      if(!selected.size&&!rnaSelected.size){ await clearMolstarFeature(false); return; }
       // Start loading first: a new model disposes the previous selection synchronously.
       const pending=prepareMolstarSelection(r.pdb_id);
       molstarProteinSelection=selected;
+      molstarRnaSelection=rnaSelected;
       molstarSelectionQueries=[];
       refreshMolstarProteinSelection();
       refreshMolstarVisibilityControls();
@@ -1559,7 +1585,9 @@ ${await scriptFor(record,"no_maps")}
         if(molstarProteinSelection===selected) clearMolstarLegendActive();
         return;
       }
-      const ok=await markMolstarSelection(selection,molstarProteinQueries(r,selected),{focus:false,proteinIndices:selected});
+      const rnaItems=SpliceVisComparisonSelection.rnaItems(r);
+      const queries=[...molstarProteinQueries(r,selected),...[...rnaSelected].flatMap(i=>rnaItems[i]?.queries||[])];
+      const ok=await markMolstarSelection(selection,queries,{focus:false,proteinIndices:selected,rnaIndices:rnaSelected});
       if(!molstarSelectionIsCurrent(selection)) return;
       if(!ok){
         clearMolstarLegendActive();
@@ -1569,7 +1597,7 @@ ${await scriptFor(record,"no_maps")}
       }
       document.querySelectorAll('.molstar-feature-button').forEach(item=>item.classList.remove('active'));
       const status=document.getElementById('molstarStatus');
-      if(status) status.textContent=`${selected.size} protein${selected.size===1?'':'s'} selected. Use Display to hide them or show only this selection.`;
+      if(status) status.textContent=`${selected.size} protein${selected.size===1?'':'s'} and ${rnaSelected.size} RNA selections. Use Highlight selected or other display actions.`;
     }
     async function selectMolstarComponentFromLegend(button){
       const r = currentMolstarRecord();
@@ -1579,10 +1607,8 @@ ${await scriptFor(record,"no_maps")}
       if(!molstarSelectionIsCurrent(selection)) return;
       const status=document.getElementById("molstarStatus");
       const queries = item.chains.map(auth_asym_id=>({auth_asym_id, color: item.color, focus: true}));
-      if(!await markMolstarSelection(selection,queries,{proteinIndices:[Number(button.dataset.legendIndex)]}) || !molstarSelectionIsCurrent(selection)) return;
-      const featureList = document.getElementById("molstarFeatureList");
-      if(featureList) for(const featureButton of featureList.querySelectorAll(".molstar-feature-button")) featureButton.classList.remove("active");
-      if(status) status.textContent = `Focused ${item.label} chain${item.chains.length === 1 ? "" : "s"} ${item.chains.join(", ")}.`;
+      SpliceVisInteractions.focus(selection.instance,queries);
+      if(status) status.textContent=`Focused ${item.label}; selection and highlights unchanged.`;
     }
     async function clearMolstarFeature(resetCamera=true){
       const intent=++molstarSelectionIntent;
@@ -1883,7 +1909,8 @@ ${await scriptFor(record,"no_maps")}
           const items=comparisonSelectionItems(record,kind);
           const row=(item,i)=>`<div class="molstar-protein-row"><input type="checkbox" data-item="${i}" ${selected[kind].has(i)?'checked':''} aria-label="${attr('Include '+item.label+' in selection')}"><button type="button" class="molstar-legend-chip ${selected[kind].has(i)?'active':''}" data-item="${i}" title="${attr('Zoom to '+item.label+' without changing highlights. '+(item.detail||''))}"><span class="component-swatch" style="background:${attr(item.color||'#999999')}"></span><span>${esc(item.label)} <small>${esc(item.detail||'')}</small></span></button></div>`;
           if(kind==='rna')renderRnaHierarchy(list,items,search.value,row);
-          else list.innerHTML=proteinHierarchy(record,items,search.value,row,list);
+          else list.innerHTML=proteinHierarchy(record,items,search.value,row,list,selected.protein,false);
+          list.querySelectorAll('[data-mixed]').forEach(box=>box.indeterminate=box.dataset.mixed==='true');
           const count=selected.protein.size+selected.rna.size;
           panel.querySelector('[data-component-count]').textContent=`${count} selected`;
           panel.querySelector('[data-component-action="only"]').disabled=!count;
@@ -1932,7 +1959,7 @@ ${await scriptFor(record,"no_maps")}
         }));
         search.addEventListener('input',update);
         list.addEventListener('click',event=>{const button=event.target.closest('button[data-item]');if(button)void focus(comparisonSelectionItems(record,kind)[Number(button.dataset.item)]);});
-        list.addEventListener('change',event=>{const input=event.target.closest('input[data-item]');if(!input)return;const i=Number(input.dataset.item);if(input.checked)selected[kind].add(i);else selected[kind].delete(i);update();});
+        list.addEventListener('change',event=>{const input=event.target.closest('input[data-item],input[data-protein-group-indices]');if(!input)return;const indices=input.dataset.proteinGroupIndices?input.dataset.proteinGroupIndices.split(',').map(Number):[Number(input.dataset.item)];for(const i of indices){if(input.checked)selected[kind].add(i);else selected[kind].delete(i);}update();});
         panel.querySelector('[data-component-action="only"]').addEventListener('click',()=>void highlight());
         const clear=()=>{selected.protein.clear();selected.rna.clear();notice('highlight','');notice('focus','');update();};
         panel.querySelector('[data-component-action="all"]').addEventListener('click',async()=>{
@@ -2015,7 +2042,7 @@ ${await scriptFor(record,"no_maps")}
         for(const entry of scene.entries)entry.components=SpliceVisComparisonExport.components(records.find(r=>r.pdb_id===entry.pdb_id),proteinLookup);
         const order=comparison3d.mode==='side'?comparisonWindowIds(comparison3dRecords()):comparison3dRecords().map(r=>r.pdb_id);
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
-        const response=await fetch('web/comparison-scene.py?v=20261211-protein-groups');
+        const response=await fetch('web/comparison-scene.py?v=20261211-single-scene');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;

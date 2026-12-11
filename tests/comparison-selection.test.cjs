@@ -83,3 +83,10 @@ test('protein complex groups use curated identity and keep Sm-ring context',()=>
  assert.equal(groups.flatMap(g=>g.children).length,items.length);
  assert.equal(proteinGroups(record('protein:PRPF8','A',false),[protein('A')],lookup)[0].label,'Other / unclassified');
 });
+
+test('YJU2B is a disassembly factor without changing its established colour or chain id',{skip:!fs.existsSync(path.join(__dirname,root,'data/structures.json'))},()=>{
+ const data=JSON.parse(fs.readFileSync(path.join(__dirname,root,'data/structures.json'),'utf8'));
+ const protein=data.protein_lookup.find(p=>p.canonical_chain_ids?.some(c=>c.identity==='YJU2B'));
+ assert.equal(protein.class_family,'Disassembly factors');assert.equal(protein.color_hex,'#DA70D6');
+ const id=protein.canonical_chain_ids.find(c=>c.identity==='YJU2B');assert.equal(id.chain_id,'XB7');assert.equal(id.subcomplex,'Disassembly factors');
+});

@@ -44,6 +44,15 @@ try:
         selected = np.asarray([r.atoms.selected.all() for r in model.residues])
         np.testing.assert_array_equal(chosen, selected)
         alpha = model.residues.ribbon_colors[:, 3]
+        if entry.get('opacityOperations'):
+            expected = np.full(len(model.residues), entry['baseOpacity'], dtype=float)
+            for operation in entry['opacityOperations']:
+                mask = np.asarray([any(namespace['_matches'](r,q) for q in operation['queries']) for r in model.residues])
+                if operation['action']=='hide': expected[mask]=0
+                else:
+                    expected[:]=.15 if operation['action']=='highlight' else 0
+                    expected[mask]=1
+            np.testing.assert_array_equal(alpha, np.rint(expected*255).astype(np.uint8))
         if entry['selection']['options'].get('highlight'):
             assert (alpha[chosen] == 255).all() and (alpha[~chosen] == 38).all()
         if entry['selection']['options'].get('only'):

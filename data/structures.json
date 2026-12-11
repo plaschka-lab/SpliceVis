@@ -222507,10 +222507,10 @@
         "SB115",
         "YJU2B"
       ],
-      "class_family": "Occasionally detected in C complex",
-      "class_rank": 22,
-      "class_source": "SpliceosomeDB",
-      "class_source_url": "https://spliceosomedb.ucsc.edu/proteins/export/?classification=6&organism=9606",
+      "class_family": "Disassembly factors",
+      "class_rank": 17,
+      "class_source": "manual override",
+      "class_source_url": "",
       "homologs": {
         "HUMAN": [
           {
@@ -222536,7 +222536,7 @@
         {
           "chain_id": "XB7",
           "identity": "YJU2B",
-          "subcomplex": "other",
+          "subcomplex": "Disassembly factors",
           "source": "generated_from_class"
         }
       ]

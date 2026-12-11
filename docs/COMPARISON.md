@@ -229,3 +229,21 @@ cameras, preservation of existing models and coordinate-mismatch cleanup.
 Export regression tests execute scripts in the order declared by the page, verify late dependency loading, and validate component metadata for every published structure. The 8C6J/8I0W coordinate fixture covers borderline-residue convergence in both fitting directions.
 
 Protein lists in the main viewer, comparison panels and exported ChimeraX controls are grouped by curated complex membership (including U5 snRNP and NTC/PRP19). Context-specific Sm proteins remain in their corresponding snRNP. Unassigned proteins remain visible under Other / unclassified. Group expansion is independent of selection; search reveals matching proteins within collapsed groups. Individual protein colours and cross-model identity matching are unchanged.
+
+Single-structure viewers (including standalone tabs) offer Highlight selected,
+Hide selection, Show only selection, Show all, and Export to ChimeraX. Protein
+and RNA checkboxes can be combined; clicking a name only focuses the camera.
+Protein group checkboxes select the entire group, including members hidden by a
+search, and show a mixed state for partial selections. These group controls are
+also present in comparisons and exported ChimeraX component panels.
+
+Single-scene exports preserve camera framing, component colours, filled bases,
+current selection and ordered visibility/highlight operations. Coordinate probes
+come from the actually loaded model, so RNA-only entries do not require a protein
+alignment anchor. Exports currently require one deposited model without transformed
+assembly copies; unsupported assemblies report a clear message instead of exporting
+incorrect coordinates. ChimeraX uses its ribbon representation, not arbitrary
+representations added through the advanced Mol* controls.
+
+YJU2B is classified as a disassembly factor (user-curated correction, 2026-12-11);
+its established chain identifier and colour are unchanged.

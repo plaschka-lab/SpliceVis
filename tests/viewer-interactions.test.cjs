@@ -69,3 +69,12 @@ test('depth cue is independent of clipping, palette and camera focus',()=>{
   const {instance,calls}=viewer(); api.setDepthCue(instance,false); api.setDepthCue(instance,true);
   assert.deepEqual(calls,[['props',{cameraFog:{name:'off',params:{}}}],['props',{cameraFog:{name:'on',params:{intensity:60}}}]]);
 });
+
+test('highlight retains colours and records visibility independently of later selections',async()=>{
+ const {instance,calls}=viewer();api.select(instance,queries,{focus:false});await api.highlight(instance,queries);
+ const style=calls.filter(x=>x[0]==='visualSelect').at(-1)[1];assert.equal(style.nonSelectedOpacity,.15);assert.equal(style.data[0].color,null);assert.equal(style.data[0].opacity,1);
+ const other=[{auth_asym_id:'B'}];api.focus(instance,other);assert.deepEqual(api.snapshot(instance).queries,queries);
+ api.select(instance,other,{focus:false});await api.hide(instance,other);
+ assert.deepEqual(api.snapshot(instance).opacityOperations.map(x=>x.action),['highlight','hide']);
+ await api.showAll(instance);assert.deepEqual(api.snapshot(instance).opacityOperations,[]);
+});
