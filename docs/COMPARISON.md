@@ -37,6 +37,15 @@ core alignment. Existing accepted fits are preserved. If the initial monotone-tr
 all matched residues so positions displaced by the initial fit can rejoin the core.
 The 60% retained fraction is checked after convergence, not during intermediate
 fits in this retry. Retry refinement stops after at most 30 iterations; non-convergent fits are rejected.
+If whole-anchor starts still fail, the fitter tries sequence-contiguous windows
+of 200, 400 and 800 matched positions, at half-window strides. Each seed is refined
+over all matched positions; the largest converged acceptable core is selected,
+with core RMSD as the tie-breaker. This fallback keeps the 200-residue, 40% retained
+and 3 Å core-RMSD gates and displays a region-seeded/core-only warning. It changes
+the starting fit, not the sequence correspondences. For example, 7ABG–9S2F uses
+859 of 1,877 matched PRPF8 Cα atoms at 1.1751 Å core RMSD (26.1473 Å across all
+matched positions). Large domain motions outside that core remain visible.
+
 Reported fit/core counts,
 identity and both RMSDs make trimmed fits visible. The fitted anchor does not imply
 that every other protein or domain shares the same conformation.
