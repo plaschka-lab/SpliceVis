@@ -389,6 +389,51 @@ select clear
 # Labels are created as independent grouped models under #424.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/6exn_rna_labels.py
+# Online component hierarchy
+name sv_6exn_protein_0 #424.1/N4
+name sv_6exn_protein_1 #424.1/NB
+name sv_6exn_protein_2 #424.1/2P
+name sv_6exn_protein_3 #424.1/N2
+name sv_6exn_protein_4 #424.1/NR
+name sv_6exn_protein_5 #424.1/NQ
+name sv_6exn_protein_6 #424.1/N5
+name sv_6exn_protein_7 #424.1/J5
+name sv_6exn_protein_8 #424.1/C3
+name sv_6exn_protein_9 #424.1/5C
+name sv_6exn_protein_10 #424.1/N3
+name sv_6exn_protein_11 #424.1/5A
+name sv_6exn_protein_12 #424.1/C2
+name sv_6exn_protein_13 #424.1/N1A,N1B,N1C,N1D
+name sv_6exn_protein_14 #424.1/NM
+name sv_6exn_protein_15 #424.1/C1
+name sv_6exn_protein_16 #424.1/2K
+name sv_6exn_protein_17 #424.1/2L
+name sv_6exn_protein_18 #424.1/NW
+name sv_6exn_protein_19 #424.1/RB
+name sv_6exn_protein_20 #424.1/NY
+name sv_6exn_protein_21 #424.1/NF
+name sv_6exn_protein_22 #424.1/2SB
+name sv_6exn_protein_23 #424.1/2S1
+name sv_6exn_protein_24 #424.1/2S2
+name sv_6exn_protein_25 #424.1/2S3
+name sv_6exn_protein_26 #424.1/2SE
+name sv_6exn_protein_27 #424.1/2SF
+name sv_6exn_protein_28 #424.1/2SG
+name sv_6exn_protein_29 #424.1/5SB
+name sv_6exn_protein_30 #424.1/5S1
+name sv_6exn_protein_31 #424.1/5S2
+name sv_6exn_protein_32 #424.1/5S3
+name sv_6exn_protein_33 #424.1/5SE
+name sv_6exn_protein_34 #424.1/5SF
+name sv_6exn_protein_35 #424.1/5SG
+name sv_6exn_protein_36 #424.1/XBN
+name sv_6exn_protein_37 #424.1/XB5
+name sv_6exn_rna_0 #424.1/M
+name sv_6exn_rna_1 #424.1/I
+name sv_6exn_rna_2 #424.1/2
+name sv_6exn_rna_3 #424.1/5
+name sv_6exn_rna_4 #424.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

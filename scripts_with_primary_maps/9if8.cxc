@@ -266,6 +266,75 @@ select clear
 # Labels are created as independent grouped models under #431.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9if8_rna_labels.py
+# Online component hierarchy
+name sv_9if8_protein_0 #431.1/SS
+name sv_9if8_protein_1 #431.1/LL
+name sv_9if8_protein_2 #431.1/LF
+name sv_9if8_protein_3 #431.1/LQ
+name sv_9if8_protein_4 #431.1/LS
+name sv_9if8_protein_5 #431.1/LP
+name sv_9if8_protein_6 #431.1/SA
+name sv_9if8_protein_7 #431.1/LV
+name sv_9if8_protein_8 #431.1/LC
+name sv_9if8_protein_9 #431.1/SP
+name sv_9if8_protein_10 #431.1/62
+name sv_9if8_protein_11 #431.1/63
+name sv_9if8_protein_12 #431.1/64
+name sv_9if8_protein_13 #431.1/65
+name sv_9if8_protein_14 #431.1/66
+name sv_9if8_protein_15 #431.1/67
+name sv_9if8_protein_16 #431.1/A
+name sv_9if8_protein_17 #431.1/LR
+name sv_9if8_protein_18 #431.1/TN
+name sv_9if8_protein_19 #431.1/SF
+name sv_9if8_protein_20 #431.1/SJ
+name sv_9if8_protein_21 #431.1/SK
+name sv_9if8_protein_22 #431.1/LG
+name sv_9if8_protein_23 #431.1/LH
+name sv_9if8_protein_24 #431.1/2C
+name sv_9if8_protein_25 #431.1/2D
+name sv_9if8_protein_26 #431.1/UX
+name sv_9if8_protein_27 #431.1/LZ
+name sv_9if8_protein_28 #431.1/LJ
+name sv_9if8_protein_29 #431.1/SN
+name sv_9if8_protein_30 #431.1/LD
+name sv_9if8_protein_31 #431.1/LN
+name sv_9if8_protein_32 #431.1/LA
+name sv_9if8_protein_33 #431.1/SO
+name sv_9if8_protein_34 #431.1/SD
+name sv_9if8_protein_35 #431.1/ST,SU,SV,SW
+name sv_9if8_protein_36 #431.1/UB
+name sv_9if8_protein_37 #431.1/U1
+name sv_9if8_protein_38 #431.1/U2
+name sv_9if8_protein_39 #431.1/U3
+name sv_9if8_protein_40 #431.1/UE
+name sv_9if8_protein_41 #431.1/UF
+name sv_9if8_protein_42 #431.1/UG
+name sv_9if8_protein_43 #431.1/SC
+name sv_9if8_protein_44 #431.1/LB
+name sv_9if8_protein_45 #431.1/LW
+name sv_9if8_protein_46 #431.1/LY
+name sv_9if8_protein_47 #431.1/SL
+name sv_9if8_protein_48 #431.1/LT
+name sv_9if8_protein_49 #431.1/24
+name sv_9if8_protein_50 #431.1/25
+name sv_9if8_protein_51 #431.1/2H
+name sv_9if8_protein_52 #431.1/2I
+name sv_9if8_protein_53 #431.1/2J
+name sv_9if8_protein_54 #431.1/5B
+name sv_9if8_protein_55 #431.1/51
+name sv_9if8_protein_56 #431.1/52
+name sv_9if8_protein_57 #431.1/53
+name sv_9if8_protein_58 #431.1/5E
+name sv_9if8_protein_59 #431.1/5F
+name sv_9if8_protein_60 #431.1/5G
+name sv_9if8_rna_0 #431.1/RN
+name sv_9if8_rna_1 #431.1/LO
+name sv_9if8_rna_2 #431.1/LE
+name sv_9if8_rna_3 #431.1/N2
+name sv_9if8_rna_4 #431.1/N5
+name sv_9if8_rna_5 #431.1/N6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

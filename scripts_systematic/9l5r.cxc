@@ -329,6 +329,54 @@ select clear
 # Labels are created as independent grouped models under #440.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/9l5r_rna_labels.py
+# Online component hierarchy
+name sv_9l5r_protein_0 #440.1/NA
+name sv_9l5r_protein_1 #440.1/N4
+name sv_9l5r_protein_2 #440.1/NB
+name sv_9l5r_protein_3 #440.1/XT
+name sv_9l5r_protein_4 #440.1/N2
+name sv_9l5r_protein_5 #440.1/NR
+name sv_9l5r_protein_6 #440.1/X0
+name sv_9l5r_protein_7 #440.1/NQ
+name sv_9l5r_protein_8 #440.1/N5
+name sv_9l5r_protein_9 #440.1/NL
+name sv_9l5r_protein_10 #440.1/2R
+name sv_9l5r_protein_11 #440.1/5C
+name sv_9l5r_protein_12 #440.1/N3
+name sv_9l5r_protein_13 #440.1/NC
+name sv_9l5r_protein_14 #440.1/NP
+name sv_9l5r_protein_15 #440.1/5E
+name sv_9l5r_protein_16 #440.1/5A
+name sv_9l5r_protein_17 #440.1/C2
+name sv_9l5r_protein_18 #440.1/N1A,N1B,N1C,N1D
+name sv_9l5r_protein_19 #440.1/NM
+name sv_9l5r_protein_20 #440.1/XBA
+name sv_9l5r_protein_21 #440.1/2K
+name sv_9l5r_protein_22 #440.1/2L
+name sv_9l5r_protein_23 #440.1/NW
+name sv_9l5r_protein_24 #440.1/NY
+name sv_9l5r_protein_25 #440.1/NF
+name sv_9l5r_protein_26 #440.1/D1
+name sv_9l5r_protein_27 #440.1/2SB
+name sv_9l5r_protein_28 #440.1/2S1
+name sv_9l5r_protein_29 #440.1/2S2
+name sv_9l5r_protein_30 #440.1/2S3
+name sv_9l5r_protein_31 #440.1/2SE
+name sv_9l5r_protein_32 #440.1/2SF
+name sv_9l5r_protein_33 #440.1/2SG
+name sv_9l5r_protein_34 #440.1/5SB
+name sv_9l5r_protein_35 #440.1/5S1
+name sv_9l5r_protein_36 #440.1/5S2
+name sv_9l5r_protein_37 #440.1/5S3
+name sv_9l5r_protein_38 #440.1/5SE
+name sv_9l5r_protein_39 #440.1/5SF
+name sv_9l5r_protein_40 #440.1/5SG
+name sv_9l5r_protein_41 #440.1/XBX
+name sv_9l5r_rna_0 #440.1/M
+name sv_9l5r_rna_1 #440.1/2
+name sv_9l5r_rna_2 #440.1/5
+name sv_9l5r_rna_3 #440.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

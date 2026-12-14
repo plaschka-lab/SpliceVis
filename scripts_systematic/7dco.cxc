@@ -374,6 +374,58 @@ select clear
 # Labels are created as independent grouped models under #387.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/7dco_rna_labels.py
+# Online component hierarchy
+name sv_7dco_protein_0 #387.1/N4
+name sv_7dco_protein_1 #387.1/XCA,XCB
+name sv_7dco_protein_2 #387.1/XD
+name sv_7dco_protein_3 #387.1/XEA,XEB
+name sv_7dco_protein_4 #387.1/XG
+name sv_7dco_protein_5 #387.1/NB
+name sv_7dco_protein_6 #387.1/N2
+name sv_7dco_protein_7 #387.1/NR
+name sv_7dco_protein_8 #387.1/NQ
+name sv_7dco_protein_9 #387.1/N5
+name sv_7dco_protein_10 #387.1/J5
+name sv_7dco_protein_11 #387.1/X1
+name sv_7dco_protein_12 #387.1/X5
+name sv_7dco_protein_13 #387.1/5C
+name sv_7dco_protein_14 #387.1/XAH
+name sv_7dco_protein_15 #387.1/XAI
+name sv_7dco_protein_16 #387.1/XAJ
+name sv_7dco_protein_17 #387.1/XA2
+name sv_7dco_protein_18 #387.1/XA5
+name sv_7dco_protein_19 #387.1/XA6
+name sv_7dco_protein_20 #387.1/5A
+name sv_7dco_protein_21 #387.1/C2
+name sv_7dco_protein_22 #387.1/N1A,N1B,N1C,N1D
+name sv_7dco_protein_23 #387.1/NM
+name sv_7dco_protein_24 #387.1/2H
+name sv_7dco_protein_25 #387.1/2I
+name sv_7dco_protein_26 #387.1/2J
+name sv_7dco_protein_27 #387.1/2A
+name sv_7dco_protein_28 #387.1/2C
+name sv_7dco_protein_29 #387.1/2D
+name sv_7dco_protein_30 #387.1/2E
+name sv_7dco_protein_31 #387.1/XBE
+name sv_7dco_protein_32 #387.1/5B
+name sv_7dco_protein_33 #387.1/SFA,SFB
+name sv_7dco_protein_34 #387.1/RB
+name sv_7dco_protein_35 #387.1/XBJ
+name sv_7dco_protein_36 #387.1/NY
+name sv_7dco_protein_37 #387.1/2S1
+name sv_7dco_protein_38 #387.1/2S3
+name sv_7dco_protein_39 #387.1/2SE
+name sv_7dco_protein_40 #387.1/2SG
+name sv_7dco_protein_41 #387.1/5S1
+name sv_7dco_protein_42 #387.1/5S3
+name sv_7dco_protein_43 #387.1/5SE
+name sv_7dco_protein_44 #387.1/5SG
+name sv_7dco_protein_45 #387.1/XCB
+name sv_7dco_rna_0 #387.1/M
+name sv_7dco_rna_1 #387.1/2
+name sv_7dco_rna_2 #387.1/5
+name sv_7dco_rna_3 #387.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

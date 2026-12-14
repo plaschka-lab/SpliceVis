@@ -4,13 +4,40 @@
   "structure_group_id": "444",
   "selectors": [
     {
+      "name": "sv_7os2_protein_0",
+      "atomspec": "#444.1/C",
+      "label": "C9ORF78",
+      "color": "#D9CCFF",
+      "group": "Recruited at C complex",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7os2_protein_1",
+      "atomspec": "#444.1/J",
+      "label": "PRPF8",
+      "color": "#BFC3E8",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7os2_protein_2",
+      "atomspec": "#444.1/B",
+      "label": "SNRNP200",
+      "color": "#AFEEEE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
       "name": "pdb_7OS2_U5_snRNP",
       "label": "U5 snRNP",
       "category": "subcomplex",
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U5 snRNP",
       "atomspec": "#444.1/B,J",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U5 snRNP groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -24,7 +51,7 @@
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "other",
       "atomspec": "#444.1/C",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "other protein/RNP groups",
       "group_key": "",
       "kind": "subcomplex",

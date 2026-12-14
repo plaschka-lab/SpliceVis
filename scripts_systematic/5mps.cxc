@@ -337,6 +337,38 @@ select clear
 # Labels are created as independent grouped models under #413.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/5mps_rna_labels.py
+# Online component hierarchy
+name sv_5mps_protein_0 #413.1/NB
+name sv_5mps_protein_1 #413.1/N2
+name sv_5mps_protein_2 #413.1/NR
+name sv_5mps_protein_3 #413.1/NQ
+name sv_5mps_protein_4 #413.1/N5
+name sv_5mps_protein_5 #413.1/J5
+name sv_5mps_protein_6 #413.1/5C
+name sv_5mps_protein_7 #413.1/N3
+name sv_5mps_protein_8 #413.1/5A
+name sv_5mps_protein_9 #413.1/C2
+name sv_5mps_protein_10 #413.1/NM
+name sv_5mps_protein_11 #413.1/C1
+name sv_5mps_protein_12 #413.1/NW
+name sv_5mps_protein_13 #413.1/RB
+name sv_5mps_protein_14 #413.1/NY
+name sv_5mps_protein_15 #413.1/NF
+name sv_5mps_protein_16 #413.1/5SB
+name sv_5mps_protein_17 #413.1/5S1
+name sv_5mps_protein_18 #413.1/5S2
+name sv_5mps_protein_19 #413.1/5S3
+name sv_5mps_protein_20 #413.1/5SE
+name sv_5mps_protein_21 #413.1/5SF
+name sv_5mps_protein_22 #413.1/5SG
+name sv_5mps_protein_23 #413.1/XBT
+name sv_5mps_protein_24 #413.1/XB5
+name sv_5mps_rna_0 #413.1/M
+name sv_5mps_rna_1 #413.1/I
+name sv_5mps_rna_2 #413.1/2
+name sv_5mps_rna_3 #413.1/5
+name sv_5mps_rna_4 #413.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

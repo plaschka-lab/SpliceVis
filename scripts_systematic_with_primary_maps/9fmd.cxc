@@ -427,6 +427,68 @@ select clear
 # Labels are created as independent grouped models under #429.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/9fmd_rna_labels.py
+# Online component hierarchy
+name sv_9fmd_protein_0 #429.1/NA
+name sv_9fmd_protein_1 #429.1/N4
+name sv_9fmd_protein_2 #429.1/NB
+name sv_9fmd_protein_3 #429.1/XO
+name sv_9fmd_protein_4 #429.1/XQ
+name sv_9fmd_protein_5 #429.1/XT
+name sv_9fmd_protein_6 #429.1/N2
+name sv_9fmd_protein_7 #429.1/NR
+name sv_9fmd_protein_8 #429.1/N5
+name sv_9fmd_protein_9 #429.1/J5
+name sv_9fmd_protein_10 #429.1/X3
+name sv_9fmd_protein_11 #429.1/C3
+name sv_9fmd_protein_12 #429.1/5C
+name sv_9fmd_protein_13 #429.1/J1
+name sv_9fmd_protein_14 #429.1/XAB
+name sv_9fmd_protein_15 #429.1/XAC
+name sv_9fmd_protein_16 #429.1/XAD
+name sv_9fmd_protein_17 #429.1/NI
+name sv_9fmd_protein_18 #429.1/J2
+name sv_9fmd_protein_19 #429.1/XAS
+name sv_9fmd_protein_20 #429.1/XAT
+name sv_9fmd_protein_21 #429.1/N3
+name sv_9fmd_protein_22 #429.1/NC
+name sv_9fmd_protein_23 #429.1/NP
+name sv_9fmd_protein_24 #429.1/XA1
+name sv_9fmd_protein_25 #429.1/2O
+name sv_9fmd_protein_26 #429.1/5E
+name sv_9fmd_protein_27 #429.1/5A
+name sv_9fmd_protein_28 #429.1/C2
+name sv_9fmd_protein_29 #429.1/N1A,N1B,N1C,N1D
+name sv_9fmd_protein_30 #429.1/J3
+name sv_9fmd_protein_31 #429.1/NM
+name sv_9fmd_protein_32 #429.1/XBA
+name sv_9fmd_protein_33 #429.1/C1
+name sv_9fmd_protein_34 #429.1/5B
+name sv_9fmd_protein_35 #429.1/2K
+name sv_9fmd_protein_36 #429.1/2L
+name sv_9fmd_protein_37 #429.1/NW
+name sv_9fmd_protein_38 #429.1/RB
+name sv_9fmd_protein_39 #429.1/NY
+name sv_9fmd_protein_40 #429.1/NF
+name sv_9fmd_protein_41 #429.1/2SB
+name sv_9fmd_protein_42 #429.1/2S1
+name sv_9fmd_protein_43 #429.1/2S2
+name sv_9fmd_protein_44 #429.1/2S3
+name sv_9fmd_protein_45 #429.1/2SE
+name sv_9fmd_protein_46 #429.1/2SF
+name sv_9fmd_protein_47 #429.1/2SG
+name sv_9fmd_protein_48 #429.1/5SB
+name sv_9fmd_protein_49 #429.1/5S1
+name sv_9fmd_protein_50 #429.1/5S2
+name sv_9fmd_protein_51 #429.1/5S3
+name sv_9fmd_protein_52 #429.1/5SE
+name sv_9fmd_protein_53 #429.1/5SF
+name sv_9fmd_protein_54 #429.1/5SG
+name sv_9fmd_rna_0 #429.1/M
+name sv_9fmd_rna_1 #429.1/I
+name sv_9fmd_rna_2 #429.1/2
+name sv_9fmd_rna_3 #429.1/5
+name sv_9fmd_rna_4 #429.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

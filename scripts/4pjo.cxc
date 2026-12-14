@@ -178,6 +178,19 @@ select clear
 # Labels are created as independent grouped models under #303.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/4pjo_rna_labels.py
+# Online component hierarchy
+name sv_4pjo_protein_0 #303.1/K,N,k,n
+name sv_4pjo_protein_1 #303.1/L,M,l,m
+name sv_4pjo_protein_2 #303.1/B,P,b,p
+name sv_4pjo_protein_3 #303.1/C,Q,c,q
+name sv_4pjo_protein_4 #303.1/D,R,d,r
+name sv_4pjo_protein_5 #303.1/A,O,a,o
+name sv_4pjo_protein_6 #303.1/E,S,e,s
+name sv_4pjo_protein_7 #303.1/F,T,f,t
+name sv_4pjo_protein_8 #303.1/G,U,g,u
+name sv_4pjo_rna_0 #303.1/X,Y,x,y
+name sv_4pjo_rna_1 #303.1/1,2,3,4
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

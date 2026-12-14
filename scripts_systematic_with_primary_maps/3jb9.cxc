@@ -320,6 +320,47 @@ select clear
 # Labels are created as independent grouped models under #433.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/3jb9_rna_labels.py
+# Online component hierarchy
+name sv_3jb9_protein_0 #433.1/NA
+name sv_3jb9_protein_1 #433.1/N4
+name sv_3jb9_protein_2 #433.1/NB
+name sv_3jb9_protein_3 #433.1/N2
+name sv_3jb9_protein_4 #433.1/NR
+name sv_3jb9_protein_5 #433.1/N5
+name sv_3jb9_protein_6 #433.1/NL
+name sv_3jb9_protein_7 #433.1/2M
+name sv_3jb9_protein_8 #433.1/5C
+name sv_3jb9_protein_9 #433.1/NP
+name sv_3jb9_protein_10 #433.1/5E
+name sv_3jb9_protein_11 #433.1/4A
+name sv_3jb9_protein_12 #433.1/5A
+name sv_3jb9_protein_13 #433.1/C2
+name sv_3jb9_protein_14 #433.1/N1A,N1B,N1C,N1D
+name sv_3jb9_protein_15 #433.1/NM
+name sv_3jb9_protein_16 #433.1/2K
+name sv_3jb9_protein_17 #433.1/2L
+name sv_3jb9_protein_18 #433.1/NW
+name sv_3jb9_protein_19 #433.1/NY
+name sv_3jb9_protein_20 #433.1/2SB
+name sv_3jb9_protein_21 #433.1/2S1
+name sv_3jb9_protein_22 #433.1/2S2
+name sv_3jb9_protein_23 #433.1/2S3
+name sv_3jb9_protein_24 #433.1/2SE
+name sv_3jb9_protein_25 #433.1/2SF
+name sv_3jb9_protein_26 #433.1/2SG
+name sv_3jb9_protein_27 #433.1/5SB
+name sv_3jb9_protein_28 #433.1/5S1
+name sv_3jb9_protein_29 #433.1/5S2
+name sv_3jb9_protein_30 #433.1/5S3
+name sv_3jb9_protein_31 #433.1/5SE
+name sv_3jb9_protein_32 #433.1/5SF
+name sv_3jb9_protein_33 #433.1/5SG
+name sv_3jb9_protein_34 #433.1/XBU
+name sv_3jb9_rna_0 #433.1/MA,MB
+name sv_3jb9_rna_1 #433.1/2
+name sv_3jb9_rna_2 #433.1/5
+name sv_3jb9_rna_3 #433.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

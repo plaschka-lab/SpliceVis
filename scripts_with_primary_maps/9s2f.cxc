@@ -181,6 +181,42 @@ select clear
 # Labels are created as independent grouped models under #442.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9s2f_rna_labels.py
+# Online component hierarchy
+name sv_9s2f_protein_0 #442.1/Q
+name sv_9s2f_protein_1 #442.1/K
+name sv_9s2f_protein_2 #442.1/N
+name sv_9s2f_protein_3 #442.1/Z
+name sv_9s2f_protein_4 #442.1/L
+name sv_9s2f_protein_5 #442.1/J
+name sv_9s2f_protein_6 #442.1/P
+name sv_9s2f_protein_7 #442.1/35
+name sv_9s2f_protein_8 #442.1/C
+name sv_9s2f_protein_9 #442.1/GP
+name sv_9s2f_protein_10 #442.1/D
+name sv_9s2f_protein_11 #442.1/T
+name sv_9s2f_protein_12 #442.1/y
+name sv_9s2f_protein_13 #442.1/S
+name sv_9s2f_protein_14 #442.1/E
+name sv_9s2f_protein_15 #442.1/A
+name sv_9s2f_protein_16 #442.1/W
+name sv_9s2f_protein_17 #442.1/q,r,s,t
+name sv_9s2f_protein_18 #442.1/O
+name sv_9s2f_protein_19 #442.1/B
+name sv_9s2f_protein_20 #442.1/R
+name sv_9s2f_protein_21 #442.1/I
+name sv_9s2f_protein_22 #442.1/M
+name sv_9s2f_protein_23 #442.1/b
+name sv_9s2f_protein_24 #442.1/c
+name sv_9s2f_protein_25 #442.1/d
+name sv_9s2f_protein_26 #442.1/a
+name sv_9s2f_protein_27 #442.1/e
+name sv_9s2f_protein_28 #442.1/f
+name sv_9s2f_protein_29 #442.1/g
+name sv_9s2f_protein_30 #442.1/WD
+name sv_9s2f_rna_0 #442.1/IN
+name sv_9s2f_rna_1 #442.1/5
+name sv_9s2f_rna_2 #442.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

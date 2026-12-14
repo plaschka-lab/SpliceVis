@@ -53,6 +53,12 @@ color #305.1/A #487957
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
 name pdb_5ZYA_U2_SF3B #305.1/A,B,C,D
+# Online component hierarchy
+name sv_5zya_protein_0 #305.1/D
+name sv_5zya_protein_1 #305.1/C
+name sv_5zya_protein_2 #305.1/A
+name sv_5zya_protein_3 #305.1/B
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

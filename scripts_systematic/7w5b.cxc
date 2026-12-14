@@ -410,6 +410,59 @@ select clear
 # Labels are created as independent grouped models under #420.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/7w5b_rna_labels.py
+# Online component hierarchy
+name sv_7w5b_protein_0 #420.1/NA
+name sv_7w5b_protein_1 #420.1/N4
+name sv_7w5b_protein_2 #420.1/NB
+name sv_7w5b_protein_3 #420.1/XQ
+name sv_7w5b_protein_4 #420.1/J4
+name sv_7w5b_protein_5 #420.1/N2
+name sv_7w5b_protein_6 #420.1/NR
+name sv_7w5b_protein_7 #420.1/N5
+name sv_7w5b_protein_8 #420.1/J5
+name sv_7w5b_protein_9 #420.1/C3
+name sv_7w5b_protein_10 #420.1/5C
+name sv_7w5b_protein_11 #420.1/J1
+name sv_7w5b_protein_12 #420.1/XAC
+name sv_7w5b_protein_13 #420.1/J2
+name sv_7w5b_protein_14 #420.1/XAS
+name sv_7w5b_protein_15 #420.1/N3
+name sv_7w5b_protein_16 #420.1/NC
+name sv_7w5b_protein_17 #420.1/NP
+name sv_7w5b_protein_18 #420.1/2O
+name sv_7w5b_protein_19 #420.1/5E
+name sv_7w5b_protein_20 #420.1/5A
+name sv_7w5b_protein_21 #420.1/C2
+name sv_7w5b_protein_22 #420.1/N1A,N1B,N1C,N1D
+name sv_7w5b_protein_23 #420.1/J3
+name sv_7w5b_protein_24 #420.1/NM
+name sv_7w5b_protein_25 #420.1/C1
+name sv_7w5b_protein_26 #420.1/5B
+name sv_7w5b_protein_27 #420.1/2K
+name sv_7w5b_protein_28 #420.1/2L
+name sv_7w5b_protein_29 #420.1/NW
+name sv_7w5b_protein_30 #420.1/RB
+name sv_7w5b_protein_31 #420.1/NY
+name sv_7w5b_protein_32 #420.1/NF
+name sv_7w5b_protein_33 #420.1/2SB
+name sv_7w5b_protein_34 #420.1/2S1
+name sv_7w5b_protein_35 #420.1/2S2
+name sv_7w5b_protein_36 #420.1/2S3
+name sv_7w5b_protein_37 #420.1/2SE
+name sv_7w5b_protein_38 #420.1/2SF
+name sv_7w5b_protein_39 #420.1/2SG
+name sv_7w5b_protein_40 #420.1/5SB
+name sv_7w5b_protein_41 #420.1/5S1
+name sv_7w5b_protein_42 #420.1/5S2
+name sv_7w5b_protein_43 #420.1/5S3
+name sv_7w5b_protein_44 #420.1/5SE
+name sv_7w5b_protein_45 #420.1/5SF
+name sv_7w5b_protein_46 #420.1/5SG
+name sv_7w5b_rna_0 #420.1/MA,MB
+name sv_7w5b_rna_1 #420.1/2
+name sv_7w5b_rna_2 #420.1/5
+name sv_7w5b_rna_3 #420.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

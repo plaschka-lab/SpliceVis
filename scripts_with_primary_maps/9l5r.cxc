@@ -240,6 +240,54 @@ select clear
 # Labels are created as independent grouped models under #440.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9l5r_rna_labels.py
+# Online component hierarchy
+name sv_9l5r_protein_0 #440.1/Y
+name sv_9l5r_protein_1 #440.1/K
+name sv_9l5r_protein_2 #440.1/N
+name sv_9l5r_protein_3 #440.1/F
+name sv_9l5r_protein_4 #440.1/L
+name sv_9l5r_protein_5 #440.1/J
+name sv_9l5r_protein_6 #440.1/CY
+name sv_9l5r_protein_7 #440.1/0
+name sv_9l5r_protein_8 #440.1/P
+name sv_9l5r_protein_9 #440.1/U
+name sv_9l5r_protein_10 #440.1/Cc
+name sv_9l5r_protein_11 #440.1/C
+name sv_9l5r_protein_12 #440.1/T
+name sv_9l5r_protein_13 #440.1/Ci
+name sv_9l5r_protein_14 #440.1/S
+name sv_9l5r_protein_15 #440.1/E
+name sv_9l5r_protein_16 #440.1/A
+name sv_9l5r_protein_17 #440.1/W
+name sv_9l5r_protein_18 #440.1/q,r,s,t
+name sv_9l5r_protein_19 #440.1/M
+name sv_9l5r_protein_20 #440.1/D
+name sv_9l5r_protein_21 #440.1/h
+name sv_9l5r_protein_22 #440.1/i
+name sv_9l5r_protein_23 #440.1/R
+name sv_9l5r_protein_24 #440.1/I
+name sv_9l5r_protein_25 #440.1/B
+name sv_9l5r_protein_26 #440.1/Cb
+name sv_9l5r_protein_27 #440.1/e
+name sv_9l5r_protein_28 #440.1/d
+name sv_9l5r_protein_29 #440.1/c
+name sv_9l5r_protein_30 #440.1/f
+name sv_9l5r_protein_31 #440.1/a
+name sv_9l5r_protein_32 #440.1/b
+name sv_9l5r_protein_33 #440.1/g
+name sv_9l5r_protein_34 #440.1/p
+name sv_9l5r_protein_35 #440.1/o
+name sv_9l5r_protein_36 #440.1/m
+name sv_9l5r_protein_37 #440.1/u
+name sv_9l5r_protein_38 #440.1/j
+name sv_9l5r_protein_39 #440.1/l
+name sv_9l5r_protein_40 #440.1/k
+name sv_9l5r_protein_41 #440.1/H
+name sv_9l5r_rna_0 #440.1/7
+name sv_9l5r_rna_1 #440.1/2
+name sv_9l5r_rna_2 #440.1/5
+name sv_9l5r_rna_3 #440.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

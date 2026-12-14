@@ -263,6 +263,46 @@ select clear
 # Labels are created as independent grouped models under #405.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/5lj3_rna_labels.py
+# Online component hierarchy
+name sv_5lj3_protein_0 #405.1/L
+name sv_5lj3_protein_1 #405.1/F
+name sv_5lj3_protein_2 #405.1/D
+name sv_5lj3_protein_3 #405.1/O
+name sv_5lj3_protein_4 #405.1/S
+name sv_5lj3_protein_5 #405.1/M
+name sv_5lj3_protein_6 #405.1/P
+name sv_5lj3_protein_7 #405.1/H
+name sv_5lj3_protein_8 #405.1/C
+name sv_5lj3_protein_9 #405.1/G
+name sv_5lj3_protein_10 #405.1/J
+name sv_5lj3_protein_11 #405.1/A
+name sv_5lj3_protein_12 #405.1/N
+name sv_5lj3_protein_13 #405.1/W
+name sv_5lj3_protein_14 #405.1/Y
+name sv_5lj3_protein_15 #405.1/K
+name sv_5lj3_protein_16 #405.1/R
+name sv_5lj3_protein_17 #405.1/T
+name sv_5lj3_protein_18 #405.1/k
+name sv_5lj3_protein_19 #405.1/l
+name sv_5lj3_protein_20 #405.1/m
+name sv_5lj3_protein_21 #405.1/n
+name sv_5lj3_protein_22 #405.1/p
+name sv_5lj3_protein_23 #405.1/q
+name sv_5lj3_protein_24 #405.1/r
+name sv_5lj3_protein_25 #405.1/b
+name sv_5lj3_protein_26 #405.1/h
+name sv_5lj3_protein_27 #405.1/j
+name sv_5lj3_protein_28 #405.1/d
+name sv_5lj3_protein_29 #405.1/e
+name sv_5lj3_protein_30 #405.1/f
+name sv_5lj3_protein_31 #405.1/g
+name sv_5lj3_protein_32 #405.1/x
+name sv_5lj3_rna_0 #405.1/E
+name sv_5lj3_rna_1 #405.1/I
+name sv_5lj3_rna_2 #405.1/Z
+name sv_5lj3_rna_3 #405.1/U
+name sv_5lj3_rna_4 #405.1/V
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

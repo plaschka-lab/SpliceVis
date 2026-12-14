@@ -249,6 +249,42 @@ select clear
 # Labels are created as independent grouped models under #339.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/3jcm_rna_labels.py
+# Online component hierarchy
+name sv_3jcm_protein_0 #339.1/H
+name sv_3jcm_protein_1 #339.1/c
+name sv_3jcm_protein_2 #339.1/d
+name sv_3jcm_protein_3 #339.1/h
+name sv_3jcm_protein_4 #339.1/f
+name sv_3jcm_protein_5 #339.1/e
+name sv_3jcm_protein_6 #339.1/g
+name sv_3jcm_protein_7 #339.1/b
+name sv_3jcm_protein_8 #339.1/M
+name sv_3jcm_protein_9 #339.1/K
+name sv_3jcm_protein_10 #339.1/B
+name sv_3jcm_protein_11 #339.1/G
+name sv_3jcm_protein_12 #339.1/A
+name sv_3jcm_protein_13 #339.1/I
+name sv_3jcm_protein_14 #339.1/V
+name sv_3jcm_protein_15 #339.1/Y
+name sv_3jcm_protein_16 #339.1/W
+name sv_3jcm_protein_17 #339.1/Z
+name sv_3jcm_protein_18 #339.1/X
+name sv_3jcm_protein_19 #339.1/a
+name sv_3jcm_protein_20 #339.1/P
+name sv_3jcm_protein_21 #339.1/T
+name sv_3jcm_protein_22 #339.1/Q
+name sv_3jcm_protein_23 #339.1/U
+name sv_3jcm_protein_24 #339.1/J
+name sv_3jcm_protein_25 #339.1/R
+name sv_3jcm_protein_26 #339.1/O
+name sv_3jcm_protein_27 #339.1/S
+name sv_3jcm_protein_28 #339.1/N
+name sv_3jcm_protein_29 #339.1/L
+name sv_3jcm_rna_0 #339.1/C
+name sv_3jcm_rna_1 #339.1/E
+name sv_3jcm_rna_2 #339.1/F
+name sv_3jcm_rna_3 #339.1/D
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

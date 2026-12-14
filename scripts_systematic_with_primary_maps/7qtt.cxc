@@ -361,6 +361,45 @@ select clear
 # Labels are created as independent grouped models under #389.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/7qtt_rna_labels.py
+# Online component hierarchy
+name sv_7qtt_protein_0 #389.1/XI
+name sv_7qtt_protein_1 #389.1/NB
+name sv_7qtt_protein_2 #389.1/N2
+name sv_7qtt_protein_3 #389.1/NR
+name sv_7qtt_protein_4 #389.1/N5
+name sv_7qtt_protein_5 #389.1/J5
+name sv_7qtt_protein_6 #389.1/X5
+name sv_7qtt_protein_7 #389.1/5C
+name sv_7qtt_protein_8 #389.1/XAG
+name sv_7qtt_protein_9 #389.1/2G
+name sv_7qtt_protein_10 #389.1/N3
+name sv_7qtt_protein_11 #389.1/NP
+name sv_7qtt_protein_12 #389.1/XAY
+name sv_7qtt_protein_13 #389.1/XA0
+name sv_7qtt_protein_14 #389.1/5A
+name sv_7qtt_protein_15 #389.1/NM
+name sv_7qtt_protein_16 #389.1/XA8
+name sv_7qtt_protein_17 #389.1/2I
+name sv_7qtt_protein_18 #389.1/2J
+name sv_7qtt_protein_19 #389.1/2A
+name sv_7qtt_protein_20 #389.1/2B
+name sv_7qtt_protein_21 #389.1/2C
+name sv_7qtt_protein_22 #389.1/2D
+name sv_7qtt_protein_23 #389.1/2E
+name sv_7qtt_protein_24 #389.1/NW
+name sv_7qtt_protein_25 #389.1/RB
+name sv_7qtt_protein_26 #389.1/5SB
+name sv_7qtt_protein_27 #389.1/5S1
+name sv_7qtt_protein_28 #389.1/5S2
+name sv_7qtt_protein_29 #389.1/5S3
+name sv_7qtt_protein_30 #389.1/5SE
+name sv_7qtt_protein_31 #389.1/5SF
+name sv_7qtt_protein_32 #389.1/5SG
+name sv_7qtt_rna_0 #389.1/M
+name sv_7qtt_rna_1 #389.1/2
+name sv_7qtt_rna_2 #389.1/5
+name sv_7qtt_rna_3 #389.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

@@ -189,6 +189,53 @@ select clear
 # Labels are created as independent grouped models under #410.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7a5p_rna_labels.py
+# Online component hierarchy
+name sv_7a5p_protein_0 #410.1/U
+name sv_7a5p_protein_1 #410.1/K
+name sv_7a5p_protein_2 #410.1/u
+name sv_7a5p_protein_3 #410.1/L
+name sv_7a5p_protein_4 #410.1/O
+name sv_7a5p_protein_5 #410.1/T
+name sv_7a5p_protein_6 #410.1/r
+name sv_7a5p_protein_7 #410.1/y
+name sv_7a5p_protein_8 #410.1/x
+name sv_7a5p_protein_9 #410.1/s
+name sv_7a5p_protein_10 #410.1/v
+name sv_7a5p_protein_11 #410.1/o
+name sv_7a5p_protein_12 #410.1/z
+name sv_7a5p_protein_13 #410.1/A
+name sv_7a5p_protein_14 #410.1/E
+name sv_7a5p_protein_15 #410.1/G,H,I,J
+name sv_7a5p_protein_16 #410.1/w
+name sv_7a5p_protein_17 #410.1/P
+name sv_7a5p_protein_18 #410.1/q
+name sv_7a5p_protein_19 #410.1/W
+name sv_7a5p_protein_20 #410.1/X
+name sv_7a5p_protein_21 #410.1/C
+name sv_7a5p_protein_22 #410.1/S
+name sv_7a5p_protein_23 #410.1/M
+name sv_7a5p_protein_24 #410.1/N
+name sv_7a5p_protein_25 #410.1/m
+name sv_7a5p_protein_26 #410.1/n
+name sv_7a5p_protein_27 #410.1/h
+name sv_7a5p_protein_28 #410.1/l
+name sv_7a5p_protein_29 #410.1/j
+name sv_7a5p_protein_30 #410.1/i
+name sv_7a5p_protein_31 #410.1/k
+name sv_7a5p_protein_32 #410.1/b
+name sv_7a5p_protein_33 #410.1/c
+name sv_7a5p_protein_34 #410.1/d
+name sv_7a5p_protein_35 #410.1/a
+name sv_7a5p_protein_36 #410.1/e
+name sv_7a5p_protein_37 #410.1/f
+name sv_7a5p_protein_38 #410.1/g
+name sv_7a5p_protein_39 #410.1/8
+name sv_7a5p_protein_40 #410.1/p
+name sv_7a5p_rna_0 #410.1/Y
+name sv_7a5p_rna_1 #410.1/2
+name sv_7a5p_rna_2 #410.1/5
+name sv_7a5p_rna_3 #410.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

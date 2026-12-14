@@ -324,6 +324,59 @@ select clear
 # Labels are created as independent grouped models under #427.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/6qdv_rna_labels.py
+# Online component hierarchy
+name sv_6qdv_protein_0 #427.1/U
+name sv_6qdv_protein_1 #427.1/s
+name sv_6qdv_protein_2 #427.1/L
+name sv_6qdv_protein_3 #427.1/F
+name sv_6qdv_protein_4 #427.1/O
+name sv_6qdv_protein_5 #427.1/S
+name sv_6qdv_protein_6 #427.1/P
+name sv_6qdv_protein_7 #427.1/H
+name sv_6qdv_protein_8 #427.1/V
+name sv_6qdv_protein_9 #427.1/C
+name sv_6qdv_protein_10 #427.1/7
+name sv_6qdv_protein_11 #427.1/G
+name sv_6qdv_protein_12 #427.1/9
+name sv_6qdv_protein_13 #427.1/Z
+name sv_6qdv_protein_14 #427.1/J
+name sv_6qdv_protein_15 #427.1/i
+name sv_6qdv_protein_16 #427.1/D
+name sv_6qdv_protein_17 #427.1/N
+name sv_6qdv_protein_18 #427.1/A
+name sv_6qdv_protein_19 #427.1/o
+name sv_6qdv_protein_20 #427.1/t,u,v,w
+name sv_6qdv_protein_21 #427.1/8
+name sv_6qdv_protein_22 #427.1/M
+name sv_6qdv_protein_23 #427.1/z
+name sv_6qdv_protein_24 #427.1/c
+name sv_6qdv_protein_25 #427.1/B
+name sv_6qdv_protein_26 #427.1/W
+name sv_6qdv_protein_27 #427.1/Y
+name sv_6qdv_protein_28 #427.1/K
+name sv_6qdv_protein_29 #427.1/R
+name sv_6qdv_protein_30 #427.1/T
+name sv_6qdv_protein_31 #427.1/y
+name sv_6qdv_protein_32 #427.1/k
+name sv_6qdv_protein_33 #427.1/l
+name sv_6qdv_protein_34 #427.1/m
+name sv_6qdv_protein_35 #427.1/n
+name sv_6qdv_protein_36 #427.1/p
+name sv_6qdv_protein_37 #427.1/q
+name sv_6qdv_protein_38 #427.1/r
+name sv_6qdv_protein_39 #427.1/b
+name sv_6qdv_protein_40 #427.1/h
+name sv_6qdv_protein_41 #427.1/j
+name sv_6qdv_protein_42 #427.1/d
+name sv_6qdv_protein_43 #427.1/e
+name sv_6qdv_protein_44 #427.1/f
+name sv_6qdv_protein_45 #427.1/g
+name sv_6qdv_rna_0 #427.1/E
+name sv_6qdv_rna_1 #427.1/I
+name sv_6qdv_rna_2 #427.1/2
+name sv_6qdv_rna_3 #427.1/5
+name sv_6qdv_rna_4 #427.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

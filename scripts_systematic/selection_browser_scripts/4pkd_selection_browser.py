@@ -79,7 +79,7 @@ def _selection_has_atoms(session, target):
     return bool(len(parsed.evaluate(session).atoms))
 
 
-def focus_named_selection(session, spec, data, bound_model=_UNBOUND_MODEL):
+def focus_named_selection(session, spec, data, bound_model=_UNBOUND_MODEL, *, select=True):
     """Select/focus only this browser's model and automatically use Detail."""
     scope = _model_scope(session, spec, bound_model)
     selector = str(data.get("name", ""))
@@ -89,16 +89,18 @@ def focus_named_selection(session, spec, data, bound_model=_UNBOUND_MODEL):
     if not _selection_has_atoms(session, target):
         raise ValueError("This feature has no modelled atoms in this structure.")
     apply_ribbon_preset(session, spec, "detail", bound_model)
-    run(session, f"select subtract {scope}")
-    run(session, f"select add {target}")
+    if select:
+        run(session, f"select subtract {scope}")
+        run(session, f"select add {target}")
     # 'view sel' would include an unrelated structure's preserved selection.
     run(session, f"view {target}")
 
 
-def reset_structure_view(session, spec, bound_model=_UNBOUND_MODEL):
+def reset_structure_view(session, spec, bound_model=_UNBOUND_MODEL, *, clear_selection=True):
     scope = _model_scope(session, spec, bound_model)
     apply_ribbon_preset(session, spec, "overview", bound_model)
-    run(session, f"select subtract {scope}")
+    if clear_selection:
+        run(session, f"select subtract {scope}")
     run(session, f"view {scope}")
 
 
@@ -118,8 +120,8 @@ def open_selection_browser(session, spec_path: str) -> None:
 
     from chimerax.core.tools import ToolInstance
     from chimerax.ui import MainToolWindow
-    from Qt.QtCore import Qt
-    from Qt.QtGui import QColor, QBrush, QFont
+    from Qt.QtCore import QSize, Qt
+    from Qt.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
     from Qt.QtWidgets import (
         QHBoxLayout,
         QLabel,
@@ -129,6 +131,23 @@ def open_selection_browser(session, spec_path: str) -> None:
         QTreeWidgetItem,
         QVBoxLayout,
     )
+
+    # Draw once at double resolution so standalone scripts need no external icons.
+    pixmap = QPixmap(32, 32)
+    pixmap.fill(Qt.transparent)
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.Antialiasing)
+    pen = QPen(QColor("#29669b"))
+    pen.setWidth(3)
+    pen.setCapStyle(Qt.RoundCap)
+    painter.setPen(pen)
+    painter.drawEllipse(4, 4, 16, 16)
+    painter.drawLine(18, 18, 28, 28)
+    painter.drawLine(8, 12, 16, 12)
+    painter.drawLine(12, 8, 12, 16)
+    painter.end()
+    pixmap.setDevicePixelRatio(2)
+    zoom_icon = QIcon(pixmap)
 
     class SpliceosomeSelectionBrowser(ToolInstance):
         SESSION_ENDURING = False
@@ -150,7 +169,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             )
             layout.addWidget(title)
             presets = QHBoxLayout()
-            presets.addWidget(QLabel("Style:", parent))
+            presets.addWidget(QLabel("Ribbons", parent))
             self.overview_button = QPushButton("Thick", parent)
             self.detail_button = QPushButton("Thin", parent)
             for button in (self.overview_button, self.detail_button):
@@ -160,122 +179,197 @@ def open_selection_browser(session, spec_path: str) -> None:
             self.overview_button.setToolTip("Thick overview ribbons for this structure only; preserve component colours.")
             self.detail_button.setToolTip("Thinner protein ribbons for close inspection; also applied when focusing a feature. Nucleic cartoons use width and thickness 2.")
             presets.addStretch()
-            layout.addLayout(presets)
+            from Qt.QtWidgets import QTabBar
+            self.checked = set()
+            self.before_fade = None
+            self.expanded = set()
+            self.tabs = QTabBar()
+            for title in ("RNA elements", "Proteins", "Named groups"):
+                self.tabs.addTab(title)
+            self.tabs.setStyleSheet("QTabBar::tab {border:1px solid #c8d3df; border-radius:10px; padding:4px 10px; margin:1px;} QTabBar::tab:selected {background:#edf5ff; color:#15599d; border-color:#397abc;}")
+            layout.addWidget(self.tabs)
             self.search = QLineEdit(parent)
-            self.search.setPlaceholderText("Search selector, label, category, residues, or atomspec")
+            self.search.setPlaceholderText("Search proteins and RNA elements")
+            self.search.setClearButtonEnabled(True)
             layout.addWidget(self.search)
+            actions = QHBoxLayout()
+            self.highlight = QPushButton("Highlight selected", parent)
+            self.clear = QPushButton("Clear selection", parent)
+            self.clear.setToolTip("Clear checked components and restore their original opacity")
+            self.count = QLabel(parent)
+            for widget in (self.highlight, self.clear, self.count):
+                actions.addWidget(widget)
+            hint = QLabel("Tick to select. Click a name or its magnifier to zoom.", parent)
+            hint.setWordWrap(True)
+            layout.addWidget(hint)
             self.tree = QTreeWidget(parent)
-            self.tree.setColumnCount(4)
-            self.tree.setHeaderLabels(["Label", "Selection", "Target", "Selector"])
-            self.tree.setAlternatingRowColors(True)
-            self.tree.setRootIsDecorated(True)
-            self.tree.setUniformRowHeights(False)
+            self.tree.setHeaderHidden(True)
+            self.tree.setIndentation(14)
+            self.tree.setColumnCount(1)
+            self.tree.setSelectionMode(QTreeWidget.NoSelection)
+            self.tree.setStyleSheet("QTreeWidget {border:1px solid #d5dee6; border-radius:6px; padding:3px;}")
             layout.addWidget(self.tree)
-            buttons = QHBoxLayout()
-            self.select_button = QPushButton("Select + Zoom", parent)
-            self.show_labels_button = QPushButton("Show Labels", parent)
-            self.hide_labels_button = QPushButton("Hide Labels", parent)
-            self.clear_button = QPushButton("Reset view", parent)
-            self.clear_button.setToolTip("Clear this structure's selection, restore Thick style, and fit this structure in the view.")
-            buttons.addWidget(self.select_button)
-            buttons.addWidget(self.show_labels_button)
-            buttons.addWidget(self.hide_labels_button)
-            buttons.addWidget(self.clear_button)
-            layout.addLayout(buttons)
-
-            self.search.textChanged.connect(self._filter)
-            self.tree.itemClicked.connect(self._activate_item)
-            self.tree.itemDoubleClicked.connect(self._activate_item)
-            self.tree.itemChanged.connect(self._label_checkbox_changed)
-            self.select_button.clicked.connect(self._activate_current)
-            self.show_labels_button.clicked.connect(lambda: self._set_all_filtered_labels(True))
-            self.hide_labels_button.clicked.connect(lambda: self._set_all_filtered_labels(False))
+            layout.addLayout(actions)
+            # Keep camera, ribbon and annotation display controls in one footer.
+            from Qt.QtWidgets import QMenu, QToolButton
+            labels = QToolButton(parent)
+            labels.setText("RNA labels")
+            labels.setPopupMode(QToolButton.InstantPopup)
+            menu = QMenu(labels)
+            for caption, visible in (("Show matching labels", True), ("Hide matching labels", False)):
+                action = menu.addAction(caption)
+                action.triggered.connect(lambda _, v=visible: self._labels(v))
+            labels.setMenu(menu)
+            self.label_menu = labels
+            presets.addWidget(labels)
+            self.clear_button = QPushButton("Fit structure", parent)
+            self.clear_button.setToolTip("Fit the whole structure in view and restore thick overview ribbons")
+            presets.addWidget(self.clear_button)
+            layout.addLayout(presets)
             self.overview_button.clicked.connect(lambda: self._preset("overview"))
             self.detail_button.clicked.connect(lambda: self._preset("detail"))
+            self.highlight.clicked.connect(self._highlight)
+            self.clear.clicked.connect(self._clear)
             self.clear_button.clicked.connect(self._reset_view)
+            self.search.textChanged.connect(self._populate)
+            self.tabs.currentChanged.connect(self._populate)
+            self.tree.itemExpanded.connect(lambda item: self._expansion(item, True))
+            self.tree.itemCollapsed.connect(lambda item: self._expansion(item, False))
             self._populate()
             self.tool_window.manage("side")
 
-        def _filter_text(self, item):
-            return " ".join(
-                str(item.get(key, ""))
-                for key in ("name", "label", "category", "atomspec", "comment")
-            ).lower()
+        def _expansion(self, item, opened):
+            key = item.data(0, Qt.UserRole)
+            if self._populating or self.search.text().strip() or not key:
+                return
+            if opened:
+                self.expanded.add(key)
+            else:
+                self.expanded.discard(key)
 
-        def _filter(self, text):
-            needle = text.strip().lower()
-            self.filtered = [
-                item for item in self.selectors if not needle or needle in self._filter_text(item)
-            ]
+        def _row(self, item, title, members, dots, focus=None):
+            from Qt.QtWidgets import QWidget, QCheckBox
+            widget = QWidget()
+            line = QHBoxLayout(widget)
+            line.setContentsMargins(2, 1, 3, 1)
+            line.setSpacing(4)
+            names = {m['name'] for m in members}
+            box = QCheckBox()
+            box.setAccessibleName("Include " + title)
+            state = self.checked & names
+            box.setCheckState(Qt.Checked if state == names else Qt.PartiallyChecked if state else Qt.Unchecked)
+            box.clicked.connect(lambda flag: self._check(names, flag))
+            line.addWidget(box)
+            label = QPushButton(title)
+            label.setFlat(True)
+            label.setStyleSheet("QPushButton {text-align:left; border:none; padding:2px;}")
+            if focus:
+                label.setIcon(zoom_icon)
+                label.setIconSize(QSize(14, 14))
+                label.setCursor(Qt.PointingHandCursor)
+                label.setAccessibleName("Zoom to " + title)
+                label.setStyleSheet("QPushButton {text-align:left; border:1px solid transparent; padding:2px; border-radius:4px;} QPushButton:hover, QPushButton:focus {border-color:#397abc;}")
+                label.setToolTip("Zoom to " + title + " · " + focus.get('atomspec',''))
+                label.clicked.connect(lambda: self._zoom(focus))
+            else:
+                label.clicked.connect(lambda: item.setExpanded(not item.isExpanded()))
+            line.addWidget(label)
+            palette = QLabel()
+            palette.setTextFormat(Qt.RichText)
+            palette.setText(''.join('<span style="color:%s">●</span>' % QColor(c or '#888888').name() for c in dots))
+            line.addWidget(palette)
+            line.addStretch()
+            item.setSizeHint(0, widget.sizeHint())
+            self.tree.setItemWidget(item, 0, widget)
+
+        def _check(self, names, on):
+            scope = _model_scope(self.session, self.spec, self.bound_model)
+            remaining = self.checked | names if on else self.checked - names
+            changed = names if on else self.checked - remaining
+            if changed:
+                target = "(" + " | ".join(sorted(changed)) + ")"
+                if not on and remaining:
+                    # Whole RNAs, subfeatures and named groups can overlap.
+                    target += " & ~(" + " | ".join(sorted(remaining)) + ")"
+                action = "add" if on else "subtract"
+                run(self.session, f"select {action} ({scope} & {target})")
+            self.checked = remaining
             self._populate()
 
-        def _populate(self):
+        def _populate(self, *_):
             self._populating = True
-            self.tree.clear()
-            grouped = {}
-            for item in self.filtered:
-                family = item.get("family") or (
-                    "RNA" if "RNA" in item.get("category", "") else "Protein/RNP groups"
-                )
-                group = item.get("group") or item.get("category") or "other selections"
-                grouped.setdefault(family, {}).setdefault(group, []).append(item)
+            try:
+                self.tree.clear()
+                active = ("RNA", "Proteins", "Named groups")[self.tabs.currentIndex()]
+                query = self.search.text().strip().casefold()
+                grouped = {}
+                for row in self.selectors:
+                    kind = row.get("family", "")
+                    family = kind if kind in ("RNA", "Proteins") else "Named groups"
+                    if family == active or (query and family in ("RNA", "Proteins")):
+                        grouped.setdefault((family, row.get("group") or "Other"), []).append(row)
+                self.filtered = []
+                sections = {}
+                for (family, group), rows in sorted(grouped.items()):
+                    visible = [r for r in rows if query in ' '.join(str(r.get(k,'')) for k in ('group','name','label','atomspec','comment')).casefold()]
+                    if not visible:
+                        continue
+                    self.filtered.extend(visible)
+                    container = self.tree
+                    if query:
+                        if family not in sections:
+                            section = QTreeWidgetItem(self.tree, ["RNA elements" if family == "RNA" else family])
+                            section.setExpanded(True)
+                            sections[family] = section
+                        container = sections[family]
+                    whole = next((r for r in rows if family == "RNA" and r.get("kind") == "viewer_component"), None)
+                    parent = QTreeWidgetItem(container)
+                    key = family + '/' + group
+                    parent.setData(0, Qt.UserRole, key)
+                    members = [whole] if whole else rows
+                    title = group if whole else f"{group} ({len(rows)})"
+                    self._row(parent, title, members, [r.get("color") for r in members], whole)
+                    for r in sorted(visible,key=lambda r:r['label'].casefold()):
+                        if r is not whole:
+                            self._row(QTreeWidgetItem(parent), r['label'], [r], [r.get("color")], r)
+                    parent.setExpanded(bool(query) or key in self.expanded)
+                if query and not self.filtered:
+                    QTreeWidgetItem(self.tree, ["No matching components"])
+                self.label_menu.setEnabled(any(row.get("label_model_id") for row in self.filtered))
+                self.highlight.setEnabled(bool(self.checked))
+                self.count.setText(f"{len(self.checked)} selected")
+            finally:
+                self._populating = False
 
-            family_order = ["RNA", "Protein/RNP groups", "Other"]
-            for family in sorted(grouped, key=lambda value: (family_order.index(value) if value in family_order else 99, value)):
-                family_count = sum(len(items) for items in grouped[family].values())
-                family_item = QTreeWidgetItem(["", f"{family} ({family_count})", "", ""])
-                self._style_group_item(family_item, family)
-                self.tree.addTopLevelItem(family_item)
-                for group in sorted(grouped[family]):
-                    rows = sorted(grouped[family][group], key=lambda value: (value.get("label") or value.get("name", "")).lower())
-                    group_item = QTreeWidgetItem(["", f"{group} ({len(rows)})", "", ""])
-                    self._style_group_item(group_item, group)
-                    family_item.addChild(group_item)
-                    for data in rows:
-                        label = data.get("label") or data.get("name")
-                        atomspec = data.get("atomspec", "")
-                        selector = data.get("name", "")
-                        has_label = bool(data.get("label_model_id"))
-                        row = QTreeWidgetItem(["", f"  {label}", atomspec, selector])
-                        row.setData(0, Qt.UserRole, data)
-                        row.setData(1, Qt.UserRole, data)
-                        if has_label:
-                            row.setFlags(row.flags() | Qt.ItemIsUserCheckable)
-                            row.setCheckState(0, Qt.Checked if self._label_visible(data) else Qt.Unchecked)
-                            row.setToolTip(0, "Show or hide the corresponding 3D RNA feature label")
-                        else:
-                            row.setText(0, "")
-                        self._style_leaf_item(row, data)
-                        group_item.addChild(row)
-            self.tree.expandAll()
-            for column in range(4):
-                self.tree.resizeColumnToContents(column)
-            self._populating = False
+        def _zoom(self, data):
+            focus_named_selection(self.session, self.spec, data, self.bound_model, select=False)
+            self._preset_checked("detail")
 
-        def _style_group_item(self, item, label):
-            font = item.font(1)
-            font.setBold(True)
-            item.setFont(1, font)
-            item.setForeground(1, QBrush(QColor("#20242a")))
-            for column in range(4):
-                item.setBackground(column, QBrush(QColor("#eef2f7")))
+        def _restore_colors(self):
+            if self.before_fade:
+                for objects, attr, colors in self.before_fade:
+                    setattr(objects, attr, colors)
+                self.before_fade = None
 
-        def _style_leaf_item(self, item, data):
-            color = QColor(data.get("color") or "#9CA3AF")
-            pale = QColor(color)
-            pale.setAlpha(45)
-            for column in range(4):
-                item.setBackground(column, QBrush(pale))
-            item.setForeground(1, QBrush(color))
-            font = item.font(1)
-            font.setBold(True)
-            item.setFont(1, font)
-            item.setToolTip(
-                1,
-                f"{data.get('label') or data.get('name')}\n"
-                f"{data.get('category', '')} / {data.get('group', '')}\n"
-                f"{data.get('comment', '')}",
-            )
+        def _highlight(self):
+            scope = _model_scope(self.session, self.spec, self.bound_model)
+            self._restore_colors()
+            model = self.bound_model
+            self.before_fade = [(obj, attr, getattr(obj,attr).copy()) for obj,attr in (
+                (model.atoms,'colors'), (model.bonds,'colors'), (model.residues,'ribbon_colors'), (model.residues,'ring_colors'))]
+            selection = ' | '.join(sorted(self.checked))
+            if selection:
+                run(self.session, f'transparency ({scope} & ~({selection})) 85 target abcfr')
+
+        def _clear(self):
+            _model_scope(self.session, self.spec, self.bound_model)
+            self._restore_colors()
+            self._check(self.checked.copy(), False)
+
+        def _labels(self, visible):
+            for row in self.filtered:
+                if row.get('label_model_id'):
+                    self._set_label_visible(row, visible)
 
         def _label_visible(self, data):
             model_id = data.get("label_model_id", "")
@@ -296,7 +390,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             if model is None:
                 self.session.logger.warning(
                     f"RNA label model #{model_id} is not open. "
-                    "The checkbox only toggles labels created earlier by the RNA label script."
+                    "This menu controls labels created by the RNA label script."
                 )
                 return
             if visible:
@@ -305,48 +399,6 @@ def open_selection_browser(session, spec_path: str) -> None:
                     if parent is not None:
                         parent.display = True
             model.display = bool(visible)
-
-        def _label_checkbox_changed(self, item, column):
-            if self._populating or column != 0:
-                return
-            data = item.data(0, Qt.UserRole)
-            if not data or not data.get("label_model_id"):
-                return
-            self._set_label_visible(data, item.checkState(0) == Qt.Checked)
-
-        def _set_all_filtered_labels(self, visible):
-            self._populating = True
-            root = self.tree.invisibleRootItem()
-            for item in self._iter_items(root):
-                data = item.data(0, Qt.UserRole)
-                if not data or not data.get("label_model_id"):
-                    continue
-                self._set_label_visible(data, visible)
-                item.setCheckState(0, Qt.Checked if visible else Qt.Unchecked)
-            self._populating = False
-
-        def _iter_items(self, item):
-            for index in range(item.childCount()):
-                child = item.child(index)
-                yield child
-                yield from self._iter_items(child)
-
-        def _activate_current(self):
-            item = self.tree.currentItem()
-            if item is not None:
-                self._activate_item(item, 1)
-
-        def _activate_item(self, item, column=0):
-            if column == 0:
-                return
-            data = item.data(0, Qt.UserRole)
-            if not data:
-                return
-            try:
-                focus_named_selection(self.session, self.spec, data, self.bound_model)
-                self._preset_checked("detail")
-            except Exception as error:
-                self.session.logger.warning(f"Could not focus this feature: {error}")
 
         def _preset_checked(self, preset):
             self.overview_button.setChecked(preset == "overview")
@@ -361,7 +413,7 @@ def open_selection_browser(session, spec_path: str) -> None:
 
         def _reset_view(self):
             try:
-                reset_structure_view(self.session, self.spec, self.bound_model)
+                reset_structure_view(self.session, self.spec, self.bound_model, clear_selection=False)
                 self._preset_checked("overview")
             except Exception as error:
                 self.session.logger.warning(f"Could not reset this structure's view: {error}")
@@ -371,7 +423,7 @@ def open_selection_browser(session, spec_path: str) -> None:
     session.logger.info(f"Opened spliceosome named selection browser with {len(selectors)} entries.")
 
 # Embedded named-selection specification for remote execution from GitHub.
-_EMBEDDED_SPEC_JSON = '{\n  "pdb_id": "4pkd",\n  "selectors": [\n    {\n      "atomspec": "#304.1/1,1A",\n      "category": "subcomplex",\n      "color": "#B66AAE",\n      "comment": "U1 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U1 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U1 snRNP",\n      "name": "pdb_4PKD_U1_snRNP",\n      "section": "Named selections for systematic-chain subcomplexes."\n    },\n    {\n      "atomspec": "/D1,D2,D5,D6",\n      "category": "universal subcomplex",\n      "color": "#FF69B4",\n      "comment": "Disassembly factors",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "disassembly factors",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "Disassembly factors",\n      "name": "spliceosome_Disassembly_factors",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/J1,J2,J3,J4,J5",\n      "category": "universal subcomplex",\n      "color": "#EAA439",\n      "comment": "EJC/mRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "EJC/mRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "EJC/mRNP",\n      "name": "spliceosome_EJC_mRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/NA,NB,NC,NF,NI,NL,NM,NP,NQ,NR,NW,NY",\n      "category": "universal subcomplex",\n      "color": "#F4BF67",\n      "comment": "NTC/NTR related",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "NTC/NTR groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "NTC/NTR related",\n      "name": "spliceosome_NTC_NTR_related",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/N1A,N1B,N1C,N1D,N2,N3,N4,N5",\n      "category": "universal subcomplex",\n      "color": "#F4BF67",\n      "comment": "NTC/PRP19",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "NTC/NTR groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "NTC/PRP19",\n      "name": "spliceosome_NTC_PRP19",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/RA,RC",\n      "category": "universal subcomplex",\n      "color": "#9CA3AF",\n      "comment": "RNA-binding",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "RNA-binding",\n      "name": "spliceosome_RNA_binding",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/I,IA,IB,IC,M,MA,MB,MC,MD",\n      "category": "universal subcomplex",\n      "color": "#303030",\n      "comment": "RNA/substrate",\n      "family": "RNA",\n      "feature": "",\n      "group": "pre-mRNA features",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "RNA/substrate",\n      "name": "spliceosome_RNA_substrate",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/LS1,LS2,LS3,LSB,LSE,LSF,LSG",\n      "category": "universal subcomplex",\n      "color": "#9CA3AF",\n      "comment": "SL Sm ring",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "SL Sm ring",\n      "name": "spliceosome_SL_Sm_ring",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/SLO",\n      "category": "universal subcomplex",\n      "color": "#9CA3AF",\n      "comment": "SL snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "SL snRNP",\n      "name": "spliceosome_SL_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/SLE,SLM",\n      "category": "universal subcomplex",\n      "color": "#9CA3AF",\n      "comment": "SL substrate",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "SL substrate",\n      "name": "spliceosome_SL_substrate",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/RB",\n      "category": "universal subcomplex",\n      "color": "#9CA3AF",\n      "comment": "SR proteins",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "SR proteins",\n      "name": "spliceosome_SR_proteins",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/C1,C2,C3,CA",\n      "category": "universal subcomplex",\n      "color": "#9CA3AF",\n      "comment": "Second step factors",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "Second step factors",\n      "name": "spliceosome_Second_step_factors",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/SA,SAA,SAB,SAC,SB,SBA,SBB,SC,SCA,SCB,SD,SDA,SDB,SE,SEA,SEB,SEC,SF,SFA,SFB,SFC,SG,SGA,SGB",\n      "category": "universal subcomplex",\n      "color": "#9CA3AF",\n      "comment": "Sm ring",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "Sm ring",\n      "name": "spliceosome_Sm_ring",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/1S1,1S1A,1S1B,1S1C,1S1D,1S2,1S2A,1S2B,1S2C,1S2D,1S3,1S3A,1S3B,1S3C,1S3D,1SB,1SBA,1SBB,1SBC,1SBD,1SE,1SEA,1SEB,1SEC,1SED,1SF,1SFA,1SFB,1SFC,1SFD,1SG,1SGA,1SGB,1SGC,1SGD",\n      "category": "universal subcomplex",\n      "color": "#B66AAE",\n      "comment": "U1 Sm ring",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U1 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U1 Sm ring",\n      "name": "spliceosome_U1_Sm_ring",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/1,1A,1AA,1AB,1AC,1AD,1B,1BA,1BB,1C,1CA,1CB,1CC,1CD,1D,1E,1G,1H,1I,1J,1K,1R1,1R2,1R3,1R4",\n      "category": "universal subcomplex",\n      "color": "#B66AAE",\n      "comment": "U1 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U1 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U1 snRNP",\n      "name": "spliceosome_U1_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/11,12",\n      "category": "universal subcomplex",\n      "color": "#B66AAE",\n      "comment": "U11/U12 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U1 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U11/U12 snRNP",\n      "name": "spliceosome_U11_U12_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/2S1,2S2,2S3,2SB,2SE,2SF,2SG",\n      "category": "universal subcomplex",\n      "color": "#BFE6BF",\n      "comment": "U2 Sm ring",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U2/SF3B groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U2 Sm ring",\n      "name": "spliceosome_U2_Sm_ring",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/2,2K,2KA,2KB,2L,2M,2N,2O,2P,2Q,2R",\n      "category": "universal subcomplex",\n      "color": "#2F8B4D",\n      "comment": "U2 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U2/SF3B groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U2 snRNP",\n      "name": "spliceosome_U2_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/2A,2B,2C,2D,2E,2F,2FA,2FB,2G,2H,2I,2IA,2IB,2J,2JA,2JB",\n      "category": "universal subcomplex",\n      "color": "#6DBE70",\n      "comment": "U2/SF3B",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U2/SF3B groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U2/SF3B",\n      "name": "spliceosome_U2_SF3B",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/4S1,4S2,4S3,4SB,4SE,4SF,4SG",\n      "category": "universal subcomplex",\n      "color": "#F5E85A",\n      "comment": "U4 Sm ring",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U4 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U4 Sm ring",\n      "name": "spliceosome_U4_Sm_ring",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/4",\n      "category": "universal subcomplex",\n      "color": "#D8C800",\n      "comment": "U4 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U4 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U4 snRNP",\n      "name": "spliceosome_U4_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/4A,4B,4BA,4BB,4C,4D,6A,6B,6C",\n      "category": "universal subcomplex",\n      "color": "#C3BA7A",\n      "comment": "U4/U6 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U4/U6 groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U4/U6 snRNP",\n      "name": "spliceosome_U4_U6_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/4AT,6AT",\n      "category": "universal subcomplex",\n      "color": "#D8C800",\n      "comment": "U4atac/U6atac snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U4/U6 groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U4atac/U6atac snRNP",\n      "name": "spliceosome_U4atac_U6atac_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/5S1,5S2,5S3,5SB,5SE,5SF,5SG",\n      "category": "universal subcomplex",\n      "color": "#BFC3E8",\n      "comment": "U5 Sm ring",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U5 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U5 Sm ring",\n      "name": "spliceosome_U5_Sm_ring",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/5,5A,5B,5C,5D,5E,5F,5G,5H,5I",\n      "category": "universal subcomplex",\n      "color": "#0000CD",\n      "comment": "U5 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U5 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U5 snRNP",\n      "name": "spliceosome_U5_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/6L2,6L3,6L4,6L5,6L6,6L7,6L8",\n      "category": "universal subcomplex",\n      "color": "#FECACA",\n      "comment": "U6 LSm",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U6 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U6 LSm",\n      "name": "spliceosome_U6_LSm",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/6,6R1,6R2",\n      "category": "universal subcomplex",\n      "color": "#DC143C",\n      "comment": "U6 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U6 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U6 snRNP",\n      "name": "spliceosome_U6_snRNP",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "/X0,X1,X2,X3,X4,X5,X6,X7,X8,X9A,X9B,XA,XA0,XA1,XA2,XA3,XA4,XA5,XA6,XA7,XA8,XA9,XAA,XAB,XAC,XAD,XAE,XAF,XAG,XAH,XAI,XAJ,XAK,XAL,XALA,XALB,XAM,XAN,XAO,XAP,XAQ,XAR,XAS,XAT,XAU,XAV,XAW,XAX,XAY,XAZ,XB,XB0,XB1,XB2,XB3,XB4,XB5,XB6,XB7,XB8,XB9,XBA,XBB,XBC,XBD,XBDA,XBDB,XBE,XBF,XBG,XBH,XBI,XBJ,XBK,XBL,XBM,XBN,XBO,XBP,XBQ,XBR,XBS,XBT,XBU,XBV,XBW,XBX,XBYA,XBYB,XBZ,XCA,XCB,XCC,XCD,XCE,XCF,XCG,XCH,XCI,XCJ,XCK,XCL,XCM,XCN,XCO,XD,XEA,XEB,XF,XG,XH,XI,XJ,XK,XL,XM,XN,XO,XP,XQ,XR,XS,XT,XU,XV,XW,XX,XY,XZ",\n      "category": "universal subcomplex",\n      "color": "#9CA3AF",\n      "comment": "other",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "other",\n      "name": "spliceosome_other",\n      "section": "Model-independent named selections for all renamed systematic-chain models."\n    },\n    {\n      "atomspec": "#304.1/1:59-68",\n      "category": "snRNA feature",\n      "color": "#B66AAE",\n      "comment": "U1 snRNA 5\' splice-site recognition region: residues 59-68, review-region, medium confidence",\n      "family": "RNA",\n      "feature": "U1_5prime_5SS_recognition",\n      "group": "snRNA-pre-mRNA regions",\n      "group_key": "snRNA_pre_mRNA_regions",\n      "kind": "rna_feature",\n      "label": "U1 snRNA 5\' splice-site recognition region",\n      "label_category_model_id": "304.2.1",\n      "label_default_visible": "true",\n      "label_group_model_id": "304.2",\n      "label_model_id": "304.2.1.1",\n      "name": "U1_snRNP_4PKD_U1_5_5SS_recognition",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#304.1/1:69-103",\n      "category": "snRNA feature",\n      "color": "#BF72B7",\n      "comment": "U1 snRNA stem-loop 1: residues 69-103, review-region, low confidence",\n      "family": "RNA",\n      "feature": "U1_SL1",\n      "group": "internal stem loops",\n      "group_key": "internal_stem_loops",\n      "kind": "rna_feature",\n      "label": "U1 snRNA stem-loop 1",\n      "label_category_model_id": "304.2.2",\n      "label_default_visible": "",\n      "label_group_model_id": "304.2",\n      "label_model_id": "304.2.2.1",\n      "name": "U1_snRNP_4PKD_U1_SL1",\n      "section": "Named selections for resolved snRNA functional regions."\n    }\n  ],\n  "structure_group_id": "304",\n  "structure_model_id": "304.1"\n}'
+_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"4pkd\",\"structure_model_id\":\"304.1\",\"structure_group_id\":\"304\",\"selectors\":[{\"name\":\"sv_4pkd_protein_0\",\"atomspec\":\"#304.1/1A\",\"label\":\"SNRNP70\",\"color\":\"#8C3D78\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_4pkd_rna_0\",\"atomspec\":\"#304.1/1\",\"label\":\"Whole U1 snRNA\",\"color\":\"#D46BB8\",\"group\":\"U1 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_4PKD_U1_snRNP\",\"label\":\"U1 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for systematic-chain subcomplexes.\",\"comment\":\"U1 snRNP\",\"atomspec\":\"#304.1/1,1A\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"spliceosome_Disassembly_factors\",\"label\":\"Disassembly factors\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"Disassembly factors\",\"atomspec\":\"/D1,D2,D5,D6\",\"family\":\"Named groups\",\"group\":\"disassembly factors\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#FF69B4\"},{\"name\":\"spliceosome_EJC_mRNP\",\"label\":\"EJC/mRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"EJC/mRNP\",\"atomspec\":\"/J1,J2,J3,J4,J5\",\"family\":\"Named groups\",\"group\":\"EJC/mRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#EAA439\"},{\"name\":\"spliceosome_NTC_NTR_related\",\"label\":\"NTC/NTR related\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"NTC/NTR related\",\"atomspec\":\"/NA,NB,NC,NF,NI,NL,NM,NP,NQ,NR,NW,NY\",\"family\":\"Named groups\",\"group\":\"NTC/NTR groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#F4BF67\"},{\"name\":\"spliceosome_NTC_PRP19\",\"label\":\"NTC/PRP19\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"NTC/PRP19\",\"atomspec\":\"/N1A,N1B,N1C,N1D,N2,N3,N4,N5\",\"family\":\"Named groups\",\"group\":\"NTC/NTR groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#F4BF67\"},{\"name\":\"spliceosome_RNA_binding\",\"label\":\"RNA-binding\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"RNA-binding\",\"atomspec\":\"/RA,RC\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"spliceosome_RNA_substrate\",\"label\":\"RNA/substrate\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"RNA/substrate\",\"atomspec\":\"/I,IA,IB,IC,M,MA,MB,MC,MD\",\"family\":\"Named groups\",\"group\":\"pre-mRNA features\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#303030\"},{\"name\":\"spliceosome_SL_Sm_ring\",\"label\":\"SL Sm ring\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"SL Sm ring\",\"atomspec\":\"/LS1,LS2,LS3,LSB,LSE,LSF,LSG\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"spliceosome_SL_snRNP\",\"label\":\"SL snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"SL snRNP\",\"atomspec\":\"/SLO\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"spliceosome_SL_substrate\",\"label\":\"SL substrate\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"SL substrate\",\"atomspec\":\"/SLE,SLM\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"spliceosome_SR_proteins\",\"label\":\"SR proteins\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"SR proteins\",\"atomspec\":\"/RB\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"spliceosome_Second_step_factors\",\"label\":\"Second step factors\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"Second step factors\",\"atomspec\":\"/C1,C2,C3,CA\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"spliceosome_Sm_ring\",\"label\":\"Sm ring\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"Sm ring\",\"atomspec\":\"/SA,SAA,SAB,SAC,SB,SBA,SBB,SC,SCA,SCB,SD,SDA,SDB,SE,SEA,SEB,SEC,SF,SFA,SFB,SFC,SG,SGA,SGB\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"spliceosome_U1_Sm_ring\",\"label\":\"U1 Sm ring\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U1 Sm ring\",\"atomspec\":\"/1S1,1S1A,1S1B,1S1C,1S1D,1S2,1S2A,1S2B,1S2C,1S2D,1S3,1S3A,1S3B,1S3C,1S3D,1SB,1SBA,1SBB,1SBC,1SBD,1SE,1SEA,1SEB,1SEC,1SED,1SF,1SFA,1SFB,1SFC,1SFD,1SG,1SGA,1SGB,1SGC,1SGD\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"spliceosome_U1_snRNP\",\"label\":\"U1 snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U1 snRNP\",\"atomspec\":\"/1,1A,1AA,1AB,1AC,1AD,1B,1BA,1BB,1C,1CA,1CB,1CC,1CD,1D,1E,1G,1H,1I,1J,1K,1R1,1R2,1R3,1R4\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"spliceosome_U11_U12_snRNP\",\"label\":\"U11/U12 snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U11/U12 snRNP\",\"atomspec\":\"/11,12\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"spliceosome_U2_Sm_ring\",\"label\":\"U2 Sm ring\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U2 Sm ring\",\"atomspec\":\"/2S1,2S2,2S3,2SB,2SE,2SF,2SG\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#BFE6BF\"},{\"name\":\"spliceosome_U2_snRNP\",\"label\":\"U2 snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U2 snRNP\",\"atomspec\":\"/2,2K,2KA,2KB,2L,2M,2N,2O,2P,2Q,2R\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#2F8B4D\"},{\"name\":\"spliceosome_U2_SF3B\",\"label\":\"U2/SF3B\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U2/SF3B\",\"atomspec\":\"/2A,2B,2C,2D,2E,2F,2FA,2FB,2G,2H,2I,2IA,2IB,2J,2JA,2JB\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#6DBE70\"},{\"name\":\"spliceosome_U4_Sm_ring\",\"label\":\"U4 Sm ring\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U4 Sm ring\",\"atomspec\":\"/4S1,4S2,4S3,4SB,4SE,4SF,4SG\",\"family\":\"Named groups\",\"group\":\"U4 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#F5E85A\"},{\"name\":\"spliceosome_U4_snRNP\",\"label\":\"U4 snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U4 snRNP\",\"atomspec\":\"/4\",\"family\":\"Named groups\",\"group\":\"U4 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#D8C800\"},{\"name\":\"spliceosome_U4_U6_snRNP\",\"label\":\"U4/U6 snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U4/U6 snRNP\",\"atomspec\":\"/4A,4B,4BA,4BB,4C,4D,6A,6B,6C\",\"family\":\"Named groups\",\"group\":\"U4/U6 groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#C3BA7A\"},{\"name\":\"spliceosome_U4atac_U6atac_snRNP\",\"label\":\"U4atac/U6atac snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U4atac/U6atac snRNP\",\"atomspec\":\"/4AT,6AT\",\"family\":\"Named groups\",\"group\":\"U4/U6 groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#D8C800\"},{\"name\":\"spliceosome_U5_Sm_ring\",\"label\":\"U5 Sm ring\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U5 Sm ring\",\"atomspec\":\"/5S1,5S2,5S3,5SB,5SE,5SF,5SG\",\"family\":\"Named groups\",\"group\":\"U5 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#BFC3E8\"},{\"name\":\"spliceosome_U5_snRNP\",\"label\":\"U5 snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U5 snRNP\",\"atomspec\":\"/5,5A,5B,5C,5D,5E,5F,5G,5H,5I\",\"family\":\"Named groups\",\"group\":\"U5 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#0000CD\"},{\"name\":\"spliceosome_U6_LSm\",\"label\":\"U6 LSm\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U6 LSm\",\"atomspec\":\"/6L2,6L3,6L4,6L5,6L6,6L7,6L8\",\"family\":\"Named groups\",\"group\":\"U6 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#FECACA\"},{\"name\":\"spliceosome_U6_snRNP\",\"label\":\"U6 snRNP\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"U6 snRNP\",\"atomspec\":\"/6,6R1,6R2\",\"family\":\"Named groups\",\"group\":\"U6 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#DC143C\"},{\"name\":\"spliceosome_other\",\"label\":\"other\",\"category\":\"universal subcomplex\",\"section\":\"Model-independent named selections for all renamed systematic-chain models.\",\"comment\":\"other\",\"atomspec\":\"/X0,X1,X2,X3,X4,X5,X6,X7,X8,X9A,X9B,XA,XA0,XA1,XA2,XA3,XA4,XA5,XA6,XA7,XA8,XA9,XAA,XAB,XAC,XAD,XAE,XAF,XAG,XAH,XAI,XAJ,XAK,XAL,XALA,XALB,XAM,XAN,XAO,XAP,XAQ,XAR,XAS,XAT,XAU,XAV,XAW,XAX,XAY,XAZ,XB,XB0,XB1,XB2,XB3,XB4,XB5,XB6,XB7,XB8,XB9,XBA,XBB,XBC,XBD,XBDA,XBDB,XBE,XBF,XBG,XBH,XBI,XBJ,XBK,XBL,XBM,XBN,XBO,XBP,XBQ,XBR,XBS,XBT,XBU,XBV,XBW,XBX,XBYA,XBYB,XBZ,XCA,XCB,XCC,XCD,XCE,XCF,XCG,XCH,XCI,XCJ,XCK,XCL,XCM,XCN,XCO,XD,XEA,XEB,XF,XG,XH,XI,XJ,XK,XL,XM,XN,XO,XP,XQ,XR,XS,XT,XU,XV,XW,XX,XY,XZ\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"U1_snRNP_4PKD_U1_5_5SS_recognition\",\"label\":\"U1 snRNA 5' splice-site recognition region\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA 5' splice-site recognition region: residues 59-68, review-region, medium confidence\",\"atomspec\":\"#304.1/1:59-68\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U1_5prime_5SS_recognition\",\"color\":\"#B66AAE\",\"label_model_id\":\"304.2.1.1\",\"label_category_model_id\":\"304.2.1\",\"label_group_model_id\":\"304.2\",\"label_default_visible\":\"true\"},{\"name\":\"U1_snRNP_4PKD_U1_SL1\",\"label\":\"U1 snRNA stem-loop 1\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA stem-loop 1: residues 69-103, review-region, low confidence\",\"atomspec\":\"#304.1/1:69-103\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U1_SL1\",\"color\":\"#BF72B7\",\"label_model_id\":\"304.2.2.1\",\"label_category_model_id\":\"304.2.2\",\"label_group_model_id\":\"304.2\",\"label_default_visible\":\"\"}]}"
 _EMBEDDED_SPEC = json.loads(_EMBEDDED_SPEC_JSON)
 
 import os as _os

@@ -389,6 +389,52 @@ select clear
 # Labels are created as independent grouped models under #430.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/9dtr_rna_labels.py
+# Online component hierarchy
+name sv_9dtr_protein_0 #430.1/N4
+name sv_9dtr_protein_1 #430.1/NB
+name sv_9dtr_protein_2 #430.1/N2
+name sv_9dtr_protein_3 #430.1/NR
+name sv_9dtr_protein_4 #430.1/NQ
+name sv_9dtr_protein_5 #430.1/N5
+name sv_9dtr_protein_6 #430.1/J5
+name sv_9dtr_protein_7 #430.1/C3
+name sv_9dtr_protein_8 #430.1/5C
+name sv_9dtr_protein_9 #430.1/NI
+name sv_9dtr_protein_10 #430.1/N3
+name sv_9dtr_protein_11 #430.1/5A
+name sv_9dtr_protein_12 #430.1/C2
+name sv_9dtr_protein_13 #430.1/N1A,N1B,N1C,N1D
+name sv_9dtr_protein_14 #430.1/NM
+name sv_9dtr_protein_15 #430.1/C1
+name sv_9dtr_protein_16 #430.1/2K
+name sv_9dtr_protein_17 #430.1/2L
+name sv_9dtr_protein_18 #430.1/NW
+name sv_9dtr_protein_19 #430.1/RB
+name sv_9dtr_protein_20 #430.1/NY
+name sv_9dtr_protein_21 #430.1/NF
+name sv_9dtr_protein_22 #430.1/2SB
+name sv_9dtr_protein_23 #430.1/2S1
+name sv_9dtr_protein_24 #430.1/2S2
+name sv_9dtr_protein_25 #430.1/2S3
+name sv_9dtr_protein_26 #430.1/2SE
+name sv_9dtr_protein_27 #430.1/2SF
+name sv_9dtr_protein_28 #430.1/2SG
+name sv_9dtr_protein_29 #430.1/5SB
+name sv_9dtr_protein_30 #430.1/5S1
+name sv_9dtr_protein_31 #430.1/5S2
+name sv_9dtr_protein_32 #430.1/5S3
+name sv_9dtr_protein_33 #430.1/5SE
+name sv_9dtr_protein_34 #430.1/5SF
+name sv_9dtr_protein_35 #430.1/5SG
+name sv_9dtr_protein_36 #430.1/XB3
+name sv_9dtr_protein_37 #430.1/XB5
+name sv_9dtr_protein_38 #430.1/XCA
+name sv_9dtr_rna_0 #430.1/M
+name sv_9dtr_rna_1 #430.1/I
+name sv_9dtr_rna_2 #430.1/2
+name sv_9dtr_rna_3 #430.1/5
+name sv_9dtr_rna_4 #430.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

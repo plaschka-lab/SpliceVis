@@ -338,6 +338,66 @@ select clear
 # Labels are created as independent grouped models under #363.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/5nrl_rna_labels.py
+# Online component hierarchy
+name sv_5nrl_protein_0 #363.1/C
+name sv_5nrl_protein_1 #363.1/a
+name sv_5nrl_protein_2 #363.1/3
+name sv_5nrl_protein_3 #363.1/j
+name sv_5nrl_protein_4 #363.1/o
+name sv_5nrl_protein_5 #363.1/z
+name sv_5nrl_protein_6 #363.1/7
+name sv_5nrl_protein_7 #363.1/8
+name sv_5nrl_protein_8 #363.1/K
+name sv_5nrl_protein_9 #363.1/S
+name sv_5nrl_protein_10 #363.1/G
+name sv_5nrl_protein_11 #363.1/H
+name sv_5nrl_protein_12 #363.1/J
+name sv_5nrl_protein_13 #363.1/A
+name sv_5nrl_protein_14 #363.1/F
+name sv_5nrl_protein_15 #363.1/E
+name sv_5nrl_protein_16 #363.1/V
+name sv_5nrl_protein_17 #363.1/U
+name sv_5nrl_protein_18 #363.1/T
+name sv_5nrl_protein_19 #363.1/O
+name sv_5nrl_protein_20 #363.1/Q
+name sv_5nrl_protein_21 #363.1/P
+name sv_5nrl_protein_22 #363.1/R
+name sv_5nrl_protein_23 #363.1/Z
+name sv_5nrl_protein_24 #363.1/L
+name sv_5nrl_protein_25 #363.1/B
+name sv_5nrl_protein_26 #363.1/W
+name sv_5nrl_protein_27 #363.1/Y
+name sv_5nrl_protein_28 #363.1/D
+name sv_5nrl_protein_29 #363.1/s
+name sv_5nrl_protein_30 #363.1/t
+name sv_5nrl_protein_31 #363.1/u
+name sv_5nrl_protein_32 #363.1/v
+name sv_5nrl_protein_33 #363.1/w
+name sv_5nrl_protein_34 #363.1/x
+name sv_5nrl_protein_35 #363.1/y
+name sv_5nrl_protein_36 #363.1/k
+name sv_5nrl_protein_37 #363.1/l
+name sv_5nrl_protein_38 #363.1/m
+name sv_5nrl_protein_39 #363.1/n
+name sv_5nrl_protein_40 #363.1/p
+name sv_5nrl_protein_41 #363.1/q
+name sv_5nrl_protein_42 #363.1/r
+name sv_5nrl_protein_43 #363.1/b
+name sv_5nrl_protein_44 #363.1/h
+name sv_5nrl_protein_45 #363.1/i
+name sv_5nrl_protein_46 #363.1/d
+name sv_5nrl_protein_47 #363.1/e
+name sv_5nrl_protein_48 #363.1/f
+name sv_5nrl_protein_49 #363.1/g
+name sv_5nrl_protein_50 #363.1/X
+name sv_5nrl_protein_51 #363.1/N
+name sv_5nrl_protein_52 #363.1/M
+name sv_5nrl_rna_0 #363.1/I
+name sv_5nrl_rna_1 #363.1/2
+name sv_5nrl_rna_2 #363.1/4
+name sv_5nrl_rna_3 #363.1/5
+name sv_5nrl_rna_4 #363.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

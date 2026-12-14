@@ -19,7 +19,7 @@ class EmbeddedBrowserTests(unittest.TestCase):
                     ast.parse(text)
                     self.assertIn('apply_ribbon_preset(session, spec, "detail", bound_model)', text)
                     self.assertIn('QPushButton("Thick", parent)', text)
-                    self.assertIn('QPushButton("Reset view", parent)', text)
+                    self.assertIn('QPushButton("Fit structure", parent)', text)
                     self.assertIn('open_selection_browser(session, _spec_path)', text)
                     count += 1
         self.assertGreater(count, 500)

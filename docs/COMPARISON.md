@@ -89,10 +89,12 @@ very short distances and do not imply strong interactions.
 
 The **ChimeraX scripts** menu offers a model-only script. Other options include
 a primary map, systematic chain IDs and official usage links. Large maps take longer
-to load. The ChimeraX selection browser applies thin **Detail** ribbons when focusing
-features; **Overview** restores thick ribbons, and **Reset view** restores Overview,
-clears that model's selection and fits it. These controls preserve component colours
-and leave unrelated models and maps unchanged.
+to load. The component panel searches proteins and RNA annotations together.
+Tick a box to select residues in ChimeraX. Click a component name or magnifier to
+zoom with thin ribbons. **Highlight selected** fades the surrounding structure.
+**Clear selection** clears the checked components and their highlighting.
+The footer groups **Thick** and **Thin** ribbons, **RNA labels**, and **Fit structure**.
+Fitting restores the whole-model view and thick ribbons while keeping the selection.
 
 Each aligned model has a searchable **Proteins / RNA elements** panel. Click a
 name to focus its deposited chains or annotated residues; tick multiple entries
@@ -104,7 +106,7 @@ annotation identifier and use each model’s own residue ranges. Matching does n
 use colours, display labels or deposited chain IDs. Multiple selections are
 combined. Partial matches highlight what is available; models with no match remain
 unchanged and are named in the status message. The selection checkboxes update in
-each affected panel. **Show all / clear** restores that panel’s model; **Reset views**
+each affected panel. **Clear selection** restores that panel’s model; **Reset views**
 restores the whole comparison. Name clicks and ordinary checkbox selections still
 act locally. Camera synchronization also applies when focusing selections.
 
@@ -134,7 +136,7 @@ coordinate frame.
 Each viewer reports requested components or zoom targets that were not found or
 not annotated. This is not a claim of biological absence. Partial matches still
 highlight the available components; a viewer with no matches is left unchanged.
-**Show all / clear** restores one viewer and clears its checks and messages;
+**Clear selection** restores one viewer and clears its checks and messages;
 **Reset views** restores all viewers.
 
 ### Align on a selected shared protein
@@ -196,10 +198,10 @@ uses the current alignment matrices directly, including a selected-protein fit.
 The export retains component/feature colours, applied selected residues,
 show-only visibility, highlight transparency and per-view camera poses. Ticked
 boxes that have not yet been applied with Highlight selected are not exported.
-It opens an aligned overlay using the reference camera. **Toggle models** cycles
-through the structures in browser window order; **Overlay** shows them together.
+It opens an aligned overlay using the reference camera. **Next model** cycles
+through the structures in browser window order; **Show all models** shows them together.
 Both buttons change only visibility, keeping the current camera, zoom, model
-positions and highlights. The current model name appears beside the buttons.
+positions and highlights. The current model name appears below the buttons.
 This avoids the empty-space zoom problem of placing models in a tiled scene.
 The links in ChimeraX's Log restore the original overlay or individual camera
 views, including each panel's original orientation and horizontal framing.
@@ -210,11 +212,11 @@ them. Internet access is required, or put original deposited `pdb/<id>.cif`
 files alongside the exported script. Renamed-chain files are not suitable.
 
 The component panel provides searchable Protein and hierarchical RNA lists with
-separate selection checkboxes and **Zoom to feature**. **Highlight selected**
+selection checkboxes. Click a component name to zoom. **Highlight selected**
 can apply matching annotated components across all compared models; missing or
 unmodelled features are reported. Expanding groups and zooming do not change
-highlights. **Show all / clear** restores component visibility and colours.
-The **Cartoon** menu switches between **Thin ribbons** and **Thick ribbons** for
+highlights. **Clear selection** restores component visibility and colours.
+The **Ribbons** menu switches between **Thin ribbons** and **Thick ribbons** for
 all exported models without changing the camera, colours or transparency.
 Nucleotide bases use filled rings with stick edges, retaining component colours
 and transparency when highlights change. Explicit show-only selections still hide

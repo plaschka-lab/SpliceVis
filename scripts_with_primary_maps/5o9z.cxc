@@ -344,6 +344,65 @@ select clear
 # Labels are created as independent grouped models under #364.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/5o9z_rna_labels.py
+# Online component hierarchy
+name sv_5o9z_protein_0 #364.1/M
+name sv_5o9z_protein_1 #364.1/B
+name sv_5o9z_protein_2 #364.1/Q
+name sv_5o9z_protein_3 #364.1/R
+name sv_5o9z_protein_4 #364.1/o
+name sv_5o9z_protein_5 #364.1/p
+name sv_5o9z_protein_6 #364.1/q
+name sv_5o9z_protein_7 #364.1/r
+name sv_5o9z_protein_8 #364.1/s
+name sv_5o9z_protein_9 #364.1/t
+name sv_5o9z_protein_10 #364.1/u
+name sv_5o9z_protein_11 #364.1/K
+name sv_5o9z_protein_12 #364.1/O
+name sv_5o9z_protein_13 #364.1/y
+name sv_5o9z_protein_14 #364.1/D
+name sv_5o9z_protein_15 #364.1/E
+name sv_5o9z_protein_16 #364.1/F
+name sv_5o9z_protein_17 #364.1/G
+name sv_5o9z_protein_18 #364.1/A
+name sv_5o9z_protein_19 #364.1/H
+name sv_5o9z_protein_20 #364.1/I
+name sv_5o9z_protein_21 #364.1/P
+name sv_5o9z_protein_22 #364.1/v
+name sv_5o9z_protein_23 #364.1/w
+name sv_5o9z_protein_24 #364.1/x
+name sv_5o9z_protein_25 #364.1/L
+name sv_5o9z_protein_26 #364.1/C
+name sv_5o9z_protein_27 #364.1/z
+name sv_5o9z_protein_28 #364.1/1
+name sv_5o9z_protein_29 #364.1/J
+name sv_5o9z_protein_30 #364.1/X
+name sv_5o9z_protein_31 #364.1/Z
+name sv_5o9z_protein_32 #364.1/S
+name sv_5o9z_protein_33 #364.1/W
+name sv_5o9z_protein_34 #364.1/U
+name sv_5o9z_protein_35 #364.1/T
+name sv_5o9z_protein_36 #364.1/V
+name sv_5o9z_protein_37 #364.1/m
+name sv_5o9z_protein_38 #364.1/n
+name sv_5o9z_protein_39 #364.1/h
+name sv_5o9z_protein_40 #364.1/l
+name sv_5o9z_protein_41 #364.1/j
+name sv_5o9z_protein_42 #364.1/i
+name sv_5o9z_protein_43 #364.1/k
+name sv_5o9z_protein_44 #364.1/f
+name sv_5o9z_protein_45 #364.1/g
+name sv_5o9z_protein_46 #364.1/a
+name sv_5o9z_protein_47 #364.1/e
+name sv_5o9z_protein_48 #364.1/c
+name sv_5o9z_protein_49 #364.1/b
+name sv_5o9z_protein_50 #364.1/d
+name sv_5o9z_protein_51 #364.1/N
+name sv_5o9z_rna_0 #364.1/Y
+name sv_5o9z_rna_1 #364.1/2
+name sv_5o9z_rna_2 #364.1/4
+name sv_5o9z_rna_3 #364.1/5
+name sv_5o9z_rna_4 #364.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

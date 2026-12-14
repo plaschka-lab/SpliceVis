@@ -460,6 +460,72 @@ select clear
 # Labels are created as independent grouped models under #371.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/8qzs_rna_labels.py
+# Online component hierarchy
+name sv_8qzs_protein_0 #371.1/X4
+name sv_8qzs_protein_1 #371.1/5C
+name sv_8qzs_protein_2 #371.1/XAE
+name sv_8qzs_protein_3 #371.1/XALA,XALB
+name sv_8qzs_protein_4 #371.1/6L2
+name sv_8qzs_protein_5 #371.1/6L3
+name sv_8qzs_protein_6 #371.1/6L4
+name sv_8qzs_protein_7 #371.1/6L5
+name sv_8qzs_protein_8 #371.1/6L6
+name sv_8qzs_protein_9 #371.1/6L7
+name sv_8qzs_protein_10 #371.1/6L8
+name sv_8qzs_protein_11 #371.1/XAP
+name sv_8qzs_protein_12 #371.1/4D
+name sv_8qzs_protein_13 #371.1/2G
+name sv_8qzs_protein_14 #371.1/5E
+name sv_8qzs_protein_15 #371.1/4A
+name sv_8qzs_protein_16 #371.1/4B
+name sv_8qzs_protein_17 #371.1/5D
+name sv_8qzs_protein_18 #371.1/5A
+name sv_8qzs_protein_19 #371.1/4C
+name sv_8qzs_protein_20 #371.1/XA7
+name sv_8qzs_protein_21 #371.1/5H
+name sv_8qzs_protein_22 #371.1/2H
+name sv_8qzs_protein_23 #371.1/2I
+name sv_8qzs_protein_24 #371.1/2J
+name sv_8qzs_protein_25 #371.1/2A
+name sv_8qzs_protein_26 #371.1/2B
+name sv_8qzs_protein_27 #371.1/2C
+name sv_8qzs_protein_28 #371.1/2D
+name sv_8qzs_protein_29 #371.1/2E
+name sv_8qzs_protein_30 #371.1/2F
+name sv_8qzs_protein_31 #371.1/XBDA,XBDB
+name sv_8qzs_protein_32 #371.1/5B
+name sv_8qzs_protein_33 #371.1/2K
+name sv_8qzs_protein_34 #371.1/2L
+name sv_8qzs_protein_35 #371.1/6B
+name sv_8qzs_protein_36 #371.1/2SB
+name sv_8qzs_protein_37 #371.1/2S1
+name sv_8qzs_protein_38 #371.1/2S2
+name sv_8qzs_protein_39 #371.1/2S3
+name sv_8qzs_protein_40 #371.1/2SE
+name sv_8qzs_protein_41 #371.1/2SF
+name sv_8qzs_protein_42 #371.1/2SG
+name sv_8qzs_protein_43 #371.1/4SB
+name sv_8qzs_protein_44 #371.1/4S1
+name sv_8qzs_protein_45 #371.1/4S2
+name sv_8qzs_protein_46 #371.1/4S3
+name sv_8qzs_protein_47 #371.1/4SE
+name sv_8qzs_protein_48 #371.1/4SF
+name sv_8qzs_protein_49 #371.1/4SG
+name sv_8qzs_protein_50 #371.1/5SB
+name sv_8qzs_protein_51 #371.1/5S1
+name sv_8qzs_protein_52 #371.1/5S2
+name sv_8qzs_protein_53 #371.1/5S3
+name sv_8qzs_protein_54 #371.1/5SE
+name sv_8qzs_protein_55 #371.1/5SF
+name sv_8qzs_protein_56 #371.1/5SG
+name sv_8qzs_protein_57 #371.1/6C
+name sv_8qzs_protein_58 #371.1/XCD
+name sv_8qzs_rna_0 #371.1/MA,MB,MC
+name sv_8qzs_rna_1 #371.1/2
+name sv_8qzs_rna_2 #371.1/4
+name sv_8qzs_rna_3 #371.1/5
+name sv_8qzs_rna_4 #371.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

@@ -309,6 +309,54 @@ select clear
 # Labels are created as independent grouped models under #418.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7w59_rna_labels.py
+# Online component hierarchy
+name sv_7w59_protein_0 #418.1/Q
+name sv_7w59_protein_1 #418.1/K
+name sv_7w59_protein_2 #418.1/N
+name sv_7w59_protein_3 #418.1/X
+name sv_7w59_protein_4 #418.1/x
+name sv_7w59_protein_5 #418.1/L
+name sv_7w59_protein_6 #418.1/J
+name sv_7w59_protein_7 #418.1/P
+name sv_7w59_protein_8 #418.1/V
+name sv_7w59_protein_9 #418.1/Y
+name sv_7w59_protein_10 #418.1/C
+name sv_7w59_protein_11 #418.1/u
+name sv_7w59_protein_12 #418.1/v
+name sv_7w59_protein_13 #418.1/T
+name sv_7w59_protein_14 #418.1/y
+name sv_7w59_protein_15 #418.1/S
+name sv_7w59_protein_16 #418.1/E
+name sv_7w59_protein_17 #418.1/A
+name sv_7w59_protein_18 #418.1/W
+name sv_7w59_protein_19 #418.1/q,r,s,t
+name sv_7w59_protein_20 #418.1/w
+name sv_7w59_protein_21 #418.1/O
+name sv_7w59_protein_22 #418.1/o
+name sv_7w59_protein_23 #418.1/p
+name sv_7w59_protein_24 #418.1/R
+name sv_7w59_protein_25 #418.1/U
+name sv_7w59_protein_26 #418.1/I
+name sv_7w59_protein_27 #418.1/M
+name sv_7w59_protein_28 #418.1/i
+name sv_7w59_protein_29 #418.1/j
+name sv_7w59_protein_30 #418.1/k
+name sv_7w59_protein_31 #418.1/h
+name sv_7w59_protein_32 #418.1/l
+name sv_7w59_protein_33 #418.1/m
+name sv_7w59_protein_34 #418.1/n
+name sv_7w59_protein_35 #418.1/b
+name sv_7w59_protein_36 #418.1/c
+name sv_7w59_protein_37 #418.1/d
+name sv_7w59_protein_38 #418.1/a
+name sv_7w59_protein_39 #418.1/e
+name sv_7w59_protein_40 #418.1/f
+name sv_7w59_protein_41 #418.1/g
+name sv_7w59_rna_0 #418.1/4,G
+name sv_7w59_rna_1 #418.1/H
+name sv_7w59_rna_2 #418.1/B
+name sv_7w59_rna_3 #418.1/F
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

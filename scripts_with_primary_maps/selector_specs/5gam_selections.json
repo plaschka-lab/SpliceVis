@@ -4,13 +4,121 @@
   "structure_group_id": "338",
   "selectors": [
     {
+      "name": "sv_5gam_protein_0",
+      "atomspec": "#338.1/C",
+      "label": "EFTUD2",
+      "color": "#6495ED",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_1",
+      "atomspec": "#338.1/A",
+      "label": "PRPF8",
+      "color": "#BFC3E8",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_2",
+      "atomspec": "#338.1/b",
+      "label": "U5:SNRPB",
+      "color": "#B0C4DE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_3",
+      "atomspec": "#338.1/h",
+      "label": "U5:SNRPD1",
+      "color": "#B0C4DE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_4",
+      "atomspec": "#338.1/j",
+      "label": "U5:SNRPD2",
+      "color": "#B0C4DE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_5",
+      "atomspec": "#338.1/d",
+      "label": "U5:SNRPD3",
+      "color": "#B0C4DE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_6",
+      "atomspec": "#338.1/e",
+      "label": "U5:SNRPE",
+      "color": "#B0C4DE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_7",
+      "atomspec": "#338.1/f",
+      "label": "U5:SNRPF",
+      "color": "#B0C4DE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_8",
+      "atomspec": "#338.1/g",
+      "label": "U5:SNRPG",
+      "color": "#B0C4DE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_protein_9",
+      "atomspec": "#338.1/x",
+      "label": "UNKNOWN POLYPEPTIDE",
+      "color": "#D8DDE4",
+      "group": "Other / unclassified",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_rna_0",
+      "atomspec": "#338.1/U",
+      "label": "Whole U5 snRNA",
+      "color": "#4F9FD3",
+      "group": "U5 snRNA",
+      "family": "RNA",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5gam_rna_1",
+      "atomspec": "#338.1/W",
+      "label": "Whole U6 snRNA",
+      "color": "#EF4444",
+      "group": "U6 snRNA",
+      "family": "RNA",
+      "kind": "viewer_component"
+    },
+    {
       "name": "pdb_5GAM_U5_Sm_ring",
       "label": "U5 Sm ring",
       "category": "subcomplex",
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U5 Sm ring",
       "atomspec": "#338.1/b,d,e,f,g,h,j",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U5 snRNP groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -24,7 +132,7 @@
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U5 snRNP",
       "atomspec": "#338.1/A,C,U",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U5 snRNP groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -38,7 +146,7 @@
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U6 snRNP",
       "atomspec": "#338.1/W",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U6 snRNP groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -52,7 +160,7 @@
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "other",
       "atomspec": "#338.1/x",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "other protein/RNP groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -67,7 +175,7 @@
       "comment": "U5 snRNA loop I: residues 53, sequence-motif, medium confidence",
       "atomspec": "#338.1/U:53",
       "family": "RNA",
-      "group": "snRNA-pre-mRNA regions",
+      "group": "U5 snRNA",
       "group_key": "snRNA_pre_mRNA_regions",
       "kind": "rna_feature",
       "feature": "U5_loop_I",

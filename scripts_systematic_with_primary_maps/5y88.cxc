@@ -354,6 +354,48 @@ select clear
 # Labels are created as independent grouped models under #434.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/5y88_rna_labels.py
+# Online component hierarchy
+name sv_5y88_protein_0 #434.1/N4
+name sv_5y88_protein_1 #434.1/NB
+name sv_5y88_protein_2 #434.1/2P
+name sv_5y88_protein_3 #434.1/N2
+name sv_5y88_protein_4 #434.1/NR
+name sv_5y88_protein_5 #434.1/NQ
+name sv_5y88_protein_6 #434.1/N5
+name sv_5y88_protein_7 #434.1/2R
+name sv_5y88_protein_8 #434.1/5C
+name sv_5y88_protein_9 #434.1/D2
+name sv_5y88_protein_10 #434.1/N3
+name sv_5y88_protein_11 #434.1/5A
+name sv_5y88_protein_12 #434.1/C2
+name sv_5y88_protein_13 #434.1/N1A,N1B,N1C,N1D
+name sv_5y88_protein_14 #434.1/NM
+name sv_5y88_protein_15 #434.1/2K
+name sv_5y88_protein_16 #434.1/2L
+name sv_5y88_protein_17 #434.1/NW
+name sv_5y88_protein_18 #434.1/NY
+name sv_5y88_protein_19 #434.1/NF
+name sv_5y88_protein_20 #434.1/D1
+name sv_5y88_protein_21 #434.1/2SB
+name sv_5y88_protein_22 #434.1/2S1
+name sv_5y88_protein_23 #434.1/2S2
+name sv_5y88_protein_24 #434.1/2S3
+name sv_5y88_protein_25 #434.1/2SE
+name sv_5y88_protein_26 #434.1/2SF
+name sv_5y88_protein_27 #434.1/2SG
+name sv_5y88_protein_28 #434.1/5SB
+name sv_5y88_protein_29 #434.1/5S1
+name sv_5y88_protein_30 #434.1/5S2
+name sv_5y88_protein_31 #434.1/5S3
+name sv_5y88_protein_32 #434.1/5SE
+name sv_5y88_protein_33 #434.1/5SF
+name sv_5y88_protein_34 #434.1/5SG
+name sv_5y88_protein_35 #434.1/XB4
+name sv_5y88_rna_0 #434.1/I
+name sv_5y88_rna_1 #434.1/2
+name sv_5y88_rna_2 #434.1/5
+name sv_5y88_rna_3 #434.1/6R1,6R2
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

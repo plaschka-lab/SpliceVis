@@ -111,6 +111,16 @@ The curation workspace's `build_comparison_alignments.py` generates
 RNA alignment HTML is refreshed from its existing embedded scientific payload.
 Template changes must not alter sequences, annotations or residue correspondences.
 
+## ChimeraX component controls
+
+Edit the shared component browser and regenerate the downloads together. In the
+public checkout, edit `scripts/named_selection_browser.py` and run
+`node tools/group_cxc_components.cjs` from the repository root. This refreshes
+the grouped selectors, the Python panel embedded for every structure, and the
+map and chain-naming variants. The curation build uses
+`github_tools/named_selection_browser.py` and runs the same regeneration step.
+The single-model and comparison scene exporter shares `web/comparison-scene.py`.
+
 ## Maintenance history
 
 See [the December 2026 maintenance audit](MAINTENANCE_AUDIT.md) for removed paths,

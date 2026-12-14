@@ -54,6 +54,11 @@ name pdb_7OS2_U5_snRNP #444.1/B,J
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
 name pdb_7OS2_other #444.1/C
+# Online component hierarchy
+name sv_7os2_protein_0 #444.1/C
+name sv_7os2_protein_1 #444.1/J
+name sv_7os2_protein_2 #444.1/B
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

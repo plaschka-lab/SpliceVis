@@ -360,6 +360,57 @@ select clear
 # Labels are created as independent grouped models under #388.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/7dvq_rna_labels.py
+# Online component hierarchy
+name sv_7dvq_protein_0 #388.1/XA
+name sv_7dvq_protein_1 #388.1/XI
+name sv_7dvq_protein_2 #388.1/XN
+name sv_7dvq_protein_3 #388.1/N2
+name sv_7dvq_protein_4 #388.1/XW
+name sv_7dvq_protein_5 #388.1/XY
+name sv_7dvq_protein_6 #388.1/NR
+name sv_7dvq_protein_7 #388.1/N5
+name sv_7dvq_protein_8 #388.1/J5
+name sv_7dvq_protein_9 #388.1/X1
+name sv_7dvq_protein_10 #388.1/X5
+name sv_7dvq_protein_11 #388.1/5C
+name sv_7dvq_protein_12 #388.1/XAG
+name sv_7dvq_protein_13 #388.1/2G
+name sv_7dvq_protein_14 #388.1/N3
+name sv_7dvq_protein_15 #388.1/XAY
+name sv_7dvq_protein_16 #388.1/5E
+name sv_7dvq_protein_17 #388.1/5A
+name sv_7dvq_protein_18 #388.1/XA8
+name sv_7dvq_protein_19 #388.1/XA9
+name sv_7dvq_protein_20 #388.1/2A
+name sv_7dvq_protein_21 #388.1/2B
+name sv_7dvq_protein_22 #388.1/2C
+name sv_7dvq_protein_23 #388.1/2D
+name sv_7dvq_protein_24 #388.1/2E
+name sv_7dvq_protein_25 #388.1/2F
+name sv_7dvq_protein_26 #388.1/XBE
+name sv_7dvq_protein_27 #388.1/5B
+name sv_7dvq_protein_28 #388.1/NW
+name sv_7dvq_protein_29 #388.1/XBI
+name sv_7dvq_protein_30 #388.1/RB
+name sv_7dvq_protein_31 #388.1/2SB
+name sv_7dvq_protein_32 #388.1/2S1
+name sv_7dvq_protein_33 #388.1/2S2
+name sv_7dvq_protein_34 #388.1/2S3
+name sv_7dvq_protein_35 #388.1/2SE
+name sv_7dvq_protein_36 #388.1/2SF
+name sv_7dvq_protein_37 #388.1/2SG
+name sv_7dvq_protein_38 #388.1/5SB
+name sv_7dvq_protein_39 #388.1/5S1
+name sv_7dvq_protein_40 #388.1/5S2
+name sv_7dvq_protein_41 #388.1/5S3
+name sv_7dvq_protein_42 #388.1/5SE
+name sv_7dvq_protein_43 #388.1/5SF
+name sv_7dvq_protein_44 #388.1/5SG
+name sv_7dvq_rna_0 #388.1/M
+name sv_7dvq_rna_1 #388.1/5
+name sv_7dvq_rna_2 #388.1/6AT
+name sv_7dvq_rna_3 #388.1/12
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

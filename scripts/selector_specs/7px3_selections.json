@@ -4,13 +4,40 @@
   "structure_group_id": "443",
   "selectors": [
     {
+      "name": "sv_7px3_protein_0",
+      "atomspec": "#443.1/J",
+      "label": "PRPF8",
+      "color": "#BFC3E8",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7px3_protein_1",
+      "atomspec": "#443.1/B",
+      "label": "SNRNP200",
+      "color": "#AFEEEE",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7px3_protein_2",
+      "atomspec": "#443.1/T",
+      "label": "TSSC4",
+      "color": "#800000",
+      "group": "U5 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
       "name": "pdb_7PX3_U5_snRNP",
       "label": "U5 snRNP",
       "category": "subcomplex",
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U5 snRNP",
       "atomspec": "#443.1/B,J,T",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U5 snRNP groups",
       "group_key": "",
       "kind": "subcomplex",
