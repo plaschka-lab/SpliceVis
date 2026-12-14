@@ -204,6 +204,42 @@ select clear
 # Labels are created as independent grouped models under #334.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7vpx_rna_labels.py
+# Online component hierarchy
+name sv_7vpx_protein_0 #334.1/E
+name sv_7vpx_protein_1 #334.1/J
+name sv_7vpx_protein_2 #334.1/6
+name sv_7vpx_protein_3 #334.1/D
+name sv_7vpx_protein_4 #334.1/A
+name sv_7vpx_protein_5 #334.1/B
+name sv_7vpx_protein_6 #334.1/C
+name sv_7vpx_protein_7 #334.1/1
+name sv_7vpx_protein_8 #334.1/2
+name sv_7vpx_protein_9 #334.1/3
+name sv_7vpx_protein_10 #334.1/4
+name sv_7vpx_protein_11 #334.1/5
+name sv_7vpx_protein_12 #334.1/O
+name sv_7vpx_protein_13 #334.1/M
+name sv_7vpx_protein_14 #334.1/F
+name sv_7vpx_protein_15 #334.1/G
+name sv_7vpx_protein_16 #334.1/N
+name sv_7vpx_protein_17 #334.1/k
+name sv_7vpx_protein_18 #334.1/h
+name sv_7vpx_protein_19 #334.1/i
+name sv_7vpx_protein_20 #334.1/j
+name sv_7vpx_protein_21 #334.1/l
+name sv_7vpx_protein_22 #334.1/m
+name sv_7vpx_protein_23 #334.1/n
+name sv_7vpx_protein_24 #334.1/f
+name sv_7vpx_protein_25 #334.1/g
+name sv_7vpx_protein_26 #334.1/a
+name sv_7vpx_protein_27 #334.1/e
+name sv_7vpx_protein_28 #334.1/c
+name sv_7vpx_protein_29 #334.1/b
+name sv_7vpx_protein_30 #334.1/d
+name sv_7vpx_rna_0 #334.1/I,K
+name sv_7vpx_rna_1 #334.1/L
+name sv_7vpx_rna_2 #334.1/H
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

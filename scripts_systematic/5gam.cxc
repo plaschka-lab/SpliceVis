@@ -182,6 +182,20 @@ select clear
 # Labels are created as independent grouped models under #338.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/5gam_rna_labels.py
+# Online component hierarchy
+name sv_5gam_protein_0 #338.1/5C
+name sv_5gam_protein_1 #338.1/5A
+name sv_5gam_protein_2 #338.1/5SB
+name sv_5gam_protein_3 #338.1/5S1
+name sv_5gam_protein_4 #338.1/5S2
+name sv_5gam_protein_5 #338.1/5S3
+name sv_5gam_protein_6 #338.1/5SE
+name sv_5gam_protein_7 #338.1/5SF
+name sv_5gam_protein_8 #338.1/5SG
+name sv_5gam_protein_9 #338.1/XBW
+name sv_5gam_rna_0 #338.1/5
+name sv_5gam_rna_1 #338.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

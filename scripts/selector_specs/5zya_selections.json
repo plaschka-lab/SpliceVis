@@ -4,13 +4,49 @@
   "structure_group_id": "305",
   "selectors": [
     {
+      "name": "sv_5zya_protein_0",
+      "atomspec": "#305.1/D",
+      "label": "PHF5A",
+      "color": "#375A40",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5zya_protein_1",
+      "atomspec": "#305.1/C",
+      "label": "SF3B1",
+      "color": "#D5EAD0",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5zya_protein_2",
+      "atomspec": "#305.1/A",
+      "label": "SF3B3",
+      "color": "#487957",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_5zya_protein_3",
+      "atomspec": "#305.1/B",
+      "label": "SF3B5",
+      "color": "#92BB8F",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
       "name": "pdb_5ZYA_U2_SF3B",
       "label": "U2/SF3B",
       "category": "subcomplex",
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U2/SF3B",
       "atomspec": "#305.1/A,B,C,D",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U2/SF3B groups",
       "group_key": "",
       "kind": "subcomplex",

@@ -293,6 +293,48 @@ select clear
 # Labels are created as independent grouped models under #426.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/5ylz_rna_labels.py
+# Online component hierarchy
+name sv_5ylz_protein_0 #426.1/G
+name sv_5ylz_protein_1 #426.1/L
+name sv_5ylz_protein_2 #426.1/J
+name sv_5ylz_protein_3 #426.1/I
+name sv_5ylz_protein_4 #426.1/N
+name sv_5ylz_protein_5 #426.1/P
+name sv_5ylz_protein_6 #426.1/S
+name sv_5ylz_protein_7 #426.1/W
+name sv_5ylz_protein_8 #426.1/C
+name sv_5ylz_protein_9 #426.1/O
+name sv_5ylz_protein_10 #426.1/A
+name sv_5ylz_protein_11 #426.1/T
+name sv_5ylz_protein_12 #426.1/q,r,s,t
+name sv_5ylz_protein_13 #426.1/M
+name sv_5ylz_protein_14 #426.1/V
+name sv_5ylz_protein_15 #426.1/o
+name sv_5ylz_protein_16 #426.1/p
+name sv_5ylz_protein_17 #426.1/Q
+name sv_5ylz_protein_18 #426.1/R
+name sv_5ylz_protein_19 #426.1/H
+name sv_5ylz_protein_20 #426.1/K
+name sv_5ylz_protein_21 #426.1/h
+name sv_5ylz_protein_22 #426.1/m
+name sv_5ylz_protein_23 #426.1/n
+name sv_5ylz_protein_24 #426.1/l
+name sv_5ylz_protein_25 #426.1/i
+name sv_5ylz_protein_26 #426.1/j
+name sv_5ylz_protein_27 #426.1/k
+name sv_5ylz_protein_28 #426.1/a
+name sv_5ylz_protein_29 #426.1/f
+name sv_5ylz_protein_30 #426.1/g
+name sv_5ylz_protein_31 #426.1/e
+name sv_5ylz_protein_32 #426.1/b
+name sv_5ylz_protein_33 #426.1/c
+name sv_5ylz_protein_34 #426.1/d
+name sv_5ylz_protein_35 #426.1/U
+name sv_5ylz_rna_0 #426.1/E
+name sv_5ylz_rna_1 #426.1/F
+name sv_5ylz_rna_2 #426.1/B
+name sv_5ylz_rna_3 #426.1/D
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

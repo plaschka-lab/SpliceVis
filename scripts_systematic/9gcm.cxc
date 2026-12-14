@@ -95,6 +95,12 @@ name spliceosome_U6_snRNP /6
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
 name spliceosome_other /X4,XAE,XAK,XAW,XBD,XJ,XM
+# Online component hierarchy
+name sv_9gcm_protein_0 #607.1/XJ
+name sv_9gcm_protein_1 #607.1/XAK
+name sv_9gcm_protein_2 #607.1/XAW
+name sv_9gcm_rna_0 #607.1/11
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

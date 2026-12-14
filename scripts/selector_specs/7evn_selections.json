@@ -4,13 +4,58 @@
   "structure_group_id": "315",
   "selectors": [
     {
+      "name": "sv_7evn_protein_0",
+      "atomspec": "#315.1/E",
+      "label": "DDX42",
+      "color": "#479061",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evn_protein_1",
+      "atomspec": "#315.1/D",
+      "label": "PHF5A",
+      "color": "#375A40",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evn_protein_2",
+      "atomspec": "#315.1/C",
+      "label": "SF3B1",
+      "color": "#D5EAD0",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evn_protein_3",
+      "atomspec": "#315.1/A",
+      "label": "SF3B3",
+      "color": "#487957",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evn_protein_4",
+      "atomspec": "#315.1/B",
+      "label": "SF3B5",
+      "color": "#92BB8F",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
       "name": "pdb_7EVN_U2_snRNP",
       "label": "U2 snRNP",
       "category": "subcomplex",
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U2 snRNP",
       "atomspec": "#315.1/E",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U2/SF3B groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -24,7 +69,7 @@
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U2/SF3B",
       "atomspec": "#315.1/A,B,C,D",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U2/SF3B groups",
       "group_key": "",
       "kind": "subcomplex",

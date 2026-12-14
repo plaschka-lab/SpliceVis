@@ -51,6 +51,11 @@ color #443.1/T #800000
 # U5 snRNP
 # selector_meta {"color":"#0000CD","family":"Protein/RNP groups","group":"U5 snRNP groups","kind":"subcomplex"}
 name pdb_7PX3_U5_snRNP #443.1/B,J,T
+# Online component hierarchy
+name sv_7px3_protein_0 #443.1/J
+name sv_7px3_protein_1 #443.1/B
+name sv_7px3_protein_2 #443.1/T
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

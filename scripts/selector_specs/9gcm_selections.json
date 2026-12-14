@@ -4,13 +4,49 @@
   "structure_group_id": "607",
   "selectors": [
     {
+      "name": "sv_9gcm_protein_0",
+      "atomspec": "#607.1/B",
+      "label": "C16ORF33",
+      "color": "#A458BB",
+      "group": "U11/U12 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_9gcm_protein_1",
+      "atomspec": "#607.1/C",
+      "label": "HM1",
+      "color": "#BFA1D9",
+      "group": "U11/U12 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_9gcm_protein_2",
+      "atomspec": "#607.1/D",
+      "label": "PDCD7",
+      "color": "#CFC7DB",
+      "group": "Other / unclassified",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_9gcm_rna_0",
+      "atomspec": "#607.1/A",
+      "label": "Whole U11 snRNA",
+      "color": "#D46BB8",
+      "group": "U11 snRNA",
+      "family": "RNA",
+      "kind": "viewer_component"
+    },
+    {
       "name": "pdb_9GCM_U11_U12_snRNP",
       "label": "U11/U12 snRNP",
       "category": "subcomplex",
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U11/U12 snRNP",
       "atomspec": "#607.1/A",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U1 snRNP groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -24,7 +60,7 @@
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "other",
       "atomspec": "#607.1/B,C,D",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "other protein/RNP groups",
       "group_key": "",
       "kind": "subcomplex",

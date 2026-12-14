@@ -59,6 +59,13 @@ name pdb_9K1O_RNA_substrate #317.1/G,H
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
 name pdb_9K1O_U2_SF3B #317.1/A,B,C,D
 # Named selections for resolved substrate RNA features.
+# Online component hierarchy
+name sv_9k1o_protein_0 #317.1/D
+name sv_9k1o_protein_1 #317.1/C
+name sv_9k1o_protein_2 #317.1/A
+name sv_9k1o_protein_3 #317.1/B
+name sv_9k1o_rna_0 #317.1/G,H
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

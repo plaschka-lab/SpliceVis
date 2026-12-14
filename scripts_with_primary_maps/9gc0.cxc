@@ -71,6 +71,19 @@ name pdb_9GC0_U11_U12_snRNP #605.1/Q
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
 name pdb_9GC0_other #605.1/D,F
+# Online component hierarchy
+name sv_9gc0_protein_0 #605.1/F
+name sv_9gc0_protein_1 #605.1/D
+name sv_9gc0_protein_2 #605.1/l
+name sv_9gc0_protein_3 #605.1/m
+name sv_9gc0_protein_4 #605.1/n
+name sv_9gc0_protein_5 #605.1/h
+name sv_9gc0_protein_6 #605.1/i
+name sv_9gc0_protein_7 #605.1/j
+name sv_9gc0_protein_8 #605.1/k
+name sv_9gc0_protein_9 #605.1/E
+name sv_9gc0_rna_0 #605.1/Q
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

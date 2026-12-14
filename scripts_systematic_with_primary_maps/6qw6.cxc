@@ -335,6 +335,47 @@ select clear
 # Labels are created as independent grouped models under #341.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/6qw6_rna_labels.py
+# Online component hierarchy
+name sv_6qw6_protein_0 #341.1/6A
+name sv_6qw6_protein_1 #341.1/5C
+name sv_6qw6_protein_2 #341.1/6L2
+name sv_6qw6_protein_3 #341.1/6L3
+name sv_6qw6_protein_4 #341.1/6L4
+name sv_6qw6_protein_5 #341.1/6L5
+name sv_6qw6_protein_6 #341.1/6L6
+name sv_6qw6_protein_7 #341.1/6L7
+name sv_6qw6_protein_8 #341.1/6L8
+name sv_6qw6_protein_9 #341.1/4D
+name sv_6qw6_protein_10 #341.1/5E
+name sv_6qw6_protein_11 #341.1/4A
+name sv_6qw6_protein_12 #341.1/4B
+name sv_6qw6_protein_13 #341.1/5D
+name sv_6qw6_protein_14 #341.1/5A
+name sv_6qw6_protein_15 #341.1/4C
+name sv_6qw6_protein_16 #341.1/RA
+name sv_6qw6_protein_17 #341.1/5H
+name sv_6qw6_protein_18 #341.1/5I
+name sv_6qw6_protein_19 #341.1/5B
+name sv_6qw6_protein_20 #341.1/6B
+name sv_6qw6_protein_21 #341.1/4SB
+name sv_6qw6_protein_22 #341.1/4S1
+name sv_6qw6_protein_23 #341.1/4S2
+name sv_6qw6_protein_24 #341.1/4S3
+name sv_6qw6_protein_25 #341.1/4SE
+name sv_6qw6_protein_26 #341.1/4SF
+name sv_6qw6_protein_27 #341.1/4SG
+name sv_6qw6_protein_28 #341.1/5SB
+name sv_6qw6_protein_29 #341.1/5S1
+name sv_6qw6_protein_30 #341.1/5S2
+name sv_6qw6_protein_31 #341.1/5S3
+name sv_6qw6_protein_32 #341.1/5SE
+name sv_6qw6_protein_33 #341.1/5SF
+name sv_6qw6_protein_34 #341.1/5SG
+name sv_6qw6_protein_35 #341.1/6C
+name sv_6qw6_rna_0 #341.1/4
+name sv_6qw6_rna_1 #341.1/5
+name sv_6qw6_rna_2 #341.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

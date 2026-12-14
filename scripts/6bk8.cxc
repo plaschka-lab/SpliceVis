@@ -292,6 +292,48 @@ select clear
 # Labels are created as independent grouped models under #425.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/6bk8_rna_labels.py
+# Online component hierarchy
+name sv_6bk8_protein_0 #425.1/y
+name sv_6bk8_protein_1 #425.1/I
+name sv_6bk8_protein_2 #425.1/S
+name sv_6bk8_protein_3 #425.1/T
+name sv_6bk8_protein_4 #425.1/G
+name sv_6bk8_protein_5 #425.1/H
+name sv_6bk8_protein_6 #425.1/L
+name sv_6bk8_protein_7 #425.1/P
+name sv_6bk8_protein_8 #425.1/B
+name sv_6bk8_protein_9 #425.1/D
+name sv_6bk8_protein_10 #425.1/A
+name sv_6bk8_protein_11 #425.1/M
+name sv_6bk8_protein_12 #425.1/u,v,w,x
+name sv_6bk8_protein_13 #425.1/F
+name sv_6bk8_protein_14 #425.1/O
+name sv_6bk8_protein_15 #425.1/r,s
+name sv_6bk8_protein_16 #425.1/E
+name sv_6bk8_protein_17 #425.1/K
+name sv_6bk8_protein_18 #425.1/U
+name sv_6bk8_protein_19 #425.1/R
+name sv_6bk8_protein_20 #425.1/k
+name sv_6bk8_protein_21 #425.1/p
+name sv_6bk8_protein_22 #425.1/q
+name sv_6bk8_protein_23 #425.1/o
+name sv_6bk8_protein_24 #425.1/l
+name sv_6bk8_protein_25 #425.1/m
+name sv_6bk8_protein_26 #425.1/n
+name sv_6bk8_protein_27 #425.1/f
+name sv_6bk8_protein_28 #425.1/h
+name sv_6bk8_protein_29 #425.1/a
+name sv_6bk8_protein_30 #425.1/g
+name sv_6bk8_protein_31 #425.1/c
+name sv_6bk8_protein_32 #425.1/b
+name sv_6bk8_protein_33 #425.1/d
+name sv_6bk8_protein_34 #425.1/X,Y
+name sv_6bk8_protein_35 #425.1/N
+name sv_6bk8_rna_0 #425.1/e,i
+name sv_6bk8_rna_1 #425.1/2
+name sv_6bk8_rna_2 #425.1/5
+name sv_6bk8_rna_3 #425.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

@@ -292,6 +292,66 @@ select clear
 # Labels are created as independent grouped models under #375.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7abg_rna_labels.py
+# Online component hierarchy
+name sv_7abg_protein_0 #375.1/A6
+name sv_7abg_protein_1 #375.1/Q
+name sv_7abg_protein_2 #375.1/A4
+name sv_7abg_protein_3 #375.1/A1
+name sv_7abg_protein_4 #375.1/A5
+name sv_7abg_protein_5 #375.1/L
+name sv_7abg_protein_6 #375.1/R
+name sv_7abg_protein_7 #375.1/r
+name sv_7abg_protein_8 #375.1/V
+name sv_7abg_protein_9 #375.1/9
+name sv_7abg_protein_10 #375.1/C
+name sv_7abg_protein_11 #375.1/H
+name sv_7abg_protein_12 #375.1/J
+name sv_7abg_protein_13 #375.1/A2
+name sv_7abg_protein_14 #375.1/A3
+name sv_7abg_protein_15 #375.1/K
+name sv_7abg_protein_16 #375.1/X
+name sv_7abg_protein_17 #375.1/y
+name sv_7abg_protein_18 #375.1/G
+name sv_7abg_protein_19 #375.1/D
+name sv_7abg_protein_20 #375.1/A
+name sv_7abg_protein_21 #375.1/I
+name sv_7abg_protein_22 #375.1/P
+name sv_7abg_protein_23 #375.1/p
+name sv_7abg_protein_24 #375.1/F
+name sv_7abg_protein_25 #375.1/4
+name sv_7abg_protein_26 #375.1/u
+name sv_7abg_protein_27 #375.1/T
+name sv_7abg_protein_28 #375.1/E
+name sv_7abg_protein_29 #375.1/w
+name sv_7abg_protein_30 #375.1/x
+name sv_7abg_protein_31 #375.1/z
+name sv_7abg_protein_32 #375.1/0
+name sv_7abg_protein_33 #375.1/s
+name sv_7abg_protein_34 #375.1/W
+name sv_7abg_protein_35 #375.1/B
+name sv_7abg_protein_36 #375.1/v
+name sv_7abg_protein_37 #375.1/Y
+name sv_7abg_protein_38 #375.1/m
+name sv_7abg_protein_39 #375.1/n
+name sv_7abg_protein_40 #375.1/h
+name sv_7abg_protein_41 #375.1/l
+name sv_7abg_protein_42 #375.1/j
+name sv_7abg_protein_43 #375.1/i
+name sv_7abg_protein_44 #375.1/k
+name sv_7abg_protein_45 #375.1/f
+name sv_7abg_protein_46 #375.1/g
+name sv_7abg_protein_47 #375.1/a
+name sv_7abg_protein_48 #375.1/e
+name sv_7abg_protein_49 #375.1/c
+name sv_7abg_protein_50 #375.1/b
+name sv_7abg_protein_51 #375.1/d
+name sv_7abg_protein_52 #375.1/q
+name sv_7abg_protein_53 #375.1/N
+name sv_7abg_rna_0 #375.1/Z
+name sv_7abg_rna_1 #375.1/2
+name sv_7abg_rna_2 #375.1/5
+name sv_7abg_rna_3 #375.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

@@ -264,6 +264,54 @@ select clear
 # Labels are created as independent grouped models under #438.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/8ro1_rna_labels.py
+# Online component hierarchy
+name sv_8ro1_protein_0 #438.1/Q
+name sv_8ro1_protein_1 #438.1/K
+name sv_8ro1_protein_2 #438.1/N
+name sv_8ro1_protein_3 #438.1/Z
+name sv_8ro1_protein_4 #438.1/L
+name sv_8ro1_protein_5 #438.1/J
+name sv_8ro1_protein_6 #438.1/P
+name sv_8ro1_protein_7 #438.1/L1
+name sv_8ro1_protein_8 #438.1/L2
+name sv_8ro1_protein_9 #438.1/DX
+name sv_8ro1_protein_10 #438.1/C
+name sv_8ro1_protein_11 #438.1/D
+name sv_8ro1_protein_12 #438.1/PX
+name sv_8ro1_protein_13 #438.1/T
+name sv_8ro1_protein_14 #438.1/y
+name sv_8ro1_protein_15 #438.1/S
+name sv_8ro1_protein_16 #438.1/E
+name sv_8ro1_protein_17 #438.1/A
+name sv_8ro1_protein_18 #438.1/W
+name sv_8ro1_protein_19 #438.1/q,r,s,t
+name sv_8ro1_protein_20 #438.1/O
+name sv_8ro1_protein_21 #438.1/X
+name sv_8ro1_protein_22 #438.1/o
+name sv_8ro1_protein_23 #438.1/p
+name sv_8ro1_protein_24 #438.1/R
+name sv_8ro1_protein_25 #438.1/I
+name sv_8ro1_protein_26 #438.1/M
+name sv_8ro1_protein_27 #438.1/TF
+name sv_8ro1_protein_28 #438.1/i
+name sv_8ro1_protein_29 #438.1/j
+name sv_8ro1_protein_30 #438.1/k
+name sv_8ro1_protein_31 #438.1/h
+name sv_8ro1_protein_32 #438.1/l
+name sv_8ro1_protein_33 #438.1/m
+name sv_8ro1_protein_34 #438.1/n
+name sv_8ro1_protein_35 #438.1/b
+name sv_8ro1_protein_36 #438.1/c
+name sv_8ro1_protein_37 #438.1/d
+name sv_8ro1_protein_38 #438.1/a
+name sv_8ro1_protein_39 #438.1/e
+name sv_8ro1_protein_40 #438.1/f
+name sv_8ro1_protein_41 #438.1/g
+name sv_8ro1_rna_0 #438.1/IN
+name sv_8ro1_rna_1 #438.1/2
+name sv_8ro1_rna_2 #438.1/5
+name sv_8ro1_rna_3 #438.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

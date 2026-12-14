@@ -245,6 +245,43 @@ select clear
 # Labels are created as independent grouped models under #335.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/5gan_rna_labels.py
+# Online component hierarchy
+name sv_5gan_protein_0 #335.1/C
+name sv_5gan_protein_1 #335.1/2
+name sv_5gan_protein_2 #335.1/3
+name sv_5gan_protein_3 #335.1/4
+name sv_5gan_protein_4 #335.1/5
+name sv_5gan_protein_5 #335.1/6
+name sv_5gan_protein_6 #335.1/7
+name sv_5gan_protein_7 #335.1/8
+name sv_5gan_protein_8 #335.1/K
+name sv_5gan_protein_9 #335.1/G
+name sv_5gan_protein_10 #335.1/H
+name sv_5gan_protein_11 #335.1/J
+name sv_5gan_protein_12 #335.1/A
+name sv_5gan_protein_13 #335.1/F
+name sv_5gan_protein_14 #335.1/E
+name sv_5gan_protein_15 #335.1/B
+name sv_5gan_protein_16 #335.1/D
+name sv_5gan_protein_17 #335.1/k
+name sv_5gan_protein_18 #335.1/l
+name sv_5gan_protein_19 #335.1/m
+name sv_5gan_protein_20 #335.1/n
+name sv_5gan_protein_21 #335.1/p
+name sv_5gan_protein_22 #335.1/q
+name sv_5gan_protein_23 #335.1/r
+name sv_5gan_protein_24 #335.1/b
+name sv_5gan_protein_25 #335.1/h
+name sv_5gan_protein_26 #335.1/j
+name sv_5gan_protein_27 #335.1/d
+name sv_5gan_protein_28 #335.1/e
+name sv_5gan_protein_29 #335.1/f
+name sv_5gan_protein_30 #335.1/g
+name sv_5gan_protein_31 #335.1/x
+name sv_5gan_rna_0 #335.1/V
+name sv_5gan_rna_1 #335.1/U
+name sv_5gan_rna_2 #335.1/W
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

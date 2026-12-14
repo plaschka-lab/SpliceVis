@@ -178,6 +178,14 @@ select clear
 # Labels are created as independent grouped models under #319.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/9k1r_rna_labels.py
+# Online component hierarchy
+name sv_9k1r_protein_0 #319.1/2G
+name sv_9k1r_protein_1 #319.1/2A
+name sv_9k1r_protein_2 #319.1/2C
+name sv_9k1r_protein_3 #319.1/2E
+name sv_9k1r_rna_0 #319.1/I
+name sv_9k1r_rna_1 #319.1/2
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

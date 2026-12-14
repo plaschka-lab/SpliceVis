@@ -419,6 +419,68 @@ select clear
 # Labels are created as independent grouped models under #365.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/5zwo_rna_labels.py
+# Online component hierarchy
+name sv_5zwo_protein_0 #365.1/XI
+name sv_5zwo_protein_1 #365.1/XW
+name sv_5zwo_protein_2 #365.1/5C
+name sv_5zwo_protein_3 #365.1/6L2
+name sv_5zwo_protein_4 #365.1/6L3
+name sv_5zwo_protein_5 #365.1/6L4
+name sv_5zwo_protein_6 #365.1/6L5
+name sv_5zwo_protein_7 #365.1/6L6
+name sv_5zwo_protein_8 #365.1/6L7
+name sv_5zwo_protein_9 #365.1/6L8
+name sv_5zwo_protein_10 #365.1/4D
+name sv_5zwo_protein_11 #365.1/2G
+name sv_5zwo_protein_12 #365.1/4A
+name sv_5zwo_protein_13 #365.1/4B
+name sv_5zwo_protein_14 #365.1/5D
+name sv_5zwo_protein_15 #365.1/5A
+name sv_5zwo_protein_16 #365.1/4C
+name sv_5zwo_protein_17 #365.1/5H
+name sv_5zwo_protein_18 #365.1/2H
+name sv_5zwo_protein_19 #365.1/2I
+name sv_5zwo_protein_20 #365.1/2J
+name sv_5zwo_protein_21 #365.1/2A
+name sv_5zwo_protein_22 #365.1/2B
+name sv_5zwo_protein_23 #365.1/2C
+name sv_5zwo_protein_24 #365.1/2D
+name sv_5zwo_protein_25 #365.1/2E
+name sv_5zwo_protein_26 #365.1/XBE
+name sv_5zwo_protein_27 #365.1/5I
+name sv_5zwo_protein_28 #365.1/5B
+name sv_5zwo_protein_29 #365.1/2K
+name sv_5zwo_protein_30 #365.1/2L
+name sv_5zwo_protein_31 #365.1/6B
+name sv_5zwo_protein_32 #365.1/2SB
+name sv_5zwo_protein_33 #365.1/2S1
+name sv_5zwo_protein_34 #365.1/2S2
+name sv_5zwo_protein_35 #365.1/2S3
+name sv_5zwo_protein_36 #365.1/2SE
+name sv_5zwo_protein_37 #365.1/2SF
+name sv_5zwo_protein_38 #365.1/2SG
+name sv_5zwo_protein_39 #365.1/4SB
+name sv_5zwo_protein_40 #365.1/4S1
+name sv_5zwo_protein_41 #365.1/4S2
+name sv_5zwo_protein_42 #365.1/4S3
+name sv_5zwo_protein_43 #365.1/4SE
+name sv_5zwo_protein_44 #365.1/4SF
+name sv_5zwo_protein_45 #365.1/4SG
+name sv_5zwo_protein_46 #365.1/5SB
+name sv_5zwo_protein_47 #365.1/5S1
+name sv_5zwo_protein_48 #365.1/5S2
+name sv_5zwo_protein_49 #365.1/5S3
+name sv_5zwo_protein_50 #365.1/5SE
+name sv_5zwo_protein_51 #365.1/5SF
+name sv_5zwo_protein_52 #365.1/5SG
+name sv_5zwo_protein_53 #365.1/XB2
+name sv_5zwo_protein_54 #365.1/XB6
+name sv_5zwo_rna_0 #365.1/M
+name sv_5zwo_rna_1 #365.1/2
+name sv_5zwo_rna_2 #365.1/4
+name sv_5zwo_rna_3 #365.1/5
+name sv_5zwo_rna_4 #365.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

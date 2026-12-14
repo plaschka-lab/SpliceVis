@@ -282,6 +282,50 @@ select clear
 # Labels are created as independent grouped models under #416.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/5mqf_rna_labels.py
+# Online component hierarchy
+name sv_5mqf_protein_0 #416.1/U
+name sv_5mqf_protein_1 #416.1/K
+name sv_5mqf_protein_2 #416.1/Q
+name sv_5mqf_protein_3 #416.1/L
+name sv_5mqf_protein_4 #416.1/O
+name sv_5mqf_protein_5 #416.1/R
+name sv_5mqf_protein_6 #416.1/T
+name sv_5mqf_protein_7 #416.1/q
+name sv_5mqf_protein_8 #416.1/B
+name sv_5mqf_protein_9 #416.1/p
+name sv_5mqf_protein_10 #416.1/D
+name sv_5mqf_protein_11 #416.1/o
+name sv_5mqf_protein_12 #416.1/V
+name sv_5mqf_protein_13 #416.1/F
+name sv_5mqf_protein_14 #416.1/A
+name sv_5mqf_protein_15 #416.1/E
+name sv_5mqf_protein_16 #416.1/G,H,I,J
+name sv_5mqf_protein_17 #416.1/P
+name sv_5mqf_protein_18 #416.1/W
+name sv_5mqf_protein_19 #416.1/X
+name sv_5mqf_protein_20 #416.1/C
+name sv_5mqf_protein_21 #416.1/S
+name sv_5mqf_protein_22 #416.1/M
+name sv_5mqf_protein_23 #416.1/N
+name sv_5mqf_protein_24 #416.1/m
+name sv_5mqf_protein_25 #416.1/n
+name sv_5mqf_protein_26 #416.1/h
+name sv_5mqf_protein_27 #416.1/l
+name sv_5mqf_protein_28 #416.1/j
+name sv_5mqf_protein_29 #416.1/i
+name sv_5mqf_protein_30 #416.1/k
+name sv_5mqf_protein_31 #416.1/f
+name sv_5mqf_protein_32 #416.1/g
+name sv_5mqf_protein_33 #416.1/a
+name sv_5mqf_protein_34 #416.1/e
+name sv_5mqf_protein_35 #416.1/c
+name sv_5mqf_protein_36 #416.1/b
+name sv_5mqf_protein_37 #416.1/d
+name sv_5mqf_rna_0 #416.1/Y,Z
+name sv_5mqf_rna_1 #416.1/2
+name sv_5mqf_rna_2 #416.1/5
+name sv_5mqf_rna_3 #416.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

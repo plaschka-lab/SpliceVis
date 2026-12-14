@@ -313,6 +313,44 @@ select clear
 # Labels are created as independent grouped models under #400.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/9esh_rna_labels.py
+# Online component hierarchy
+name sv_9esh_protein_0 #400.1/NA
+name sv_9esh_protein_1 #400.1/N4
+name sv_9esh_protein_2 #400.1/NB
+name sv_9esh_protein_3 #400.1/N2
+name sv_9esh_protein_4 #400.1/NR
+name sv_9esh_protein_5 #400.1/N5
+name sv_9esh_protein_6 #400.1/J5
+name sv_9esh_protein_7 #400.1/2M
+name sv_9esh_protein_8 #400.1/D5
+name sv_9esh_protein_9 #400.1/5C
+name sv_9esh_protein_10 #400.1/NP
+name sv_9esh_protein_11 #400.1/5E
+name sv_9esh_protein_12 #400.1/4A
+name sv_9esh_protein_13 #400.1/5A
+name sv_9esh_protein_14 #400.1/C2
+name sv_9esh_protein_15 #400.1/N1A,N1B,N1C,N1D
+name sv_9esh_protein_16 #400.1/NM
+name sv_9esh_protein_17 #400.1/NW
+name sv_9esh_protein_18 #400.1/XBG
+name sv_9esh_protein_19 #400.1/RB
+name sv_9esh_protein_20 #400.1/NY
+name sv_9esh_protein_21 #400.1/D1
+name sv_9esh_protein_22 #400.1/2SF
+name sv_9esh_protein_23 #400.1/5SB
+name sv_9esh_protein_24 #400.1/5S1
+name sv_9esh_protein_25 #400.1/5S2
+name sv_9esh_protein_26 #400.1/5S3
+name sv_9esh_protein_27 #400.1/5SE
+name sv_9esh_protein_28 #400.1/5SF
+name sv_9esh_protein_29 #400.1/5SG
+name sv_9esh_protein_30 #400.1/XBP
+name sv_9esh_protein_31 #400.1/XBQ
+name sv_9esh_rna_0 #400.1/M
+name sv_9esh_rna_1 #400.1/2
+name sv_9esh_rna_2 #400.1/5
+name sv_9esh_rna_3 #400.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

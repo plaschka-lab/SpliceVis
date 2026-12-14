@@ -255,6 +255,23 @@ select clear
 # Labels are created as independent grouped models under #373.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/7abf_rna_labels.py
+# Online component hierarchy
+name sv_7abf_protein_0 #373.1/NB
+name sv_7abf_protein_1 #373.1/XP
+name sv_7abf_protein_2 #373.1/N5
+name sv_7abf_protein_3 #373.1/5C
+name sv_7abf_protein_4 #373.1/XAP
+name sv_7abf_protein_5 #373.1/XAU
+name sv_7abf_protein_6 #373.1/N3
+name sv_7abf_protein_7 #373.1/5A
+name sv_7abf_protein_8 #373.1/XA7
+name sv_7abf_protein_9 #373.1/NW
+name sv_7abf_protein_10 #373.1/XBM
+name sv_7abf_protein_11 #373.1/XCD
+name sv_7abf_rna_0 #373.1/M
+name sv_7abf_rna_1 #373.1/5
+name sv_7abf_rna_2 #373.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

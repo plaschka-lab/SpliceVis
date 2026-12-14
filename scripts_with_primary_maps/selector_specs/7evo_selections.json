@@ -4,13 +4,202 @@
   "structure_group_id": "316",
   "selectors": [
     {
+      "name": "sv_7evo_protein_0",
+      "atomspec": "#316.1/E",
+      "label": "DDX46",
+      "color": "#5BAE8A",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_1",
+      "atomspec": "#316.1/D",
+      "label": "HTATSF1",
+      "color": "#7DBF82",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_2",
+      "atomspec": "#316.1/6",
+      "label": "PHF5A",
+      "color": "#375A40",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_3",
+      "atomspec": "#316.1/A",
+      "label": "SF3A1",
+      "color": "#55947F",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_4",
+      "atomspec": "#316.1/B",
+      "label": "SF3A2",
+      "color": "#75A074",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_5",
+      "atomspec": "#316.1/C",
+      "label": "SF3A3",
+      "color": "#9BCF91",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_6",
+      "atomspec": "#316.1/1",
+      "label": "SF3B1",
+      "color": "#D5EAD0",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_7",
+      "atomspec": "#316.1/2",
+      "label": "SF3B2",
+      "color": "#49926C",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_8",
+      "atomspec": "#316.1/3",
+      "label": "SF3B3",
+      "color": "#487957",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_9",
+      "atomspec": "#316.1/4",
+      "label": "SF3B4",
+      "color": "#77B088",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_10",
+      "atomspec": "#316.1/5",
+      "label": "SF3B5",
+      "color": "#92BB8F",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_11",
+      "atomspec": "#316.1/F",
+      "label": "SNRPA1",
+      "color": "#58D68D",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_12",
+      "atomspec": "#316.1/G",
+      "label": "SNRPB2",
+      "color": "#DAF7A6",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_13",
+      "atomspec": "#316.1/f",
+      "label": "U2:SNRPB",
+      "color": "#D5F5E3",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_14",
+      "atomspec": "#316.1/g",
+      "label": "U2:SNRPD1",
+      "color": "#D5F5E3",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_15",
+      "atomspec": "#316.1/a",
+      "label": "U2:SNRPD2",
+      "color": "#D5F5E3",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_16",
+      "atomspec": "#316.1/e",
+      "label": "U2:SNRPD3",
+      "color": "#D5F5E3",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_17",
+      "atomspec": "#316.1/c",
+      "label": "U2:SNRPE",
+      "color": "#D5F5E3",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_18",
+      "atomspec": "#316.1/b",
+      "label": "U2:SNRPF",
+      "color": "#D5F5E3",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_protein_19",
+      "atomspec": "#316.1/d",
+      "label": "U2:SNRPG",
+      "color": "#D5F5E3",
+      "group": "U2 snRNP",
+      "family": "Proteins",
+      "kind": "viewer_component"
+    },
+    {
+      "name": "sv_7evo_rna_0",
+      "atomspec": "#316.1/H",
+      "label": "Whole U2 snRNA",
+      "color": "#71C562",
+      "group": "U2 snRNA",
+      "family": "RNA",
+      "kind": "viewer_component"
+    },
+    {
       "name": "pdb_7EVO_U2_Sm_ring",
       "label": "U2 Sm ring",
       "category": "subcomplex",
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U2 Sm ring",
       "atomspec": "#316.1/a,b,c,d,e,f,g",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U2/SF3B groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -24,7 +213,7 @@
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U2 snRNP",
       "atomspec": "#316.1/D,E,F,G,H",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U2/SF3B groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -38,7 +227,7 @@
       "section": "Named selections for subcomplexes using original deposited chain IDs.",
       "comment": "U2/SF3B",
       "atomspec": "#316.1/1,2,3,4,5,6,A,B,C",
-      "family": "Protein/RNP groups",
+      "family": "Named groups",
       "group": "U2/SF3B groups",
       "group_key": "",
       "kind": "subcomplex",
@@ -53,7 +242,7 @@
       "comment": "U2 snRNA U2/U6 helix I partner: residues 26-30, review-region, high confidence",
       "atomspec": "#316.1/H:26-30",
       "family": "RNA",
-      "group": "snRNA-snRNA interacting regions",
+      "group": "U2 snRNA",
       "group_key": "snRNA_snRNA_regions",
       "kind": "rna_feature",
       "feature": "U2_U6_helix_I_partner",
@@ -71,7 +260,7 @@
       "comment": "U2 snRNA branchpoint pairing region: residues 32-41, sequence-motif-neighborhood, medium confidence",
       "atomspec": "#316.1/H:32-41",
       "family": "RNA",
-      "group": "snRNA-pre-mRNA regions",
+      "group": "U2 snRNA",
       "group_key": "snRNA_pre_mRNA_regions",
       "kind": "rna_feature",
       "feature": "U2_branchpoint_pairing_region",
@@ -89,7 +278,7 @@
       "comment": "U2 snRNA stem IIa: residues 46-65;69-73;81-82, review-region, low confidence",
       "atomspec": "#316.1/H:46-65,69-73,81-82",
       "family": "RNA",
-      "group": "internal stem loops",
+      "group": "U2 snRNA",
       "group_key": "internal_stem_loops",
       "kind": "rna_feature",
       "feature": "U2_stem_IIa",
@@ -107,7 +296,7 @@
       "comment": "U2 snRNA Sm site: residues 99-105, sequence-motif, medium confidence",
       "atomspec": "#316.1/H:99-105",
       "family": "RNA",
-      "group": "other snRNA regions",
+      "group": "U2 snRNA",
       "group_key": "other_snRNA_regions",
       "kind": "rna_feature",
       "feature": "U2_Sm_site",

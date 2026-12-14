@@ -399,6 +399,58 @@ select clear
 # Labels are created as independent grouped models under #394.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/8i0u_rna_labels.py
+# Online component hierarchy
+name sv_8i0u_protein_0 #394.1/NA
+name sv_8i0u_protein_1 #394.1/N4
+name sv_8i0u_protein_2 #394.1/NB
+name sv_8i0u_protein_3 #394.1/N2
+name sv_8i0u_protein_4 #394.1/NR
+name sv_8i0u_protein_5 #394.1/N5
+name sv_8i0u_protein_6 #394.1/J5
+name sv_8i0u_protein_7 #394.1/X5
+name sv_8i0u_protein_8 #394.1/5C
+name sv_8i0u_protein_9 #394.1/2G
+name sv_8i0u_protein_10 #394.1/N3
+name sv_8i0u_protein_11 #394.1/NC
+name sv_8i0u_protein_12 #394.1/NP
+name sv_8i0u_protein_13 #394.1/XA0
+name sv_8i0u_protein_14 #394.1/5E
+name sv_8i0u_protein_15 #394.1/5A
+name sv_8i0u_protein_16 #394.1/C2
+name sv_8i0u_protein_17 #394.1/N1A,N1B,N1C,N1D
+name sv_8i0u_protein_18 #394.1/NM
+name sv_8i0u_protein_19 #394.1/XA8
+name sv_8i0u_protein_20 #394.1/2J
+name sv_8i0u_protein_21 #394.1/2A
+name sv_8i0u_protein_22 #394.1/2B
+name sv_8i0u_protein_23 #394.1/2C
+name sv_8i0u_protein_24 #394.1/2D
+name sv_8i0u_protein_25 #394.1/2E
+name sv_8i0u_protein_26 #394.1/2K
+name sv_8i0u_protein_27 #394.1/2L
+name sv_8i0u_protein_28 #394.1/NW
+name sv_8i0u_protein_29 #394.1/RB
+name sv_8i0u_protein_30 #394.1/NY
+name sv_8i0u_protein_31 #394.1/NF
+name sv_8i0u_protein_32 #394.1/2SB
+name sv_8i0u_protein_33 #394.1/2S1
+name sv_8i0u_protein_34 #394.1/2S2
+name sv_8i0u_protein_35 #394.1/2S3
+name sv_8i0u_protein_36 #394.1/2SE
+name sv_8i0u_protein_37 #394.1/2SF
+name sv_8i0u_protein_38 #394.1/2SG
+name sv_8i0u_protein_39 #394.1/5SB
+name sv_8i0u_protein_40 #394.1/5S1
+name sv_8i0u_protein_41 #394.1/5S2
+name sv_8i0u_protein_42 #394.1/5S3
+name sv_8i0u_protein_43 #394.1/5SE
+name sv_8i0u_protein_44 #394.1/5SF
+name sv_8i0u_protein_45 #394.1/5SG
+name sv_8i0u_rna_0 #394.1/M
+name sv_8i0u_rna_1 #394.1/2
+name sv_8i0u_rna_2 #394.1/5
+name sv_8i0u_rna_3 #394.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

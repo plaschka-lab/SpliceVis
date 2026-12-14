@@ -79,7 +79,7 @@ def _selection_has_atoms(session, target):
     return bool(len(parsed.evaluate(session).atoms))
 
 
-def focus_named_selection(session, spec, data, bound_model=_UNBOUND_MODEL):
+def focus_named_selection(session, spec, data, bound_model=_UNBOUND_MODEL, *, select=True):
     """Select/focus only this browser's model and automatically use Detail."""
     scope = _model_scope(session, spec, bound_model)
     selector = str(data.get("name", ""))
@@ -89,16 +89,18 @@ def focus_named_selection(session, spec, data, bound_model=_UNBOUND_MODEL):
     if not _selection_has_atoms(session, target):
         raise ValueError("This feature has no modelled atoms in this structure.")
     apply_ribbon_preset(session, spec, "detail", bound_model)
-    run(session, f"select subtract {scope}")
-    run(session, f"select add {target}")
+    if select:
+        run(session, f"select subtract {scope}")
+        run(session, f"select add {target}")
     # 'view sel' would include an unrelated structure's preserved selection.
     run(session, f"view {target}")
 
 
-def reset_structure_view(session, spec, bound_model=_UNBOUND_MODEL):
+def reset_structure_view(session, spec, bound_model=_UNBOUND_MODEL, *, clear_selection=True):
     scope = _model_scope(session, spec, bound_model)
     apply_ribbon_preset(session, spec, "overview", bound_model)
-    run(session, f"select subtract {scope}")
+    if clear_selection:
+        run(session, f"select subtract {scope}")
     run(session, f"view {scope}")
 
 
@@ -118,8 +120,8 @@ def open_selection_browser(session, spec_path: str) -> None:
 
     from chimerax.core.tools import ToolInstance
     from chimerax.ui import MainToolWindow
-    from Qt.QtCore import Qt
-    from Qt.QtGui import QColor, QBrush, QFont
+    from Qt.QtCore import QSize, Qt
+    from Qt.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
     from Qt.QtWidgets import (
         QHBoxLayout,
         QLabel,
@@ -129,6 +131,23 @@ def open_selection_browser(session, spec_path: str) -> None:
         QTreeWidgetItem,
         QVBoxLayout,
     )
+
+    # Draw once at double resolution so standalone scripts need no external icons.
+    pixmap = QPixmap(32, 32)
+    pixmap.fill(Qt.transparent)
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.Antialiasing)
+    pen = QPen(QColor("#29669b"))
+    pen.setWidth(3)
+    pen.setCapStyle(Qt.RoundCap)
+    painter.setPen(pen)
+    painter.drawEllipse(4, 4, 16, 16)
+    painter.drawLine(18, 18, 28, 28)
+    painter.drawLine(8, 12, 16, 12)
+    painter.drawLine(12, 8, 12, 16)
+    painter.end()
+    pixmap.setDevicePixelRatio(2)
+    zoom_icon = QIcon(pixmap)
 
     class SpliceosomeSelectionBrowser(ToolInstance):
         SESSION_ENDURING = False
@@ -150,7 +169,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             )
             layout.addWidget(title)
             presets = QHBoxLayout()
-            presets.addWidget(QLabel("Style:", parent))
+            presets.addWidget(QLabel("Ribbons", parent))
             self.overview_button = QPushButton("Thick", parent)
             self.detail_button = QPushButton("Thin", parent)
             for button in (self.overview_button, self.detail_button):
@@ -160,122 +179,197 @@ def open_selection_browser(session, spec_path: str) -> None:
             self.overview_button.setToolTip("Thick overview ribbons for this structure only; preserve component colours.")
             self.detail_button.setToolTip("Thinner protein ribbons for close inspection; also applied when focusing a feature. Nucleic cartoons use width and thickness 2.")
             presets.addStretch()
-            layout.addLayout(presets)
+            from Qt.QtWidgets import QTabBar
+            self.checked = set()
+            self.before_fade = None
+            self.expanded = set()
+            self.tabs = QTabBar()
+            for title in ("RNA elements", "Proteins", "Named groups"):
+                self.tabs.addTab(title)
+            self.tabs.setStyleSheet("QTabBar::tab {border:1px solid #c8d3df; border-radius:10px; padding:4px 10px; margin:1px;} QTabBar::tab:selected {background:#edf5ff; color:#15599d; border-color:#397abc;}")
+            layout.addWidget(self.tabs)
             self.search = QLineEdit(parent)
-            self.search.setPlaceholderText("Search selector, label, category, residues, or atomspec")
+            self.search.setPlaceholderText("Search proteins and RNA elements")
+            self.search.setClearButtonEnabled(True)
             layout.addWidget(self.search)
+            actions = QHBoxLayout()
+            self.highlight = QPushButton("Highlight selected", parent)
+            self.clear = QPushButton("Clear selection", parent)
+            self.clear.setToolTip("Clear checked components and restore their original opacity")
+            self.count = QLabel(parent)
+            for widget in (self.highlight, self.clear, self.count):
+                actions.addWidget(widget)
+            hint = QLabel("Tick to select. Click a name or its magnifier to zoom.", parent)
+            hint.setWordWrap(True)
+            layout.addWidget(hint)
             self.tree = QTreeWidget(parent)
-            self.tree.setColumnCount(4)
-            self.tree.setHeaderLabels(["Label", "Selection", "Target", "Selector"])
-            self.tree.setAlternatingRowColors(True)
-            self.tree.setRootIsDecorated(True)
-            self.tree.setUniformRowHeights(False)
+            self.tree.setHeaderHidden(True)
+            self.tree.setIndentation(14)
+            self.tree.setColumnCount(1)
+            self.tree.setSelectionMode(QTreeWidget.NoSelection)
+            self.tree.setStyleSheet("QTreeWidget {border:1px solid #d5dee6; border-radius:6px; padding:3px;}")
             layout.addWidget(self.tree)
-            buttons = QHBoxLayout()
-            self.select_button = QPushButton("Select + Zoom", parent)
-            self.show_labels_button = QPushButton("Show Labels", parent)
-            self.hide_labels_button = QPushButton("Hide Labels", parent)
-            self.clear_button = QPushButton("Reset view", parent)
-            self.clear_button.setToolTip("Clear this structure's selection, restore Thick style, and fit this structure in the view.")
-            buttons.addWidget(self.select_button)
-            buttons.addWidget(self.show_labels_button)
-            buttons.addWidget(self.hide_labels_button)
-            buttons.addWidget(self.clear_button)
-            layout.addLayout(buttons)
-
-            self.search.textChanged.connect(self._filter)
-            self.tree.itemClicked.connect(self._activate_item)
-            self.tree.itemDoubleClicked.connect(self._activate_item)
-            self.tree.itemChanged.connect(self._label_checkbox_changed)
-            self.select_button.clicked.connect(self._activate_current)
-            self.show_labels_button.clicked.connect(lambda: self._set_all_filtered_labels(True))
-            self.hide_labels_button.clicked.connect(lambda: self._set_all_filtered_labels(False))
+            layout.addLayout(actions)
+            # Keep camera, ribbon and annotation display controls in one footer.
+            from Qt.QtWidgets import QMenu, QToolButton
+            labels = QToolButton(parent)
+            labels.setText("RNA labels")
+            labels.setPopupMode(QToolButton.InstantPopup)
+            menu = QMenu(labels)
+            for caption, visible in (("Show matching labels", True), ("Hide matching labels", False)):
+                action = menu.addAction(caption)
+                action.triggered.connect(lambda _, v=visible: self._labels(v))
+            labels.setMenu(menu)
+            self.label_menu = labels
+            presets.addWidget(labels)
+            self.clear_button = QPushButton("Fit structure", parent)
+            self.clear_button.setToolTip("Fit the whole structure in view and restore thick overview ribbons")
+            presets.addWidget(self.clear_button)
+            layout.addLayout(presets)
             self.overview_button.clicked.connect(lambda: self._preset("overview"))
             self.detail_button.clicked.connect(lambda: self._preset("detail"))
+            self.highlight.clicked.connect(self._highlight)
+            self.clear.clicked.connect(self._clear)
             self.clear_button.clicked.connect(self._reset_view)
+            self.search.textChanged.connect(self._populate)
+            self.tabs.currentChanged.connect(self._populate)
+            self.tree.itemExpanded.connect(lambda item: self._expansion(item, True))
+            self.tree.itemCollapsed.connect(lambda item: self._expansion(item, False))
             self._populate()
             self.tool_window.manage("side")
 
-        def _filter_text(self, item):
-            return " ".join(
-                str(item.get(key, ""))
-                for key in ("name", "label", "category", "atomspec", "comment")
-            ).lower()
+        def _expansion(self, item, opened):
+            key = item.data(0, Qt.UserRole)
+            if self._populating or self.search.text().strip() or not key:
+                return
+            if opened:
+                self.expanded.add(key)
+            else:
+                self.expanded.discard(key)
 
-        def _filter(self, text):
-            needle = text.strip().lower()
-            self.filtered = [
-                item for item in self.selectors if not needle or needle in self._filter_text(item)
-            ]
+        def _row(self, item, title, members, dots, focus=None):
+            from Qt.QtWidgets import QWidget, QCheckBox
+            widget = QWidget()
+            line = QHBoxLayout(widget)
+            line.setContentsMargins(2, 1, 3, 1)
+            line.setSpacing(4)
+            names = {m['name'] for m in members}
+            box = QCheckBox()
+            box.setAccessibleName("Include " + title)
+            state = self.checked & names
+            box.setCheckState(Qt.Checked if state == names else Qt.PartiallyChecked if state else Qt.Unchecked)
+            box.clicked.connect(lambda flag: self._check(names, flag))
+            line.addWidget(box)
+            label = QPushButton(title)
+            label.setFlat(True)
+            label.setStyleSheet("QPushButton {text-align:left; border:none; padding:2px;}")
+            if focus:
+                label.setIcon(zoom_icon)
+                label.setIconSize(QSize(14, 14))
+                label.setCursor(Qt.PointingHandCursor)
+                label.setAccessibleName("Zoom to " + title)
+                label.setStyleSheet("QPushButton {text-align:left; border:1px solid transparent; padding:2px; border-radius:4px;} QPushButton:hover, QPushButton:focus {border-color:#397abc;}")
+                label.setToolTip("Zoom to " + title + " · " + focus.get('atomspec',''))
+                label.clicked.connect(lambda: self._zoom(focus))
+            else:
+                label.clicked.connect(lambda: item.setExpanded(not item.isExpanded()))
+            line.addWidget(label)
+            palette = QLabel()
+            palette.setTextFormat(Qt.RichText)
+            palette.setText(''.join('<span style="color:%s">●</span>' % QColor(c or '#888888').name() for c in dots))
+            line.addWidget(palette)
+            line.addStretch()
+            item.setSizeHint(0, widget.sizeHint())
+            self.tree.setItemWidget(item, 0, widget)
+
+        def _check(self, names, on):
+            scope = _model_scope(self.session, self.spec, self.bound_model)
+            remaining = self.checked | names if on else self.checked - names
+            changed = names if on else self.checked - remaining
+            if changed:
+                target = "(" + " | ".join(sorted(changed)) + ")"
+                if not on and remaining:
+                    # Whole RNAs, subfeatures and named groups can overlap.
+                    target += " & ~(" + " | ".join(sorted(remaining)) + ")"
+                action = "add" if on else "subtract"
+                run(self.session, f"select {action} ({scope} & {target})")
+            self.checked = remaining
             self._populate()
 
-        def _populate(self):
+        def _populate(self, *_):
             self._populating = True
-            self.tree.clear()
-            grouped = {}
-            for item in self.filtered:
-                family = item.get("family") or (
-                    "RNA" if "RNA" in item.get("category", "") else "Protein/RNP groups"
-                )
-                group = item.get("group") or item.get("category") or "other selections"
-                grouped.setdefault(family, {}).setdefault(group, []).append(item)
+            try:
+                self.tree.clear()
+                active = ("RNA", "Proteins", "Named groups")[self.tabs.currentIndex()]
+                query = self.search.text().strip().casefold()
+                grouped = {}
+                for row in self.selectors:
+                    kind = row.get("family", "")
+                    family = kind if kind in ("RNA", "Proteins") else "Named groups"
+                    if family == active or (query and family in ("RNA", "Proteins")):
+                        grouped.setdefault((family, row.get("group") or "Other"), []).append(row)
+                self.filtered = []
+                sections = {}
+                for (family, group), rows in sorted(grouped.items()):
+                    visible = [r for r in rows if query in ' '.join(str(r.get(k,'')) for k in ('group','name','label','atomspec','comment')).casefold()]
+                    if not visible:
+                        continue
+                    self.filtered.extend(visible)
+                    container = self.tree
+                    if query:
+                        if family not in sections:
+                            section = QTreeWidgetItem(self.tree, ["RNA elements" if family == "RNA" else family])
+                            section.setExpanded(True)
+                            sections[family] = section
+                        container = sections[family]
+                    whole = next((r for r in rows if family == "RNA" and r.get("kind") == "viewer_component"), None)
+                    parent = QTreeWidgetItem(container)
+                    key = family + '/' + group
+                    parent.setData(0, Qt.UserRole, key)
+                    members = [whole] if whole else rows
+                    title = group if whole else f"{group} ({len(rows)})"
+                    self._row(parent, title, members, [r.get("color") for r in members], whole)
+                    for r in sorted(visible,key=lambda r:r['label'].casefold()):
+                        if r is not whole:
+                            self._row(QTreeWidgetItem(parent), r['label'], [r], [r.get("color")], r)
+                    parent.setExpanded(bool(query) or key in self.expanded)
+                if query and not self.filtered:
+                    QTreeWidgetItem(self.tree, ["No matching components"])
+                self.label_menu.setEnabled(any(row.get("label_model_id") for row in self.filtered))
+                self.highlight.setEnabled(bool(self.checked))
+                self.count.setText(f"{len(self.checked)} selected")
+            finally:
+                self._populating = False
 
-            family_order = ["RNA", "Protein/RNP groups", "Other"]
-            for family in sorted(grouped, key=lambda value: (family_order.index(value) if value in family_order else 99, value)):
-                family_count = sum(len(items) for items in grouped[family].values())
-                family_item = QTreeWidgetItem(["", f"{family} ({family_count})", "", ""])
-                self._style_group_item(family_item, family)
-                self.tree.addTopLevelItem(family_item)
-                for group in sorted(grouped[family]):
-                    rows = sorted(grouped[family][group], key=lambda value: (value.get("label") or value.get("name", "")).lower())
-                    group_item = QTreeWidgetItem(["", f"{group} ({len(rows)})", "", ""])
-                    self._style_group_item(group_item, group)
-                    family_item.addChild(group_item)
-                    for data in rows:
-                        label = data.get("label") or data.get("name")
-                        atomspec = data.get("atomspec", "")
-                        selector = data.get("name", "")
-                        has_label = bool(data.get("label_model_id"))
-                        row = QTreeWidgetItem(["", f"  {label}", atomspec, selector])
-                        row.setData(0, Qt.UserRole, data)
-                        row.setData(1, Qt.UserRole, data)
-                        if has_label:
-                            row.setFlags(row.flags() | Qt.ItemIsUserCheckable)
-                            row.setCheckState(0, Qt.Checked if self._label_visible(data) else Qt.Unchecked)
-                            row.setToolTip(0, "Show or hide the corresponding 3D RNA feature label")
-                        else:
-                            row.setText(0, "")
-                        self._style_leaf_item(row, data)
-                        group_item.addChild(row)
-            self.tree.expandAll()
-            for column in range(4):
-                self.tree.resizeColumnToContents(column)
-            self._populating = False
+        def _zoom(self, data):
+            focus_named_selection(self.session, self.spec, data, self.bound_model, select=False)
+            self._preset_checked("detail")
 
-        def _style_group_item(self, item, label):
-            font = item.font(1)
-            font.setBold(True)
-            item.setFont(1, font)
-            item.setForeground(1, QBrush(QColor("#20242a")))
-            for column in range(4):
-                item.setBackground(column, QBrush(QColor("#eef2f7")))
+        def _restore_colors(self):
+            if self.before_fade:
+                for objects, attr, colors in self.before_fade:
+                    setattr(objects, attr, colors)
+                self.before_fade = None
 
-        def _style_leaf_item(self, item, data):
-            color = QColor(data.get("color") or "#9CA3AF")
-            pale = QColor(color)
-            pale.setAlpha(45)
-            for column in range(4):
-                item.setBackground(column, QBrush(pale))
-            item.setForeground(1, QBrush(color))
-            font = item.font(1)
-            font.setBold(True)
-            item.setFont(1, font)
-            item.setToolTip(
-                1,
-                f"{data.get('label') or data.get('name')}\n"
-                f"{data.get('category', '')} / {data.get('group', '')}\n"
-                f"{data.get('comment', '')}",
-            )
+        def _highlight(self):
+            scope = _model_scope(self.session, self.spec, self.bound_model)
+            self._restore_colors()
+            model = self.bound_model
+            self.before_fade = [(obj, attr, getattr(obj,attr).copy()) for obj,attr in (
+                (model.atoms,'colors'), (model.bonds,'colors'), (model.residues,'ribbon_colors'), (model.residues,'ring_colors'))]
+            selection = ' | '.join(sorted(self.checked))
+            if selection:
+                run(self.session, f'transparency ({scope} & ~({selection})) 85 target abcfr')
+
+        def _clear(self):
+            _model_scope(self.session, self.spec, self.bound_model)
+            self._restore_colors()
+            self._check(self.checked.copy(), False)
+
+        def _labels(self, visible):
+            for row in self.filtered:
+                if row.get('label_model_id'):
+                    self._set_label_visible(row, visible)
 
         def _label_visible(self, data):
             model_id = data.get("label_model_id", "")
@@ -296,7 +390,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             if model is None:
                 self.session.logger.warning(
                     f"RNA label model #{model_id} is not open. "
-                    "The checkbox only toggles labels created earlier by the RNA label script."
+                    "This menu controls labels created by the RNA label script."
                 )
                 return
             if visible:
@@ -305,48 +399,6 @@ def open_selection_browser(session, spec_path: str) -> None:
                     if parent is not None:
                         parent.display = True
             model.display = bool(visible)
-
-        def _label_checkbox_changed(self, item, column):
-            if self._populating or column != 0:
-                return
-            data = item.data(0, Qt.UserRole)
-            if not data or not data.get("label_model_id"):
-                return
-            self._set_label_visible(data, item.checkState(0) == Qt.Checked)
-
-        def _set_all_filtered_labels(self, visible):
-            self._populating = True
-            root = self.tree.invisibleRootItem()
-            for item in self._iter_items(root):
-                data = item.data(0, Qt.UserRole)
-                if not data or not data.get("label_model_id"):
-                    continue
-                self._set_label_visible(data, visible)
-                item.setCheckState(0, Qt.Checked if visible else Qt.Unchecked)
-            self._populating = False
-
-        def _iter_items(self, item):
-            for index in range(item.childCount()):
-                child = item.child(index)
-                yield child
-                yield from self._iter_items(child)
-
-        def _activate_current(self):
-            item = self.tree.currentItem()
-            if item is not None:
-                self._activate_item(item, 1)
-
-        def _activate_item(self, item, column=0):
-            if column == 0:
-                return
-            data = item.data(0, Qt.UserRole)
-            if not data:
-                return
-            try:
-                focus_named_selection(self.session, self.spec, data, self.bound_model)
-                self._preset_checked("detail")
-            except Exception as error:
-                self.session.logger.warning(f"Could not focus this feature: {error}")
 
         def _preset_checked(self, preset):
             self.overview_button.setChecked(preset == "overview")
@@ -361,7 +413,7 @@ def open_selection_browser(session, spec_path: str) -> None:
 
         def _reset_view(self):
             try:
-                reset_structure_view(self.session, self.spec, self.bound_model)
+                reset_structure_view(self.session, self.spec, self.bound_model, clear_selection=False)
                 self._preset_checked("overview")
             except Exception as error:
                 self.session.logger.warning(f"Could not reset this structure's view: {error}")
@@ -371,7 +423,7 @@ def open_selection_browser(session, spec_path: str) -> None:
     session.logger.info(f"Opened spliceosome named selection browser with {len(selectors)} entries.")
 
 # Embedded named-selection specification for remote execution from GitHub.
-_EMBEDDED_SPEC_JSON = '{\n  "pdb_id": "6icz",\n  "selectors": [\n    {\n      "atomspec": "#428.1/V,u,v,w,x",\n      "category": "subcomplex",\n      "color": "#EAA439",\n      "comment": "EJC/mRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "EJC/mRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "EJC/mRNP",\n      "name": "pdb_6ICZ_EJC_mRNP",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/I,J,M,N,O,Q,R,S,y",\n      "category": "subcomplex",\n      "color": "#F4BF67",\n      "comment": "NTC/NTR related",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "NTC/NTR groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "NTC/NTR related",\n      "name": "pdb_6ICZ_NTC_NTR_related",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/K,L,P,T,q,r,s,t",\n      "category": "subcomplex",\n      "color": "#F4BF67",\n      "comment": "NTC/PRP19",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "NTC/NTR groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "NTC/PRP19",\n      "name": "pdb_6ICZ_NTC_PRP19",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/G",\n      "category": "subcomplex",\n      "color": "#303030",\n      "comment": "RNA/substrate",\n      "family": "RNA",\n      "feature": "",\n      "group": "pre-mRNA features",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "RNA/substrate",\n      "name": "pdb_6ICZ_RNA_substrate",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/U",\n      "category": "subcomplex",\n      "color": "#9CA3AF",\n      "comment": "SR proteins",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "SR proteins",\n      "name": "pdb_6ICZ_SR_proteins",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/W,Y,Z",\n      "category": "subcomplex",\n      "color": "#9CA3AF",\n      "comment": "Second step factors",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "other protein/RNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "Second step factors",\n      "name": "pdb_6ICZ_Second_step_factors",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/h,i,j,k,l,m,n",\n      "category": "subcomplex",\n      "color": "#BFE6BF",\n      "comment": "U2 Sm ring",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U2/SF3B groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U2 Sm ring",\n      "name": "pdb_6ICZ_U2_Sm_ring",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/H,X,o,p",\n      "category": "subcomplex",\n      "color": "#2F8B4D",\n      "comment": "U2 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U2/SF3B groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U2 snRNP",\n      "name": "pdb_6ICZ_U2_snRNP",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/a,b,c,d,e,f,g",\n      "category": "subcomplex",\n      "color": "#BFC3E8",\n      "comment": "U5 Sm ring",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U5 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U5 Sm ring",\n      "name": "pdb_6ICZ_U5_Sm_ring",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/A,B,C,D,E",\n      "category": "subcomplex",\n      "color": "#0000CD",\n      "comment": "U5 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U5 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U5 snRNP",\n      "name": "pdb_6ICZ_U5_snRNP",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/F",\n      "category": "subcomplex",\n      "color": "#DC143C",\n      "comment": "U6 snRNP",\n      "family": "Protein/RNP groups",\n      "feature": "",\n      "group": "U6 snRNP groups",\n      "group_key": "",\n      "kind": "subcomplex",\n      "label": "U6 snRNP",\n      "name": "pdb_6ICZ_U6_snRNP",\n      "section": "Named selections for subcomplexes using original deposited chain IDs."\n    },\n    {\n      "atomspec": "#428.1/G:-12--1",\n      "category": "substrate RNA feature",\n      "color": "#FF9D00",\n      "comment": "5\' exon: residues -12--1, splice-site-inference, medium confidence, validation not_applicable",\n      "family": "RNA",\n      "feature": "exon_5",\n      "group": "pre-mRNA features",\n      "group_key": "pre_mRNA_features",\n      "kind": "rna_feature",\n      "label": "5\' exon",\n      "label_category_model_id": "428.2.1",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.1.1",\n      "name": "P_6ICZ_5exon",\n      "section": "Named selections for resolved substrate RNA features."\n    },\n    {\n      "atomspec": "#428.1/G:1-6",\n      "category": "substrate RNA feature",\n      "color": "#303030",\n      "comment": "5\' splice site: residues 1-6, network-scored-motif, medium confidence, validation uncertain uncertain validation",\n      "family": "RNA",\n      "feature": "five_prime_splice_site",\n      "group": "pre-mRNA features",\n      "group_key": "pre_mRNA_features",\n      "kind": "rna_feature",\n      "label": "5\' splice site",\n      "label_category_model_id": "428.2.1",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.1.2",\n      "name": "P_6ICZ_5SS",\n      "section": "Named selections for resolved substrate RNA features."\n    },\n    {\n      "atomspec": "#428.1/G:1-31,116-150,162-167",\n      "category": "substrate RNA feature",\n      "color": "#303030",\n      "comment": "intron: residues 1-31;116-150;162-167, splice-site-inference, medium confidence, validation not_applicable",\n      "family": "RNA",\n      "feature": "intron",\n      "group": "pre-mRNA features",\n      "group_key": "pre_mRNA_features",\n      "kind": "rna_feature",\n      "label": "intron",\n      "label_category_model_id": "428.2.1",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.1.3",\n      "name": "P_6ICZ_intron",\n      "section": "Named selections for resolved substrate RNA features."\n    },\n    {\n      "atomspec": "#428.1/G:139-145",\n      "category": "substrate RNA feature",\n      "color": "#303030",\n      "comment": "branch point region: residues 139-145, network-scored-motif; manual-review-correction, high confidence, validation validated",\n      "family": "RNA",\n      "feature": "branch_point_region",\n      "group": "pre-mRNA features",\n      "group_key": "pre_mRNA_features",\n      "kind": "rna_feature",\n      "label": "branch point region",\n      "label_category_model_id": "428.2.1",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.1.4",\n      "name": "P_6ICZ_branch_region",\n      "section": "Named selections for resolved substrate RNA features."\n    },\n    {\n      "atomspec": "#428.1/G:144",\n      "category": "substrate RNA feature",\n      "color": "#303030",\n      "comment": "branch point adenosine: residues 144, network-scored-motif; manual-review-correction, high confidence, validation validated",\n      "family": "RNA",\n      "feature": "branch_point_adenosine",\n      "group": "pre-mRNA features",\n      "group_key": "pre_mRNA_features",\n      "kind": "rna_feature",\n      "label": "branch point adenosine",\n      "label_category_model_id": "428.2.1",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.1.5",\n      "name": "P_6ICZ_branch_A",\n      "section": "Named selections for resolved substrate RNA features."\n    },\n    {\n      "atomspec": "#428.1/G:150,162-163",\n      "category": "substrate RNA feature",\n      "color": "#303030",\n      "comment": "polypyrimidine tract: residues 150;162-163, sequence-motif, medium confidence, validation validated",\n      "family": "RNA",\n      "feature": "polypyrimidine_tract",\n      "group": "pre-mRNA features",\n      "group_key": "pre_mRNA_features",\n      "kind": "rna_feature",\n      "label": "polypyrimidine tract",\n      "label_category_model_id": "428.2.1",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.1.6",\n      "name": "P_6ICZ_PPT",\n      "section": "Named selections for resolved substrate RNA features."\n    },\n    {\n      "atomspec": "#428.1/G:165-167",\n      "category": "substrate RNA feature",\n      "color": "#303030",\n      "comment": "3\' splice site: residues 165-167, network-scored-motif, medium confidence, validation uncertain uncertain validation",\n      "family": "RNA",\n      "feature": "three_prime_splice_site",\n      "group": "pre-mRNA features",\n      "group_key": "pre_mRNA_features",\n      "kind": "rna_feature",\n      "label": "3\' splice site",\n      "label_category_model_id": "428.2.1",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.1.7",\n      "name": "P_6ICZ_3SS",\n      "section": "Named selections for resolved substrate RNA features."\n    },\n    {\n      "atomspec": "#428.1/H:26-30",\n      "category": "snRNA feature",\n      "color": "#047857",\n      "comment": "U2 snRNA U2/U6 helix I partner: residues 26-30, review-region, high confidence",\n      "family": "RNA",\n      "feature": "U2_U6_helix_I_partner",\n      "group": "snRNA-snRNA interacting regions",\n      "group_key": "snRNA_snRNA_regions",\n      "kind": "rna_feature",\n      "label": "U2 snRNA U2/U6 helix I partner",\n      "label_category_model_id": "428.2.2",\n      "label_default_visible": "",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.2.1",\n      "name": "P_6ICZ_U2_U6_helix_I_partner",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/H:32-41",\n      "category": "snRNA feature",\n      "color": "#0B6E2D",\n      "comment": "U2 snRNA branchpoint pairing region: residues 32-41, sequence-motif-neighborhood, medium confidence",\n      "family": "RNA",\n      "feature": "U2_branchpoint_pairing_region",\n      "group": "snRNA-pre-mRNA regions",\n      "group_key": "snRNA_pre_mRNA_regions",\n      "kind": "rna_feature",\n      "label": "U2 snRNA branchpoint pairing region",\n      "label_category_model_id": "428.2.3",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.3.1",\n      "name": "P_6ICZ_U2_branchpoint_pairing_region",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/H:46-47,54-60,67-75,77-80",\n      "category": "snRNA feature",\n      "color": "#167A38",\n      "comment": "U2 snRNA stem IIa: residues 46-47;54-60;67-75;77-80, review-region, low confidence",\n      "family": "RNA",\n      "feature": "U2_stem_IIa",\n      "group": "internal stem loops",\n      "group_key": "internal_stem_loops",\n      "kind": "rna_feature",\n      "label": "U2 snRNA stem IIa",\n      "label_category_model_id": "428.2.4",\n      "label_default_visible": "",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.4.1",\n      "name": "P_6ICZ_U2_stem_IIa",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/H:99-105",\n      "category": "snRNA feature",\n      "color": "#2F8B4D",\n      "comment": "U2 snRNA Sm site: residues 99-105, sequence-motif, medium confidence",\n      "family": "RNA",\n      "feature": "U2_Sm_site",\n      "group": "other snRNA regions",\n      "group_key": "other_snRNA_regions",\n      "kind": "rna_feature",\n      "label": "U2 snRNA Sm site",\n      "name": "P_6ICZ_U2_Sm_site",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/B:38-42",\n      "category": "snRNA feature",\n      "color": "#1B3CD0",\n      "comment": "U5 snRNA loop I: residues 38-42, sequence-motif, medium confidence",\n      "family": "RNA",\n      "feature": "U5_loop_I",\n      "group": "snRNA-pre-mRNA regions",\n      "group_key": "snRNA_pre_mRNA_regions",\n      "kind": "rna_feature",\n      "label": "U5 snRNA loop I",\n      "label_category_model_id": "428.2.3",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.3.2",\n      "name": "P_6ICZ_U5_loop_I",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/F:1-30",\n      "category": "snRNA feature",\n      "color": "#DC143C",\n      "comment": "U6 snRNA 5\' terminal stem-loop: residues 1-30, reference-alignment, high confidence",\n      "family": "RNA",\n      "feature": "U6_5prime_terminal_stem_loop",\n      "group": "internal stem loops",\n      "group_key": "internal_stem_loops",\n      "kind": "rna_feature",\n      "label": "U6 snRNA 5\' terminal stem-loop",\n      "label_category_model_id": "428.2.4",\n      "label_default_visible": "",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.4.2",\n      "name": "P_6ICZ_U6_5_terminal_stem_loop",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/F:35-60",\n      "category": "snRNA feature",\n      "color": "#D0183C",\n      "comment": "U6 snRNA U2/U6 helix I partner: residues 35-60, motif-neighborhood, medium confidence",\n      "family": "RNA",\n      "feature": "U6_U2_helix_I_partner",\n      "group": "snRNA-snRNA interacting regions",\n      "group_key": "snRNA_snRNA_regions",\n      "kind": "rna_feature",\n      "label": "U6 snRNA U2/U6 helix I partner",\n      "label_category_model_id": "428.2.2",\n      "label_default_visible": "",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.2.2",\n      "name": "P_6ICZ_U6_U2_helix_I_partner",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/F:38-49",\n      "category": "snRNA feature",\n      "color": "#E01842",\n      "comment": "U6 snRNA 5\' splice-site upstream contact: residues 38-49, motif-neighborhood, medium confidence",\n      "family": "RNA",\n      "feature": "U6_5SS_upstream_contact",\n      "group": "other snRNA regions",\n      "group_key": "other_snRNA_regions",\n      "kind": "rna_feature",\n      "label": "U6 snRNA 5\' splice-site upstream contact",\n      "label_category_model_id": "428.2.3",\n      "label_default_visible": "true",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.3.3",\n      "name": "P_6ICZ_U6_5SS_upstream_contact",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/F:41-47",\n      "category": "snRNA feature",\n      "color": "#DC143C",\n      "comment": "U6 snRNA ACAGAGA box: residues 41-47, sequence-motif, high confidence",\n      "family": "RNA",\n      "feature": "U6_ACAGAGA_box",\n      "group": "other snRNA regions",\n      "group_key": "other_snRNA_regions",\n      "kind": "rna_feature",\n      "label": "U6 snRNA ACAGAGA box",\n      "label_category_model_id": "428.2.5",\n      "label_default_visible": "",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.5.1",\n      "name": "P_6ICZ_U6_ACAGAGA_box",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/F:53-55",\n      "category": "snRNA feature",\n      "color": "#C91236",\n      "comment": "U6 snRNA AGC catalytic triad: residues 53-55, reference-alignment, high confidence",\n      "family": "RNA",\n      "feature": "U6_AGC_catalytic_triad",\n      "group": "catalytic core regions",\n      "group_key": "catalytic_core_regions",\n      "kind": "rna_feature",\n      "label": "U6 snRNA AGC catalytic triad",\n      "label_category_model_id": "428.2.6",\n      "label_default_visible": "",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.6.1",\n      "name": "P_6ICZ_U6_AGC_catalytic_triad",\n      "section": "Named selections for resolved snRNA functional regions."\n    },\n    {\n      "atomspec": "#428.1/F:56-79",\n      "category": "snRNA feature",\n      "color": "#D61A3D",\n      "comment": "U6 snRNA internal stem-loop core: residues 56-79, reference-alignment, medium confidence",\n      "family": "RNA",\n      "feature": "U6_ISL",\n      "group": "internal stem loops",\n      "group_key": "internal_stem_loops",\n      "kind": "rna_feature",\n      "label": "U6 snRNA internal stem-loop core",\n      "label_category_model_id": "428.2.4",\n      "label_default_visible": "",\n      "label_group_model_id": "428.2",\n      "label_model_id": "428.2.4.3",\n      "name": "P_6ICZ_U6_ISL",\n      "section": "Named selections for resolved snRNA functional regions."\n    }\n  ],\n  "structure_group_id": "428",\n  "structure_model_id": "428.1"\n}'
+_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"6icz\",\"structure_model_id\":\"428.1\",\"structure_group_id\":\"428\",\"selectors\":[{\"name\":\"sv_6icz_protein_0\",\"atomspec\":\"#428.1/Q\",\"label\":\"AQR\",\"color\":\"#FFDAB9\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_1\",\"atomspec\":\"#428.1/K\",\"label\":\"BCAS2\",\"color\":\"#FFDAB9\",\"group\":\"NTC / PRP19 complex\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_2\",\"atomspec\":\"#428.1/N\",\"label\":\"BUD31\",\"color\":\"#FFF584\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_3\",\"atomspec\":\"#428.1/x\",\"label\":\"CASC3\",\"color\":\"#CB8548\",\"group\":\"EJC / mRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_4\",\"atomspec\":\"#428.1/L\",\"label\":\"CDC5L\",\"color\":\"#DAA520\",\"group\":\"NTC / PRP19 complex\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_5\",\"atomspec\":\"#428.1/J\",\"label\":\"CRNKL1\",\"color\":\"#FFC388\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_6\",\"atomspec\":\"#428.1/P\",\"label\":\"CWC15\",\"color\":\"#FFDEAD\",\"group\":\"NTC / PRP19 complex\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_7\",\"atomspec\":\"#428.1/V\",\"label\":\"CWC22\",\"color\":\"#2C54DD\",\"group\":\"EJC / mRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_8\",\"atomspec\":\"#428.1/Y\",\"label\":\"DHX8\",\"color\":\"#900C3F\",\"group\":\"Second step factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_9\",\"atomspec\":\"#428.1/C\",\"label\":\"EFTUD2\",\"color\":\"#6495ED\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_10\",\"atomspec\":\"#428.1/u\",\"label\":\"EIF4A3\",\"color\":\"#F1D8BC\",\"group\":\"EJC / mRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_11\",\"atomspec\":\"#428.1/v\",\"label\":\"MAGOH2\",\"color\":\"#EAA439\",\"group\":\"EJC / mRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_12\",\"atomspec\":\"#428.1/T\",\"label\":\"PLRG1\",\"color\":\"#F4A460\",\"group\":\"NTC / PRP19 complex\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_13\",\"atomspec\":\"#428.1/y\",\"label\":\"PPIE\",\"color\":\"#FFFFE0\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_14\",\"atomspec\":\"#428.1/S\",\"label\":\"PPIL1\",\"color\":\"#EEE8AA\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_15\",\"atomspec\":\"#428.1/X\",\"label\":\"PRKRIP1\",\"color\":\"#B39C7B\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_16\",\"atomspec\":\"#428.1/E\",\"label\":\"PRP8BP\",\"color\":\"#E2F3F4\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_17\",\"atomspec\":\"#428.1/A\",\"label\":\"PRPF8\",\"color\":\"#BFC3E8\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_18\",\"atomspec\":\"#428.1/W\",\"label\":\"PRPF17\",\"color\":\"#FFF7C9\",\"group\":\"Second step factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_19\",\"atomspec\":\"#428.1/q,r,s,t\",\"label\":\"PRPF19\",\"color\":\"#FFFFAB\",\"group\":\"NTC / PRP19 complex\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_20\",\"atomspec\":\"#428.1/w\",\"label\":\"RBM8A\",\"color\":\"#EB6841\",\"group\":\"EJC / mRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_21\",\"atomspec\":\"#428.1/O\",\"label\":\"RBM22\",\"color\":\"#DE9A52\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_22\",\"atomspec\":\"#428.1/Z\",\"label\":\"SLU7\",\"color\":\"#5A338B\",\"group\":\"Second step factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_23\",\"atomspec\":\"#428.1/D\",\"label\":\"SNRNP200\",\"color\":\"#AFEEEE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_24\",\"atomspec\":\"#428.1/o\",\"label\":\"SNRPA1\",\"color\":\"#58D68D\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_25\",\"atomspec\":\"#428.1/p\",\"label\":\"SNRPB2\",\"color\":\"#DAF7A6\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_26\",\"atomspec\":\"#428.1/R\",\"label\":\"SNW1\",\"color\":\"#D49F96\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_27\",\"atomspec\":\"#428.1/U\",\"label\":\"SRRM2\",\"color\":\"#BDD6F0\",\"group\":\"SR proteins\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_28\",\"atomspec\":\"#428.1/I\",\"label\":\"SYF1\",\"color\":\"#FF957B\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_29\",\"atomspec\":\"#428.1/M\",\"label\":\"SYF2\",\"color\":\"#FF8C00\",\"group\":\"NTC/NTR-associated factors\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_30\",\"atomspec\":\"#428.1/i\",\"label\":\"U2:SNRPB\",\"color\":\"#D5F5E3\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_31\",\"atomspec\":\"#428.1/j\",\"label\":\"U2:SNRPD1\",\"color\":\"#D5F5E3\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_32\",\"atomspec\":\"#428.1/k\",\"label\":\"U2:SNRPD2\",\"color\":\"#D5F5E3\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_33\",\"atomspec\":\"#428.1/h\",\"label\":\"U2:SNRPD3\",\"color\":\"#D5F5E3\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_34\",\"atomspec\":\"#428.1/l\",\"label\":\"U2:SNRPE\",\"color\":\"#D5F5E3\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_35\",\"atomspec\":\"#428.1/m\",\"label\":\"U2:SNRPF\",\"color\":\"#D5F5E3\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_36\",\"atomspec\":\"#428.1/n\",\"label\":\"U2:SNRPG\",\"color\":\"#D5F5E3\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_37\",\"atomspec\":\"#428.1/b\",\"label\":\"U5:SNRPB\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_38\",\"atomspec\":\"#428.1/c\",\"label\":\"U5:SNRPD1\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_39\",\"atomspec\":\"#428.1/d\",\"label\":\"U5:SNRPD2\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_40\",\"atomspec\":\"#428.1/a\",\"label\":\"U5:SNRPD3\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_41\",\"atomspec\":\"#428.1/e\",\"label\":\"U5:SNRPE\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_42\",\"atomspec\":\"#428.1/f\",\"label\":\"U5:SNRPF\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_protein_43\",\"atomspec\":\"#428.1/g\",\"label\":\"U5:SNRPG\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_rna_0\",\"atomspec\":\"#428.1/G\",\"label\":\"Whole (pre-)mRNA\",\"color\":\"#303030\",\"group\":\"(pre-)mRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_rna_1\",\"atomspec\":\"#428.1/H\",\"label\":\"Whole U2 snRNA\",\"color\":\"#71C562\",\"group\":\"U2 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_rna_2\",\"atomspec\":\"#428.1/B\",\"label\":\"Whole U5 snRNA\",\"color\":\"#4F9FD3\",\"group\":\"U5 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6icz_rna_3\",\"atomspec\":\"#428.1/F\",\"label\":\"Whole U6 snRNA\",\"color\":\"#EF4444\",\"group\":\"U6 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_6ICZ_EJC_mRNP\",\"label\":\"EJC/mRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"EJC/mRNP\",\"atomspec\":\"#428.1/V,u,v,w,x\",\"family\":\"Named groups\",\"group\":\"EJC/mRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#EAA439\"},{\"name\":\"pdb_6ICZ_NTC_NTR_related\",\"label\":\"NTC/NTR related\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"NTC/NTR related\",\"atomspec\":\"#428.1/I,J,M,N,O,Q,R,S,y\",\"family\":\"Named groups\",\"group\":\"NTC/NTR groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#F4BF67\"},{\"name\":\"pdb_6ICZ_NTC_PRP19\",\"label\":\"NTC/PRP19\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"NTC/PRP19\",\"atomspec\":\"#428.1/K,L,P,T,q,r,s,t\",\"family\":\"Named groups\",\"group\":\"NTC/NTR groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#F4BF67\"},{\"name\":\"pdb_6ICZ_RNA_substrate\",\"label\":\"RNA/substrate\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"RNA/substrate\",\"atomspec\":\"#428.1/G\",\"family\":\"Named groups\",\"group\":\"pre-mRNA features\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#303030\"},{\"name\":\"pdb_6ICZ_SR_proteins\",\"label\":\"SR proteins\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"SR proteins\",\"atomspec\":\"#428.1/U\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"pdb_6ICZ_Second_step_factors\",\"label\":\"Second step factors\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"Second step factors\",\"atomspec\":\"#428.1/W,Y,Z\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"pdb_6ICZ_U2_Sm_ring\",\"label\":\"U2 Sm ring\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U2 Sm ring\",\"atomspec\":\"#428.1/h,i,j,k,l,m,n\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#BFE6BF\"},{\"name\":\"pdb_6ICZ_U2_snRNP\",\"label\":\"U2 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U2 snRNP\",\"atomspec\":\"#428.1/H,X,o,p\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#2F8B4D\"},{\"name\":\"pdb_6ICZ_U5_Sm_ring\",\"label\":\"U5 Sm ring\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U5 Sm ring\",\"atomspec\":\"#428.1/a,b,c,d,e,f,g\",\"family\":\"Named groups\",\"group\":\"U5 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#BFC3E8\"},{\"name\":\"pdb_6ICZ_U5_snRNP\",\"label\":\"U5 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U5 snRNP\",\"atomspec\":\"#428.1/A,B,C,D,E\",\"family\":\"Named groups\",\"group\":\"U5 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#0000CD\"},{\"name\":\"pdb_6ICZ_U6_snRNP\",\"label\":\"U6 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U6 snRNP\",\"atomspec\":\"#428.1/F\",\"family\":\"Named groups\",\"group\":\"U6 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#DC143C\"},{\"name\":\"P_6ICZ_5exon\",\"label\":\"5' exon\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"5' exon: residues -12--1, splice-site-inference, medium confidence, validation not_applicable\",\"atomspec\":\"#428.1/G:-12--1\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"exon_5\",\"color\":\"#FF9D00\",\"label_model_id\":\"428.2.1.1\",\"label_category_model_id\":\"428.2.1\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_5SS\",\"label\":\"5' splice site\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"5' splice site: residues 1-6, network-scored-motif, medium confidence, validation uncertain uncertain validation\",\"atomspec\":\"#428.1/G:1-6\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"five_prime_splice_site\",\"color\":\"#303030\",\"label_model_id\":\"428.2.1.2\",\"label_category_model_id\":\"428.2.1\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_intron\",\"label\":\"intron\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"intron: residues 1-31;116-150;162-167, splice-site-inference, medium confidence, validation not_applicable\",\"atomspec\":\"#428.1/G:1-31,116-150,162-167\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"intron\",\"color\":\"#303030\",\"label_model_id\":\"428.2.1.3\",\"label_category_model_id\":\"428.2.1\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_branch_region\",\"label\":\"branch point region\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"branch point region: residues 139-145, network-scored-motif; manual-review-correction, high confidence, validation validated\",\"atomspec\":\"#428.1/G:139-145\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"branch_point_region\",\"color\":\"#303030\",\"label_model_id\":\"428.2.1.4\",\"label_category_model_id\":\"428.2.1\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_branch_A\",\"label\":\"branch point adenosine\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"branch point adenosine: residues 144, network-scored-motif; manual-review-correction, high confidence, validation validated\",\"atomspec\":\"#428.1/G:144\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"branch_point_adenosine\",\"color\":\"#303030\",\"label_model_id\":\"428.2.1.5\",\"label_category_model_id\":\"428.2.1\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_PPT\",\"label\":\"polypyrimidine tract\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"polypyrimidine tract: residues 150;162-163, sequence-motif, medium confidence, validation validated\",\"atomspec\":\"#428.1/G:150,162-163\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"polypyrimidine_tract\",\"color\":\"#303030\",\"label_model_id\":\"428.2.1.6\",\"label_category_model_id\":\"428.2.1\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_3SS\",\"label\":\"3' splice site\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"3' splice site: residues 165-167, network-scored-motif, medium confidence, validation uncertain uncertain validation\",\"atomspec\":\"#428.1/G:165-167\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"three_prime_splice_site\",\"color\":\"#303030\",\"label_model_id\":\"428.2.1.7\",\"label_category_model_id\":\"428.2.1\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_U2_U6_helix_I_partner\",\"label\":\"U2 snRNA U2/U6 helix I partner\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U2 snRNA U2/U6 helix I partner: residues 26-30, review-region, high confidence\",\"atomspec\":\"#428.1/H:26-30\",\"family\":\"RNA\",\"group\":\"U2 snRNA\",\"group_key\":\"snRNA_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U2_U6_helix_I_partner\",\"color\":\"#047857\",\"label_model_id\":\"428.2.2.1\",\"label_category_model_id\":\"428.2.2\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"\"},{\"name\":\"P_6ICZ_U2_branchpoint_pairing_region\",\"label\":\"U2 snRNA branchpoint pairing region\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U2 snRNA branchpoint pairing region: residues 32-41, sequence-motif-neighborhood, medium confidence\",\"atomspec\":\"#428.1/H:32-41\",\"family\":\"RNA\",\"group\":\"U2 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U2_branchpoint_pairing_region\",\"color\":\"#0B6E2D\",\"label_model_id\":\"428.2.3.1\",\"label_category_model_id\":\"428.2.3\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_U2_stem_IIa\",\"label\":\"U2 snRNA stem IIa\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U2 snRNA stem IIa: residues 46-47;54-60;67-75;77-80, review-region, low confidence\",\"atomspec\":\"#428.1/H:46-47,54-60,67-75,77-80\",\"family\":\"RNA\",\"group\":\"U2 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U2_stem_IIa\",\"color\":\"#167A38\",\"label_model_id\":\"428.2.4.1\",\"label_category_model_id\":\"428.2.4\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"\"},{\"name\":\"P_6ICZ_U2_Sm_site\",\"label\":\"U2 snRNA Sm site\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U2 snRNA Sm site: residues 99-105, sequence-motif, medium confidence\",\"atomspec\":\"#428.1/H:99-105\",\"family\":\"RNA\",\"group\":\"U2 snRNA\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U2_Sm_site\",\"color\":\"#2F8B4D\"},{\"name\":\"P_6ICZ_U5_loop_I\",\"label\":\"U5 snRNA loop I\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U5 snRNA loop I: residues 38-42, sequence-motif, medium confidence\",\"atomspec\":\"#428.1/B:38-42\",\"family\":\"RNA\",\"group\":\"U5 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U5_loop_I\",\"color\":\"#1B3CD0\",\"label_model_id\":\"428.2.3.2\",\"label_category_model_id\":\"428.2.3\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_U6_5_terminal_stem_loop\",\"label\":\"U6 snRNA 5' terminal stem-loop\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA 5' terminal stem-loop: residues 1-30, reference-alignment, high confidence\",\"atomspec\":\"#428.1/F:1-30\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U6_5prime_terminal_stem_loop\",\"color\":\"#DC143C\",\"label_model_id\":\"428.2.4.2\",\"label_category_model_id\":\"428.2.4\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"\"},{\"name\":\"P_6ICZ_U6_U2_helix_I_partner\",\"label\":\"U6 snRNA U2/U6 helix I partner\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA U2/U6 helix I partner: residues 35-60, motif-neighborhood, medium confidence\",\"atomspec\":\"#428.1/F:35-60\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"snRNA_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_U2_helix_I_partner\",\"color\":\"#D0183C\",\"label_model_id\":\"428.2.2.2\",\"label_category_model_id\":\"428.2.2\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"\"},{\"name\":\"P_6ICZ_U6_5SS_upstream_contact\",\"label\":\"U6 snRNA 5' splice-site upstream contact\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA 5' splice-site upstream contact: residues 38-49, motif-neighborhood, medium confidence\",\"atomspec\":\"#428.1/F:38-49\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_5SS_upstream_contact\",\"color\":\"#E01842\",\"label_model_id\":\"428.2.3.3\",\"label_category_model_id\":\"428.2.3\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"true\"},{\"name\":\"P_6ICZ_U6_ACAGAGA_box\",\"label\":\"U6 snRNA ACAGAGA box\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA ACAGAGA box: residues 41-47, sequence-motif, high confidence\",\"atomspec\":\"#428.1/F:41-47\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_ACAGAGA_box\",\"color\":\"#DC143C\",\"label_model_id\":\"428.2.5.1\",\"label_category_model_id\":\"428.2.5\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"\"},{\"name\":\"P_6ICZ_U6_AGC_catalytic_triad\",\"label\":\"U6 snRNA AGC catalytic triad\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA AGC catalytic triad: residues 53-55, reference-alignment, high confidence\",\"atomspec\":\"#428.1/F:53-55\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"catalytic_core_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_AGC_catalytic_triad\",\"color\":\"#C91236\",\"label_model_id\":\"428.2.6.1\",\"label_category_model_id\":\"428.2.6\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"\"},{\"name\":\"P_6ICZ_U6_ISL\",\"label\":\"U6 snRNA internal stem-loop core\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA internal stem-loop core: residues 56-79, reference-alignment, medium confidence\",\"atomspec\":\"#428.1/F:56-79\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U6_ISL\",\"color\":\"#D61A3D\",\"label_model_id\":\"428.2.4.3\",\"label_category_model_id\":\"428.2.4\",\"label_group_model_id\":\"428.2\",\"label_default_visible\":\"\"}]}"
 _EMBEDDED_SPEC = json.loads(_EMBEDDED_SPEC_JSON)
 
 import os as _os

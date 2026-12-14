@@ -58,6 +58,13 @@ name pdb_7EVN_U2_snRNP #315.1/E
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
 name pdb_7EVN_U2_SF3B #315.1/A,B,C,D
+# Online component hierarchy
+name sv_7evn_protein_0 #315.1/E
+name sv_7evn_protein_1 #315.1/D
+name sv_7evn_protein_2 #315.1/C
+name sv_7evn_protein_3 #315.1/A
+name sv_7evn_protein_4 #315.1/B
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

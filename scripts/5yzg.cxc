@@ -305,6 +305,60 @@ select clear
 # Labels are created as independent grouped models under #408.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/5yzg_rna_labels.py
+# Online component hierarchy
+name sv_5yzg_protein_0 #408.1/Q
+name sv_5yzg_protein_1 #408.1/K
+name sv_5yzg_protein_2 #408.1/N
+name sv_5yzg_protein_3 #408.1/x
+name sv_5yzg_protein_4 #408.1/X
+name sv_5yzg_protein_5 #408.1/Y
+name sv_5yzg_protein_6 #408.1/L
+name sv_5yzg_protein_7 #408.1/J
+name sv_5yzg_protein_8 #408.1/P
+name sv_5yzg_protein_9 #408.1/V
+name sv_5yzg_protein_10 #408.1/Z
+name sv_5yzg_protein_11 #408.1/C
+name sv_5yzg_protein_12 #408.1/u
+name sv_5yzg_protein_13 #408.1/y
+name sv_5yzg_protein_14 #408.1/v
+name sv_5yzg_protein_15 #408.1/T
+name sv_5yzg_protein_16 #408.1/1
+name sv_5yzg_protein_17 #408.1/3
+name sv_5yzg_protein_18 #408.1/S
+name sv_5yzg_protein_19 #408.1/2
+name sv_5yzg_protein_20 #408.1/E
+name sv_5yzg_protein_21 #408.1/A
+name sv_5yzg_protein_22 #408.1/W
+name sv_5yzg_protein_23 #408.1/q,r,s,t
+name sv_5yzg_protein_24 #408.1/w
+name sv_5yzg_protein_25 #408.1/O
+name sv_5yzg_protein_26 #408.1/D
+name sv_5yzg_protein_27 #408.1/o
+name sv_5yzg_protein_28 #408.1/p
+name sv_5yzg_protein_29 #408.1/R
+name sv_5yzg_protein_30 #408.1/U
+name sv_5yzg_protein_31 #408.1/I
+name sv_5yzg_protein_32 #408.1/M
+name sv_5yzg_protein_33 #408.1/i
+name sv_5yzg_protein_34 #408.1/j
+name sv_5yzg_protein_35 #408.1/k
+name sv_5yzg_protein_36 #408.1/h
+name sv_5yzg_protein_37 #408.1/l
+name sv_5yzg_protein_38 #408.1/m
+name sv_5yzg_protein_39 #408.1/n
+name sv_5yzg_protein_40 #408.1/b
+name sv_5yzg_protein_41 #408.1/c
+name sv_5yzg_protein_42 #408.1/d
+name sv_5yzg_protein_43 #408.1/a
+name sv_5yzg_protein_44 #408.1/e
+name sv_5yzg_protein_45 #408.1/f
+name sv_5yzg_protein_46 #408.1/g
+name sv_5yzg_protein_47 #408.1/4
+name sv_5yzg_rna_0 #408.1/G
+name sv_5yzg_rna_1 #408.1/H
+name sv_5yzg_rna_2 #408.1/B
+name sv_5yzg_rna_3 #408.1/F
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

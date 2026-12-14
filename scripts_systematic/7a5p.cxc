@@ -278,6 +278,53 @@ select clear
 # Labels are created as independent grouped models under #410.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/7a5p_rna_labels.py
+# Online component hierarchy
+name sv_7a5p_protein_0 #410.1/NA
+name sv_7a5p_protein_1 #410.1/N4
+name sv_7a5p_protein_2 #410.1/2P
+name sv_7a5p_protein_3 #410.1/N2
+name sv_7a5p_protein_4 #410.1/NR
+name sv_7a5p_protein_5 #410.1/J5
+name sv_7a5p_protein_6 #410.1/X6
+name sv_7a5p_protein_7 #410.1/J1
+name sv_7a5p_protein_8 #410.1/XAF
+name sv_7a5p_protein_9 #410.1/NI
+name sv_7a5p_protein_10 #410.1/J2
+name sv_7a5p_protein_11 #410.1/NC
+name sv_7a5p_protein_12 #410.1/XA1
+name sv_7a5p_protein_13 #410.1/5A
+name sv_7a5p_protein_14 #410.1/C2
+name sv_7a5p_protein_15 #410.1/N1A,N1B,N1C,N1D
+name sv_7a5p_protein_16 #410.1/J3
+name sv_7a5p_protein_17 #410.1/NM
+name sv_7a5p_protein_18 #410.1/5B
+name sv_7a5p_protein_19 #410.1/2K
+name sv_7a5p_protein_20 #410.1/2L
+name sv_7a5p_protein_21 #410.1/NW
+name sv_7a5p_protein_22 #410.1/RB
+name sv_7a5p_protein_23 #410.1/NY
+name sv_7a5p_protein_24 #410.1/NF
+name sv_7a5p_protein_25 #410.1/2SB
+name sv_7a5p_protein_26 #410.1/2S1
+name sv_7a5p_protein_27 #410.1/2S2
+name sv_7a5p_protein_28 #410.1/2S3
+name sv_7a5p_protein_29 #410.1/2SE
+name sv_7a5p_protein_30 #410.1/2SF
+name sv_7a5p_protein_31 #410.1/2SG
+name sv_7a5p_protein_32 #410.1/5SB
+name sv_7a5p_protein_33 #410.1/5S1
+name sv_7a5p_protein_34 #410.1/5S2
+name sv_7a5p_protein_35 #410.1/5S3
+name sv_7a5p_protein_36 #410.1/5SE
+name sv_7a5p_protein_37 #410.1/5SF
+name sv_7a5p_protein_38 #410.1/5SG
+name sv_7a5p_protein_39 #410.1/XBT
+name sv_7a5p_protein_40 #410.1/XBZ
+name sv_7a5p_rna_0 #410.1/M
+name sv_7a5p_rna_1 #410.1/2
+name sv_7a5p_rna_2 #410.1/5
+name sv_7a5p_rna_3 #410.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

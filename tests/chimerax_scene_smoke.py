@@ -70,7 +70,7 @@ try:
         control.cartoon_preset.setCurrentIndex(1 if preset == 'thick' else 0)
         for model, (colors, shown) in zip(models, styles):
             np.testing.assert_allclose(model.ribbon_xs_mgr.scale_helix, (2, 1.5) if preset == 'thick' else (1, .5))
-            np.testing.assert_allclose(model.ribbon_xs_mgr.scale_nucleic, (2, 2))
+            np.testing.assert_allclose(model.ribbon_xs_mgr.scale_nucleic, (2, 2) if preset == 'thick' else (1, 1))
             np.testing.assert_array_equal(model.residues.ribbon_colors, colors)
             np.testing.assert_array_equal(model.residues.ribbon_displays, shown)
             check_bases(model)
@@ -126,6 +126,25 @@ try:
             check_bases(model)
             namespace['_style'](model, dict(entry, selection={'queries': [], 'options': {}}))
             check_bases(model)
+    if all(e.get('components') for e in scene['entries']):
+        from Qt.QtCore import Qt
+        control.model_choice.setCurrentIndex(0)
+        control.clear()
+        entries = scene['entries'][0]['components']
+        protein = next(c for c in entries if c['kind'] == 'protein' and any(
+            namespace['_matches'](r,q) for r in models[0].residues for q in c['queries']))
+        row = control.rows[protein['id']][0]
+        row.setCheckState(1, Qt.Checked)
+        assert protein['id'] in control.selected[0]
+        residues = [r for r in models[0].residues if any(namespace['_matches'](r,q) for q in protein['queries'])]
+        assert all(r.atoms.selected.all() for r in residues)
+        control.search.setText(protein['label'])
+        assert not row.isHidden() and row.parent().isExpanded()
+        control.tree.setCurrentItem(row)
+        control.tree.itemClicked.emit(row, 0)
+        assert control.message.text().startswith('Focused ') and protein['id'] in control.selected[0]
+        row.setCheckState(1, Qt.Unchecked)
+        assert all(not r.atoms.selected.any() for r in residues)
     # Refuse changed coordinates and remove only the failed import.
     count = len(session.models.list())
     bad = json.loads(json.dumps(scene));bad['entries'][0]['probes'][0]['x'] += 10

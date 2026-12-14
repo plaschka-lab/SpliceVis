@@ -417,6 +417,68 @@ select clear
 # Labels are created as independent grouped models under #421.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/8c6j_rna_labels.py
+# Online component hierarchy
+name sv_8c6j_protein_0 #421.1/NA
+name sv_8c6j_protein_1 #421.1/N4
+name sv_8c6j_protein_2 #421.1/NB
+name sv_8c6j_protein_3 #421.1/XO
+name sv_8c6j_protein_4 #421.1/XQ
+name sv_8c6j_protein_5 #421.1/N2
+name sv_8c6j_protein_6 #421.1/NR
+name sv_8c6j_protein_7 #421.1/N5
+name sv_8c6j_protein_8 #421.1/J5
+name sv_8c6j_protein_9 #421.1/X3
+name sv_8c6j_protein_10 #421.1/X7
+name sv_8c6j_protein_11 #421.1/C3
+name sv_8c6j_protein_12 #421.1/5C
+name sv_8c6j_protein_13 #421.1/J1
+name sv_8c6j_protein_14 #421.1/XAB
+name sv_8c6j_protein_15 #421.1/XAC
+name sv_8c6j_protein_16 #421.1/XAD
+name sv_8c6j_protein_17 #421.1/NI
+name sv_8c6j_protein_18 #421.1/J2
+name sv_8c6j_protein_19 #421.1/XAS
+name sv_8c6j_protein_20 #421.1/XAT
+name sv_8c6j_protein_21 #421.1/N3
+name sv_8c6j_protein_22 #421.1/NC
+name sv_8c6j_protein_23 #421.1/NP
+name sv_8c6j_protein_24 #421.1/XAZ
+name sv_8c6j_protein_25 #421.1/2O
+name sv_8c6j_protein_26 #421.1/5E
+name sv_8c6j_protein_27 #421.1/5A
+name sv_8c6j_protein_28 #421.1/C2
+name sv_8c6j_protein_29 #421.1/N1A,N1B,N1C,N1D
+name sv_8c6j_protein_30 #421.1/J3
+name sv_8c6j_protein_31 #421.1/NM
+name sv_8c6j_protein_32 #421.1/XBA
+name sv_8c6j_protein_33 #421.1/C1
+name sv_8c6j_protein_34 #421.1/5B
+name sv_8c6j_protein_35 #421.1/2K
+name sv_8c6j_protein_36 #421.1/2L
+name sv_8c6j_protein_37 #421.1/NW
+name sv_8c6j_protein_38 #421.1/RB
+name sv_8c6j_protein_39 #421.1/NY
+name sv_8c6j_protein_40 #421.1/NF
+name sv_8c6j_protein_41 #421.1/2SB
+name sv_8c6j_protein_42 #421.1/2S1
+name sv_8c6j_protein_43 #421.1/2S2
+name sv_8c6j_protein_44 #421.1/2S3
+name sv_8c6j_protein_45 #421.1/2SE
+name sv_8c6j_protein_46 #421.1/2SF
+name sv_8c6j_protein_47 #421.1/2SG
+name sv_8c6j_protein_48 #421.1/5SB
+name sv_8c6j_protein_49 #421.1/5S1
+name sv_8c6j_protein_50 #421.1/5S2
+name sv_8c6j_protein_51 #421.1/5S3
+name sv_8c6j_protein_52 #421.1/5SE
+name sv_8c6j_protein_53 #421.1/5SF
+name sv_8c6j_protein_54 #421.1/5SG
+name sv_8c6j_rna_0 #421.1/M
+name sv_8c6j_rna_1 #421.1/I
+name sv_8c6j_rna_2 #421.1/2
+name sv_8c6j_rna_3 #421.1/5
+name sv_8c6j_rna_4 #421.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

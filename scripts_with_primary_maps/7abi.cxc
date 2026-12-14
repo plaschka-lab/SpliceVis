@@ -308,6 +308,64 @@ select clear
 # Labels are created as independent grouped models under #376.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7abi_rna_labels.py
+# Online component hierarchy
+name sv_7abi_protein_0 #376.1/U
+name sv_7abi_protein_1 #376.1/7
+name sv_7abi_protein_2 #376.1/3
+name sv_7abi_protein_3 #376.1/Q
+name sv_7abi_protein_4 #376.1/S
+name sv_7abi_protein_5 #376.1/L
+name sv_7abi_protein_6 #376.1/1
+name sv_7abi_protein_7 #376.1/O
+name sv_7abi_protein_8 #376.1/R
+name sv_7abi_protein_9 #376.1/r
+name sv_7abi_protein_10 #376.1/K
+name sv_7abi_protein_11 #376.1/y
+name sv_7abi_protein_12 #376.1/G
+name sv_7abi_protein_13 #376.1/o
+name sv_7abi_protein_14 #376.1/t
+name sv_7abi_protein_15 #376.1/D
+name sv_7abi_protein_16 #376.1/A
+name sv_7abi_protein_17 #376.1/8
+name sv_7abi_protein_18 #376.1/I
+name sv_7abi_protein_19 #376.1/P
+name sv_7abi_protein_20 #376.1/p
+name sv_7abi_protein_21 #376.1/F
+name sv_7abi_protein_22 #376.1/4
+name sv_7abi_protein_23 #376.1/u
+name sv_7abi_protein_24 #376.1/T
+name sv_7abi_protein_25 #376.1/E
+name sv_7abi_protein_26 #376.1/w
+name sv_7abi_protein_27 #376.1/x
+name sv_7abi_protein_28 #376.1/z
+name sv_7abi_protein_29 #376.1/0
+name sv_7abi_protein_30 #376.1/s
+name sv_7abi_protein_31 #376.1/W
+name sv_7abi_protein_32 #376.1/B
+name sv_7abi_protein_33 #376.1/v
+name sv_7abi_protein_34 #376.1/Y
+name sv_7abi_protein_35 #376.1/M
+name sv_7abi_protein_36 #376.1/m
+name sv_7abi_protein_37 #376.1/n
+name sv_7abi_protein_38 #376.1/h
+name sv_7abi_protein_39 #376.1/l
+name sv_7abi_protein_40 #376.1/j
+name sv_7abi_protein_41 #376.1/i
+name sv_7abi_protein_42 #376.1/k
+name sv_7abi_protein_43 #376.1/f
+name sv_7abi_protein_44 #376.1/g
+name sv_7abi_protein_45 #376.1/a
+name sv_7abi_protein_46 #376.1/e
+name sv_7abi_protein_47 #376.1/c
+name sv_7abi_protein_48 #376.1/b
+name sv_7abi_protein_49 #376.1/d
+name sv_7abi_protein_50 #376.1/q
+name sv_7abi_protein_51 #376.1/N
+name sv_7abi_rna_0 #376.1/Z
+name sv_7abi_rna_1 #376.1/2
+name sv_7abi_rna_2 #376.1/5
+name sv_7abi_rna_3 #376.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.

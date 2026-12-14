@@ -414,6 +414,64 @@ select clear
 # Labels are created as independent grouped models under #390.2.
 # Fetch and run the self-contained RNA label script from GitHub.
 open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic_with_primary_maps/label_scripts/8ch6_rna_labels.py
+# Online component hierarchy
+name sv_8ch6_protein_0 #390.1/NA
+name sv_8ch6_protein_1 #390.1/N4
+name sv_8ch6_protein_2 #390.1/XI
+name sv_8ch6_protein_3 #390.1/NB
+name sv_8ch6_protein_4 #390.1/N2
+name sv_8ch6_protein_5 #390.1/NR
+name sv_8ch6_protein_6 #390.1/N5
+name sv_8ch6_protein_7 #390.1/J5
+name sv_8ch6_protein_8 #390.1/X5
+name sv_8ch6_protein_9 #390.1/5C
+name sv_8ch6_protein_10 #390.1/XAG
+name sv_8ch6_protein_11 #390.1/NI
+name sv_8ch6_protein_12 #390.1/2G
+name sv_8ch6_protein_13 #390.1/N3
+name sv_8ch6_protein_14 #390.1/NC
+name sv_8ch6_protein_15 #390.1/NP
+name sv_8ch6_protein_16 #390.1/XAY
+name sv_8ch6_protein_17 #390.1/XA0
+name sv_8ch6_protein_18 #390.1/5E
+name sv_8ch6_protein_19 #390.1/5A
+name sv_8ch6_protein_20 #390.1/C2
+name sv_8ch6_protein_21 #390.1/N1A,N1B,N1C,N1D
+name sv_8ch6_protein_22 #390.1/NM
+name sv_8ch6_protein_23 #390.1/XA8
+name sv_8ch6_protein_24 #390.1/2H
+name sv_8ch6_protein_25 #390.1/2I
+name sv_8ch6_protein_26 #390.1/2J
+name sv_8ch6_protein_27 #390.1/2A
+name sv_8ch6_protein_28 #390.1/2B
+name sv_8ch6_protein_29 #390.1/2C
+name sv_8ch6_protein_30 #390.1/2D
+name sv_8ch6_protein_31 #390.1/2E
+name sv_8ch6_protein_32 #390.1/5B
+name sv_8ch6_protein_33 #390.1/2K
+name sv_8ch6_protein_34 #390.1/2L
+name sv_8ch6_protein_35 #390.1/NW
+name sv_8ch6_protein_36 #390.1/RB
+name sv_8ch6_protein_37 #390.1/NY
+name sv_8ch6_protein_38 #390.1/2SB
+name sv_8ch6_protein_39 #390.1/2S1
+name sv_8ch6_protein_40 #390.1/2S2
+name sv_8ch6_protein_41 #390.1/2S3
+name sv_8ch6_protein_42 #390.1/2SE
+name sv_8ch6_protein_43 #390.1/2SF
+name sv_8ch6_protein_44 #390.1/2SG
+name sv_8ch6_protein_45 #390.1/5SB
+name sv_8ch6_protein_46 #390.1/5S1
+name sv_8ch6_protein_47 #390.1/5S2
+name sv_8ch6_protein_48 #390.1/5S3
+name sv_8ch6_protein_49 #390.1/5SE
+name sv_8ch6_protein_50 #390.1/5SF
+name sv_8ch6_protein_51 #390.1/5SG
+name sv_8ch6_rna_0 #390.1/M
+name sv_8ch6_rna_1 #390.1/2
+name sv_8ch6_rna_2 #390.1/5
+name sv_8ch6_rna_3 #390.1/6
+# End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
