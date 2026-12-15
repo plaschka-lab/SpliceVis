@@ -1196,23 +1196,33 @@ ${await scriptFor(record,"no_maps")}
       const legend = molstarLegend(r);
       const hasFeatures = Boolean(SpliceVisComparisonSelection.rnaItems(r).length);
       const hasLegend = Boolean(legend);
-      const features = hasFeatures ? `<section class="molstar-selection-section" id="selection-rna" role="tabpanel" aria-labelledby="selection-tab-rna" data-molstar-section="rna"><h3>RNA elements</h3><p class="section-note">Tick whole RNAs or annotated regions to combine selections. Click a name to zoom without changing highlights.</p>${molstarFeatureBrowser(r)}</section>` : "";
+      const diagramShortcut=r.rna_2d?.svg ? `<button class="rna-diagram-link" type="button" aria-controls="rnaDiagram" aria-expanded="false" onclick="setRnaDiagramOpen(this.getAttribute('aria-expanded')==='false',false,this)">Open 2D view</button>` : "";
+      const features = hasFeatures ? `<section class="molstar-selection-section" id="selection-rna" role="tabpanel" aria-labelledby="selection-tab-rna" data-molstar-section="rna"><div class="rna-elements-heading"><h3>RNA elements</h3>${diagramShortcut}</div><p class="section-note">Tick whole RNAs or annotated regions to combine selections. Click a name to zoom without changing highlights.</p>${molstarFeatureBrowser(r)}</section>` : "";
       const legendBlock = hasLegend ? `<section class="molstar-selection-section" id="selection-protein" role="tabpanel" aria-labelledby="selection-tab-protein" data-molstar-section="protein" ${hasFeatures?'hidden':''}><h3>Proteins</h3><p class="section-note">Tick proteins or groups for display actions. Click a name to zoom without changing your selection.</p><label for="molstarProteinSearch">Find protein or chain</label><input id="molstarProteinSearch" type="search" placeholder="PRPF8, chain ID" oninput="searchMolstarProteins(this)"><div class="molstar-legend" id="molstarProteinList">${legend}</div></section>` : "";
       const sidebar = features || legendBlock ? `<aside class="molstar-selection-sidebar"><div class="molstar-selection-tabs" role="tablist" aria-label="Model components">${[["rna","RNA elements",hasFeatures],["protein","Proteins",hasLegend]].filter(x=>x[2]).map(([id,label],index)=>`<button class="molstar-selection-tab ${index===0?'active':''}" type="button" role="tab" id="selection-tab-${id}" aria-controls="selection-${id}" aria-selected="${index===0}" tabindex="${index===0?'0':'-1'}" data-selection-tab="${id}" onclick="switchMolstarSelectionTab('${id}')" onkeydown="selectionTabKey(event,this)">${label}</button>`).join('')}</div><div class="molstar-protein-selection"><span id="molstarProteinCount" role="status" aria-live="polite">No components selected</span><button type="button" id="molstarProteinClear" title="Clear protein and RNA checkboxes; visibility and transparency stay unchanged" disabled onclick="clearMolstarFeature(false)">Clear selection</button></div>${features}${legendBlock}</aside>` : "";
       const diagram=r.rna_2d?.svg ? rna2dPanel(r.rna_2d,r.pdb_id) : "";
       const diagramToggle=diagram ? `<button id="rnaDiagramToggle" class="rna-diagram-toggle" type="button" aria-controls="rnaDiagram" aria-expanded="false" onclick="setRnaDiagramOpen(this.getAttribute('aria-expanded')==='false')"><span class="rna-diagram-wide-label">Show RNA secondary structure alongside 3D</span><span class="rna-diagram-narrow-label">Show RNA secondary structure</span><span class="rna-diagram-close-label">Hide RNA secondary structure</span></button>` : "";
       return `<div class="molstar-panel">${diagramToggle}<div class="molstar-workbench"><div class="molstar-viewer" id="molstarViewer" aria-label="3D structure viewer" tabindex="0" aria-describedby="molstarGestureHint"></div>${diagram}${sidebar}<div class="molstar-toolbar"><span id="molstarGestureHint" class="subtle">${state.panelOnly?'Drag to rotate · scroll to zoom':'Drag to rotate · Alt + scroll to zoom'}</span><button type="button" onclick="zoomMolstar(.8)" aria-label="Zoom in">+</button><button type="button" onclick="zoomMolstar(1.25)" aria-label="Zoom out">−</button><button type="button" onclick="clearMolstarFeature()" title="Reset the camera and clear selection; use Show all to restore hidden or faded components">Reset view</button><div class="viewer-display" role="group" aria-label="Display controls"><div class="viewer-display-actions"><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('highlight')">Highlight selected</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('hide')">Hide selection</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('showOnly')">Show only selection</button><button type="button" onclick="changeMolstarVisibility('showAll')" title="Restore full visibility and opacity without clearing checkboxes">Show all</button><button type="button" onclick="exportSingleChimeraX(this)">Export to ChimeraX</button></div><label><input id="molstarDepthCue" type="checkbox" ${state.depthCue?'checked':''} disabled onchange="setMolstarDepthCue(this)">Depth cue (fade distant parts)</label></div><span class="molstar-status" id="molstarStatus" role="status" aria-live="polite">${count ? `${count} chain-color selections are applied automatically.` : "No chain-color selections are available for this entry."}</span></div></div>${rnaAlignmentPanel(r)}${snrnaAlignmentControl(r)}</div>`;
     }
-    function setRnaDiagramOpen(open,fromAnnotations=false){
+    function setRnaDiagramOpen(open,fromAnnotations=false,shortcut=null){
       const diagram=document.getElementById("rnaDiagram");
       const button=document.getElementById("rnaDiagramToggle");
       if(!diagram || !button)return;
       diagram.hidden=!open;
       writeRoute();
       button.setAttribute("aria-expanded",String(open));
+      const inlineButton=document.querySelector('.rna-elements-heading button');
+      if(inlineButton){
+        inlineButton.setAttribute('aria-expanded',String(open));
+        inlineButton.textContent=open?'Close 2D view':'Open 2D view';
+      }
       if(open){
         const frame=diagram.querySelector("iframe");
         if(!frame.hasAttribute("src"))frame.src=frame.dataset.src;
+        if(shortcut){
+          frame.focus({preventScroll:true});
+          diagram.scrollIntoView({block:'nearest'});
+        }
       }
       if(fromAnnotations){
         button.closest(".detail-section").open=true;

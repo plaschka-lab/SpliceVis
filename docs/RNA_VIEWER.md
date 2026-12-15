@@ -1,6 +1,6 @@
 # Interactive RNA secondary-structure viewer
 
-Choose **Show RNA secondary structure alongside 3D** above Mol* in the atlas or the individual structure page. At widths of 1100 pixels and above, the diagram opens beside the model. On smaller screens, **Show RNA secondary structure** opens it underneath. You can also reach the linked view from **RNA Annotations**. Closing and reopening the diagram keeps its current RNA and zoom for that structure.
+Choose **Open 2D view** beside the **RNA elements** heading, or **Show RNA secondary structure alongside 3D** above Mol* in the atlas or the individual structure page. At widths of 1100 pixels and above, the diagram opens beside the model. On smaller screens, **Show RNA secondary structure** opens it underneath. You can also reach the linked view from **RNA Annotations**. Closing and reopening the diagram keeps its current RNA and zoom for that structure.
 The embedded SVG viewer supports choosing an individual RNA, zoom buttons,
 **Read bases**, **Fit selected RNA**, drag-to-pan, and Alt+wheel zoom. Arrow keys
 pan the focused diagram; +/− zoom and 0 fits the selected layout. Ordinary wheel
