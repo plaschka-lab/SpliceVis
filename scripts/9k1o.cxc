@@ -4,15 +4,17 @@
 # Original deposited chain identifiers are used.
 
 # Shared anchor frame: 8H6L
-# Structure group: #317; target model: #317.1; RNA labels: #317.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 317.9 name 8H6L_anchor
-open 9k1o id 317.1 name 9K1O
-rename #317 U2_snRNP_9k1o_structure
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 317
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
+svmodel run open 9k1o id $1.1 name 9K1O
+svmodel run rename #$1 U2_snRNP_9k1o_structure
 
 # Align on SF3B1.
-matchmaker #317.1/C to #317.9/2G
-close #317.9
+svmodel run matchmaker #$1.1/C to #$1.9/2G
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -40,35 +42,35 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # SF3B1
-color #317.1/C #D5EAD0
+svmodel run color #$1.1/C #D5EAD0
 # PHF5A
-color #317.1/D #375A40
+svmodel run color #$1.1/D #375A40
 # SF3B3
-color #317.1/A #487957
+svmodel run color #$1.1/A #487957
 # SF3B5
-color #317.1/B #92BB8F
+svmodel run color #$1.1/B #92BB8F
 # mRNA
-color #317.1/G #303030
+svmodel run color #$1.1/G #303030
 # mRNA
-color #317.1/H #303030
+svmodel run color #$1.1/H #303030
 # Named selections for subcomplexes using original deposited chain IDs.
 # RNA/substrate
 # selector_meta {"color":"#303030","family":"RNA","group":"pre-mRNA features","kind":"subcomplex"}
-name pdb_9K1O_RNA_substrate #317.1/G,H
+svmodel run name pdb_9K1O_RNA_substrate #$1.1/G,H
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_9K1O_U2_SF3B #317.1/A,B,C,D
+svmodel run name pdb_9K1O_U2_SF3B #$1.1/A,B,C,D
 # Named selections for resolved substrate RNA features.
 # Online component hierarchy
-name sv_9k1o_protein_0 #317.1/D
-name sv_9k1o_protein_1 #317.1/C
-name sv_9k1o_protein_2 #317.1/A
-name sv_9k1o_protein_3 #317.1/B
-name sv_9k1o_rna_0 #317.1/G,H
+svmodel run name sv_9k1o_protein_0 #$1.1/D
+svmodel run name sv_9k1o_protein_1 #$1.1/C
+svmodel run name sv_9k1o_protein_2 #$1.1/A
+svmodel run name sv_9k1o_protein_3 #$1.1/B
+svmodel run name sv_9k1o_rna_0 #$1.1/G,H
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9k1o_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9k1o_selection_browser.py
 view
 show nucleic

@@ -15,8 +15,11 @@ for (const record of db.records) {
     if (!fs.existsSync(specFile) || !fs.existsSync(cxcFile)) continue;
     const spec = JSON.parse(fs.readFileSync(specFile));
     let cxc = fs.readFileSync(cxcFile,'utf8').replace(/# Online component hierarchy\n[\s\S]*?# End online component hierarchy\n/g,'');
+    const slots = cxc.match(/^svmodel begin (.+)$/m)?.[1].split(' ');
+    const sourceCommands = slots ? cxc.replace(/^svmodel run (.*)$/gm, (_, command) =>
+      command.replace(/\$(\d+)/g, (_, i) => slots[Number(i) - 1])) : cxc;
     const rename = new Map();
-    for (const m of cxc.matchAll(/^changechains\s+#([\d.]+)\s+(\S+)\s+(\S+)/gm)) {
+    for (const m of sourceCommands.matchAll(/^changechains\s+#([\d.]+)\s+(\S+)\s+(\S+)/gm)) {
       if (m[1] !== spec.structure_model_id) continue;
       const from=m[2].split(','), to=m[3].split(',');
       const step=new Map(from.map((v,i)=>[v,to[i]]));
@@ -32,7 +35,10 @@ for (const record of db.records) {
       if(c.wholeRna) for(const chain of chains) parents.set(chain,group);
       const name='sv_'+id+'_'+c.id.replace(':','_');
       const atomspec='#'+spec.structure_model_id+'/'+chains.join(',');
-      commands.push('name '+name+' '+atomspec);
+      const rootSlot = slots ? slots.indexOf(String(spec.structure_group_id)) + 1 : 0;
+      if (slots && !rootSlot) throw Error('Missing structure slot in ' + cxcFile);
+      const target = slots ? atomspec.replace(/^#\d+/, () => '#$' + rootSlot) : atomspec;
+      commands.push((slots ? 'svmodel run ' : '') + 'name ' + name + ' ' + target);
       rows.push({name,atomspec,label:c.wholeRna?'Whole '+c.label:c.label,color:c.color,group,family:c.wholeRna?'RNA':'Proteins',kind:'viewer_component'});
     }
     for(const row of spec.selectors.filter(s=>s.kind!=='viewer_component')) {
@@ -62,3 +68,5 @@ for (const record of db.records) {
 }
 
 fs.writeFileSync(path.join(root,'data/structures.json'),JSON.stringify(db,null,2)+'\n');
+
+require('node:child_process').execFileSync('python3', [path.join(__dirname, 'compact_model_ids.py'), root], {stdio:'inherit'});

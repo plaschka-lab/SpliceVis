@@ -4,15 +4,17 @@
 # Original deposited chain identifiers are used.
 
 # Shared anchor frame: 8H6L
-# Structure group: #310; target model: #310.1; RNA labels: #310.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 310.9 name 8H6L_anchor
-open 7oqb id 310.1 name 7OQB
-rename #310 U2_snRNP_7oqb_structure
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 310
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
+svmodel run open 7oqb id $1.1 name 7OQB
+svmodel run rename #$1 U2_snRNP_7oqb_structure
 
 # Align on SF3B1.
-matchmaker #310.1/O to #310.9/2G
-close #310.9
+svmodel run matchmaker #$1.1/O to #$1.9/2G
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -40,122 +42,122 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # SF3B1
-color #310.1/O #D5EAD0
+svmodel run color #$1.1/O #D5EAD0
 # mRNA
-color #310.1/I #303030
+svmodel run color #$1.1/I #303030
 # SF3A2
-color #310.1/U #75A074
+svmodel run color #$1.1/U #75A074
 # SF3A1
-color #310.1/V #55947F
+svmodel run color #$1.1/V #55947F
 # SF3A3
-color #310.1/T #9BCF91
+svmodel run color #$1.1/T #9BCF91
 # PHF5A
-color #310.1/S #375A40
+svmodel run color #$1.1/S #375A40
 # SF3B2
-color #310.1/Q #49926C
+svmodel run color #$1.1/Q #49926C
 # SF3B3
-color #310.1/P #487957
+svmodel run color #$1.1/P #487957
 # SF3B4
-color #310.1/R #77B088
+svmodel run color #$1.1/R #77B088
 # SF3B5
-color #310.1/Z #92BB8F
+svmodel run color #$1.1/Z #92BB8F
 # SNRPA1
-color #310.1/W #58D68D
+svmodel run color #$1.1/W #58D68D
 # SNRPB2
-color #310.1/Y #DAF7A6
+svmodel run color #$1.1/Y #DAF7A6
 # U2-Sm SNRPB
-color #310.1/s #D5F5E3
+svmodel run color #$1.1/s #D5F5E3
 # U2-Sm SNRPD1
-color #310.1/t #D5F5E3
+svmodel run color #$1.1/t #D5F5E3
 # U2-Sm SNRPD2
-color #310.1/u #D5F5E3
+svmodel run color #$1.1/u #D5F5E3
 # U2-Sm SNRPD3
-color #310.1/v #D5F5E3
+svmodel run color #$1.1/v #D5F5E3
 # U2-Sm SNRPE
-color #310.1/w #D5F5E3
+svmodel run color #$1.1/w #D5F5E3
 # U2-Sm SNRPF
-color #310.1/x #D5F5E3
+svmodel run color #$1.1/x #D5F5E3
 # U2-Sm SNRPG
-color #310.1/y #D5F5E3
+svmodel run color #$1.1/y #D5F5E3
 # DDX46
-color #310.1/p #5BAE8A
+svmodel run color #$1.1/p #5BAE8A
 # U2 snRNA
-color #310.1/2 #71C562
+svmodel run color #$1.1/2 #71C562
 # Named selections for subcomplexes using original deposited chain IDs.
 # RNA/substrate
 # selector_meta {"color":"#303030","family":"RNA","group":"pre-mRNA features","kind":"subcomplex"}
-name pdb_7OQB_RNA_substrate #310.1/I
+svmodel run name pdb_7OQB_RNA_substrate #$1.1/I
 # U2 Sm ring
 # selector_meta {"color":"#BFE6BF","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7OQB_U2_Sm_ring #310.1/s,t,u,v,w,x,y
+svmodel run name pdb_7OQB_U2_Sm_ring #$1.1/s,t,u,v,w,x,y
 # U2 snRNP
 # selector_meta {"color":"#2F8B4D","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7OQB_U2_snRNP #310.1/2,W,Y,p
+svmodel run name pdb_7OQB_U2_snRNP #$1.1/2,W,Y,p
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7OQB_U2_SF3B #310.1/O,P,Q,R,S,T,U,V,Z
+svmodel run name pdb_7OQB_U2_SF3B #$1.1/O,P,Q,R,S,T,U,V,Z
 # Named selections for resolved substrate RNA features.
 # intron: residues 246-268, splice-site-inference, medium confidence, validation not_applicable
 # selector_meta {"color":"#303030","family":"RNA","feature":"intron","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name U2_snRNP_7OQB_intron #310.1/I:246-268
+svmodel run name U2_snRNP_7OQB_intron #$1.1/I:246-268
 # branch point region: residues 260-267, network-scored-motif, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"branch_point_region","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name U2_snRNP_7OQB_branch_region #310.1/I:260-267
+svmodel run name U2_snRNP_7OQB_branch_region #$1.1/I:260-267
 # Named selections for resolved snRNA functional regions.
 # U2 snRNA branchpoint pairing region: residues 33-42, sequence-motif-neighborhood, medium confidence
 # selector_meta {"color":"#0B6E2D","family":"RNA","feature":"U2_branchpoint_pairing_region","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name U2_snRNP_7OQB_U2_branchpoint_pairing_region #310.1/2:33-42
+svmodel run name U2_snRNP_7OQB_U2_branchpoint_pairing_region #$1.1/2:33-42
 # U2 snRNA stem IIa: residues 46-74;78-80, review-region, low confidence
 # selector_meta {"color":"#167A38","family":"RNA","feature":"U2_stem_IIa","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name U2_snRNP_7OQB_U2_stem_IIa #310.1/2:46-74,78-80
+svmodel run name U2_snRNP_7OQB_U2_stem_IIa #$1.1/2:46-74,78-80
 # RNA feature nucleotide display.
-select #310.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # intron: residues 246-268
 # BP region: residues 260-267
 # U2 BP pairing: residues 33-42
-color #310.1/2:33-42 #0B6E2D
-select #310.1/2:33-42
+svmodel run color #$1.1/2:33-42 #0B6E2D
+svmodel run select #$1.1/2:33-42
 nucleotides sel fill
 select clear
 # U2 stem IIa: residues 46-74;78-80
-color #310.1/2:46-74,78-80 #167A38
-select #310.1/2:46-74,78-80
+svmodel run color #$1.1/2:46-74,78-80 #167A38
+svmodel run select #$1.1/2:46-74,78-80
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #310.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7oqb_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7oqb_rna_labels.py
 # Online component hierarchy
-name sv_7oqb_protein_0 #310.1/p
-name sv_7oqb_protein_1 #310.1/S
-name sv_7oqb_protein_2 #310.1/V
-name sv_7oqb_protein_3 #310.1/U
-name sv_7oqb_protein_4 #310.1/T
-name sv_7oqb_protein_5 #310.1/O
-name sv_7oqb_protein_6 #310.1/Q
-name sv_7oqb_protein_7 #310.1/P
-name sv_7oqb_protein_8 #310.1/R
-name sv_7oqb_protein_9 #310.1/Z
-name sv_7oqb_protein_10 #310.1/W
-name sv_7oqb_protein_11 #310.1/Y
-name sv_7oqb_protein_12 #310.1/s
-name sv_7oqb_protein_13 #310.1/t
-name sv_7oqb_protein_14 #310.1/u
-name sv_7oqb_protein_15 #310.1/v
-name sv_7oqb_protein_16 #310.1/w
-name sv_7oqb_protein_17 #310.1/x
-name sv_7oqb_protein_18 #310.1/y
-name sv_7oqb_rna_0 #310.1/I
-name sv_7oqb_rna_1 #310.1/2
+svmodel run name sv_7oqb_protein_0 #$1.1/p
+svmodel run name sv_7oqb_protein_1 #$1.1/S
+svmodel run name sv_7oqb_protein_2 #$1.1/V
+svmodel run name sv_7oqb_protein_3 #$1.1/U
+svmodel run name sv_7oqb_protein_4 #$1.1/T
+svmodel run name sv_7oqb_protein_5 #$1.1/O
+svmodel run name sv_7oqb_protein_6 #$1.1/Q
+svmodel run name sv_7oqb_protein_7 #$1.1/P
+svmodel run name sv_7oqb_protein_8 #$1.1/R
+svmodel run name sv_7oqb_protein_9 #$1.1/Z
+svmodel run name sv_7oqb_protein_10 #$1.1/W
+svmodel run name sv_7oqb_protein_11 #$1.1/Y
+svmodel run name sv_7oqb_protein_12 #$1.1/s
+svmodel run name sv_7oqb_protein_13 #$1.1/t
+svmodel run name sv_7oqb_protein_14 #$1.1/u
+svmodel run name sv_7oqb_protein_15 #$1.1/v
+svmodel run name sv_7oqb_protein_16 #$1.1/w
+svmodel run name sv_7oqb_protein_17 #$1.1/x
+svmodel run name sv_7oqb_protein_18 #$1.1/y
+svmodel run name sv_7oqb_rna_0 #$1.1/I
+svmodel run name sv_7oqb_rna_1 #$1.1/2
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/7oqb_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/7oqb_selection_browser.py
 # Compact annotated pre-mRNA alignment; clicking modelled residues focuses them in ChimeraX.
-open https://plaschka-lab.github.io/SpliceVis/rna_references/7oqb_vs_act1_mv_679.modelled.html?viewer=chimerax
+svmodel run open https://plaschka-lab.github.io/SpliceVis/rna_references/7oqb_vs_act1_mv_679.modelled.html?viewer=chimerax&model_id=$1.1
 view
 show nucleic

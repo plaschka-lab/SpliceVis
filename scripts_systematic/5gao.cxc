@@ -4,23 +4,25 @@
 # Deposited chains are renamed in-session to systematic project IDs.
 
 # Shared anchor frame: 8H6L
-# Structure group: #336; target model: #336.1; RNA labels: #336.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 336.9 name 8H6L_anchor
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 336
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
 # Rename 8H6L_anchor chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #336.9 2A,2B,2C,2D,2E,2F,2G,2H,2I,2J,2K,2L,2M,2a,2b,2c,2d,2e,2f,2g,4A,4B,4C,4D,4E,4F,4G,4H,4I,4J,4Z,4a,4b,4c,4d,4e,4f,4g,5A,5B,5C,5D,5E,5a,5b,5c,5d,5e,5f,5g,6A,6a,6b,6c,6d,6e,6f,6g,A TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 log false
-changechains #336.9 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 2,2K,2L,2H,2I,2J,2A,2B,2C,2D,2F,2G,2E,2SB,2S1,2S2,2SF,2SE,2SG,2S3,4,4A,4B,4C,4D,6B,5D,X4,XAE,5H,XBD,4SB,4S1,4S2,4SF,4SE,4SG,4S3,5,5A,5C,5B,5E,5SB,5S1,5S2,5SF,5SE,5SG,5S3,6,6L2,6L3,6L4,6L5,6L6,6L7,6L8,M log false
-open 5gao id 336.1 name 5GAO
+svmodel run changechains #$1.9 2A,2B,2C,2D,2E,2F,2G,2H,2I,2J,2K,2L,2M,2a,2b,2c,2d,2e,2f,2g,4A,4B,4C,4D,4E,4F,4G,4H,4I,4J,4Z,4a,4b,4c,4d,4e,4f,4g,5A,5B,5C,5D,5E,5a,5b,5c,5d,5e,5f,5g,6A,6a,6b,6c,6d,6e,6f,6g,A TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 log false
+svmodel run changechains #$1.9 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 2,2K,2L,2H,2I,2J,2A,2B,2C,2D,2F,2G,2E,2SB,2S1,2S2,2SF,2SE,2SG,2S3,4,4A,4B,4C,4D,6B,5D,X4,XAE,5H,XBD,4SB,4S1,4S2,4SF,4SE,4SG,4S3,5,5A,5C,5B,5E,5SB,5S1,5S2,5SF,5SE,5SG,5S3,6,6L2,6L3,6L4,6L5,6L6,6L7,6L8,M log false
+svmodel run open 5gao id $1.1 name 5GAO
 # Rename 5GAO chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #336.1 A,B,E,V,k,l,m,n,p,q,r TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011 log false
-changechains #336.1 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011 5A,5B,5H,4,SA,SB,SC,SD,SE,SF,SG log false
-rename #336 tri_snRNP_5gao_structure
+svmodel run changechains #$1.1 A,B,E,V,k,l,m,n,p,q,r TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011 log false
+svmodel run changechains #$1.1 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011 5A,5B,5H,4,SA,SB,SC,SD,SE,SF,SG log false
+svmodel run rename #$1 tri_snRNP_5gao_structure
 
 # Align on PRPF8.
-matchmaker #336.1/5A to #336.9/5A
-close #336.9
+svmodel run matchmaker #$1.1/5A to #$1.9/5A
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -48,37 +50,37 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # Sm ring: SNRPB
-color #336.1/SA #B0C4DE
+svmodel run color #$1.1/SA #B0C4DE
 # Sm ring: SNRPD1
-color #336.1/SB #B0C4DE
+svmodel run color #$1.1/SB #B0C4DE
 # Sm ring: SNRPD2
-color #336.1/SC #B0C4DE
+svmodel run color #$1.1/SC #B0C4DE
 # Sm ring: SNRPD3
-color #336.1/SD #B0C4DE
+svmodel run color #$1.1/SD #B0C4DE
 # Sm ring: SNRPE
-color #336.1/SE #B0C4DE
+svmodel run color #$1.1/SE #B0C4DE
 # Sm ring: SNRPF
-color #336.1/SF #B0C4DE
+svmodel run color #$1.1/SF #B0C4DE
 # Sm ring: SNRPG
-color #336.1/SG #B0C4DE
+svmodel run color #$1.1/SG #B0C4DE
 # U5 snRNP: SART1
-color #336.1/5H #D6937B
+svmodel run color #$1.1/5H #D6937B
 # U5 snRNP: SNRNP200
-color #336.1/5B #AFEEEE
+svmodel run color #$1.1/5B #AFEEEE
 # U4 snRNP: U4 snRNA
-color #336.1/4 #F2D94E
+svmodel run color #$1.1/4 #F2D94E
 # U5 snRNP: PRPF8
-color #336.1/5A #BFC3E8
+svmodel run color #$1.1/5A #BFC3E8
 # Named selections for systematic-chain subcomplexes.
 # Sm ring
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_5GAO_Sm_ring #336.1/SA,SB,SC,SD,SE,SF,SG
+svmodel run name pdb_5GAO_Sm_ring #$1.1/SA,SB,SC,SD,SE,SF,SG
 # U4 snRNP
 # selector_meta {"color":"#D8C800","family":"Protein/RNP groups","group":"U4 snRNP groups","kind":"subcomplex"}
-name pdb_5GAO_U4_snRNP #336.1/4
+svmodel run name pdb_5GAO_U4_snRNP #$1.1/4
 # U5 snRNP
 # selector_meta {"color":"#0000CD","family":"Protein/RNP groups","group":"U5 snRNP groups","kind":"subcomplex"}
-name pdb_5GAO_U5_snRNP #336.1/5A,5B,5H
+svmodel run name pdb_5GAO_U5_snRNP #$1.1/5A,5B,5H
 
 # Model-independent named selections for all renamed systematic-chain models.
 # Disassembly factors
@@ -165,39 +167,39 @@ name spliceosome_other /X0,X1,X2,X3,X4,X5,X6,X7,X8,X9A,X9B,XA,XA0,XA1,XA2,XA3,XA
 # Named selections for resolved snRNA functional regions.
 # U4 snRNA Brr2 loading region: residues 73-95, reference-alignment, medium confidence
 # selector_meta {"color":"#F0DF2E","family":"RNA","feature":"U4_Brr2_loading_region","group":"other snRNA regions","group_key":"other_snRNA_regions","kind":"rna_feature"}
-name U5_tri_snRNP_5GAO_U4_Brr2_loading_region #336.1/4:73-95
+svmodel run name U5_tri_snRNP_5GAO_U4_Brr2_loading_region #$1.1/4:73-95
 # U4 snRNA Sm site: residues 144-150, sequence-motif, medium confidence
 # selector_meta {"color":"#F5E85A","family":"RNA","feature":"U4_Sm_site","group":"other snRNA regions","group_key":"other_snRNA_regions","kind":"rna_feature"}
-name U5_tri_snRNP_5GAO_U4_Sm_site #336.1/4:144-150
+svmodel run name U5_tri_snRNP_5GAO_U4_Sm_site #$1.1/4:144-150
 # RNA feature nucleotide display.
-select #336.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # U4 Brr2 region: residues 73-95
-color #336.1/4:73-95 #F0DF2E
-select #336.1/4:73-95
+svmodel run color #$1.1/4:73-95 #F0DF2E
+svmodel run select #$1.1/4:73-95
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #336.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/5gao_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/5gao_rna_labels.py
 # Online component hierarchy
-name sv_5gao_protein_0 #336.1/5A
-name sv_5gao_protein_1 #336.1/5H
-name sv_5gao_protein_2 #336.1/SE
-name sv_5gao_protein_3 #336.1/SF
-name sv_5gao_protein_4 #336.1/SG
-name sv_5gao_protein_5 #336.1/SB
-name sv_5gao_protein_6 #336.1/SC
-name sv_5gao_protein_7 #336.1/SD
-name sv_5gao_protein_8 #336.1/SA
-name sv_5gao_protein_9 #336.1/5B
-name sv_5gao_rna_0 #336.1/4
+svmodel run name sv_5gao_protein_0 #$1.1/5A
+svmodel run name sv_5gao_protein_1 #$1.1/5H
+svmodel run name sv_5gao_protein_2 #$1.1/SE
+svmodel run name sv_5gao_protein_3 #$1.1/SF
+svmodel run name sv_5gao_protein_4 #$1.1/SG
+svmodel run name sv_5gao_protein_5 #$1.1/SB
+svmodel run name sv_5gao_protein_6 #$1.1/SC
+svmodel run name sv_5gao_protein_7 #$1.1/SD
+svmodel run name sv_5gao_protein_8 #$1.1/SA
+svmodel run name sv_5gao_protein_9 #$1.1/5B
+svmodel run name sv_5gao_rna_0 #$1.1/4
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/5gao_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/5gao_selection_browser.py
 view
 show nucleic

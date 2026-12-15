@@ -4,23 +4,25 @@
 # Deposited chains are renamed in-session to systematic project IDs.
 
 # Shared anchor frame: 8H6L
-# Structure group: #307; target model: #307.1; RNA labels: #307.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 307.9 name 8H6L_anchor
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 307
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
 # Rename 8H6L_anchor chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #307.9 2A,2B,2C,2D,2E,2F,2G,2H,2I,2J,2K,2L,2M,2a,2b,2c,2d,2e,2f,2g,4A,4B,4C,4D,4E,4F,4G,4H,4I,4J,4Z,4a,4b,4c,4d,4e,4f,4g,5A,5B,5C,5D,5E,5a,5b,5c,5d,5e,5f,5g,6A,6a,6b,6c,6d,6e,6f,6g,A TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 log false
-changechains #307.9 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 2,2K,2L,2H,2I,2J,2A,2B,2C,2D,2F,2G,2E,2SB,2S1,2S2,2SF,2SE,2SG,2S3,4,4A,4B,4C,4D,6B,5D,X4,XAE,5H,XBD,4SB,4S1,4S2,4SF,4SE,4SG,4S3,5,5A,5C,5B,5E,5SB,5S1,5S2,5SF,5SE,5SG,5S3,6,6L2,6L3,6L4,6L5,6L6,6L7,6L8,M log false
-open 6y5q id 307.1 name 6Y5Q
+svmodel run changechains #$1.9 2A,2B,2C,2D,2E,2F,2G,2H,2I,2J,2K,2L,2M,2a,2b,2c,2d,2e,2f,2g,4A,4B,4C,4D,4E,4F,4G,4H,4I,4J,4Z,4a,4b,4c,4d,4e,4f,4g,5A,5B,5C,5D,5E,5a,5b,5c,5d,5e,5f,5g,6A,6a,6b,6c,6d,6e,6f,6g,A TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 log false
+svmodel run changechains #$1.9 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 2,2K,2L,2H,2I,2J,2A,2B,2C,2D,2F,2G,2E,2SB,2S1,2S2,2SF,2SE,2SG,2S3,4,4A,4B,4C,4D,6B,5D,X4,XAE,5H,XBD,4SB,4S1,4S2,4SF,4SE,4SG,4S3,5,5A,5C,5B,5E,5SB,5S1,5S2,5SF,5SE,5SG,5S3,6,6L2,6L3,6L4,6L5,6L6,6L7,6L8,M log false
+svmodel run open 6y5q id $1.1 name 6Y5Q
 # Rename 6Y5Q chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #307.1 2,6,7,8,9,a,b,h,i,j,k,l,m,n,o,p,q,u,v,x,y,z TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022 log false
-changechains #307.1 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022 2,2H,2I,2B,2J,2K,2L,2S2,2SF,2SE,2SG,2S3,2SB,2S1,2D,2M,2N,2A,2C,2E,2G,2F log false
-rename #307 U2_snRNP_6y5q_structure
+svmodel run changechains #$1.1 2,6,7,8,9,a,b,h,i,j,k,l,m,n,o,p,q,u,v,x,y,z TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022 log false
+svmodel run changechains #$1.1 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022 2,2H,2I,2B,2J,2K,2L,2S2,2SF,2SE,2SG,2S3,2SB,2S1,2D,2M,2N,2A,2C,2E,2G,2F log false
+svmodel run rename #$1 U2_snRNP_6y5q_structure
 
 # Align on SF3B1.
-matchmaker #307.1/2A to #307.9/2A
-close #307.9
+svmodel run matchmaker #$1.1/2A to #$1.9/2A
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -48,59 +50,59 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # U2/SF3B: PHF5A
-color #307.1/2G #375A40
+svmodel run color #$1.1/2G #375A40
 # U2/SF3B: SF3B5
-color #307.1/2E #92BB8F
+svmodel run color #$1.1/2E #92BB8F
 # U2/SF3B: SF3B2
-color #307.1/2B #49926C
+svmodel run color #$1.1/2B #49926C
 # U2/SF3B: SF3B3
-color #307.1/2C #487957
+svmodel run color #$1.1/2C #487957
 # U2/SF3B: SF3B1
-color #307.1/2A #D5EAD0
+svmodel run color #$1.1/2A #D5EAD0
 # U2 snRNP: DDX46
-color #307.1/2M #5BAE8A
+svmodel run color #$1.1/2M #5BAE8A
 # U2 snRNP: SNRPA1
-color #307.1/2K #58D68D
+svmodel run color #$1.1/2K #58D68D
 # U2 snRNP: SNRPB2
-color #307.1/2L #DAF7A6
+svmodel run color #$1.1/2L #DAF7A6
 # U2/SF3B: SF3B6
-color #307.1/2F #ADCEA0
+svmodel run color #$1.1/2F #ADCEA0
 # U2/SF3B: SF3A1
-color #307.1/2H #55947F
+svmodel run color #$1.1/2H #55947F
 # U2/SF3B: SF3A2
-color #307.1/2I #75A074
+svmodel run color #$1.1/2I #75A074
 # U2/SF3B: SF3A3
-color #307.1/2J #9BCF91
+svmodel run color #$1.1/2J #9BCF91
 # U2/SF3B: SF3B4
-color #307.1/2D #77B088
+svmodel run color #$1.1/2D #77B088
 # U2 Sm ring: U2-Sm SNRPB
-color #307.1/2SB #D5F5E3
+svmodel run color #$1.1/2SB #D5F5E3
 # U2 Sm ring: U2-Sm SNRPG
-color #307.1/2SG #D5F5E3
+svmodel run color #$1.1/2SG #D5F5E3
 # U2 Sm ring: U2-Sm SNRPD1
-color #307.1/2S1 #D5F5E3
+svmodel run color #$1.1/2S1 #D5F5E3
 # U2 Sm ring: U2-Sm SNRPD2
-color #307.1/2S2 #D5F5E3
+svmodel run color #$1.1/2S2 #D5F5E3
 # U2 Sm ring: U2-Sm SNRPD3
-color #307.1/2S3 #D5F5E3
+svmodel run color #$1.1/2S3 #D5F5E3
 # U2 Sm ring: U2-Sm SNRPE
-color #307.1/2SE #D5F5E3
+svmodel run color #$1.1/2SE #D5F5E3
 # U2 Sm ring: U2-Sm SNRPF
-color #307.1/2SF #D5F5E3
+svmodel run color #$1.1/2SF #D5F5E3
 # U2 snRNP: HTATSF1
-color #307.1/2N #7DBF82
+svmodel run color #$1.1/2N #7DBF82
 # U2 snRNP: U2 snRNA
-color #307.1/2 #71C562
+svmodel run color #$1.1/2 #71C562
 # Named selections for systematic-chain subcomplexes.
 # U2 Sm ring
 # selector_meta {"color":"#BFE6BF","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_6Y5Q_U2_Sm_ring #307.1/2S1,2S2,2S3,2SB,2SE,2SF,2SG
+svmodel run name pdb_6Y5Q_U2_Sm_ring #$1.1/2S1,2S2,2S3,2SB,2SE,2SF,2SG
 # U2 snRNP
 # selector_meta {"color":"#2F8B4D","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_6Y5Q_U2_snRNP #307.1/2,2K,2L,2M,2N
+svmodel run name pdb_6Y5Q_U2_snRNP #$1.1/2,2K,2L,2M,2N
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_6Y5Q_U2_SF3B #307.1/2A,2B,2C,2D,2E,2F,2G,2H,2I,2J
+svmodel run name pdb_6Y5Q_U2_SF3B #$1.1/2A,2B,2C,2D,2E,2F,2G,2H,2I,2J
 
 # Model-independent named selections for all renamed systematic-chain models.
 # Disassembly factors
@@ -187,66 +189,66 @@ name spliceosome_other /X0,X1,X2,X3,X4,X5,X6,X7,X8,X9A,X9B,XA,XA0,XA1,XA2,XA3,XA
 # Named selections for resolved snRNA functional regions.
 # U2 snRNA U2/U6 helix I partner: residues 26-30, review-region, high confidence
 # selector_meta {"color":"#047857","family":"RNA","feature":"U2_U6_helix_I_partner","group":"snRNA-snRNA interacting regions","group_key":"snRNA_snRNA_regions","kind":"rna_feature"}
-name U2_snRNP_6Y5Q_U2_U6_helix_I_partner #307.1/2:26-30
+svmodel run name U2_snRNP_6Y5Q_U2_U6_helix_I_partner #$1.1/2:26-30
 # U2 snRNA branchpoint pairing region: residues 32-41, sequence-motif-neighborhood, medium confidence
 # selector_meta {"color":"#0B6E2D","family":"RNA","feature":"U2_branchpoint_pairing_region","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name U2_snRNP_6Y5Q_U2_branchpoint_pairing_region #307.1/2:32-41
+svmodel run name U2_snRNP_6Y5Q_U2_branchpoint_pairing_region #$1.1/2:32-41
 # U2 snRNA stem IIa: residues 46-65;69-73;81-82, review-region, low confidence
 # selector_meta {"color":"#167A38","family":"RNA","feature":"U2_stem_IIa","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name U2_snRNP_6Y5Q_U2_stem_IIa #307.1/2:46-65,69-73,81-82
+svmodel run name U2_snRNP_6Y5Q_U2_stem_IIa #$1.1/2:46-65,69-73,81-82
 # U2 snRNA Sm site: residues 99-105, sequence-motif, medium confidence
 # selector_meta {"color":"#2F8B4D","family":"RNA","feature":"U2_Sm_site","group":"other snRNA regions","group_key":"other_snRNA_regions","kind":"rna_feature"}
-name U2_snRNP_6Y5Q_U2_Sm_site #307.1/2:99-105
+svmodel run name U2_snRNP_6Y5Q_U2_Sm_site #$1.1/2:99-105
 # RNA feature nucleotide display.
-select #307.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # U2/U6 helix I: residues 26-30
-color #307.1/2:26-30 #047857
-select #307.1/2:26-30
+svmodel run color #$1.1/2:26-30 #047857
+svmodel run select #$1.1/2:26-30
 nucleotides sel fill
 select clear
 # U2 BP pairing: residues 32-41
-color #307.1/2:32-41 #0B6E2D
-select #307.1/2:32-41
+svmodel run color #$1.1/2:32-41 #0B6E2D
+svmodel run select #$1.1/2:32-41
 nucleotides sel fill
 select clear
 # U2 stem IIa: residues 46-65;69-73;81-82
-color #307.1/2:46-65,69-73,81-82 #167A38
-select #307.1/2:46-65,69-73,81-82
+svmodel run color #$1.1/2:46-65,69-73,81-82 #167A38
+svmodel run select #$1.1/2:46-65,69-73,81-82
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #307.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/6y5q_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/6y5q_rna_labels.py
 # Online component hierarchy
-name sv_6y5q_protein_0 #307.1/2M
-name sv_6y5q_protein_1 #307.1/2N
-name sv_6y5q_protein_2 #307.1/2G
-name sv_6y5q_protein_3 #307.1/2H
-name sv_6y5q_protein_4 #307.1/2I
-name sv_6y5q_protein_5 #307.1/2J
-name sv_6y5q_protein_6 #307.1/2A
-name sv_6y5q_protein_7 #307.1/2B
-name sv_6y5q_protein_8 #307.1/2C
-name sv_6y5q_protein_9 #307.1/2D
-name sv_6y5q_protein_10 #307.1/2E
-name sv_6y5q_protein_11 #307.1/2F
-name sv_6y5q_protein_12 #307.1/2K
-name sv_6y5q_protein_13 #307.1/2L
-name sv_6y5q_protein_14 #307.1/2SB
-name sv_6y5q_protein_15 #307.1/2S1
-name sv_6y5q_protein_16 #307.1/2S2
-name sv_6y5q_protein_17 #307.1/2S3
-name sv_6y5q_protein_18 #307.1/2SE
-name sv_6y5q_protein_19 #307.1/2SF
-name sv_6y5q_protein_20 #307.1/2SG
-name sv_6y5q_rna_0 #307.1/2
+svmodel run name sv_6y5q_protein_0 #$1.1/2M
+svmodel run name sv_6y5q_protein_1 #$1.1/2N
+svmodel run name sv_6y5q_protein_2 #$1.1/2G
+svmodel run name sv_6y5q_protein_3 #$1.1/2H
+svmodel run name sv_6y5q_protein_4 #$1.1/2I
+svmodel run name sv_6y5q_protein_5 #$1.1/2J
+svmodel run name sv_6y5q_protein_6 #$1.1/2A
+svmodel run name sv_6y5q_protein_7 #$1.1/2B
+svmodel run name sv_6y5q_protein_8 #$1.1/2C
+svmodel run name sv_6y5q_protein_9 #$1.1/2D
+svmodel run name sv_6y5q_protein_10 #$1.1/2E
+svmodel run name sv_6y5q_protein_11 #$1.1/2F
+svmodel run name sv_6y5q_protein_12 #$1.1/2K
+svmodel run name sv_6y5q_protein_13 #$1.1/2L
+svmodel run name sv_6y5q_protein_14 #$1.1/2SB
+svmodel run name sv_6y5q_protein_15 #$1.1/2S1
+svmodel run name sv_6y5q_protein_16 #$1.1/2S2
+svmodel run name sv_6y5q_protein_17 #$1.1/2S3
+svmodel run name sv_6y5q_protein_18 #$1.1/2SE
+svmodel run name sv_6y5q_protein_19 #$1.1/2SF
+svmodel run name sv_6y5q_protein_20 #$1.1/2SG
+svmodel run name sv_6y5q_rna_0 #$1.1/2
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/6y5q_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/6y5q_selection_browser.py
 view
 show nucleic

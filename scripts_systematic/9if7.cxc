@@ -4,23 +4,25 @@
 # Deposited chains are renamed in-session to systematic project IDs.
 
 # Shared anchor frame: 8H6L
-# Structure group: #423; target model: #423.1; RNA labels: #423.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 423.9 name 8H6L_anchor
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 423
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
 # Rename 8H6L_anchor chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #423.9 2A,2B,2C,2D,2E,2F,2G,2H,2I,2J,2K,2L,2M,2a,2b,2c,2d,2e,2f,2g,4A,4B,4C,4D,4E,4F,4G,4H,4I,4J,4Z,4a,4b,4c,4d,4e,4f,4g,5A,5B,5C,5D,5E,5a,5b,5c,5d,5e,5f,5g,6A,6a,6b,6c,6d,6e,6f,6g,A TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 log false
-changechains #423.9 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 2,2K,2L,2H,2I,2J,2A,2B,2C,2D,2F,2G,2E,2SB,2S1,2S2,2SF,2SE,2SG,2S3,4,4A,4B,4C,4D,6B,5D,X4,XAE,5H,XBD,4SB,4S1,4S2,4SF,4SE,4SG,4S3,5,5A,5C,5B,5E,5SB,5S1,5S2,5SF,5SE,5SG,5S3,6,6L2,6L3,6L4,6L5,6L6,6L7,6L8,M log false
-open 9if7 id 423.1 name 9IF7
+svmodel run changechains #$1.9 2A,2B,2C,2D,2E,2F,2G,2H,2I,2J,2K,2L,2M,2a,2b,2c,2d,2e,2f,2g,4A,4B,4C,4D,4E,4F,4G,4H,4I,4J,4Z,4a,4b,4c,4d,4e,4f,4g,5A,5B,5C,5D,5E,5a,5b,5c,5d,5e,5f,5g,6A,6a,6b,6c,6d,6e,6f,6g,A TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 log false
+svmodel run changechains #$1.9 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 2,2K,2L,2H,2I,2J,2A,2B,2C,2D,2F,2G,2E,2SB,2S1,2S2,2SF,2SE,2SG,2S3,4,4A,4B,4C,4D,6B,5D,X4,XAE,5H,XBD,4SB,4S1,4S2,4SF,4SE,4SG,4S3,5,5A,5C,5B,5E,5SB,5S1,5S2,5SF,5SE,5SG,5S3,6,6L2,6L3,6L4,6L5,6L6,6L7,6L8,M log false
+svmodel run open 9if7 id $1.1 name 9IF7
 # Rename 9IF7 chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #423.1 24,25,2C,2D,2H,2I,2J,51,52,53,5B,5E,5F,5G,62,63,64,65,66,67,68,L7,L8,L9,LA,LB,LC,LD,LE,LF,LG,LH,LJ,LL,LN,LO,LP,LQ,LR,LS,LT,LV,LW,LY,LZ,N2,N5,N6,RN,SA,SC,SD,SF,SJ,SK,SL,SN,SO,SP,SQ,SS,ST,SU,SV,SW,TN,U1,U2,U3,UB,UE,UF,UG,UX TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059,TMP060,TMP061,TMP062,TMP063,TMP064,TMP065,TMP066,TMP067,TMP068,TMP069,TMP070,TMP071,TMP072,TMP073,TMP074 log false
-changechains #423.1 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059,TMP060,TMP061,TMP062,TMP063,TMP064,TMP065,TMP066,TMP067,TMP068,TMP069,TMP070,TMP071,TMP072,TMP073,TMP074 2S1,2S2,XCL,XCM,2SE,2SF,2SG,5S1,5S2,5S3,5SB,5SE,5SF,5SG,6L2,6L3,6L4,6L5,6L6,6L7,6L8,J1,J3,J2,5A,5B,5C,2O,SLE,XQ,XCJ,XCK,N3,NB,5E,SLO,N5,N2,XCE,NR,NY,C3,2K,2L,XAS,2,5,6,M,J5,C1,CA,XCG,XCH,XCI,NW,NP,C2,NI,XCO,N4,N1A,N1B,N1C,N1D,XCF,LS1,LS2,LS3,LSB,LSE,LSF,LSG,XCN log false
-rename #423 Cstar_9if7_structure
+svmodel run changechains #$1.1 24,25,2C,2D,2H,2I,2J,51,52,53,5B,5E,5F,5G,62,63,64,65,66,67,68,L7,L8,L9,LA,LB,LC,LD,LE,LF,LG,LH,LJ,LL,LN,LO,LP,LQ,LR,LS,LT,LV,LW,LY,LZ,N2,N5,N6,RN,SA,SC,SD,SF,SJ,SK,SL,SN,SO,SP,SQ,SS,ST,SU,SV,SW,TN,U1,U2,U3,UB,UE,UF,UG,UX TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059,TMP060,TMP061,TMP062,TMP063,TMP064,TMP065,TMP066,TMP067,TMP068,TMP069,TMP070,TMP071,TMP072,TMP073,TMP074 log false
+svmodel run changechains #$1.1 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059,TMP060,TMP061,TMP062,TMP063,TMP064,TMP065,TMP066,TMP067,TMP068,TMP069,TMP070,TMP071,TMP072,TMP073,TMP074 2S1,2S2,XCL,XCM,2SE,2SF,2SG,5S1,5S2,5S3,5SB,5SE,5SF,5SG,6L2,6L3,6L4,6L5,6L6,6L7,6L8,J1,J3,J2,5A,5B,5C,2O,SLE,XQ,XCJ,XCK,N3,NB,5E,SLO,N5,N2,XCE,NR,NY,C3,2K,2L,XAS,2,5,6,M,J5,C1,CA,XCG,XCH,XCI,NW,NP,C2,NI,XCO,N4,N1A,N1B,N1C,N1D,XCF,LS1,LS2,LS3,LSB,LSE,LSF,LSG,XCN log false
+svmodel run rename #$1 Cstar_9if7_structure
 
 # Align on PRPF8.
-matchmaker #423.1/5A to #423.9/5A
-close #423.9
+svmodel run matchmaker #$1.1/5A to #$1.9/5A
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -48,197 +50,197 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # EJC/mRNP: EIF4A3
-color #423.1/J1 #F1D8BC
+svmodel run color #$1.1/J1 #F1D8BC
 # EJC/mRNP: RBM8A
-color #423.1/J3 #EB6841
+svmodel run color #$1.1/J3 #EB6841
 # EJC/mRNP: MAGOH
-color #423.1/J2 #EAA439
+svmodel run color #$1.1/J2 #EAA439
 # U5 snRNP: PRPF8
-color #423.1/5A #BFC3E8
+svmodel run color #$1.1/5A #BFC3E8
 # U5 snRNP: SNRNP200
-color #423.1/5B #AFEEEE
+svmodel run color #$1.1/5B #AFEEEE
 # U5 snRNP: EFTUD2
-color #423.1/5C #6495ED
+svmodel run color #$1.1/5C #6495ED
 # U2 snRNP: PRKRIP1
-color #423.1/2O #B39C7B
+svmodel run color #$1.1/2O #B39C7B
 # other: CACTIN
-color #423.1/XQ #E3C2CF
+svmodel run color #$1.1/XQ #E3C2CF
 # other: LT_RBP1
-color #423.1/XCJ #438E78
+svmodel run color #$1.1/XCJ #438E78
 # other: LT_SDE2_LIKE
-color #423.1/XCK #FFFF00
+svmodel run color #$1.1/XCK #FFFF00
 # NTC/PRP19: PLRG1
-color #423.1/N3 #F4A460
+svmodel run color #$1.1/N3 #F4A460
 # NTC/NTR related: BUD31
-color #423.1/NB #FFF584
+svmodel run color #$1.1/NB #FFF584
 # U5 snRNP: PRP8BP
-color #423.1/5E #E2F3F4
+svmodel run color #$1.1/5E #E2F3F4
 # NTC/PRP19: CWC15
-color #423.1/N5 #FFDEAD
+svmodel run color #$1.1/N5 #FFDEAD
 # NTC/PRP19: CDC5L
-color #423.1/N2 #DAA520
+svmodel run color #$1.1/N2 #DAA520
 # other: LT_CWC21
-color #423.1/XCE #5979AF
+svmodel run color #$1.1/XCE #5979AF
 # NTC/NTR related: CRNKL1
-color #423.1/NR #FFC388
+svmodel run color #$1.1/NR #FFC388
 # NTC/NTR related: SYF1
-color #423.1/NY #FF957B
+svmodel run color #$1.1/NY #FF957B
 # Second step factors: DHX8
-color #423.1/C3 #900C3F
+svmodel run color #$1.1/C3 #900C3F
 # U2 snRNP: SNRPA1
-color #423.1/2K #58D68D
+svmodel run color #$1.1/2K #58D68D
 # U2 snRNP: SNRPB2
-color #423.1/2L #DAF7A6
+svmodel run color #$1.1/2L #DAF7A6
 # other: NKAP
-color #423.1/XAS #9370DB
+svmodel run color #$1.1/XAS #9370DB
 # EJC/mRNP: CWC22
-color #423.1/J5 #2C54DD
+svmodel run color #$1.1/J5 #2C54DD
 # Second step factors: SLU7
-color #423.1/C1 #5A338B
+svmodel run color #$1.1/C1 #5A338B
 # Second step factors: PRPF18
-color #423.1/CA #9A85C1
+svmodel run color #$1.1/CA #9A85C1
 # other: LT_LTAPH_1601800
-color #423.1/XCG #CC983E
+svmodel run color #$1.1/XCG #CC983E
 # other: LT_PRC3
-color #423.1/XCH #987352
+svmodel run color #$1.1/XCH #987352
 # other: LT_PRC5
-color #423.1/XCI #7E6B95
+svmodel run color #$1.1/XCI #7E6B95
 # NTC/NTR related: SNW1
-color #423.1/NW #D49F96
+svmodel run color #$1.1/NW #D49F96
 # NTC/NTR related: PPIL1
-color #423.1/NP #EEE8AA
+svmodel run color #$1.1/NP #EEE8AA
 # Second step factors: PRPF17
-color #423.1/C2 #FFF7C9
+svmodel run color #$1.1/C2 #FFF7C9
 # NTC/NTR related: ISY1
-color #423.1/NI #FFEF8C
+svmodel run color #$1.1/NI #FFEF8C
 # other: LT_ZN_KNUCKLE
-color #423.1/XCO #C36B5D
+svmodel run color #$1.1/XCO #C36B5D
 # NTC/PRP19: BCAS2
-color #423.1/N4 #FFDAB9
+svmodel run color #$1.1/N4 #FFDAB9
 # NTC/PRP19: PRPF19
-color #423.1/N1A #FFFFAB
+svmodel run color #$1.1/N1A #FFFFAB
 # NTC/PRP19: PRPF19
-color #423.1/N1B #FFFFAB
+svmodel run color #$1.1/N1B #FFFFAB
 # NTC/PRP19: PRPF19
-color #423.1/N1C #FFFFAB
+svmodel run color #$1.1/N1C #FFFFAB
 # NTC/PRP19: PRPF19
-color #423.1/N1D #FFFFAB
+svmodel run color #$1.1/N1D #FFFFAB
 # other: LT_LTAP16_0490
-color #423.1/XCF #779E91
+svmodel run color #$1.1/XCF #779E91
 # other: LT_UNK
-color #423.1/XCN #929292
+svmodel run color #$1.1/XCN #929292
 # U6 LSm: LSM2
-color #423.1/6L2 #F4A3A8
+svmodel run color #$1.1/6L2 #F4A3A8
 # U6 LSm: LSM3
-color #423.1/6L3 #F4A3A8
+svmodel run color #$1.1/6L3 #F4A3A8
 # U6 LSm: LSM4
-color #423.1/6L4 #F4A3A8
+svmodel run color #$1.1/6L4 #F4A3A8
 # U6 LSm: LSM5
-color #423.1/6L5 #F4A3A8
+svmodel run color #$1.1/6L5 #F4A3A8
 # U6 LSm: LSM6
-color #423.1/6L6 #F4A3A8
+svmodel run color #$1.1/6L6 #F4A3A8
 # U6 LSm: LSM7
-color #423.1/6L7 #F4A3A8
+svmodel run color #$1.1/6L7 #F4A3A8
 # U6 LSm: LSM8
-color #423.1/6L8 #F4A3A8
+svmodel run color #$1.1/6L8 #F4A3A8
 # RNA/substrate: mRNA
-color #423.1/M #303030
+svmodel run color #$1.1/M #303030
 # U2 Sm ring: U2-Sm SNRPD1
-color #423.1/2S1 #A7D89C
+svmodel run color #$1.1/2S1 #A7D89C
 # U5 Sm ring: U5-Sm SNRPD1
-color #423.1/5S1 #A9CFE8
+svmodel run color #$1.1/5S1 #A9CFE8
 # SL Sm ring: SNRPD1
-color #423.1/LS1 #B0C4DE
+svmodel run color #$1.1/LS1 #B0C4DE
 # U2 Sm ring: U2-Sm SNRPD2
-color #423.1/2S2 #A7D89C
+svmodel run color #$1.1/2S2 #A7D89C
 # U5 Sm ring: U5-Sm SNRPD2
-color #423.1/5S2 #A9CFE8
+svmodel run color #$1.1/5S2 #A9CFE8
 # SL Sm ring: SNRPD2
-color #423.1/LS2 #B0C4DE
+svmodel run color #$1.1/LS2 #B0C4DE
 # other: LT_SM15K
-color #423.1/XCL #92A7BC
+svmodel run color #$1.1/XCL #92A7BC
 # other: LT_SM16_5K
-color #423.1/XCM #C7AE85
+svmodel run color #$1.1/XCM #C7AE85
 # U2 Sm ring: U2-Sm SNRPE
-color #423.1/2SE #A7D89C
+svmodel run color #$1.1/2SE #A7D89C
 # U5 Sm ring: U5-Sm SNRPE
-color #423.1/5SE #A9CFE8
+svmodel run color #$1.1/5SE #A9CFE8
 # SL Sm ring: SNRPE
-color #423.1/LSE #B0C4DE
+svmodel run color #$1.1/LSE #B0C4DE
 # U2 Sm ring: U2-Sm SNRPF
-color #423.1/2SF #A7D89C
+svmodel run color #$1.1/2SF #A7D89C
 # U5 Sm ring: U5-Sm SNRPF
-color #423.1/5SF #A9CFE8
+svmodel run color #$1.1/5SF #A9CFE8
 # SL Sm ring: SNRPF
-color #423.1/LSF #B0C4DE
+svmodel run color #$1.1/LSF #B0C4DE
 # U2 Sm ring: U2-Sm SNRPG
-color #423.1/2SG #A7D89C
+svmodel run color #$1.1/2SG #A7D89C
 # U5 Sm ring: U5-Sm SNRPG
-color #423.1/5SG #A9CFE8
+svmodel run color #$1.1/5SG #A9CFE8
 # SL Sm ring: SNRPG
-color #423.1/LSG #B0C4DE
+svmodel run color #$1.1/LSG #B0C4DE
 # U5 Sm ring: U5-Sm SNRPD3
-color #423.1/5S3 #A9CFE8
+svmodel run color #$1.1/5S3 #A9CFE8
 # SL Sm ring: SNRPD3
-color #423.1/LS3 #B0C4DE
+svmodel run color #$1.1/LS3 #B0C4DE
 # U5 Sm ring: U5-Sm SNRPB
-color #423.1/5SB #A9CFE8
+svmodel run color #$1.1/5SB #A9CFE8
 # SL Sm ring: SNRPB
-color #423.1/LSB #B0C4DE
+svmodel run color #$1.1/LSB #B0C4DE
 # SL substrate: SL exon
-color #423.1/SLE #FF9D00
+svmodel run color #$1.1/SLE #FF9D00
 # U2 snRNP: U2 snRNA
-color #423.1/2 #71C562
+svmodel run color #$1.1/2 #71C562
 # U5 snRNP: U5 snRNA
-color #423.1/5 #4F9FD3
+svmodel run color #$1.1/5 #4F9FD3
 # U6 snRNP: U6 snRNA
-color #423.1/6 #EF4444
+svmodel run color #$1.1/6 #EF4444
 # Named selections for systematic-chain subcomplexes.
 # EJC/mRNP
 # selector_meta {"color":"#EAA439","family":"Protein/RNP groups","group":"EJC/mRNP groups","kind":"subcomplex"}
-name pdb_9IF7_EJC_mRNP #423.1/J1,J2,J3,J5
+svmodel run name pdb_9IF7_EJC_mRNP #$1.1/J1,J2,J3,J5
 # NTC/NTR related
 # selector_meta {"color":"#F4BF67","family":"Protein/RNP groups","group":"NTC/NTR groups","kind":"subcomplex"}
-name pdb_9IF7_NTC_NTR_related #423.1/NB,NI,NP,NR,NW,NY
+svmodel run name pdb_9IF7_NTC_NTR_related #$1.1/NB,NI,NP,NR,NW,NY
 # NTC/PRP19
 # selector_meta {"color":"#F4BF67","family":"Protein/RNP groups","group":"NTC/NTR groups","kind":"subcomplex"}
-name pdb_9IF7_NTC_PRP19 #423.1/N1A,N1B,N1C,N1D,N2,N3,N4,N5
+svmodel run name pdb_9IF7_NTC_PRP19 #$1.1/N1A,N1B,N1C,N1D,N2,N3,N4,N5
 # RNA/substrate
 # selector_meta {"color":"#303030","family":"RNA","group":"pre-mRNA features","kind":"subcomplex"}
-name pdb_9IF7_RNA_substrate #423.1/M
+svmodel run name pdb_9IF7_RNA_substrate #$1.1/M
 # SL Sm ring
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9IF7_SL_Sm_ring #423.1/LS1,LS2,LS3,LSB,LSE,LSF,LSG
+svmodel run name pdb_9IF7_SL_Sm_ring #$1.1/LS1,LS2,LS3,LSB,LSE,LSF,LSG
 # SL snRNP
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9IF7_SL_snRNP #423.1/SLO
+svmodel run name pdb_9IF7_SL_snRNP #$1.1/SLO
 # SL substrate
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9IF7_SL_substrate #423.1/SLE
+svmodel run name pdb_9IF7_SL_substrate #$1.1/SLE
 # Second step factors
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9IF7_Second_step_factors #423.1/C1,C2,C3,CA
+svmodel run name pdb_9IF7_Second_step_factors #$1.1/C1,C2,C3,CA
 # U2 Sm ring
 # selector_meta {"color":"#BFE6BF","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_9IF7_U2_Sm_ring #423.1/2S1,2S2,2SE,2SF,2SG
+svmodel run name pdb_9IF7_U2_Sm_ring #$1.1/2S1,2S2,2SE,2SF,2SG
 # U2 snRNP
 # selector_meta {"color":"#2F8B4D","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_9IF7_U2_snRNP #423.1/2,2K,2L,2O
+svmodel run name pdb_9IF7_U2_snRNP #$1.1/2,2K,2L,2O
 # U5 Sm ring
 # selector_meta {"color":"#BFC3E8","family":"Protein/RNP groups","group":"U5 snRNP groups","kind":"subcomplex"}
-name pdb_9IF7_U5_Sm_ring #423.1/5S1,5S2,5S3,5SB,5SE,5SF,5SG
+svmodel run name pdb_9IF7_U5_Sm_ring #$1.1/5S1,5S2,5S3,5SB,5SE,5SF,5SG
 # U5 snRNP
 # selector_meta {"color":"#0000CD","family":"Protein/RNP groups","group":"U5 snRNP groups","kind":"subcomplex"}
-name pdb_9IF7_U5_snRNP #423.1/5,5A,5B,5C,5E
+svmodel run name pdb_9IF7_U5_snRNP #$1.1/5,5A,5B,5C,5E
 # U6 LSm
 # selector_meta {"color":"#FECACA","family":"Protein/RNP groups","group":"U6 snRNP groups","kind":"subcomplex"}
-name pdb_9IF7_U6_LSm #423.1/6L2,6L3,6L4,6L5,6L6,6L7,6L8
+svmodel run name pdb_9IF7_U6_LSm #$1.1/6L2,6L3,6L4,6L5,6L6,6L7,6L8
 # U6 snRNP
 # selector_meta {"color":"#DC143C","family":"Protein/RNP groups","group":"U6 snRNP groups","kind":"subcomplex"}
-name pdb_9IF7_U6_snRNP #423.1/6
+svmodel run name pdb_9IF7_U6_snRNP #$1.1/6
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9IF7_other #423.1/XAS,XCE,XCF,XCG,XCH,XCI,XCJ,XCK,XCL,XCM,XCN,XCO,XQ
+svmodel run name pdb_9IF7_other #$1.1/XAS,XCE,XCF,XCG,XCH,XCI,XCJ,XCK,XCL,XCM,XCN,XCO,XQ
 
 # Model-independent named selections for all renamed systematic-chain models.
 # Disassembly factors
@@ -325,29 +327,29 @@ name spliceosome_other /X0,X1,X2,X3,X4,X5,X6,X7,X8,X9A,X9B,XA,XA0,XA1,XA2,XA3,XA
 # Named selections for resolved substrate RNA features.
 # SL 5' exon: residues 15-39, manual-review-addition, high confidence, validation validated
 # selector_meta {"color":"#FF9D00","family":"RNA","feature":"exon_5","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name Cstar_9IF7_5exon #423.1/SLE:15-39
+svmodel run name Cstar_9IF7_5exon #$1.1/SLE:15-39
 # SL outron: residues 1-6;39-44; 40-61;72-96, manual-review-addition, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"intron","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name Cstar_9IF7_intron #423.1/SLO:40-61,72-96|#423.1/M:1-6,39-44
+svmodel run name Cstar_9IF7_intron #$1.1/SLO:40-61,72-96|#$1.1/M:1-6,39-44
 # Branch-point A: residues 1, manual-review-addition, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"branch_point_adenosine","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name Cstar_9IF7_branch_A #423.1/M:1
+svmodel run name Cstar_9IF7_branch_A #$1.1/M:1
 # 3' splice-site AG: residues 43-44, manual-review-addition, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"three_prime_splice_site","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name Cstar_9IF7_3SS #423.1/M:43-44
+svmodel run name Cstar_9IF7_3SS #$1.1/M:43-44
 # SL 5' splice site: residues 40-45, manual-review-addition, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"five_prime_splice_site","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name Cstar_9IF7_5SS #423.1/SLO:40-45
+svmodel run name Cstar_9IF7_5SS #$1.1/SLO:40-45
 # Pre-mRNA 3' exon: residues 45-46;62-68, manual-review-addition, high confidence, validation validated
 # selector_meta {"color":"#C65D00","family":"RNA","feature":"exon_3","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name Cstar_9IF7_3exon #423.1/M:45-46,62-68
+svmodel run name Cstar_9IF7_3exon #$1.1/M:45-46,62-68
 # RNA feature nucleotide display.
-select #423.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # 5' exon: residues 15-39
-color #423.1/SLE:15-39 #FF9D00
-select #423.1/SLE:15-39
+svmodel run color #$1.1/SLE:15-39 #FF9D00
+svmodel run select #$1.1/SLE:15-39
 nucleotides sel fill
 select clear
 # intron: residues 1-6;39-44; 40-61;72-96
@@ -355,90 +357,90 @@ select clear
 # 3'SS: residues 43-44
 # 5'SS: residues 40-45
 # 3' exon: residues 45-46;62-68
-color #423.1/M:45-46,62-68 #C65D00
-select #423.1/M:45-46,62-68
+svmodel run color #$1.1/M:45-46,62-68 #C65D00
+svmodel run select #$1.1/M:45-46,62-68
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #423.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/9if7_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/9if7_rna_labels.py
 # Online component hierarchy
-name sv_9if7_protein_0 #423.1/N4
-name sv_9if7_protein_1 #423.1/NB
-name sv_9if7_protein_2 #423.1/XQ
-name sv_9if7_protein_3 #423.1/N2
-name sv_9if7_protein_4 #423.1/NR
-name sv_9if7_protein_5 #423.1/N5
-name sv_9if7_protein_6 #423.1/J5
-name sv_9if7_protein_7 #423.1/C3
-name sv_9if7_protein_8 #423.1/5C
-name sv_9if7_protein_9 #423.1/J1
-name sv_9if7_protein_10 #423.1/NI
-name sv_9if7_protein_11 #423.1/6L2
-name sv_9if7_protein_12 #423.1/6L3
-name sv_9if7_protein_13 #423.1/6L4
-name sv_9if7_protein_14 #423.1/6L5
-name sv_9if7_protein_15 #423.1/6L6
-name sv_9if7_protein_16 #423.1/6L7
-name sv_9if7_protein_17 #423.1/6L8
-name sv_9if7_protein_18 #423.1/XCE
-name sv_9if7_protein_19 #423.1/XCF
-name sv_9if7_protein_20 #423.1/XCG
-name sv_9if7_protein_21 #423.1/XCH
-name sv_9if7_protein_22 #423.1/XCI
-name sv_9if7_protein_23 #423.1/XCJ
-name sv_9if7_protein_24 #423.1/XCK
-name sv_9if7_protein_25 #423.1/XCL
-name sv_9if7_protein_26 #423.1/XCM
-name sv_9if7_protein_27 #423.1/XCN
-name sv_9if7_protein_28 #423.1/XCO
-name sv_9if7_protein_29 #423.1/J2
-name sv_9if7_protein_30 #423.1/XAS
-name sv_9if7_protein_31 #423.1/N3
-name sv_9if7_protein_32 #423.1/NP
-name sv_9if7_protein_33 #423.1/2O
-name sv_9if7_protein_34 #423.1/5E
-name sv_9if7_protein_35 #423.1/5A
-name sv_9if7_protein_36 #423.1/C2
-name sv_9if7_protein_37 #423.1/CA
-name sv_9if7_protein_38 #423.1/N1A,N1B,N1C,N1D
-name sv_9if7_protein_39 #423.1/J3
-name sv_9if7_protein_40 #423.1/LSB
-name sv_9if7_protein_41 #423.1/LS1
-name sv_9if7_protein_42 #423.1/LS2
-name sv_9if7_protein_43 #423.1/LS3
-name sv_9if7_protein_44 #423.1/LSE
-name sv_9if7_protein_45 #423.1/LSF
-name sv_9if7_protein_46 #423.1/LSG
-name sv_9if7_protein_47 #423.1/C1
-name sv_9if7_protein_48 #423.1/5B
-name sv_9if7_protein_49 #423.1/2K
-name sv_9if7_protein_50 #423.1/2L
-name sv_9if7_protein_51 #423.1/NW
-name sv_9if7_protein_52 #423.1/NY
-name sv_9if7_protein_53 #423.1/2S1
-name sv_9if7_protein_54 #423.1/2S2
-name sv_9if7_protein_55 #423.1/2SE
-name sv_9if7_protein_56 #423.1/2SF
-name sv_9if7_protein_57 #423.1/2SG
-name sv_9if7_protein_58 #423.1/5SB
-name sv_9if7_protein_59 #423.1/5S1
-name sv_9if7_protein_60 #423.1/5S2
-name sv_9if7_protein_61 #423.1/5S3
-name sv_9if7_protein_62 #423.1/5SE
-name sv_9if7_protein_63 #423.1/5SF
-name sv_9if7_protein_64 #423.1/5SG
-name sv_9if7_rna_0 #423.1/M
-name sv_9if7_rna_1 #423.1/SLE
-name sv_9if7_rna_2 #423.1/SLO
-name sv_9if7_rna_3 #423.1/2
-name sv_9if7_rna_4 #423.1/5
-name sv_9if7_rna_5 #423.1/6
+svmodel run name sv_9if7_protein_0 #$1.1/N4
+svmodel run name sv_9if7_protein_1 #$1.1/NB
+svmodel run name sv_9if7_protein_2 #$1.1/XQ
+svmodel run name sv_9if7_protein_3 #$1.1/N2
+svmodel run name sv_9if7_protein_4 #$1.1/NR
+svmodel run name sv_9if7_protein_5 #$1.1/N5
+svmodel run name sv_9if7_protein_6 #$1.1/J5
+svmodel run name sv_9if7_protein_7 #$1.1/C3
+svmodel run name sv_9if7_protein_8 #$1.1/5C
+svmodel run name sv_9if7_protein_9 #$1.1/J1
+svmodel run name sv_9if7_protein_10 #$1.1/NI
+svmodel run name sv_9if7_protein_11 #$1.1/6L2
+svmodel run name sv_9if7_protein_12 #$1.1/6L3
+svmodel run name sv_9if7_protein_13 #$1.1/6L4
+svmodel run name sv_9if7_protein_14 #$1.1/6L5
+svmodel run name sv_9if7_protein_15 #$1.1/6L6
+svmodel run name sv_9if7_protein_16 #$1.1/6L7
+svmodel run name sv_9if7_protein_17 #$1.1/6L8
+svmodel run name sv_9if7_protein_18 #$1.1/XCE
+svmodel run name sv_9if7_protein_19 #$1.1/XCF
+svmodel run name sv_9if7_protein_20 #$1.1/XCG
+svmodel run name sv_9if7_protein_21 #$1.1/XCH
+svmodel run name sv_9if7_protein_22 #$1.1/XCI
+svmodel run name sv_9if7_protein_23 #$1.1/XCJ
+svmodel run name sv_9if7_protein_24 #$1.1/XCK
+svmodel run name sv_9if7_protein_25 #$1.1/XCL
+svmodel run name sv_9if7_protein_26 #$1.1/XCM
+svmodel run name sv_9if7_protein_27 #$1.1/XCN
+svmodel run name sv_9if7_protein_28 #$1.1/XCO
+svmodel run name sv_9if7_protein_29 #$1.1/J2
+svmodel run name sv_9if7_protein_30 #$1.1/XAS
+svmodel run name sv_9if7_protein_31 #$1.1/N3
+svmodel run name sv_9if7_protein_32 #$1.1/NP
+svmodel run name sv_9if7_protein_33 #$1.1/2O
+svmodel run name sv_9if7_protein_34 #$1.1/5E
+svmodel run name sv_9if7_protein_35 #$1.1/5A
+svmodel run name sv_9if7_protein_36 #$1.1/C2
+svmodel run name sv_9if7_protein_37 #$1.1/CA
+svmodel run name sv_9if7_protein_38 #$1.1/N1A,N1B,N1C,N1D
+svmodel run name sv_9if7_protein_39 #$1.1/J3
+svmodel run name sv_9if7_protein_40 #$1.1/LSB
+svmodel run name sv_9if7_protein_41 #$1.1/LS1
+svmodel run name sv_9if7_protein_42 #$1.1/LS2
+svmodel run name sv_9if7_protein_43 #$1.1/LS3
+svmodel run name sv_9if7_protein_44 #$1.1/LSE
+svmodel run name sv_9if7_protein_45 #$1.1/LSF
+svmodel run name sv_9if7_protein_46 #$1.1/LSG
+svmodel run name sv_9if7_protein_47 #$1.1/C1
+svmodel run name sv_9if7_protein_48 #$1.1/5B
+svmodel run name sv_9if7_protein_49 #$1.1/2K
+svmodel run name sv_9if7_protein_50 #$1.1/2L
+svmodel run name sv_9if7_protein_51 #$1.1/NW
+svmodel run name sv_9if7_protein_52 #$1.1/NY
+svmodel run name sv_9if7_protein_53 #$1.1/2S1
+svmodel run name sv_9if7_protein_54 #$1.1/2S2
+svmodel run name sv_9if7_protein_55 #$1.1/2SE
+svmodel run name sv_9if7_protein_56 #$1.1/2SF
+svmodel run name sv_9if7_protein_57 #$1.1/2SG
+svmodel run name sv_9if7_protein_58 #$1.1/5SB
+svmodel run name sv_9if7_protein_59 #$1.1/5S1
+svmodel run name sv_9if7_protein_60 #$1.1/5S2
+svmodel run name sv_9if7_protein_61 #$1.1/5S3
+svmodel run name sv_9if7_protein_62 #$1.1/5SE
+svmodel run name sv_9if7_protein_63 #$1.1/5SF
+svmodel run name sv_9if7_protein_64 #$1.1/5SG
+svmodel run name sv_9if7_rna_0 #$1.1/M
+svmodel run name sv_9if7_rna_1 #$1.1/SLE
+svmodel run name sv_9if7_rna_2 #$1.1/SLO
+svmodel run name sv_9if7_rna_3 #$1.1/2
+svmodel run name sv_9if7_rna_4 #$1.1/5
+svmodel run name sv_9if7_rna_5 #$1.1/6
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/9if7_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/9if7_selection_browser.py
 view
 show nucleic

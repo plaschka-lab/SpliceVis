@@ -4,17 +4,19 @@
 # Original deposited chain identifiers are used.
 
 # Shared anchor frame: 8H6L
-# Structure group: #333; target model: #333.1; RNA labels: #333.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 333.9 name 8H6L_anchor
-open 7oqe id 333.1 name 7OQE
-open emdb:13033 id 333.3.1 name A_complex_7oqe_EMD-13033_primary_map
-volume #333.3.1 color #ffffff80
-rename #333 A_complex_7oqe_structure
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 333
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
+svmodel run open 7oqe id $1.1 name 7OQE
+svmodel run open emdb:13033 id $1.3.1 name A_complex_7oqe_EMD-13033_primary_map
+svmodel run volume #$1.3.1 color #ffffff80
+svmodel run rename #$1 A_complex_7oqe_structure
 
 # Align on SF3B1.
-matchmaker #333.1/O to #333.9/2G bring #333.3.1
-close #333.9
+svmodel run matchmaker #$1.1/O to #$1.9/2G bring #$1.3.1
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -42,226 +44,226 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # NAM8
-color #333.1/F #C7A6BE
+svmodel run color #$1.1/F #C7A6BE
 # mRNA
-color #333.1/I #303030
+svmodel run color #$1.1/I #303030
 # PRP42
-color #333.1/E #7F5BA6
+svmodel run color #$1.1/E #7F5BA6
 # SNU71
-color #333.1/J #A95A9B
+svmodel run color #$1.1/J #A95A9B
 # U1 snRNA
-color #333.1/1 #D46BB8
+svmodel run color #$1.1/1 #D46BB8
 # SNU56
-color #333.1/G #D65B96
+svmodel run color #$1.1/G #D65B96
 # SNRPA
-color #333.1/A #C07AB6
+svmodel run color #$1.1/A #C07AB6
 # SNRPC
-color #333.1/C #D7A3CF
+svmodel run color #$1.1/C #D7A3CF
 # U1-Sm SNRPB
-color #333.1/b #EAD7E8
+svmodel run color #$1.1/b #EAD7E8
 # U2-Sm SNRPB
-color #333.1/s #D5F5E3
+svmodel run color #$1.1/s #D5F5E3
 # U1-Sm SNRPD3
-color #333.1/d #EAD7E8
+svmodel run color #$1.1/d #EAD7E8
 # U2-Sm SNRPD3
-color #333.1/v #D5F5E3
+svmodel run color #$1.1/v #D5F5E3
 # U1-Sm SNRPE
-color #333.1/e #EAD7E8
+svmodel run color #$1.1/e #EAD7E8
 # U2-Sm SNRPE
-color #333.1/w #D5F5E3
+svmodel run color #$1.1/w #D5F5E3
 # U1-Sm SNRPF
-color #333.1/f #EAD7E8
+svmodel run color #$1.1/f #EAD7E8
 # U2-Sm SNRPF
-color #333.1/x #D5F5E3
+svmodel run color #$1.1/x #D5F5E3
 # U1-Sm SNRPG
-color #333.1/g #EAD7E8
+svmodel run color #$1.1/g #EAD7E8
 # U2-Sm SNRPG
-color #333.1/y #D5F5E3
+svmodel run color #$1.1/y #D5F5E3
 # U1-Sm SNRPD1
-color #333.1/h #EAD7E8
+svmodel run color #$1.1/h #EAD7E8
 # U2-Sm SNRPD1
-color #333.1/t #D5F5E3
+svmodel run color #$1.1/t #D5F5E3
 # U1-Sm SNRPD2
-color #333.1/i #EAD7E8
+svmodel run color #$1.1/i #EAD7E8
 # U2-Sm SNRPD2
-color #333.1/u #D5F5E3
+svmodel run color #$1.1/u #D5F5E3
 # LUC7L
-color #333.1/H #B03372
+svmodel run color #$1.1/H #B03372
 # PRPF39
-color #333.1/D #E1B8D9
+svmodel run color #$1.1/D #E1B8D9
 # SNRNP70
-color #333.1/B #8C3D78
+svmodel run color #$1.1/B #8C3D78
 # PRPF40A
-color #333.1/K #BA6FA8
+svmodel run color #$1.1/K #BA6FA8
 # SF3B1
-color #333.1/O #D5EAD0
+svmodel run color #$1.1/O #D5EAD0
 # SF3A2
-color #333.1/U #75A074
+svmodel run color #$1.1/U #75A074
 # SF3A1
-color #333.1/V #55947F
+svmodel run color #$1.1/V #55947F
 # SF3A3
-color #333.1/T #9BCF91
+svmodel run color #$1.1/T #9BCF91
 # PHF5A
-color #333.1/S #375A40
+svmodel run color #$1.1/S #375A40
 # SF3B2
-color #333.1/Q #49926C
+svmodel run color #$1.1/Q #49926C
 # SF3B3
-color #333.1/P #487957
+svmodel run color #$1.1/P #487957
 # SF3B4
-color #333.1/R #77B088
+svmodel run color #$1.1/R #77B088
 # SF3B5
-color #333.1/Z #92BB8F
+svmodel run color #$1.1/Z #92BB8F
 # SNRPA1
-color #333.1/W #58D68D
+svmodel run color #$1.1/W #58D68D
 # SNRPB2
-color #333.1/Y #DAF7A6
+svmodel run color #$1.1/Y #DAF7A6
 # DDX46
-color #333.1/p #5BAE8A
+svmodel run color #$1.1/p #5BAE8A
 # U2 snRNA
-color #333.1/2 #71C562
+svmodel run color #$1.1/2 #71C562
 # Named selections for subcomplexes using original deposited chain IDs.
 # RNA/substrate
 # selector_meta {"color":"#303030","family":"RNA","group":"pre-mRNA features","kind":"subcomplex"}
-name pdb_7OQE_RNA_substrate #333.1/I
+svmodel run name pdb_7OQE_RNA_substrate #$1.1/I
 # U1 Sm ring
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_7OQE_U1_Sm_ring #333.1/b,d,e,f,g,h,i
+svmodel run name pdb_7OQE_U1_Sm_ring #$1.1/b,d,e,f,g,h,i
 # U1 snRNP
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_7OQE_U1_snRNP #333.1/1,A,B,C,D,E,F,G,H,J,K
+svmodel run name pdb_7OQE_U1_snRNP #$1.1/1,A,B,C,D,E,F,G,H,J,K
 # U2 Sm ring
 # selector_meta {"color":"#BFE6BF","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7OQE_U2_Sm_ring #333.1/s,t,u,v,w,x,y
+svmodel run name pdb_7OQE_U2_Sm_ring #$1.1/s,t,u,v,w,x,y
 # U2 snRNP
 # selector_meta {"color":"#2F8B4D","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7OQE_U2_snRNP #333.1/2,W,Y,p
+svmodel run name pdb_7OQE_U2_snRNP #$1.1/2,W,Y,p
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7OQE_U2_SF3B #333.1/O,P,Q,R,S,T,U,V,Z
+svmodel run name pdb_7OQE_U2_SF3B #$1.1/O,P,Q,R,S,T,U,V,Z
 # Named selections for resolved substrate RNA features.
 # 5' exon: residues -2--1, splice-site-inference, medium confidence, validation not_applicable
 # selector_meta {"color":"#FF9D00","family":"RNA","feature":"exon_5","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name A_complex_7OQE_5exon #333.1/I:-2--1
+svmodel run name A_complex_7OQE_5exon #$1.1/I:-2--1
 # 5' splice site: residues 1-6, network-scored-motif, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"five_prime_splice_site","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name A_complex_7OQE_5SS #333.1/I:1-6
+svmodel run name A_complex_7OQE_5SS #$1.1/I:1-6
 # intron: residues 1-8;103-128;130-156;246-268, splice-site-inference, medium confidence, validation not_applicable
 # selector_meta {"color":"#303030","family":"RNA","feature":"intron","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name A_complex_7OQE_intron #333.1/I:1-8,103-128,130-156,246-268
+svmodel run name A_complex_7OQE_intron #$1.1/I:1-8,103-128,130-156,246-268
 # branch point region: residues 260-267, network-scored-motif, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"branch_point_region","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name A_complex_7OQE_branch_region #333.1/I:260-267
+svmodel run name A_complex_7OQE_branch_region #$1.1/I:260-267
 # Named selections for resolved snRNA functional regions.
 # U1 snRNA 5' splice-site recognition region: residues 1-10, review-region, medium confidence
 # selector_meta {"color":"#B66AAE","family":"RNA","feature":"U1_5prime_5SS_recognition","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name A_complex_7OQE_U1_5_5SS_recognition #333.1/1:1-10
+svmodel run name A_complex_7OQE_U1_5_5SS_recognition #$1.1/1:1-10
 # U1 snRNA stem-loop 1: residues 11-26;34-45, review-region, low confidence
 # selector_meta {"color":"#BF72B7","family":"RNA","feature":"U1_SL1","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name A_complex_7OQE_U1_SL1 #333.1/1:11-26,34-45
+svmodel run name A_complex_7OQE_U1_SL1 #$1.1/1:11-26,34-45
 # U1 snRNA stem-loop 2: residues 46-95, review-region, low confidence
 # selector_meta {"color":"#AD62A6","family":"RNA","feature":"U1_SL2","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name A_complex_7OQE_U1_SL2 #333.1/1:46-95
+svmodel run name A_complex_7OQE_U1_SL2 #$1.1/1:46-95
 # U1 snRNA Sm site: residues 224-230; 241-247; 553-559, sequence-motif, medium confidence
 # selector_meta {"color":"#C783BF","family":"RNA","feature":"U1_Sm_site","group":"other snRNA regions","group_key":"other_snRNA_regions","kind":"rna_feature"}
-name A_complex_7OQE_U1_Sm_site #333.1/1:224-230|#333.1/1:241-247|#333.1/1:553-559
+svmodel run name A_complex_7OQE_U1_Sm_site #$1.1/1:224-230|#$1.1/1:241-247|#$1.1/1:553-559
 # U2 snRNA branchpoint pairing region: residues 33-42, sequence-motif-neighborhood, medium confidence
 # selector_meta {"color":"#0B6E2D","family":"RNA","feature":"U2_branchpoint_pairing_region","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name A_complex_7OQE_U2_branchpoint_pairing_region #333.1/2:33-42
+svmodel run name A_complex_7OQE_U2_branchpoint_pairing_region #$1.1/2:33-42
 # U2 snRNA stem IIa: residues 46-74;78-80, review-region, low confidence
 # selector_meta {"color":"#167A38","family":"RNA","feature":"U2_stem_IIa","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name A_complex_7OQE_U2_stem_IIa #333.1/2:46-74,78-80
+svmodel run name A_complex_7OQE_U2_stem_IIa #$1.1/2:46-74,78-80
 # RNA feature nucleotide display.
-select #333.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # 5' exon: residues -2--1
-color #333.1/I:-2--1 #FF9D00
-select #333.1/I:-2--1
+svmodel run color #$1.1/I:-2--1 #FF9D00
+svmodel run select #$1.1/I:-2--1
 nucleotides sel fill
 select clear
 # 5'SS: residues 1-6
 # intron: residues 1-8;103-128;130-156;246-268
 # BP region: residues 260-267
 # U1 5'SS recog.: residues 1-10
-color #333.1/1:1-10 #B66AAE
-select #333.1/1:1-10
+svmodel run color #$1.1/1:1-10 #B66AAE
+svmodel run select #$1.1/1:1-10
 nucleotides sel fill
 select clear
 # U1 SL1: residues 11-26;34-45
-color #333.1/1:11-26,34-45 #BF72B7
-select #333.1/1:11-26,34-45
+svmodel run color #$1.1/1:11-26,34-45 #BF72B7
+svmodel run select #$1.1/1:11-26,34-45
 nucleotides sel fill
 select clear
 # U1 SL2: residues 46-95
-color #333.1/1:46-95 #AD62A6
-select #333.1/1:46-95
+svmodel run color #$1.1/1:46-95 #AD62A6
+svmodel run select #$1.1/1:46-95
 nucleotides sel fill
 select clear
 # U1 Sm site: residues 224-230; 241-247; 553-559
-color #333.1/1:224-230|#333.1/1:241-247|#333.1/1:553-559 #C783BF
-select #333.1/1:224-230|#333.1/1:241-247|#333.1/1:553-559
+svmodel run color #$1.1/1:224-230|#$1.1/1:241-247|#$1.1/1:553-559 #C783BF
+svmodel run select #$1.1/1:224-230|#$1.1/1:241-247|#$1.1/1:553-559
 nucleotides sel fill
 select clear
 # U2 BP pairing: residues 33-42
-color #333.1/2:33-42 #0B6E2D
-select #333.1/2:33-42
+svmodel run color #$1.1/2:33-42 #0B6E2D
+svmodel run select #$1.1/2:33-42
 nucleotides sel fill
 select clear
 # U2 stem IIa: residues 46-74;78-80
-color #333.1/2:46-74,78-80 #167A38
-select #333.1/2:46-74,78-80
+svmodel run color #$1.1/2:46-74,78-80 #167A38
+svmodel run select #$1.1/2:46-74,78-80
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #333.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7oqe_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/7oqe_rna_labels.py
 # Online component hierarchy
-name sv_7oqe_protein_0 #333.1/p
-name sv_7oqe_protein_1 #333.1/H
-name sv_7oqe_protein_2 #333.1/F
-name sv_7oqe_protein_3 #333.1/S
-name sv_7oqe_protein_4 #333.1/E
-name sv_7oqe_protein_5 #333.1/D
-name sv_7oqe_protein_6 #333.1/K
-name sv_7oqe_protein_7 #333.1/V
-name sv_7oqe_protein_8 #333.1/U
-name sv_7oqe_protein_9 #333.1/T
-name sv_7oqe_protein_10 #333.1/O
-name sv_7oqe_protein_11 #333.1/Q
-name sv_7oqe_protein_12 #333.1/P
-name sv_7oqe_protein_13 #333.1/R
-name sv_7oqe_protein_14 #333.1/Z
-name sv_7oqe_protein_15 #333.1/B
-name sv_7oqe_protein_16 #333.1/A
-name sv_7oqe_protein_17 #333.1/W
-name sv_7oqe_protein_18 #333.1/Y
-name sv_7oqe_protein_19 #333.1/C
-name sv_7oqe_protein_20 #333.1/G
-name sv_7oqe_protein_21 #333.1/J
-name sv_7oqe_protein_22 #333.1/b
-name sv_7oqe_protein_23 #333.1/h
-name sv_7oqe_protein_24 #333.1/i
-name sv_7oqe_protein_25 #333.1/d
-name sv_7oqe_protein_26 #333.1/e
-name sv_7oqe_protein_27 #333.1/f
-name sv_7oqe_protein_28 #333.1/g
-name sv_7oqe_protein_29 #333.1/s
-name sv_7oqe_protein_30 #333.1/t
-name sv_7oqe_protein_31 #333.1/u
-name sv_7oqe_protein_32 #333.1/v
-name sv_7oqe_protein_33 #333.1/w
-name sv_7oqe_protein_34 #333.1/x
-name sv_7oqe_protein_35 #333.1/y
-name sv_7oqe_rna_0 #333.1/I
-name sv_7oqe_rna_1 #333.1/1
-name sv_7oqe_rna_2 #333.1/2
+svmodel run name sv_7oqe_protein_0 #$1.1/p
+svmodel run name sv_7oqe_protein_1 #$1.1/H
+svmodel run name sv_7oqe_protein_2 #$1.1/F
+svmodel run name sv_7oqe_protein_3 #$1.1/S
+svmodel run name sv_7oqe_protein_4 #$1.1/E
+svmodel run name sv_7oqe_protein_5 #$1.1/D
+svmodel run name sv_7oqe_protein_6 #$1.1/K
+svmodel run name sv_7oqe_protein_7 #$1.1/V
+svmodel run name sv_7oqe_protein_8 #$1.1/U
+svmodel run name sv_7oqe_protein_9 #$1.1/T
+svmodel run name sv_7oqe_protein_10 #$1.1/O
+svmodel run name sv_7oqe_protein_11 #$1.1/Q
+svmodel run name sv_7oqe_protein_12 #$1.1/P
+svmodel run name sv_7oqe_protein_13 #$1.1/R
+svmodel run name sv_7oqe_protein_14 #$1.1/Z
+svmodel run name sv_7oqe_protein_15 #$1.1/B
+svmodel run name sv_7oqe_protein_16 #$1.1/A
+svmodel run name sv_7oqe_protein_17 #$1.1/W
+svmodel run name sv_7oqe_protein_18 #$1.1/Y
+svmodel run name sv_7oqe_protein_19 #$1.1/C
+svmodel run name sv_7oqe_protein_20 #$1.1/G
+svmodel run name sv_7oqe_protein_21 #$1.1/J
+svmodel run name sv_7oqe_protein_22 #$1.1/b
+svmodel run name sv_7oqe_protein_23 #$1.1/h
+svmodel run name sv_7oqe_protein_24 #$1.1/i
+svmodel run name sv_7oqe_protein_25 #$1.1/d
+svmodel run name sv_7oqe_protein_26 #$1.1/e
+svmodel run name sv_7oqe_protein_27 #$1.1/f
+svmodel run name sv_7oqe_protein_28 #$1.1/g
+svmodel run name sv_7oqe_protein_29 #$1.1/s
+svmodel run name sv_7oqe_protein_30 #$1.1/t
+svmodel run name sv_7oqe_protein_31 #$1.1/u
+svmodel run name sv_7oqe_protein_32 #$1.1/v
+svmodel run name sv_7oqe_protein_33 #$1.1/w
+svmodel run name sv_7oqe_protein_34 #$1.1/x
+svmodel run name sv_7oqe_protein_35 #$1.1/y
+svmodel run name sv_7oqe_rna_0 #$1.1/I
+svmodel run name sv_7oqe_rna_1 #$1.1/1
+svmodel run name sv_7oqe_rna_2 #$1.1/2
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/7oqe_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/7oqe_selection_browser.py
 # Compact annotated pre-mRNA alignment; clicking modelled residues focuses them in ChimeraX.
-open https://plaschka-lab.github.io/SpliceVis/rna_references/7oqe_vs_act1_mv_679.modelled.html?viewer=chimerax
+svmodel run open https://plaschka-lab.github.io/SpliceVis/rna_references/7oqe_vs_act1_mv_679.modelled.html?viewer=chimerax&model_id=$1.1
 view
 show nucleic

@@ -89,7 +89,13 @@ very short distances and do not imply strong interactions.
 
 The **ChimeraX scripts** menu offers a model-only script. Other options include
 a primary map, systematic chain IDs and official usage links. Large maps take longer
-to load. The component panel searches proteins and RNA annotations together.
+to load. ChimeraX assigns the lowest free group number to each opened structure.
+For the first structure in an empty session, type `select #1/A` to select chain A.
+The coordinates are `#1.1`, RNA labels are under `#1.2`, and the optional primary
+map is `#1.3.1`. Opening another structure uses the next free number. Saved
+sessions retain the IDs they were saved with.
+
+The component panel searches proteins and RNA annotations together.
 Tick a box to select residues in ChimeraX. Click a component name or magnifier to
 zoom with thin ribbons. **Highlight selected** fades the surrounding structure.
 **Clear selection** clears the checked components and their highlighting.

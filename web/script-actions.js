@@ -35,11 +35,11 @@
     function localizeHelperPaths(text){
       const root = (state.localRepoPath || ".").replace(/\/+$/, "");
       const prefix = root === "." ? "" : `${root}/`;
-      return String(text || "").replace(/^open\s+https:\/\/(?:raw\.githubusercontent\.com\/plaschka-lab\/SpliceVis\/main\/|plaschka-lab\.github\.io\/SpliceVis\/)([^\s]+)/gm, (_, relative) => {
+      return String(text || "").replace(/^((?:svmodel run )?open)\s+https:\/\/(?:raw\.githubusercontent\.com\/plaschka-lab\/SpliceVis\/main\/|plaschka-lab\.github\.io\/SpliceVis\/)([^\s]+)/gm, (_, command, relative) => {
         const [path,query] = relative.split("?");
         const local = `${prefix}${decodeURIComponent(path)}`;
         const target = path.endsWith('.html') && local.startsWith('/') ? `file://${encodeURI(local)}${query?'?'+query:''}` : local;
-        return `open "${target.replaceAll('"','\\"')}"`;
+        return `${command} "${target.replaceAll('"','\\"')}"`;
       });
     }
     function reportScriptError(error, button){

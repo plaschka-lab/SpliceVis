@@ -107,6 +107,9 @@ def reset_structure_view(session, spec, bound_model=_UNBOUND_MODEL, *, clear_sel
 def open_selection_browser(session, spec_path: str) -> None:
     with open(spec_path, "r", encoding="utf-8") as handle:
         spec = json.load(handle)
+    bind = getattr(session, '_splicevis_bind_spec', None)
+    if bind is not None:
+        spec = bind(spec)
     selectors = list(spec.get("selectors", []))
     if not selectors:
         session.logger.info("No spliceosome named selections are available for this structure.")

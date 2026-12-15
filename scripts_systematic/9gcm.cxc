@@ -3,15 +3,17 @@
 # Primary maps, when requested, are downloaded directly from EMDB.
 # Deposited chains are renamed in-session to systematic project IDs.
 
-# Structure group: #607; target model: #607.1; RNA labels: #607.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-open 9gcm id 607.1 name 9GCM
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 607
+svmodel run open 9gcm id $1.1 name 9GCM
 # Rename 9GCM chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #607.1 A,B,C,D TMP001,TMP002,TMP003,TMP004 log false
-changechains #607.1 TMP001,TMP002,TMP003,TMP004 11,XJ,XAK,XAW log false
-rename #607 U11_snRNP_9gcm_structure
+svmodel run changechains #$1.1 A,B,C,D TMP001,TMP002,TMP003,TMP004 log false
+svmodel run changechains #$1.1 TMP001,TMP002,TMP003,TMP004 11,XJ,XAK,XAW log false
+svmodel run rename #$1 U11_snRNP_9gcm_structure
 
 
 # Remove implausibly long deposited covalent bonds before styling.
@@ -40,20 +42,20 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # U11/U12 snRNP: U11 snRNA
-color #607.1/11 #D46BB8
+svmodel run color #$1.1/11 #D46BB8
 # other: C16ORF33
-color #607.1/XJ #A458BB
+svmodel run color #$1.1/XJ #A458BB
 # other: HM1
-color #607.1/XAK #BFA1D9
+svmodel run color #$1.1/XAK #BFA1D9
 # other: PDCD7
-color #607.1/XAW #CFC7DB
+svmodel run color #$1.1/XAW #CFC7DB
 # Named selections for systematic-chain subcomplexes.
 # U11/U12 snRNP
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_9GCM_U11_U12_snRNP #607.1/11
+svmodel run name pdb_9GCM_U11_U12_snRNP #$1.1/11
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9GCM_other #607.1/XAK,XAW,XJ
+svmodel run name pdb_9GCM_other #$1.1/XAK,XAW,XJ
 
 # Model-independent named selections for all renamed systematic-chain models.
 # RNA-binding
@@ -96,14 +98,14 @@ name spliceosome_U6_snRNP /6
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
 name spliceosome_other /X4,XAE,XAK,XAW,XBD,XJ,XM
 # Online component hierarchy
-name sv_9gcm_protein_0 #607.1/XJ
-name sv_9gcm_protein_1 #607.1/XAK
-name sv_9gcm_protein_2 #607.1/XAW
-name sv_9gcm_rna_0 #607.1/11
+svmodel run name sv_9gcm_protein_0 #$1.1/XJ
+svmodel run name sv_9gcm_protein_1 #$1.1/XAK
+svmodel run name sv_9gcm_protein_2 #$1.1/XAW
+svmodel run name sv_9gcm_rna_0 #$1.1/11
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/9gcm_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/9gcm_selection_browser.py
 view
 show nucleic
