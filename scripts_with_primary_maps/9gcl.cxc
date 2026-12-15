@@ -3,12 +3,14 @@
 # Primary maps, when requested, are downloaded directly from EMDB.
 # Original deposited chain identifiers are used.
 
-# Structure group: #606; target model: #606.1; RNA labels: #606.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 9gcl id 606.1 name 9GCL
-open emdb:51233 id 606.3.1 name U11_snRNP_9gcl_EMD-51233_primary_map
-volume #606.3.1 color #ffffff80
-rename #606 U11_snRNP_9gcl_structure
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 606
+svmodel run open 9gcl id $1.1 name 9GCL
+svmodel run open emdb:51233 id $1.3.1 name U11_snRNP_9gcl_EMD-51233_primary_map
+svmodel run volume #$1.3.1 color #ffffff80
+svmodel run rename #$1 U11_snRNP_9gcl_structure
 
 
 # Remove implausibly long deposited covalent bonds before styling.
@@ -37,70 +39,70 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # ZMAT5
-color #606.1/E #67A6C1
+svmodel run color #$1.1/E #67A6C1
 # U1-Sm SNRPD1
-color #606.1/h #EAD7E8
+svmodel run color #$1.1/h #EAD7E8
 # U1-Sm SNRPD3
-color #606.1/j #EAD7E8
+svmodel run color #$1.1/j #EAD7E8
 # U1-Sm SNRPB
-color #606.1/k #EAD7E8
+svmodel run color #$1.1/k #EAD7E8
 # U1-Sm SNRPE
-color #606.1/l #EAD7E8
+svmodel run color #$1.1/l #EAD7E8
 # U1-Sm SNRPF
-color #606.1/m #EAD7E8
+svmodel run color #$1.1/m #EAD7E8
 # U1-Sm SNRPG
-color #606.1/n #EAD7E8
+svmodel run color #$1.1/n #EAD7E8
 # C6ORF151
-color #606.1/F #CA7DCA
+svmodel run color #$1.1/F #CA7DCA
 # U1-Sm SNRPD2
-color #606.1/i #EAD7E8
+svmodel run color #$1.1/i #EAD7E8
 # U11 snRNA
-color #606.1/A #D46BB8
+svmodel run color #$1.1/A #D46BB8
 # Named selections for subcomplexes using original deposited chain IDs.
 # RNA-binding
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9GCL_RNA_binding #606.1/E
+svmodel run name pdb_9GCL_RNA_binding #$1.1/E
 # U1 Sm ring
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_9GCL_U1_Sm_ring #606.1/h,i,j,k,l,m,n
+svmodel run name pdb_9GCL_U1_Sm_ring #$1.1/h,i,j,k,l,m,n
 # U11/U12 snRNP
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_9GCL_U11_U12_snRNP #606.1/A
+svmodel run name pdb_9GCL_U11_U12_snRNP #$1.1/A
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9GCL_other #606.1/F
+svmodel run name pdb_9GCL_other #$1.1/F
 # Named selections for resolved snRNA functional regions.
 # U11 snRNA 5' splice-site recognition region: residues 5-7, reference-alignment, high confidence
 # selector_meta {"color":"#B66AAE","family":"RNA","feature":"U11_5prime_5SS_recognition","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name U11_snRNP_9GCL_U11_5_5SS_recognition #606.1/A:5-7
+svmodel run name U11_snRNP_9GCL_U11_5_5SS_recognition #$1.1/A:5-7
 # RNA feature nucleotide display.
-select #606.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # U11 5'SS recog.: residues 5-7
-color #606.1/A:5-7 #B66AAE
-select #606.1/A:5-7
+svmodel run color #$1.1/A:5-7 #B66AAE
+svmodel run select #$1.1/A:5-7
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #606.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9gcl_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9gcl_rna_labels.py
 # Online component hierarchy
-name sv_9gcl_protein_0 #606.1/F
-name sv_9gcl_protein_1 #606.1/l
-name sv_9gcl_protein_2 #606.1/m
-name sv_9gcl_protein_3 #606.1/n
-name sv_9gcl_protein_4 #606.1/h
-name sv_9gcl_protein_5 #606.1/i
-name sv_9gcl_protein_6 #606.1/j
-name sv_9gcl_protein_7 #606.1/k
-name sv_9gcl_protein_8 #606.1/E
-name sv_9gcl_rna_0 #606.1/A
+svmodel run name sv_9gcl_protein_0 #$1.1/F
+svmodel run name sv_9gcl_protein_1 #$1.1/l
+svmodel run name sv_9gcl_protein_2 #$1.1/m
+svmodel run name sv_9gcl_protein_3 #$1.1/n
+svmodel run name sv_9gcl_protein_4 #$1.1/h
+svmodel run name sv_9gcl_protein_5 #$1.1/i
+svmodel run name sv_9gcl_protein_6 #$1.1/j
+svmodel run name sv_9gcl_protein_7 #$1.1/k
+svmodel run name sv_9gcl_protein_8 #$1.1/E
+svmodel run name sv_9gcl_rna_0 #$1.1/A
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9gcl_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9gcl_selection_browser.py
 view
 show nucleic

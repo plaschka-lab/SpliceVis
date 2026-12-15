@@ -4,23 +4,25 @@
 # Deposited chains are renamed in-session to systematic project IDs.
 
 # Shared anchor frame: 8H6L
-# Structure group: #334; target model: #334.1; RNA labels: #334.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 334.9 name 8H6L_anchor
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 334
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
 # Rename 8H6L_anchor chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #334.9 2A,2B,2C,2D,2E,2F,2G,2H,2I,2J,2K,2L,2M,2a,2b,2c,2d,2e,2f,2g,4A,4B,4C,4D,4E,4F,4G,4H,4I,4J,4Z,4a,4b,4c,4d,4e,4f,4g,5A,5B,5C,5D,5E,5a,5b,5c,5d,5e,5f,5g,6A,6a,6b,6c,6d,6e,6f,6g,A TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 log false
-changechains #334.9 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 2,2K,2L,2H,2I,2J,2A,2B,2C,2D,2F,2G,2E,2SB,2S1,2S2,2SF,2SE,2SG,2S3,4,4A,4B,4C,4D,6B,5D,X4,XAE,5H,XBD,4SB,4S1,4S2,4SF,4SE,4SG,4S3,5,5A,5C,5B,5E,5SB,5S1,5S2,5SF,5SE,5SG,5S3,6,6L2,6L3,6L4,6L5,6L6,6L7,6L8,M log false
-open 7vpx id 334.1 name 7VPX
+svmodel run changechains #$1.9 2A,2B,2C,2D,2E,2F,2G,2H,2I,2J,2K,2L,2M,2a,2b,2c,2d,2e,2f,2g,4A,4B,4C,4D,4E,4F,4G,4H,4I,4J,4Z,4a,4b,4c,4d,4e,4f,4g,5A,5B,5C,5D,5E,5a,5b,5c,5d,5e,5f,5g,6A,6a,6b,6c,6d,6e,6f,6g,A TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 log false
+svmodel run changechains #$1.9 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035,TMP036,TMP037,TMP038,TMP039,TMP040,TMP041,TMP042,TMP043,TMP044,TMP045,TMP046,TMP047,TMP048,TMP049,TMP050,TMP051,TMP052,TMP053,TMP054,TMP055,TMP056,TMP057,TMP058,TMP059 2,2K,2L,2H,2I,2J,2A,2B,2C,2D,2F,2G,2E,2SB,2S1,2S2,2SF,2SE,2SG,2S3,4,4A,4B,4C,4D,6B,5D,X4,XAE,5H,XBD,4SB,4S1,4S2,4SF,4SE,4SG,4S3,5,5A,5C,5B,5E,5SB,5S1,5S2,5SF,5SE,5SG,5S3,6,6L2,6L3,6L4,6L5,6L6,6L7,6L8,M log false
+svmodel run open 7vpx id $1.1 name 7VPX
 # Rename 7VPX chains to systematic project IDs.
 # Temporary safe-harbor IDs avoid collisions with deposited or target chain IDs.
-changechains #334.1 1,2,3,4,5,6,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,a,b,c,d,e,f,g,h,i,j,k,l,m,n TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035 log false
-changechains #334.1 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035 2A,2B,2C,2D,2E,2G,2H,2I,2J,XBC,2M,2K,2L,2,MA,XAA,MB,1,1B,1C,1A,2S2,2SF,2SE,2SG,2S3,2SB,2S1,1S1,1S2,1S3,1SB,1SE,1SF,1SG log false
-rename #334 A_complex_7vpx_structure
+svmodel run changechains #$1.1 1,2,3,4,5,6,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,a,b,c,d,e,f,g,h,i,j,k,l,m,n TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035 log false
+svmodel run changechains #$1.1 TMP001,TMP002,TMP003,TMP004,TMP005,TMP006,TMP007,TMP008,TMP009,TMP010,TMP011,TMP012,TMP013,TMP014,TMP015,TMP016,TMP017,TMP018,TMP019,TMP020,TMP021,TMP022,TMP023,TMP024,TMP025,TMP026,TMP027,TMP028,TMP029,TMP030,TMP031,TMP032,TMP033,TMP034,TMP035 2A,2B,2C,2D,2E,2G,2H,2I,2J,XBC,2M,2K,2L,2,MA,XAA,MB,1,1B,1C,1A,2S2,2SF,2SE,2SG,2S3,2SB,2S1,1S1,1S2,1S3,1SB,1SE,1SF,1SG log false
+svmodel run rename #$1 A_complex_7vpx_structure
 
 # Align on SF3B1.
-matchmaker #334.1/2A to #334.9/2A
-close #334.9
+svmodel run matchmaker #$1.1/2A to #$1.9/2A
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -48,97 +50,97 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # U2/SF3B: SF3A2
-color #334.1/2I #75A074
+svmodel run color #$1.1/2I #75A074
 # other: SF1
-color #334.1/XBC #8A7354
+svmodel run color #$1.1/XBC #8A7354
 # other: DNAJC8
-color #334.1/XAA #6E86A6
+svmodel run color #$1.1/XAA #6E86A6
 # U2 snRNP: U2 snRNA
-color #334.1/2 #71C562
+svmodel run color #$1.1/2 #71C562
 # U2/SF3B: SF3B1
-color #334.1/2A #D5EAD0
+svmodel run color #$1.1/2A #D5EAD0
 # U2/SF3B: SF3B2
-color #334.1/2B #49926C
+svmodel run color #$1.1/2B #49926C
 # U2/SF3B: SF3B3
-color #334.1/2C #487957
+svmodel run color #$1.1/2C #487957
 # U2/SF3B: SF3B4
-color #334.1/2D #77B088
+svmodel run color #$1.1/2D #77B088
 # U2/SF3B: SF3B5
-color #334.1/2E #92BB8F
+svmodel run color #$1.1/2E #92BB8F
 # U2/SF3B: SF3A1
-color #334.1/2H #55947F
+svmodel run color #$1.1/2H #55947F
 # U2/SF3B: SF3A3
-color #334.1/2J #9BCF91
+svmodel run color #$1.1/2J #9BCF91
 # U2 snRNP: DDX46
-color #334.1/2M #5BAE8A
+svmodel run color #$1.1/2M #5BAE8A
 # U2 snRNP: SNRPA1
-color #334.1/2K #58D68D
+svmodel run color #$1.1/2K #58D68D
 # U2 snRNP: SNRPB2
-color #334.1/2L #DAF7A6
+svmodel run color #$1.1/2L #DAF7A6
 # U2 Sm ring: U2-Sm SNRPD2
-color #334.1/2S2 #D5F5E3
+svmodel run color #$1.1/2S2 #D5F5E3
 # U1 Sm ring: U1-Sm SNRPD2
-color #334.1/1S2 #EAD7E8
+svmodel run color #$1.1/1S2 #EAD7E8
 # U2 Sm ring: U2-Sm SNRPF
-color #334.1/2SF #D5F5E3
+svmodel run color #$1.1/2SF #D5F5E3
 # U1 Sm ring: U1-Sm SNRPF
-color #334.1/1SF #EAD7E8
+svmodel run color #$1.1/1SF #EAD7E8
 # U2 Sm ring: U2-Sm SNRPE
-color #334.1/2SE #D5F5E3
+svmodel run color #$1.1/2SE #D5F5E3
 # U1 Sm ring: U1-Sm SNRPE
-color #334.1/1SE #EAD7E8
+svmodel run color #$1.1/1SE #EAD7E8
 # U2 Sm ring: U2-Sm SNRPG
-color #334.1/2SG #D5F5E3
+svmodel run color #$1.1/2SG #D5F5E3
 # U1 Sm ring: U1-Sm SNRPG
-color #334.1/1SG #EAD7E8
+svmodel run color #$1.1/1SG #EAD7E8
 # U2 Sm ring: U2-Sm SNRPD3
-color #334.1/2S3 #D5F5E3
+svmodel run color #$1.1/2S3 #D5F5E3
 # U1 Sm ring: U1-Sm SNRPD3
-color #334.1/1S3 #EAD7E8
+svmodel run color #$1.1/1S3 #EAD7E8
 # U2 Sm ring: U2-Sm SNRPB
-color #334.1/2SB #D5F5E3
+svmodel run color #$1.1/2SB #D5F5E3
 # U1 Sm ring: U1-Sm SNRPB
-color #334.1/1SB #EAD7E8
+svmodel run color #$1.1/1SB #EAD7E8
 # U2 Sm ring: U2-Sm SNRPD1
-color #334.1/2S1 #D5F5E3
+svmodel run color #$1.1/2S1 #D5F5E3
 # U1 Sm ring: U1-Sm SNRPD1
-color #334.1/1S1 #EAD7E8
+svmodel run color #$1.1/1S1 #EAD7E8
 # RNA/substrate: mRNA
-color #334.1/MA #303030
+svmodel run color #$1.1/MA #303030
 # RNA/substrate: mRNA
-color #334.1/MB #303030
+svmodel run color #$1.1/MB #303030
 # U1 snRNP: U1 snRNA
-color #334.1/1 #D46BB8
+svmodel run color #$1.1/1 #D46BB8
 # U1 snRNP: SNRNP70
-color #334.1/1A #8C3D78
+svmodel run color #$1.1/1A #8C3D78
 # U1 snRNP: SNRPA
-color #334.1/1B #C07AB6
+svmodel run color #$1.1/1B #C07AB6
 # U1 snRNP: SNRPC
-color #334.1/1C #D7A3CF
+svmodel run color #$1.1/1C #D7A3CF
 # U2/SF3B: PHF5A
-color #334.1/2G #375A40
+svmodel run color #$1.1/2G #375A40
 # Named selections for systematic-chain subcomplexes.
 # RNA/substrate
 # selector_meta {"color":"#303030","family":"RNA","group":"pre-mRNA features","kind":"subcomplex"}
-name pdb_7VPX_RNA_substrate #334.1/MA,MB
+svmodel run name pdb_7VPX_RNA_substrate #$1.1/MA,MB
 # U1 Sm ring
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_7VPX_U1_Sm_ring #334.1/1S1,1S2,1S3,1SB,1SE,1SF,1SG
+svmodel run name pdb_7VPX_U1_Sm_ring #$1.1/1S1,1S2,1S3,1SB,1SE,1SF,1SG
 # U1 snRNP
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_7VPX_U1_snRNP #334.1/1,1A,1B,1C
+svmodel run name pdb_7VPX_U1_snRNP #$1.1/1,1A,1B,1C
 # U2 Sm ring
 # selector_meta {"color":"#BFE6BF","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7VPX_U2_Sm_ring #334.1/2S1,2S2,2S3,2SB,2SE,2SF,2SG
+svmodel run name pdb_7VPX_U2_Sm_ring #$1.1/2S1,2S2,2S3,2SB,2SE,2SF,2SG
 # U2 snRNP
 # selector_meta {"color":"#2F8B4D","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7VPX_U2_snRNP #334.1/2,2K,2L,2M
+svmodel run name pdb_7VPX_U2_snRNP #$1.1/2,2K,2L,2M
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_7VPX_U2_SF3B #334.1/2A,2B,2C,2D,2E,2G,2H,2I,2J
+svmodel run name pdb_7VPX_U2_SF3B #$1.1/2A,2B,2C,2D,2E,2G,2H,2I,2J
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_7VPX_other #334.1/XAA,XBC
+svmodel run name pdb_7VPX_other #$1.1/XAA,XBC
 
 # Model-independent named selections for all renamed systematic-chain models.
 # Disassembly factors
@@ -225,117 +227,117 @@ name spliceosome_other /X0,X1,X2,X3,X4,X5,X6,X7,X8,X9A,X9B,XA,XA0,XA1,XA2,XA3,XA
 # Named selections for resolved substrate RNA features.
 # branch point region: residues 27-41, five-ss-inference; manual-review-correction, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"branch_point_region","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name A_complex_7VPX_branch_region #334.1/MA:27-41
+svmodel run name A_complex_7VPX_branch_region #$1.1/MA:27-41
 # 5' exon: residues -1-0, five-ss-inference; manual-review-correction, high confidence, validation validated
 # selector_meta {"color":"#FF9D00","family":"RNA","feature":"exon_5","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name A_complex_7VPX_5exon #334.1/MB:-1-0
+svmodel run name A_complex_7VPX_5exon #$1.1/MB:-1-0
 # downstream intron segment: residues 1-8, five-ss-inference; manual-review-correction, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"downstream_intron_segment","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name A_complex_7VPX_downstream_intron_segment #334.1/MB:1-8
+svmodel run name A_complex_7VPX_downstream_intron_segment #$1.1/MB:1-8
 # 5' splice site: residues 1-6, component-name; manual-review-correction, high confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"five_prime_splice_site","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name A_complex_7VPX_5SS #334.1/MB:1-6
+svmodel run name A_complex_7VPX_5SS #$1.1/MB:1-6
 # Named selections for resolved snRNA functional regions.
 # U1 snRNA 5' splice-site recognition region: residues 1-10, review-region, medium confidence
 # selector_meta {"color":"#B66AAE","family":"RNA","feature":"U1_5prime_5SS_recognition","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name A_complex_7VPX_U1_5_5SS_recognition #334.1/1:1-10
+svmodel run name A_complex_7VPX_U1_5_5SS_recognition #$1.1/1:1-10
 # U1 snRNA stem-loop 1: residues 11-45, review-region, low confidence
 # selector_meta {"color":"#BF72B7","family":"RNA","feature":"U1_SL1","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name A_complex_7VPX_U1_SL1 #334.1/1:11-45
+svmodel run name A_complex_7VPX_U1_SL1 #$1.1/1:11-45
 # U1 snRNA stem-loop 2: residues 46-95, review-region, low confidence
 # selector_meta {"color":"#AD62A6","family":"RNA","feature":"U1_SL2","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name A_complex_7VPX_U1_SL2 #334.1/1:46-95
+svmodel run name A_complex_7VPX_U1_SL2 #$1.1/1:46-95
 # U2 snRNA branchpoint pairing region: residues 34-41, sequence-motif-neighborhood, medium confidence
 # selector_meta {"color":"#0B6E2D","family":"RNA","feature":"U2_branchpoint_pairing_region","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name A_complex_7VPX_U2_branchpoint_pairing_region #334.1/2:34-41
+svmodel run name A_complex_7VPX_U2_branchpoint_pairing_region #$1.1/2:34-41
 # U2 snRNA stem IIa: residues 46-65;69-73;81-82, review-region, low confidence
 # selector_meta {"color":"#167A38","family":"RNA","feature":"U2_stem_IIa","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name A_complex_7VPX_U2_stem_IIa #334.1/2:46-65,69-73,81-82
+svmodel run name A_complex_7VPX_U2_stem_IIa #$1.1/2:46-65,69-73,81-82
 # U2 snRNA Sm site: residues 99-105, sequence-motif, medium confidence
 # selector_meta {"color":"#2F8B4D","family":"RNA","feature":"U2_Sm_site","group":"other snRNA regions","group_key":"other_snRNA_regions","kind":"rna_feature"}
-name A_complex_7VPX_U2_Sm_site #334.1/2:99-105
+svmodel run name A_complex_7VPX_U2_Sm_site #$1.1/2:99-105
 # RNA feature nucleotide display.
-select #334.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # BP region: residues 27-41
 # 5' exon: residues -1-0
-color #334.1/MB:-1-0 #FF9D00
-select #334.1/MB:-1-0
+svmodel run color #$1.1/MB:-1-0 #FF9D00
+svmodel run select #$1.1/MB:-1-0
 nucleotides sel fill
 select clear
 # downstream intron: residues 1-8
 # 5'SS: residues 1-6
 # U1 5'SS recog.: residues 1-10
-color #334.1/1:1-10 #B66AAE
-select #334.1/1:1-10
+svmodel run color #$1.1/1:1-10 #B66AAE
+svmodel run select #$1.1/1:1-10
 nucleotides sel fill
 select clear
 # U1 SL1: residues 11-45
-color #334.1/1:11-45 #BF72B7
-select #334.1/1:11-45
+svmodel run color #$1.1/1:11-45 #BF72B7
+svmodel run select #$1.1/1:11-45
 nucleotides sel fill
 select clear
 # U1 SL2: residues 46-95
-color #334.1/1:46-95 #AD62A6
-select #334.1/1:46-95
+svmodel run color #$1.1/1:46-95 #AD62A6
+svmodel run select #$1.1/1:46-95
 nucleotides sel fill
 select clear
 # U2 BP pairing: residues 34-41
-color #334.1/2:34-41 #0B6E2D
-select #334.1/2:34-41
+svmodel run color #$1.1/2:34-41 #0B6E2D
+svmodel run select #$1.1/2:34-41
 nucleotides sel fill
 select clear
 # U2 stem IIa: residues 46-65;69-73;81-82
-color #334.1/2:46-65,69-73,81-82 #167A38
-select #334.1/2:46-65,69-73,81-82
+svmodel run color #$1.1/2:46-65,69-73,81-82 #167A38
+svmodel run select #$1.1/2:46-65,69-73,81-82
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #334.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/7vpx_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/label_scripts/7vpx_rna_labels.py
 # Online component hierarchy
-name sv_7vpx_protein_0 #334.1/2M
-name sv_7vpx_protein_1 #334.1/XAA
-name sv_7vpx_protein_2 #334.1/2G
-name sv_7vpx_protein_3 #334.1/XBC
-name sv_7vpx_protein_4 #334.1/2H
-name sv_7vpx_protein_5 #334.1/2I
-name sv_7vpx_protein_6 #334.1/2J
-name sv_7vpx_protein_7 #334.1/2A
-name sv_7vpx_protein_8 #334.1/2B
-name sv_7vpx_protein_9 #334.1/2C
-name sv_7vpx_protein_10 #334.1/2D
-name sv_7vpx_protein_11 #334.1/2E
-name sv_7vpx_protein_12 #334.1/1A
-name sv_7vpx_protein_13 #334.1/1B
-name sv_7vpx_protein_14 #334.1/2K
-name sv_7vpx_protein_15 #334.1/2L
-name sv_7vpx_protein_16 #334.1/1C
-name sv_7vpx_protein_17 #334.1/1SB
-name sv_7vpx_protein_18 #334.1/1S1
-name sv_7vpx_protein_19 #334.1/1S2
-name sv_7vpx_protein_20 #334.1/1S3
-name sv_7vpx_protein_21 #334.1/1SE
-name sv_7vpx_protein_22 #334.1/1SF
-name sv_7vpx_protein_23 #334.1/1SG
-name sv_7vpx_protein_24 #334.1/2SB
-name sv_7vpx_protein_25 #334.1/2S1
-name sv_7vpx_protein_26 #334.1/2S2
-name sv_7vpx_protein_27 #334.1/2S3
-name sv_7vpx_protein_28 #334.1/2SE
-name sv_7vpx_protein_29 #334.1/2SF
-name sv_7vpx_protein_30 #334.1/2SG
-name sv_7vpx_rna_0 #334.1/MA,MB
-name sv_7vpx_rna_1 #334.1/1
-name sv_7vpx_rna_2 #334.1/2
+svmodel run name sv_7vpx_protein_0 #$1.1/2M
+svmodel run name sv_7vpx_protein_1 #$1.1/XAA
+svmodel run name sv_7vpx_protein_2 #$1.1/2G
+svmodel run name sv_7vpx_protein_3 #$1.1/XBC
+svmodel run name sv_7vpx_protein_4 #$1.1/2H
+svmodel run name sv_7vpx_protein_5 #$1.1/2I
+svmodel run name sv_7vpx_protein_6 #$1.1/2J
+svmodel run name sv_7vpx_protein_7 #$1.1/2A
+svmodel run name sv_7vpx_protein_8 #$1.1/2B
+svmodel run name sv_7vpx_protein_9 #$1.1/2C
+svmodel run name sv_7vpx_protein_10 #$1.1/2D
+svmodel run name sv_7vpx_protein_11 #$1.1/2E
+svmodel run name sv_7vpx_protein_12 #$1.1/1A
+svmodel run name sv_7vpx_protein_13 #$1.1/1B
+svmodel run name sv_7vpx_protein_14 #$1.1/2K
+svmodel run name sv_7vpx_protein_15 #$1.1/2L
+svmodel run name sv_7vpx_protein_16 #$1.1/1C
+svmodel run name sv_7vpx_protein_17 #$1.1/1SB
+svmodel run name sv_7vpx_protein_18 #$1.1/1S1
+svmodel run name sv_7vpx_protein_19 #$1.1/1S2
+svmodel run name sv_7vpx_protein_20 #$1.1/1S3
+svmodel run name sv_7vpx_protein_21 #$1.1/1SE
+svmodel run name sv_7vpx_protein_22 #$1.1/1SF
+svmodel run name sv_7vpx_protein_23 #$1.1/1SG
+svmodel run name sv_7vpx_protein_24 #$1.1/2SB
+svmodel run name sv_7vpx_protein_25 #$1.1/2S1
+svmodel run name sv_7vpx_protein_26 #$1.1/2S2
+svmodel run name sv_7vpx_protein_27 #$1.1/2S3
+svmodel run name sv_7vpx_protein_28 #$1.1/2SE
+svmodel run name sv_7vpx_protein_29 #$1.1/2SF
+svmodel run name sv_7vpx_protein_30 #$1.1/2SG
+svmodel run name sv_7vpx_rna_0 #$1.1/MA,MB
+svmodel run name sv_7vpx_rna_1 #$1.1/1
+svmodel run name sv_7vpx_rna_2 #$1.1/2
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/7vpx_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts_systematic/selection_browser_scripts/7vpx_selection_browser.py
 # Compact annotated pre-mRNA alignment; clicking modelled residues focuses them in ChimeraX.
-open https://plaschka-lab.github.io/SpliceVis/rna_references/7vpx_vs_minx_exon_7vpx_259.modelled.html?viewer=chimerax&chain_ids=systematic
+svmodel run open https://plaschka-lab.github.io/SpliceVis/rna_references/7vpx_vs_minx_exon_7vpx_259.modelled.html?viewer=chimerax&chain_ids=systematic&model_id=$1.1
 view
 show nucleic

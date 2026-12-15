@@ -4,14 +4,16 @@
 # Original deposited chain identifiers are used.
 
 # Shared anchor frame: 8H6L
-# Structure group: #302; target model: #302.1; RNA labels: #302.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 302.9 name 8H6L_anchor
-open 3pgw id 302.1 name 3PGW
-rename #302 U1_snRNP_3pgw_structure
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 302
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
+svmodel run open 3pgw id $1.1 name 3PGW
+svmodel run rename #$1 U1_snRNP_3pgw_structure
 
 # No PRPF8 or SF3B1 chain was detected; anchor is closed without alignment.
-close #302.9
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -39,103 +41,103 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # SNRPA
-color #302.1/A #C07AB6
+svmodel run color #$1.1/A #C07AB6
 # SNRPA
-color #302.1/P #C07AB6
+svmodel run color #$1.1/P #C07AB6
 # SNRNP70
-color #302.1/L #8C3D78
+svmodel run color #$1.1/L #8C3D78
 # SNRNP70
-color #302.1/S #8C3D78
+svmodel run color #$1.1/S #8C3D78
 # U1-Sm SNRPD3
-color #302.1/W #EAD7E8
+svmodel run color #$1.1/W #EAD7E8
 # U1-Sm SNRPD3
-color #302.1/Z #EAD7E8
+svmodel run color #$1.1/Z #EAD7E8
 # U1-Sm SNRPB
-color #302.1/B #EAD7E8
+svmodel run color #$1.1/B #EAD7E8
 # U1-Sm SNRPB
-color #302.1/Q #EAD7E8
+svmodel run color #$1.1/Q #EAD7E8
 # U1-Sm SNRPD1
-color #302.1/U #EAD7E8
+svmodel run color #$1.1/U #EAD7E8
 # U1-Sm SNRPD1
-color #302.1/X #EAD7E8
+svmodel run color #$1.1/X #EAD7E8
 # U1-Sm SNRPD2
-color #302.1/V #EAD7E8
+svmodel run color #$1.1/V #EAD7E8
 # U1-Sm SNRPD2
-color #302.1/Y #EAD7E8
+svmodel run color #$1.1/Y #EAD7E8
 # U1-Sm SNRPF
-color #302.1/F #EAD7E8
+svmodel run color #$1.1/F #EAD7E8
 # U1-Sm SNRPF
-color #302.1/I #EAD7E8
+svmodel run color #$1.1/I #EAD7E8
 # U1-Sm SNRPE
-color #302.1/E #EAD7E8
+svmodel run color #$1.1/E #EAD7E8
 # U1-Sm SNRPE
-color #302.1/H #EAD7E8
+svmodel run color #$1.1/H #EAD7E8
 # U1-Sm SNRPG
-color #302.1/G #EAD7E8
+svmodel run color #$1.1/G #EAD7E8
 # U1-Sm SNRPG
-color #302.1/J #EAD7E8
+svmodel run color #$1.1/J #EAD7E8
 # U1 snRNA
-color #302.1/N #D46BB8
+svmodel run color #$1.1/N #D46BB8
 # U1 snRNA
-color #302.1/R #D46BB8
+svmodel run color #$1.1/R #D46BB8
 # Named selections for subcomplexes using original deposited chain IDs.
 # U1 Sm ring
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_3PGW_U1_Sm_ring #302.1/B,E,F,G,H,I,J,Q,U,V,W,X,Y,Z
+svmodel run name pdb_3PGW_U1_Sm_ring #$1.1/B,E,F,G,H,I,J,Q,U,V,W,X,Y,Z
 # U1 snRNP
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_3PGW_U1_snRNP #302.1/A,L,N,P,R,S
+svmodel run name pdb_3PGW_U1_snRNP #$1.1/A,L,N,P,R,S
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_3PGW_other #302.1/D,M
+svmodel run name pdb_3PGW_other #$1.1/D,M
 # Named selections for resolved snRNA functional regions.
 # U1 snRNA 5' splice-site recognition region: residues 2-10, review-region, medium confidence
 # selector_meta {"color":"#B66AAE","family":"RNA","feature":"U1_5prime_5SS_recognition","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name U1_snRNP_3PGW_U1_5_5SS_recognition #302.1/N:2-10|#302.1/R:2-10
+svmodel run name U1_snRNP_3PGW_U1_5_5SS_recognition #$1.1/N:2-10|#$1.1/R:2-10
 # U1 snRNA stem-loop 1: residues 11-45, review-region, low confidence
 # selector_meta {"color":"#BF72B7","family":"RNA","feature":"U1_SL1","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name U1_snRNP_3PGW_U1_SL1 #302.1/N:11-45|#302.1/R:11-45
+svmodel run name U1_snRNP_3PGW_U1_SL1 #$1.1/N:11-45|#$1.1/R:11-45
 # U1 snRNA stem-loop 2: residues 46-95, review-region, low confidence
 # selector_meta {"color":"#AD62A6","family":"RNA","feature":"U1_SL2","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
-name U1_snRNP_3PGW_U1_SL2 #302.1/N:46-95|#302.1/R:46-95
+svmodel run name U1_snRNP_3PGW_U1_SL2 #$1.1/N:46-95|#$1.1/R:46-95
 # RNA feature nucleotide display.
-select #302.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # U1 5'SS recog.: residues 2-10
-color #302.1/N:2-10|#302.1/R:2-10 #B66AAE
-select #302.1/N:2-10|#302.1/R:2-10
+svmodel run color #$1.1/N:2-10|#$1.1/R:2-10 #B66AAE
+svmodel run select #$1.1/N:2-10|#$1.1/R:2-10
 nucleotides sel fill
 select clear
 # U1 SL1: residues 11-45
-color #302.1/N:11-45|#302.1/R:11-45 #BF72B7
-select #302.1/N:11-45|#302.1/R:11-45
+svmodel run color #$1.1/N:11-45|#$1.1/R:11-45 #BF72B7
+svmodel run select #$1.1/N:11-45|#$1.1/R:11-45
 nucleotides sel fill
 select clear
 # U1 SL2: residues 46-95
-color #302.1/N:46-95|#302.1/R:46-95 #AD62A6
-select #302.1/N:46-95|#302.1/R:46-95
+svmodel run color #$1.1/N:46-95|#$1.1/R:46-95 #AD62A6
+svmodel run select #$1.1/N:46-95|#$1.1/R:46-95
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #302.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/3pgw_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/3pgw_rna_labels.py
 # Online component hierarchy
-name sv_3pgw_protein_0 #302.1/L,S
-name sv_3pgw_protein_1 #302.1/A,P
-name sv_3pgw_protein_2 #302.1/B,Q
-name sv_3pgw_protein_3 #302.1/U,X
-name sv_3pgw_protein_4 #302.1/V,Y
-name sv_3pgw_protein_5 #302.1/W,Z
-name sv_3pgw_protein_6 #302.1/E,H
-name sv_3pgw_protein_7 #302.1/F,I
-name sv_3pgw_protein_8 #302.1/G,J
-name sv_3pgw_rna_0 #302.1/N,R
+svmodel run name sv_3pgw_protein_0 #$1.1/L,S
+svmodel run name sv_3pgw_protein_1 #$1.1/A,P
+svmodel run name sv_3pgw_protein_2 #$1.1/B,Q
+svmodel run name sv_3pgw_protein_3 #$1.1/U,X
+svmodel run name sv_3pgw_protein_4 #$1.1/V,Y
+svmodel run name sv_3pgw_protein_5 #$1.1/W,Z
+svmodel run name sv_3pgw_protein_6 #$1.1/E,H
+svmodel run name sv_3pgw_protein_7 #$1.1/F,I
+svmodel run name sv_3pgw_protein_8 #$1.1/G,J
+svmodel run name sv_3pgw_rna_0 #$1.1/N,R
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/3pgw_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/3pgw_selection_browser.py
 view
 show nucleic

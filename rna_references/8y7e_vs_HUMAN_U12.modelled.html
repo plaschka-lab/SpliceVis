@@ -166,7 +166,9 @@ function finishSelection(){
   for(let index=0;index<record.sequence_positions.length;index++){const pos=record.sequence_positions[index];if(pos!==null&&pos>=lo&&pos<=hi&&record.mask[index]==="M"&&record.auth_positions[index]!==null)residues.push(record.auth_positions[index])}
   const ranges=compactRanges(residues),residueText=rangeText(ranges);
   if(!ranges.length){dragStart=dragEnd=null;return}
-  const chimeraxChain=preferSystematic&&record.systematic_chain?record.systematic_chain:record.chain,modelPrefix=record.model_id?`#${record.model_id}`:"";
+  const chimeraxChain=preferSystematic&&record.systematic_chain?record.systematic_chain:record.chain,requestedModel=chimeraxMode?queryParams.get("model_id"):null;
+  const modelId=/^[1-9][0-9]*(?:[.][1-9][0-9]*)*$/.test(requestedModel)?requestedModel:record.model_id;
+  const modelPrefix=modelId?`#${modelId}`:"";
   const command=`select ${modelPrefix}/${chimeraxChain}:${residueText}; view sel`,payload={source:"splicevis-rna-alignment",pdb_id:record.pdb_id,chain:record.chain,auth_residues:residues.map(numericAuth).filter(value=>value!==null),ranges:ranges,label:`${record.pdb_id.toUpperCase()} chain ${record.chain} residues ${residueText}`};
   const commandUrl=`cxcmd:${encodeURIComponent(command)}`;
   lastSelection={command,payload};document.getElementById("selectionStatus").hidden=false;document.getElementById("selectionLabel").textContent=payload.label;document.getElementById("selectionCommand").textContent=`sequence positions ${lo}-${hi}; ChimeraX ${modelPrefix}/${chimeraxChain}`;document.getElementById("chimeraxLink").href=commandUrl;

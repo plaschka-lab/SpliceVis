@@ -49,8 +49,8 @@ SCRIPT_DIRS = [
     "scripts_systematic_with_primary_maps",
 ]
 
-PDB_OPEN_RE = re.compile(r"(?m)^(open\s+)([0-9][A-Za-z0-9]{3})(\s+id\s+)")
-EMDB_OPEN_RE = re.compile(r"(?m)^(open\s+)emdb:(\d+)(\s+id\s+)")
+PDB_OPEN_RE = re.compile(r"(?m)^((?:svmodel run )?open\s+)([0-9][A-Za-z0-9]{3})(\s+id\s+)")
+EMDB_OPEN_RE = re.compile(r"(?m)^((?:svmodel run )?open\s+)emdb:(\d+)(\s+id\s+)")
 
 
 def posix_path(path: Path) -> str:
@@ -205,7 +205,7 @@ def rewrite_script_text(text: str, dest: Path, with_primary_maps: bool) -> str:
         target = path.resolve().as_uri() + ("?" + parts.query if parts.query else "") if parts.path.endswith(".html") else posix_path(path)
         return match.group(1) + '"' + target.replace('"', '\\"') + '"'
 
-    text = re.sub(r'(?m)^(open\s+)(https://(?:raw\.githubusercontent\.com/plaschka-lab/SpliceVis/main/|plaschka-lab\.github\.io/SpliceVis/)[^\s]+)', localize_open, text)
+    text = re.sub(r'(?m)^((?:svmodel run )?open\s+)(https://(?:raw\.githubusercontent\.com/plaschka-lab/SpliceVis/main/|plaschka-lab\.github\.io/SpliceVis/)[^\s]+)', localize_open, text)
 
     def replace_pdb(match: re.Match[str]) -> str:
         pdb_id = match.group(2).lower()

@@ -4,15 +4,17 @@
 # Original deposited chain identifiers are used.
 
 # Shared anchor frame: 8H6L
-# Structure group: #305; target model: #305.1; RNA labels: #305.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 305.9 name 8H6L_anchor
-open 5zya id 305.1 name 5ZYA
-rename #305 U2_snRNP_5zya_structure
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 305
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
+svmodel run open 5zya id $1.1 name 5ZYA
+svmodel run rename #$1 U2_snRNP_5zya_structure
 
 # Align on SF3B1.
-matchmaker #305.1/C to #305.9/2G
-close #305.9
+svmodel run matchmaker #$1.1/C to #$1.9/2G
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -40,26 +42,26 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # SF3B5
-color #305.1/B #92BB8F
+svmodel run color #$1.1/B #92BB8F
 # SF3B1
-color #305.1/C #D5EAD0
+svmodel run color #$1.1/C #D5EAD0
 # PHF5A
-color #305.1/D #375A40
+svmodel run color #$1.1/D #375A40
 # SF3B3
-color #305.1/A #487957
+svmodel run color #$1.1/A #487957
 # Named selections for subcomplexes using original deposited chain IDs.
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_5ZYA_U2_SF3B #305.1/A,B,C,D
+svmodel run name pdb_5ZYA_U2_SF3B #$1.1/A,B,C,D
 # Online component hierarchy
-name sv_5zya_protein_0 #305.1/D
-name sv_5zya_protein_1 #305.1/C
-name sv_5zya_protein_2 #305.1/A
-name sv_5zya_protein_3 #305.1/B
+svmodel run name sv_5zya_protein_0 #$1.1/D
+svmodel run name sv_5zya_protein_1 #$1.1/C
+svmodel run name sv_5zya_protein_2 #$1.1/A
+svmodel run name sv_5zya_protein_3 #$1.1/B
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/5zya_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/5zya_selection_browser.py
 view
 show nucleic

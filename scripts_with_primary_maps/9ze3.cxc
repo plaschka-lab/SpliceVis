@@ -4,17 +4,19 @@
 # Original deposited chain identifiers are used.
 
 # Shared anchor frame: 8H6L
-# Structure group: #324; target model: #324.1; RNA labels: #324.2.
+# Each structure takes the lowest free group number. Its coordinates are child .1.
 
-open 8h6l id 324.9 name 8H6L_anchor
-open 9ze3 id 324.1 name 9ZE3
-open emdb:74090 id 324.3.1 name U2_snRNP_9ze3_EMD-74090_primary_map
-volume #324.3.1 color #ffffff80
-rename #324 U2_snRNP_9ze3_structure
+open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py
+svmodel begin 324
+svmodel run open 8h6l id $1.9 name 8H6L_anchor
+svmodel run open 9ze3 id $1.1 name 9ZE3
+svmodel run open emdb:74090 id $1.3.1 name U2_snRNP_9ze3_EMD-74090_primary_map
+svmodel run volume #$1.3.1 color #ffffff80
+svmodel run rename #$1 U2_snRNP_9ze3_structure
 
 # Align on SF3B1.
-matchmaker #324.1/B1 to #324.9/2G bring #324.3.1
-close #324.9
+svmodel run matchmaker #$1.1/B1 to #$1.9/2G bring #$1.3.1
+svmodel run close #$1.9
 
 # Remove implausibly long deposited covalent bonds before styling.
 # Fetch and run the implausible-bond pruning helper from GitHub.
@@ -42,93 +44,93 @@ cartoon style arrowScale 1.5
 color byhetero
 # Subunit colors from color_code/subunit_color_code.csv.
 # NAM8
-color #324.1/A #C7A6BE
+svmodel run color #$1.1/A #C7A6BE
 # DHX15
-color #324.1/B #663399
+svmodel run color #$1.1/B #663399
 # KIAA0332
-color #324.1/C #9FD0B7
+svmodel run color #$1.1/C #9FD0B7
 # U2 snRNA
-color #324.1/2 #71C562
+svmodel run color #$1.1/2 #71C562
 # PHF5A
-color #324.1/H #375A40
+svmodel run color #$1.1/H #375A40
 # mRNA
-color #324.1/R #303030
+svmodel run color #$1.1/R #303030
 # SF3B1
-color #324.1/B1 #D5EAD0
+svmodel run color #$1.1/B1 #D5EAD0
 # SF3B2
-color #324.1/B2 #49926C
+svmodel run color #$1.1/B2 #49926C
 # SF3B3
-color #324.1/B3 #487957
+svmodel run color #$1.1/B3 #487957
 # SF3B4
-color #324.1/B4 #77B088
+svmodel run color #$1.1/B4 #77B088
 # SF3B5
-color #324.1/B5 #92BB8F
+svmodel run color #$1.1/B5 #92BB8F
 # SF3B6
-color #324.1/B6 #ADCEA0
+svmodel run color #$1.1/B6 #ADCEA0
 # SF3A1
-color #324.1/A1 #55947F
+svmodel run color #$1.1/A1 #55947F
 # SF3A2
-color #324.1/A2 #75A074
+svmodel run color #$1.1/A2 #75A074
 # SF3A3
-color #324.1/A3 #9BCF91
+svmodel run color #$1.1/A3 #9BCF91
 # Named selections for subcomplexes using original deposited chain IDs.
 # RNA/substrate
 # selector_meta {"color":"#303030","family":"RNA","group":"pre-mRNA features","kind":"subcomplex"}
-name pdb_9ZE3_RNA_substrate #324.1/R
+svmodel run name pdb_9ZE3_RNA_substrate #$1.1/R
 # U1 snRNP
 # selector_meta {"color":"#B66AAE","family":"Protein/RNP groups","group":"U1 snRNP groups","kind":"subcomplex"}
-name pdb_9ZE3_U1_snRNP #324.1/A
+svmodel run name pdb_9ZE3_U1_snRNP #$1.1/A
 # U2 snRNP
 # selector_meta {"color":"#2F8B4D","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_9ZE3_U2_snRNP #324.1/2,B
+svmodel run name pdb_9ZE3_U2_snRNP #$1.1/2,B
 # U2/SF3B
 # selector_meta {"color":"#6DBE70","family":"Protein/RNP groups","group":"U2/SF3B groups","kind":"subcomplex"}
-name pdb_9ZE3_U2_SF3B #324.1/A1,A2,A3,B1,B2,B3,B4,B5,B6,H
+svmodel run name pdb_9ZE3_U2_SF3B #$1.1/A1,A2,A3,B1,B2,B3,B4,B5,B6,H
 # other
 # selector_meta {"color":"#9CA3AF","family":"Protein/RNP groups","group":"other protein/RNP groups","kind":"subcomplex"}
-name pdb_9ZE3_other #324.1/C
+svmodel run name pdb_9ZE3_other #$1.1/C
 # Named selections for resolved substrate RNA features.
 # branch point region: residues -7--3, u2-branch-region-basepair, medium confidence, validation validated
 # selector_meta {"color":"#303030","family":"RNA","feature":"branch_point_region","group":"pre-mRNA features","group_key":"pre_mRNA_features","kind":"rna_feature"}
-name U2_snRNP_9ZE3_branch_region #324.1/R:-7--3
+svmodel run name U2_snRNP_9ZE3_branch_region #$1.1/R:-7--3
 # Named selections for resolved snRNA functional regions.
 # U2 snRNA branchpoint pairing region: residues 32-41, sequence-motif-neighborhood, medium confidence
 # selector_meta {"color":"#0B6E2D","family":"RNA","feature":"U2_branchpoint_pairing_region","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-name U2_snRNP_9ZE3_U2_branchpoint_pairing_region #324.1/2:32-41
+svmodel run name U2_snRNP_9ZE3_U2_branchpoint_pairing_region #$1.1/2:32-41
 # RNA feature nucleotide display.
-select #324.1 & nucleic
+svmodel run select #$1.1 & nucleic
 nucleotides sel atoms
 select clear
 # BP region: residues -7--3
 # U2 BP pairing: residues 32-41
-color #324.1/2:32-41 #0B6E2D
-select #324.1/2:32-41
+svmodel run color #$1.1/2:32-41 #0B6E2D
+svmodel run select #$1.1/2:32-41
 nucleotides sel fill
 select clear
 # RNA feature 3D residue labels.
 # Labels are created as independent grouped models under #324.2.
 # Fetch and run the self-contained RNA label script from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9ze3_rna_labels.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9ze3_rna_labels.py
 # Online component hierarchy
-name sv_9ze3_protein_0 #324.1/B
-name sv_9ze3_protein_1 #324.1/C
-name sv_9ze3_protein_2 #324.1/A
-name sv_9ze3_protein_3 #324.1/H
-name sv_9ze3_protein_4 #324.1/A1
-name sv_9ze3_protein_5 #324.1/A2
-name sv_9ze3_protein_6 #324.1/A3
-name sv_9ze3_protein_7 #324.1/B1
-name sv_9ze3_protein_8 #324.1/B2
-name sv_9ze3_protein_9 #324.1/B3
-name sv_9ze3_protein_10 #324.1/B4
-name sv_9ze3_protein_11 #324.1/B5
-name sv_9ze3_protein_12 #324.1/B6
-name sv_9ze3_rna_0 #324.1/R
-name sv_9ze3_rna_1 #324.1/2
+svmodel run name sv_9ze3_protein_0 #$1.1/B
+svmodel run name sv_9ze3_protein_1 #$1.1/C
+svmodel run name sv_9ze3_protein_2 #$1.1/A
+svmodel run name sv_9ze3_protein_3 #$1.1/H
+svmodel run name sv_9ze3_protein_4 #$1.1/A1
+svmodel run name sv_9ze3_protein_5 #$1.1/A2
+svmodel run name sv_9ze3_protein_6 #$1.1/A3
+svmodel run name sv_9ze3_protein_7 #$1.1/B1
+svmodel run name sv_9ze3_protein_8 #$1.1/B2
+svmodel run name sv_9ze3_protein_9 #$1.1/B3
+svmodel run name sv_9ze3_protein_10 #$1.1/B4
+svmodel run name sv_9ze3_protein_11 #$1.1/B5
+svmodel run name sv_9ze3_protein_12 #$1.1/B6
+svmodel run name sv_9ze3_rna_0 #$1.1/R
+svmodel run name sv_9ze3_rna_1 #$1.1/2
 # End online component hierarchy
 # Searchable named selection browser.
 # In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.
 # Fetch and open the self-contained named selection browser from GitHub.
-open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9ze3_selection_browser.py
+svmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9ze3_selection_browser.py
 view
 show nucleic
