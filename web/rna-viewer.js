@@ -111,7 +111,7 @@
           panel.w=old.w*scale;panel.h=old.h*scale;panel.font=12;
           transforms.push({old,panel,scale,group});
         }
-        const layout=arrangeCards(panels.slice(1),scene.clientWidth/Math.max(1,scene.clientHeight));
+        const layout=arrangeCards(panels.slice(1),scene.clientWidth && scene.clientHeight ? scene.clientWidth/scene.clientHeight : 1);
         transforms.forEach(({old,panel,scale,group},i)=>{
           Object.assign(panel,layout.positions[i]);
           group.setAttribute('transform',`translate(${panel.x} ${panel.y}) scale(${scale}) translate(${-old.x} ${-old.y})`);
@@ -209,7 +209,8 @@
         }
       }
       function fit(){
-        view=fitBox(currentPanel(),scene.clientWidth/Math.max(1,scene.clientHeight));baseline=view.w;paint();
+        if(!scene.clientWidth||!scene.clientHeight){view=null;return;}
+        view=fitBox(currentPanel(),scene.clientWidth/scene.clientHeight);baseline=view.w;paint();
       }
       function zoom(factor,px=.5,py=.5){const next=zoomBox(view,factor,px,py);if(next.w<overview.w/200||next.w>overview.w*4)return;view=next;paint();}
       function readAt(panel,point){
@@ -277,7 +278,7 @@
       });
       const stop=event=>{drag=null;scene.classList.remove('dragging');};scene.addEventListener('pointerup',stop);scene.addEventListener('pointercancel',stop);scene.addEventListener('lostpointercapture',stop);scene.addEventListener('pointerleave',()=>{tip.hidden=true;});
       scene.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){if(event.target._selection){event.preventDefault();select(event.target);return;}}if(['+','=','-','0','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))event.preventDefault();if(['+','='].includes(event.key))zoom(.8);else if(event.key==='-')zoom(1.25);else if(event.key==='0')fit();else if(event.key.startsWith('Arrow')){view.x+=event.key==='ArrowRight'?view.w*.1:event.key==='ArrowLeft'?-view.w*.1:0;view.y+=event.key==='ArrowDown'?view.h*.1:event.key==='ArrowUp'?-view.h*.1:0;paint();}});
-      new ResizeObserver(()=>{if(!view)return;const w=view.h*scene.clientWidth/Math.max(1,scene.clientHeight);view.x+=(view.w-w)/2;view.w=w;paint();}).observe(scene);
+      new ResizeObserver(()=>{if(!scene.clientWidth||!scene.clientHeight)return;if(!view){fit();return;}const w=view.h*scene.clientWidth/scene.clientHeight;view.x+=(view.w-w)/2;view.w=w;paint();}).observe(scene);
       document.querySelectorAll('button,select').forEach(el=>el.disabled=false);document.getElementById('read').disabled=!panels[0].font;const download=document.getElementById('download');download.href=url;download.hidden=false;
       setPanel(panels[0]);status.textContent=bases.length?'Click an RNA to magnify nearby bases. At reading size, click a nucleotide or feature for 3D.':'This layout has no individually mapped nucleotides.';
     }catch(error){status.textContent=error.message;}
