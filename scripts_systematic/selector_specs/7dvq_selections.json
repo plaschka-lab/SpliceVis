@@ -1221,5 +1221,22 @@
       "label_default_visible": ""
     }
   ],
-  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7dvq_vs_minx_u12_280.modelled.html?viewer=chimerax&chain_ids=systematic"
+  "alignments": [
+    {
+      "label": "pre-mRNA · MINX-U12 280-nt substrate",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7dvq_vs_minx_u12_280.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U12 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7dvq_vs_HUMAN_U12.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7dvq_vs_HUMAN_U5.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U6atac snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7dvq_vs_HUMAN_U6atac.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
+  ]
 }

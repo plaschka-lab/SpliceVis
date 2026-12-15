@@ -567,5 +567,11 @@
       "label_group_model_id": "302.2",
       "label_default_visible": ""
     }
+  ],
+  "alignments": [
+    {
+      "label": "U1 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/3pgw_vs_HUMAN_U1.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
   ]
 }

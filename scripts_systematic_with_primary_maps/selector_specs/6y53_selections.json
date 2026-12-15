@@ -626,5 +626,11 @@
       "feature": "U2_Sm_site",
       "color": "#2F8B4D"
     }
+  ],
+  "alignments": [
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/6y53_vs_HUMAN_U2.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
   ]
 }

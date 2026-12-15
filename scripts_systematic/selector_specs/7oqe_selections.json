@@ -997,5 +997,18 @@
       "label_default_visible": ""
     }
   ],
-  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7oqe_vs_act1_mv_679.modelled.html?viewer=chimerax&chain_ids=systematic"
+  "alignments": [
+    {
+      "label": "pre-mRNA · ACT1 679-nt pre-mRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7oqe_vs_act1_mv_679.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U1 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7oqe_vs_YEAST_U1.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7oqe_vs_YEAST_U2.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
+  ]
 }

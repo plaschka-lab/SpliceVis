@@ -47,8 +47,8 @@ def _model_scope(session, spec, bound_model=_UNBOUND_MODEL):
     return f"#{model_id}"
 
 
-def _alignment_url(spec, model_id):
-    parts = urlsplit(spec["alignment_url"])
+def _alignment_url(page_url, model_id):
+    parts = urlsplit(page_url)
     # The offline installer keeps the HTML two directories above embedded browsers.
     browser_dir = Path(__file__).resolve().parent
     if parts.scheme == "https" and browser_dir.name == "selection_browser_scripts":
@@ -144,6 +144,7 @@ def open_selection_browser(session, spec_path: str) -> None:
         QHBoxLayout,
         QLabel,
         QLineEdit,
+        QMenu,
         QPushButton,
         QTreeWidget,
         QTreeWidgetItem,
@@ -188,10 +189,22 @@ def open_selection_browser(session, spec_path: str) -> None:
             heading = QHBoxLayout()
             heading.addWidget(title)
             heading.addStretch()
-            if spec.get("alignment_url"):
+            pages = spec.get("alignments", [])
+            if not pages and spec.get("alignment_url"):
+                pages = [{"label": "pre-mRNA", "url": spec["alignment_url"]}]
+            if pages:
                 button = QPushButton("Open alignment", parent)
-                button.setToolTip("Open the annotated pre-mRNA sequence alignment for this model")
-                button.clicked.connect(self._open_alignment)
+                if len(pages) == 1:
+                    page = pages[0]
+                    button.setToolTip("Open the " + page["label"] + " sequence alignment")
+                    button.clicked.connect(lambda _, url=page["url"]: self._open_alignment(url))
+                else:
+                    button.setToolTip("Choose an RNA sequence alignment for this model")
+                    menu = QMenu(button)
+                    for page in pages:
+                        action = menu.addAction(page["label"])
+                        action.triggered.connect(lambda _, url=page["url"]: self._open_alignment(url))
+                    button.setMenu(menu)
                 heading.addWidget(button)
             layout.addLayout(heading)
             presets = QHBoxLayout()
@@ -237,7 +250,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             layout.addWidget(self.tree)
             layout.addLayout(actions)
             # Keep camera, ribbon and annotation display controls in one footer.
-            from Qt.QtWidgets import QMenu, QToolButton
+            from Qt.QtWidgets import QToolButton
             labels = QToolButton(parent)
             labels.setText("RNA labels")
             labels.setPopupMode(QToolButton.InstantPopup)
@@ -264,7 +277,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             self._populate()
             self.tool_window.manage("side")
 
-        def _open_alignment(self):
+        def _open_alignment(self, page_url):
             from chimerax.help_viewer.tool import HelpUI
             from Qt.QtCore import QUrl
             try:
@@ -272,7 +285,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             except ValueError as error:
                 self.session.logger.warning(str(error))
                 return
-            url = _alignment_url(self.spec, scope[1:])
+            url = _alignment_url(page_url, scope[1:])
             viewer = HelpUI.get_viewer(self.session)
             target = QUrl(url)
             for i in range(viewer.tabs.count()):

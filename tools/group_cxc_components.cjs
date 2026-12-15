@@ -18,14 +18,22 @@ for (const record of db.records) {
     const slots = cxc.match(/^svmodel begin (.+)$/m)?.[1].split(' ');
     const sourceCommands = slots ? cxc.replace(/^svmodel run (.*)$/gm, (_, command) =>
       command.replace(/\$(\d+)/g, (_, i) => slots[Number(i) - 1])) : cxc;
-    const alignment = cxc.match(/^(?:svmodel run )?open (https:\/\/[^\s]+\.modelled\.html\?[^\s]+)$/m);
-    if (alignment) {
-      const url = new URL(alignment[1]);
-      url.searchParams.delete('model_id');
-      spec.alignment_url = url.href;
-    } else {
-      delete spec.alignment_url;
+    const pages = new Map();
+    for (const substrate of record.substrate_types || []) {
+      for (const pair of substrate.pairwise_alignments || []) {
+        if (pair.alignment_html) pages.set(pair.alignment_html, 'pre-mRNA · ' + (substrate.reference_label || substrate.type));
+      }
     }
+    for (const rna of record.snrna_alignments || []) {
+      if (rna.alignment_html) pages.set(rna.alignment_html, rna.snrna);
+    }
+    delete spec.alignment_url;
+    spec.alignments = Array.from(pages, ([file, label]) => {
+      const url = new URL(file, 'https://plaschka-lab.github.io/SpliceVis/');
+      url.searchParams.set('viewer', 'chimerax');
+      if (dir.startsWith('scripts_systematic')) url.searchParams.set('chain_ids', 'systematic');
+      return {label, url: url.href};
+    });
     const rename = new Map();
     for (const m of sourceCommands.matchAll(/^changechains\s+#([\d.]+)\s+(\S+)\s+(\S+)/gm)) {
       if (m[1] !== spec.structure_model_id) continue;

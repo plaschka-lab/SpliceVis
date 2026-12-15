@@ -47,8 +47,8 @@ def _model_scope(session, spec, bound_model=_UNBOUND_MODEL):
     return f"#{model_id}"
 
 
-def _alignment_url(spec, model_id):
-    parts = urlsplit(spec["alignment_url"])
+def _alignment_url(page_url, model_id):
+    parts = urlsplit(page_url)
     # The offline installer keeps the HTML two directories above embedded browsers.
     browser_dir = Path(__file__).resolve().parent
     if parts.scheme == "https" and browser_dir.name == "selection_browser_scripts":
@@ -144,6 +144,7 @@ def open_selection_browser(session, spec_path: str) -> None:
         QHBoxLayout,
         QLabel,
         QLineEdit,
+        QMenu,
         QPushButton,
         QTreeWidget,
         QTreeWidgetItem,
@@ -188,10 +189,22 @@ def open_selection_browser(session, spec_path: str) -> None:
             heading = QHBoxLayout()
             heading.addWidget(title)
             heading.addStretch()
-            if spec.get("alignment_url"):
+            pages = spec.get("alignments", [])
+            if not pages and spec.get("alignment_url"):
+                pages = [{"label": "pre-mRNA", "url": spec["alignment_url"]}]
+            if pages:
                 button = QPushButton("Open alignment", parent)
-                button.setToolTip("Open the annotated pre-mRNA sequence alignment for this model")
-                button.clicked.connect(self._open_alignment)
+                if len(pages) == 1:
+                    page = pages[0]
+                    button.setToolTip("Open the " + page["label"] + " sequence alignment")
+                    button.clicked.connect(lambda _, url=page["url"]: self._open_alignment(url))
+                else:
+                    button.setToolTip("Choose an RNA sequence alignment for this model")
+                    menu = QMenu(button)
+                    for page in pages:
+                        action = menu.addAction(page["label"])
+                        action.triggered.connect(lambda _, url=page["url"]: self._open_alignment(url))
+                    button.setMenu(menu)
                 heading.addWidget(button)
             layout.addLayout(heading)
             presets = QHBoxLayout()
@@ -237,7 +250,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             layout.addWidget(self.tree)
             layout.addLayout(actions)
             # Keep camera, ribbon and annotation display controls in one footer.
-            from Qt.QtWidgets import QMenu, QToolButton
+            from Qt.QtWidgets import QToolButton
             labels = QToolButton(parent)
             labels.setText("RNA labels")
             labels.setPopupMode(QToolButton.InstantPopup)
@@ -264,7 +277,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             self._populate()
             self.tool_window.manage("side")
 
-        def _open_alignment(self):
+        def _open_alignment(self, page_url):
             from chimerax.help_viewer.tool import HelpUI
             from Qt.QtCore import QUrl
             try:
@@ -272,7 +285,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             except ValueError as error:
                 self.session.logger.warning(str(error))
                 return
-            url = _alignment_url(self.spec, scope[1:])
+            url = _alignment_url(page_url, scope[1:])
             viewer = HelpUI.get_viewer(self.session)
             target = QUrl(url)
             for i in range(viewer.tabs.count()):
@@ -468,7 +481,7 @@ def open_selection_browser(session, spec_path: str) -> None:
     session.logger.info(f"Opened spliceosome named selection browser with {len(selectors)} entries.")
 
 # Embedded named-selection specification for remote execution from GitHub.
-_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"4pkd\",\"structure_model_id\":\"304.1\",\"structure_group_id\":\"304\",\"selectors\":[{\"name\":\"sv_4pkd_protein_0\",\"atomspec\":\"#304.1/B\",\"label\":\"SNRNP70\",\"color\":\"#8C3D78\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_4pkd_rna_0\",\"atomspec\":\"#304.1/V\",\"label\":\"Whole U1 snRNA\",\"color\":\"#D46BB8\",\"group\":\"U1 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_4PKD_U1_snRNP\",\"label\":\"U1 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U1 snRNP\",\"atomspec\":\"#304.1/B,V\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"U1_snRNP_4PKD_U1_5_5SS_recognition\",\"label\":\"U1 snRNA 5' splice-site recognition region\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA 5' splice-site recognition region: residues 59-68, review-region, medium confidence\",\"atomspec\":\"#304.1/V:59-68\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U1_5prime_5SS_recognition\",\"color\":\"#B66AAE\",\"label_model_id\":\"304.2.1.1\",\"label_category_model_id\":\"304.2.1\",\"label_group_model_id\":\"304.2\",\"label_default_visible\":\"true\"},{\"name\":\"U1_snRNP_4PKD_U1_SL1\",\"label\":\"U1 snRNA stem-loop 1\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA stem-loop 1: residues 69-103, review-region, low confidence\",\"atomspec\":\"#304.1/V:69-103\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U1_SL1\",\"color\":\"#BF72B7\",\"label_model_id\":\"304.2.2.1\",\"label_category_model_id\":\"304.2.2\",\"label_group_model_id\":\"304.2\",\"label_default_visible\":\"\"}]}"
+_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"4pkd\",\"structure_model_id\":\"304.1\",\"structure_group_id\":\"304\",\"selectors\":[{\"name\":\"sv_4pkd_protein_0\",\"atomspec\":\"#304.1/B\",\"label\":\"SNRNP70\",\"color\":\"#8C3D78\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_4pkd_rna_0\",\"atomspec\":\"#304.1/V\",\"label\":\"Whole U1 snRNA\",\"color\":\"#D46BB8\",\"group\":\"U1 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_4PKD_U1_snRNP\",\"label\":\"U1 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U1 snRNP\",\"atomspec\":\"#304.1/B,V\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"U1_snRNP_4PKD_U1_5_5SS_recognition\",\"label\":\"U1 snRNA 5' splice-site recognition region\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA 5' splice-site recognition region: residues 59-68, review-region, medium confidence\",\"atomspec\":\"#304.1/V:59-68\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U1_5prime_5SS_recognition\",\"color\":\"#B66AAE\",\"label_model_id\":\"304.2.1.1\",\"label_category_model_id\":\"304.2.1\",\"label_group_model_id\":\"304.2\",\"label_default_visible\":\"true\"},{\"name\":\"U1_snRNP_4PKD_U1_SL1\",\"label\":\"U1 snRNA stem-loop 1\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA stem-loop 1: residues 69-103, review-region, low confidence\",\"atomspec\":\"#304.1/V:69-103\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U1_SL1\",\"color\":\"#BF72B7\",\"label_model_id\":\"304.2.2.1\",\"label_category_model_id\":\"304.2.2\",\"label_group_model_id\":\"304.2\",\"label_default_visible\":\"\"}],\"alignments\":[{\"label\":\"U1 snRNA\",\"url\":\"https://plaschka-lab.github.io/SpliceVis/rna_references/4pkd_vs_HUMAN_U1.modelled.html?viewer=chimerax\"}]}"
 _EMBEDDED_SPEC = json.loads(_EMBEDDED_SPEC_JSON)
 
 import os as _os

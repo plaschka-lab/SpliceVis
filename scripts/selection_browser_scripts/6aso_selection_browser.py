@@ -47,8 +47,8 @@ def _model_scope(session, spec, bound_model=_UNBOUND_MODEL):
     return f"#{model_id}"
 
 
-def _alignment_url(spec, model_id):
-    parts = urlsplit(spec["alignment_url"])
+def _alignment_url(page_url, model_id):
+    parts = urlsplit(page_url)
     # The offline installer keeps the HTML two directories above embedded browsers.
     browser_dir = Path(__file__).resolve().parent
     if parts.scheme == "https" and browser_dir.name == "selection_browser_scripts":
@@ -144,6 +144,7 @@ def open_selection_browser(session, spec_path: str) -> None:
         QHBoxLayout,
         QLabel,
         QLineEdit,
+        QMenu,
         QPushButton,
         QTreeWidget,
         QTreeWidgetItem,
@@ -188,10 +189,22 @@ def open_selection_browser(session, spec_path: str) -> None:
             heading = QHBoxLayout()
             heading.addWidget(title)
             heading.addStretch()
-            if spec.get("alignment_url"):
+            pages = spec.get("alignments", [])
+            if not pages and spec.get("alignment_url"):
+                pages = [{"label": "pre-mRNA", "url": spec["alignment_url"]}]
+            if pages:
                 button = QPushButton("Open alignment", parent)
-                button.setToolTip("Open the annotated pre-mRNA sequence alignment for this model")
-                button.clicked.connect(self._open_alignment)
+                if len(pages) == 1:
+                    page = pages[0]
+                    button.setToolTip("Open the " + page["label"] + " sequence alignment")
+                    button.clicked.connect(lambda _, url=page["url"]: self._open_alignment(url))
+                else:
+                    button.setToolTip("Choose an RNA sequence alignment for this model")
+                    menu = QMenu(button)
+                    for page in pages:
+                        action = menu.addAction(page["label"])
+                        action.triggered.connect(lambda _, url=page["url"]: self._open_alignment(url))
+                    button.setMenu(menu)
                 heading.addWidget(button)
             layout.addLayout(heading)
             presets = QHBoxLayout()
@@ -237,7 +250,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             layout.addWidget(self.tree)
             layout.addLayout(actions)
             # Keep camera, ribbon and annotation display controls in one footer.
-            from Qt.QtWidgets import QMenu, QToolButton
+            from Qt.QtWidgets import QToolButton
             labels = QToolButton(parent)
             labels.setText("RNA labels")
             labels.setPopupMode(QToolButton.InstantPopup)
@@ -264,7 +277,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             self._populate()
             self.tool_window.manage("side")
 
-        def _open_alignment(self):
+        def _open_alignment(self, page_url):
             from chimerax.help_viewer.tool import HelpUI
             from Qt.QtCore import QUrl
             try:
@@ -272,7 +285,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             except ValueError as error:
                 self.session.logger.warning(str(error))
                 return
-            url = _alignment_url(self.spec, scope[1:])
+            url = _alignment_url(page_url, scope[1:])
             viewer = HelpUI.get_viewer(self.session)
             target = QUrl(url)
             for i in range(viewer.tabs.count()):
@@ -468,7 +481,7 @@ def open_selection_browser(session, spec_path: str) -> None:
     session.logger.info(f"Opened spliceosome named selection browser with {len(selectors)} entries.")
 
 # Embedded named-selection specification for remote execution from GitHub.
-_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"6aso\",\"structure_model_id\":\"328.1\",\"structure_group_id\":\"328\",\"selectors\":[{\"name\":\"sv_6aso_protein_0\",\"atomspec\":\"#328.1/B\",\"label\":\"LSM2\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_1\",\"atomspec\":\"#328.1/C\",\"label\":\"LSM3\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_2\",\"atomspec\":\"#328.1/D\",\"label\":\"LSM4\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_3\",\"atomspec\":\"#328.1/E\",\"label\":\"LSM5\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_4\",\"atomspec\":\"#328.1/F\",\"label\":\"LSM6\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_5\",\"atomspec\":\"#328.1/G\",\"label\":\"LSM7\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_6\",\"atomspec\":\"#328.1/H\",\"label\":\"LSM8\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_7\",\"atomspec\":\"#328.1/A\",\"label\":\"YMR268C\",\"color\":\"#D8DDE4\",\"group\":\"Other / unclassified\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_rna_0\",\"atomspec\":\"#328.1/I\",\"label\":\"Whole U6 snRNA\",\"color\":\"#EF4444\",\"group\":\"U6 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_6ASO_U6_LSm\",\"label\":\"U6 LSm\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U6 LSm\",\"atomspec\":\"#328.1/B,C,D,E,F,G,H\",\"family\":\"Named groups\",\"group\":\"U6 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#FECACA\"},{\"name\":\"pdb_6ASO_U6_snRNP\",\"label\":\"U6 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U6 snRNP\",\"atomspec\":\"#328.1/I\",\"family\":\"Named groups\",\"group\":\"U6 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#DC143C\"},{\"name\":\"pdb_6ASO_other\",\"label\":\"other\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"other\",\"atomspec\":\"#328.1/A\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"U6_snRNP_6ASO_U6_U2_helix_I_partner\",\"label\":\"U6 snRNA U2/U6 helix I partner\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA U2/U6 helix I partner: residues 41-66, motif-neighborhood, medium confidence\",\"atomspec\":\"#328.1/I:41-66\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"snRNA_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_U2_helix_I_partner\",\"color\":\"#D0183C\",\"label_model_id\":\"328.2.1.1\",\"label_category_model_id\":\"328.2.1\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"\"},{\"name\":\"U6_snRNP_6ASO_U6_5SS_upstream_contact\",\"label\":\"U6 snRNA 5' splice-site upstream contact\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA 5' splice-site upstream contact: residues 44-55, motif-neighborhood, medium confidence\",\"atomspec\":\"#328.1/I:44-55\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_5SS_upstream_contact\",\"color\":\"#E01842\",\"label_model_id\":\"328.2.2.1\",\"label_category_model_id\":\"328.2.2\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"true\"},{\"name\":\"U6_snRNP_6ASO_U6_ACAGAGA_box\",\"label\":\"U6 snRNA ACAGAGA box\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA ACAGAGA box: residues 47-53, sequence-motif, high confidence\",\"atomspec\":\"#328.1/I:47-53\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_ACAGAGA_box\",\"color\":\"#DC143C\",\"label_model_id\":\"328.2.3.1\",\"label_category_model_id\":\"328.2.3\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"\"},{\"name\":\"U6_snRNP_6ASO_U6_AGC_catalytic_triad\",\"label\":\"U6 snRNA AGC catalytic triad\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA AGC catalytic triad: residues 59-61, reference-alignment, high confidence\",\"atomspec\":\"#328.1/I:59-61\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"catalytic_core_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_AGC_catalytic_triad\",\"color\":\"#C91236\",\"label_model_id\":\"328.2.4.1\",\"label_category_model_id\":\"328.2.4\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"\"},{\"name\":\"U6_snRNP_6ASO_U6_ISL\",\"label\":\"U6 snRNA internal stem-loop core\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA internal stem-loop core: residues 62-79;81-85, reference-alignment, high confidence\",\"atomspec\":\"#328.1/I:62-79,81-85\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U6_ISL\",\"color\":\"#D61A3D\",\"label_model_id\":\"328.2.5.1\",\"label_category_model_id\":\"328.2.5\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"\"}]}"
+_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"6aso\",\"structure_model_id\":\"328.1\",\"structure_group_id\":\"328\",\"selectors\":[{\"name\":\"sv_6aso_protein_0\",\"atomspec\":\"#328.1/B\",\"label\":\"LSM2\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_1\",\"atomspec\":\"#328.1/C\",\"label\":\"LSM3\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_2\",\"atomspec\":\"#328.1/D\",\"label\":\"LSM4\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_3\",\"atomspec\":\"#328.1/E\",\"label\":\"LSM5\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_4\",\"atomspec\":\"#328.1/F\",\"label\":\"LSM6\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_5\",\"atomspec\":\"#328.1/G\",\"label\":\"LSM7\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_6\",\"atomspec\":\"#328.1/H\",\"label\":\"LSM8\",\"color\":\"#F4A3A8\",\"group\":\"U6 / LSm ring\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_protein_7\",\"atomspec\":\"#328.1/A\",\"label\":\"YMR268C\",\"color\":\"#D8DDE4\",\"group\":\"Other / unclassified\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_6aso_rna_0\",\"atomspec\":\"#328.1/I\",\"label\":\"Whole U6 snRNA\",\"color\":\"#EF4444\",\"group\":\"U6 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_6ASO_U6_LSm\",\"label\":\"U6 LSm\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U6 LSm\",\"atomspec\":\"#328.1/B,C,D,E,F,G,H\",\"family\":\"Named groups\",\"group\":\"U6 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#FECACA\"},{\"name\":\"pdb_6ASO_U6_snRNP\",\"label\":\"U6 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U6 snRNP\",\"atomspec\":\"#328.1/I\",\"family\":\"Named groups\",\"group\":\"U6 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#DC143C\"},{\"name\":\"pdb_6ASO_other\",\"label\":\"other\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"other\",\"atomspec\":\"#328.1/A\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"U6_snRNP_6ASO_U6_U2_helix_I_partner\",\"label\":\"U6 snRNA U2/U6 helix I partner\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA U2/U6 helix I partner: residues 41-66, motif-neighborhood, medium confidence\",\"atomspec\":\"#328.1/I:41-66\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"snRNA_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_U2_helix_I_partner\",\"color\":\"#D0183C\",\"label_model_id\":\"328.2.1.1\",\"label_category_model_id\":\"328.2.1\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"\"},{\"name\":\"U6_snRNP_6ASO_U6_5SS_upstream_contact\",\"label\":\"U6 snRNA 5' splice-site upstream contact\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA 5' splice-site upstream contact: residues 44-55, motif-neighborhood, medium confidence\",\"atomspec\":\"#328.1/I:44-55\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_5SS_upstream_contact\",\"color\":\"#E01842\",\"label_model_id\":\"328.2.2.1\",\"label_category_model_id\":\"328.2.2\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"true\"},{\"name\":\"U6_snRNP_6ASO_U6_ACAGAGA_box\",\"label\":\"U6 snRNA ACAGAGA box\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA ACAGAGA box: residues 47-53, sequence-motif, high confidence\",\"atomspec\":\"#328.1/I:47-53\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_ACAGAGA_box\",\"color\":\"#DC143C\",\"label_model_id\":\"328.2.3.1\",\"label_category_model_id\":\"328.2.3\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"\"},{\"name\":\"U6_snRNP_6ASO_U6_AGC_catalytic_triad\",\"label\":\"U6 snRNA AGC catalytic triad\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA AGC catalytic triad: residues 59-61, reference-alignment, high confidence\",\"atomspec\":\"#328.1/I:59-61\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"catalytic_core_regions\",\"kind\":\"rna_feature\",\"feature\":\"U6_AGC_catalytic_triad\",\"color\":\"#C91236\",\"label_model_id\":\"328.2.4.1\",\"label_category_model_id\":\"328.2.4\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"\"},{\"name\":\"U6_snRNP_6ASO_U6_ISL\",\"label\":\"U6 snRNA internal stem-loop core\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U6 snRNA internal stem-loop core: residues 62-79;81-85, reference-alignment, high confidence\",\"atomspec\":\"#328.1/I:62-79,81-85\",\"family\":\"RNA\",\"group\":\"U6 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U6_ISL\",\"color\":\"#D61A3D\",\"label_model_id\":\"328.2.5.1\",\"label_category_model_id\":\"328.2.5\",\"label_group_model_id\":\"328.2\",\"label_default_visible\":\"\"}],\"alignments\":[{\"label\":\"U6 snRNA\",\"url\":\"https://plaschka-lab.github.io/SpliceVis/rna_references/6aso_vs_YEAST_U6.modelled.html?viewer=chimerax\"}]}"
 _EMBEDDED_SPEC = json.loads(_EMBEDDED_SPEC_JSON)
 
 import os as _os

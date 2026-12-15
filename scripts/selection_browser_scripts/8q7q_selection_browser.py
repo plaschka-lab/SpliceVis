@@ -47,8 +47,8 @@ def _model_scope(session, spec, bound_model=_UNBOUND_MODEL):
     return f"#{model_id}"
 
 
-def _alignment_url(spec, model_id):
-    parts = urlsplit(spec["alignment_url"])
+def _alignment_url(page_url, model_id):
+    parts = urlsplit(page_url)
     # The offline installer keeps the HTML two directories above embedded browsers.
     browser_dir = Path(__file__).resolve().parent
     if parts.scheme == "https" and browser_dir.name == "selection_browser_scripts":
@@ -144,6 +144,7 @@ def open_selection_browser(session, spec_path: str) -> None:
         QHBoxLayout,
         QLabel,
         QLineEdit,
+        QMenu,
         QPushButton,
         QTreeWidget,
         QTreeWidgetItem,
@@ -188,10 +189,22 @@ def open_selection_browser(session, spec_path: str) -> None:
             heading = QHBoxLayout()
             heading.addWidget(title)
             heading.addStretch()
-            if spec.get("alignment_url"):
+            pages = spec.get("alignments", [])
+            if not pages and spec.get("alignment_url"):
+                pages = [{"label": "pre-mRNA", "url": spec["alignment_url"]}]
+            if pages:
                 button = QPushButton("Open alignment", parent)
-                button.setToolTip("Open the annotated pre-mRNA sequence alignment for this model")
-                button.clicked.connect(self._open_alignment)
+                if len(pages) == 1:
+                    page = pages[0]
+                    button.setToolTip("Open the " + page["label"] + " sequence alignment")
+                    button.clicked.connect(lambda _, url=page["url"]: self._open_alignment(url))
+                else:
+                    button.setToolTip("Choose an RNA sequence alignment for this model")
+                    menu = QMenu(button)
+                    for page in pages:
+                        action = menu.addAction(page["label"])
+                        action.triggered.connect(lambda _, url=page["url"]: self._open_alignment(url))
+                    button.setMenu(menu)
                 heading.addWidget(button)
             layout.addLayout(heading)
             presets = QHBoxLayout()
@@ -237,7 +250,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             layout.addWidget(self.tree)
             layout.addLayout(actions)
             # Keep camera, ribbon and annotation display controls in one footer.
-            from Qt.QtWidgets import QMenu, QToolButton
+            from Qt.QtWidgets import QToolButton
             labels = QToolButton(parent)
             labels.setText("RNA labels")
             labels.setPopupMode(QToolButton.InstantPopup)
@@ -264,7 +277,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             self._populate()
             self.tool_window.manage("side")
 
-        def _open_alignment(self):
+        def _open_alignment(self, page_url):
             from chimerax.help_viewer.tool import HelpUI
             from Qt.QtCore import QUrl
             try:
@@ -272,7 +285,7 @@ def open_selection_browser(session, spec_path: str) -> None:
             except ValueError as error:
                 self.session.logger.warning(str(error))
                 return
-            url = _alignment_url(self.spec, scope[1:])
+            url = _alignment_url(page_url, scope[1:])
             viewer = HelpUI.get_viewer(self.session)
             target = QUrl(url)
             for i in range(viewer.tabs.count()):
@@ -468,7 +481,7 @@ def open_selection_browser(session, spec_path: str) -> None:
     session.logger.info(f"Opened spliceosome named selection browser with {len(selectors)} entries.")
 
 # Embedded named-selection specification for remote execution from GitHub.
-_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"8q7q\",\"structure_model_id\":\"447.1\",\"structure_group_id\":\"447\",\"selectors\":[{\"name\":\"sv_8q7q_protein_0\",\"atomspec\":\"#447.1/G\",\"label\":\"CD2BP2\",\"color\":\"#FF4500\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_1\",\"atomspec\":\"#447.1/C\",\"label\":\"EFTUD2\",\"color\":\"#6495ED\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_2\",\"atomspec\":\"#447.1/D\",\"label\":\"PRP8BP\",\"color\":\"#E2F3F4\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_3\",\"atomspec\":\"#447.1/F\",\"label\":\"PRPF6\",\"color\":\"#CFA785\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_4\",\"atomspec\":\"#447.1/A\",\"label\":\"PRPF8\",\"color\":\"#BFC3E8\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_5\",\"atomspec\":\"#447.1/B\",\"label\":\"SNRNP200\",\"color\":\"#AFEEEE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_6\",\"atomspec\":\"#447.1/H\",\"label\":\"TSSC4\",\"color\":\"#800000\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_7\",\"atomspec\":\"#447.1/b\",\"label\":\"U5:SNRPB\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_8\",\"atomspec\":\"#447.1/a\",\"label\":\"U5:SNRPD1\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_9\",\"atomspec\":\"#447.1/c\",\"label\":\"U5:SNRPD2\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_10\",\"atomspec\":\"#447.1/d\",\"label\":\"U5:SNRPD3\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_11\",\"atomspec\":\"#447.1/e\",\"label\":\"U5:SNRPE\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_12\",\"atomspec\":\"#447.1/f\",\"label\":\"U5:SNRPF\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_13\",\"atomspec\":\"#447.1/g\",\"label\":\"U5:SNRPG\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_rna_0\",\"atomspec\":\"#447.1/5\",\"label\":\"Whole U5 snRNA\",\"color\":\"#4F9FD3\",\"group\":\"U5 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_8Q7Q_U5_Sm_ring\",\"label\":\"U5 Sm ring\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U5 Sm ring\",\"atomspec\":\"#447.1/a,b,c,d,e,f,g\",\"family\":\"Named groups\",\"group\":\"U5 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#BFC3E8\"},{\"name\":\"pdb_8Q7Q_U5_snRNP\",\"label\":\"U5 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U5 snRNP\",\"atomspec\":\"#447.1/5,A,B,C,D,F,G,H\",\"family\":\"Named groups\",\"group\":\"U5 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#0000CD\"},{\"name\":\"U5_recycling_8Q7Q_U5_loop_I\",\"label\":\"U5 snRNA loop I\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U5 snRNA loop I: residues 38, sequence-motif, medium confidence\",\"atomspec\":\"#447.1/5:38\",\"family\":\"RNA\",\"group\":\"U5 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U5_loop_I\",\"color\":\"#1B3CD0\",\"label_model_id\":\"447.2.1.1\",\"label_category_model_id\":\"447.2.1\",\"label_group_model_id\":\"447.2\",\"label_default_visible\":\"true\"}]}"
+_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"8q7q\",\"structure_model_id\":\"447.1\",\"structure_group_id\":\"447\",\"selectors\":[{\"name\":\"sv_8q7q_protein_0\",\"atomspec\":\"#447.1/G\",\"label\":\"CD2BP2\",\"color\":\"#FF4500\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_1\",\"atomspec\":\"#447.1/C\",\"label\":\"EFTUD2\",\"color\":\"#6495ED\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_2\",\"atomspec\":\"#447.1/D\",\"label\":\"PRP8BP\",\"color\":\"#E2F3F4\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_3\",\"atomspec\":\"#447.1/F\",\"label\":\"PRPF6\",\"color\":\"#CFA785\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_4\",\"atomspec\":\"#447.1/A\",\"label\":\"PRPF8\",\"color\":\"#BFC3E8\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_5\",\"atomspec\":\"#447.1/B\",\"label\":\"SNRNP200\",\"color\":\"#AFEEEE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_6\",\"atomspec\":\"#447.1/H\",\"label\":\"TSSC4\",\"color\":\"#800000\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_7\",\"atomspec\":\"#447.1/b\",\"label\":\"U5:SNRPB\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_8\",\"atomspec\":\"#447.1/a\",\"label\":\"U5:SNRPD1\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_9\",\"atomspec\":\"#447.1/c\",\"label\":\"U5:SNRPD2\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_10\",\"atomspec\":\"#447.1/d\",\"label\":\"U5:SNRPD3\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_11\",\"atomspec\":\"#447.1/e\",\"label\":\"U5:SNRPE\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_12\",\"atomspec\":\"#447.1/f\",\"label\":\"U5:SNRPF\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_protein_13\",\"atomspec\":\"#447.1/g\",\"label\":\"U5:SNRPG\",\"color\":\"#B0C4DE\",\"group\":\"U5 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_8q7q_rna_0\",\"atomspec\":\"#447.1/5\",\"label\":\"Whole U5 snRNA\",\"color\":\"#4F9FD3\",\"group\":\"U5 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_8Q7Q_U5_Sm_ring\",\"label\":\"U5 Sm ring\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U5 Sm ring\",\"atomspec\":\"#447.1/a,b,c,d,e,f,g\",\"family\":\"Named groups\",\"group\":\"U5 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#BFC3E8\"},{\"name\":\"pdb_8Q7Q_U5_snRNP\",\"label\":\"U5 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U5 snRNP\",\"atomspec\":\"#447.1/5,A,B,C,D,F,G,H\",\"family\":\"Named groups\",\"group\":\"U5 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#0000CD\"},{\"name\":\"U5_recycling_8Q7Q_U5_loop_I\",\"label\":\"U5 snRNA loop I\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U5 snRNA loop I: residues 38, sequence-motif, medium confidence\",\"atomspec\":\"#447.1/5:38\",\"family\":\"RNA\",\"group\":\"U5 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U5_loop_I\",\"color\":\"#1B3CD0\",\"label_model_id\":\"447.2.1.1\",\"label_category_model_id\":\"447.2.1\",\"label_group_model_id\":\"447.2\",\"label_default_visible\":\"true\"}],\"alignments\":[{\"label\":\"U5 snRNA\",\"url\":\"https://plaschka-lab.github.io/SpliceVis/rna_references/8q7q_vs_HUMAN_U5.modelled.html?viewer=chimerax\"}]}"
 _EMBEDDED_SPEC = json.loads(_EMBEDDED_SPEC_JSON)
 
 import os as _os

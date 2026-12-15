@@ -231,5 +231,14 @@
       "label_default_visible": ""
     }
   ],
-  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7onb_vs_minx_a3ss_5ss_229.modelled.html?viewer=chimerax"
+  "alignments": [
+    {
+      "label": "pre-mRNA · MINX A3-prime-5-prime-splice-site exon RNA 229 nt",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7onb_vs_minx_a3ss_5ss_229.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7onb_vs_HUMAN_U2.modelled.html?viewer=chimerax"
+    }
+  ]
 }

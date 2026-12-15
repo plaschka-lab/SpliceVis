@@ -594,5 +594,11 @@
       "label_group_model_id": "328.2",
       "label_default_visible": ""
     }
+  ],
+  "alignments": [
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/6aso_vs_YEAST_U6.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
   ]
 }

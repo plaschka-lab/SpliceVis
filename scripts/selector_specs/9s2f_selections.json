@@ -507,5 +507,15 @@
       "label_group_model_id": "442.2",
       "label_default_visible": ""
     }
+  ],
+  "alignments": [
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/9s2f_vs_HUMAN_U5.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/9s2f_vs_HUMAN_U6.modelled.html?viewer=chimerax"
+    }
   ]
 }

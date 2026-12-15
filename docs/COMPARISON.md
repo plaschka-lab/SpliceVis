@@ -95,7 +95,7 @@ The coordinates are `#1.1`, RNA labels are under `#1.2`, and the optional primar
 map is `#1.3.1`. Opening another structure uses the next free number. Saved
 sessions retain the IDs they were saved with.
 
-When a structure has a pre-mRNA sequence alignment, **Open alignment** at the top of its component panel reopens that alignment in ChimeraX. Clicking a modelled residue focuses it in the associated structure.
+Use **Open alignment** at the top of the component panel to choose a pre-mRNA or snRNA sequence alignment for that structure. If there is only one alignment, the button opens it directly. Clicking a modelled residue focuses it in the associated structure.
 
 The component panel searches proteins and RNA annotations together.
 Tick a box to select residues in ChimeraX. Click a component name or magnifier to

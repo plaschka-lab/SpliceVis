@@ -421,5 +421,18 @@
       "label_default_visible": ""
     }
   ],
-  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/9r3d_vs_pm5_478.modelled.html?viewer=chimerax"
+  "alignments": [
+    {
+      "label": "pre-mRNA · PM5 full-PPT 478-nt pre-mRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/9r3d_vs_pm5_478.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/9r3d_vs_HUMAN_U5.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/9r3d_vs_HUMAN_U6.modelled.html?viewer=chimerax"
+    }
+  ]
 }

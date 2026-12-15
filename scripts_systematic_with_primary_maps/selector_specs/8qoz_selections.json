@@ -870,5 +870,19 @@
       "label_group_model_id": "350.2",
       "label_default_visible": ""
     }
+  ],
+  "alignments": [
+    {
+      "label": "U4 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qoz_vs_HUMAN_U4.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qoz_vs_HUMAN_U5.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qoz_vs_HUMAN_U6.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
   ]
 }

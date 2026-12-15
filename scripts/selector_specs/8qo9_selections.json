@@ -1191,5 +1191,26 @@
       "color": "#E33A55"
     }
   ],
-  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qo9_vs_minx_m3_324.modelled.html?viewer=chimerax"
+  "alignments": [
+    {
+      "label": "pre-mRNA · MINX-M3 324-nt pre-mRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qo9_vs_minx_m3_324.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qo9_vs_HUMAN_U2.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U4 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qo9_vs_HUMAN_U4.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qo9_vs_HUMAN_U5.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qo9_vs_HUMAN_U6.modelled.html?viewer=chimerax"
+    }
+  ]
 }

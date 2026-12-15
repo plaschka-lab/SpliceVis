@@ -554,5 +554,11 @@
       "feature": "U4_Sm_site",
       "color": "#F5E85A"
     }
+  ],
+  "alignments": [
+    {
+      "label": "U4 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/5gao_vs_YEAST_U4.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
   ]
 }

@@ -1046,5 +1046,26 @@
       "label_default_visible": ""
     }
   ],
-  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qxd_vs_minx_cross_exon_2024_210.modelled.html?viewer=chimerax"
+  "alignments": [
+    {
+      "label": "pre-mRNA · MINX cross-exon 210-nt RNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qxd_vs_minx_cross_exon_2024_210.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qxd_vs_HUMAN_U2.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U4 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qxd_vs_HUMAN_U4.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qxd_vs_HUMAN_U5.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qxd_vs_HUMAN_U6.modelled.html?viewer=chimerax"
+    }
+  ]
 }

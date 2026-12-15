@@ -1147,5 +1147,19 @@
       "label_group_model_id": "434.2",
       "label_default_visible": ""
     }
+  ],
+  "alignments": [
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/5y88_vs_YEAST_U2.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/5y88_vs_YEAST_U5.modelled.html?viewer=chimerax&chain_ids=systematic"
+    },
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/5y88_vs_YEAST_U6.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
   ]
 }

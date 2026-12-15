@@ -166,5 +166,11 @@
       "label_group_model_id": "311.2",
       "label_default_visible": ""
     }
+  ],
+  "alignments": [
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7q3l_vs_HUMAN_U2.modelled.html?viewer=chimerax"
+    }
   ]
 }

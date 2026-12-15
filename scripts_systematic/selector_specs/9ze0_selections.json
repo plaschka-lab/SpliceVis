@@ -622,5 +622,11 @@
       "label_group_model_id": "322.2",
       "label_default_visible": "true"
     }
+  ],
+  "alignments": [
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/9ze0_vs_HUMAN_U2.modelled.html?viewer=chimerax&chain_ids=systematic"
+    }
   ]
 }

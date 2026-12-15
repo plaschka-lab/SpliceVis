@@ -1077,5 +1077,23 @@
       "feature": "U6_LSm_site",
       "color": "#E33A55"
     }
+  ],
+  "alignments": [
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8h6j_vs_HUMAN_U2.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U4 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8h6j_vs_HUMAN_U4.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8h6j_vs_HUMAN_U5.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8h6j_vs_HUMAN_U6.modelled.html?viewer=chimerax"
+    }
   ]
 }

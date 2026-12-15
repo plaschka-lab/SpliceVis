@@ -865,5 +865,22 @@
       "label_default_visible": ""
     }
   ],
-  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7b9v_vs_ubc4_mv_253.modelled.html?viewer=chimerax"
+  "alignments": [
+    {
+      "label": "pre-mRNA · UBC4 253-nt pre-mRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7b9v_vs_ubc4_mv_253.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U2 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7b9v_vs_YEAST_U2.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U5 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7b9v_vs_YEAST_U5.modelled.html?viewer=chimerax"
+    },
+    {
+      "label": "U6 snRNA",
+      "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7b9v_vs_YEAST_U6.modelled.html?viewer=chimerax"
+    }
+  ]
 }
