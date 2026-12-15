@@ -31,3 +31,24 @@ test('feature clicks map exact sequence ranges through modelled bases, never thr
  assert.deepEqual(featureResidues(bases,'G',[[60,60]]),[2]);
  assert.deepEqual(featureResidues(bases,'G',[[1,6]]),[]);
 });
+const {contactInfo,nearestPoint}=require(path.join(__dirname,root,'web/rna-viewer.js'));
+test('contacts retain chain IDs, sequence ranges, counts and FR3D classes from the saved SVG',()=>{
+ assert.deepEqual(contactInfo('2A:3-13 to 6A:85-85; 9 FR3D interactions; cWW,tHS'),{
+  ends:[{chain:'2A',range:'3–13'},{chain:'6A',range:'85'}],count:9,types:'cWW,tHS'
+ });
+ assert.equal(contactInfo('Feature overlays'),null);
+});
+test('reading focus picks the nearest drawn base in diagram coordinates',()=>{
+ const points=[{x:200,y:40},{x:212,y:42},{x:220,y:107}];
+ assert.equal(nearestPoint(points,{x:213,y:44}),points[1]);
+ assert.equal(nearestPoint([],{x:0,y:0}),null);
+});
+test('the overview fits a wide viewport using multiple non-overlapping columns',()=>{
+ const {arrangeCards}=require(path.join(__dirname,root,'web/rna-viewer.js'));
+ const cards=Array(5).fill({w:800,h:600}),layout=arrangeCards(cards,2);
+ assert.ok(new Set(layout.positions.map(p=>p.x)).size>1);
+ for(const [i,p] of layout.positions.entries()){
+  assert.ok(p.x+800<=layout.w && p.y+600<=layout.h);
+  for(const q of layout.positions.slice(i+1))assert.ok(Math.abs(q.x-p.x)>=800 || Math.abs(q.y-p.y)>=600);
+ }
+});

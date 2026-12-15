@@ -7,7 +7,7 @@ pan the focused diagram; +/− zoom and 0 fits the selected layout. Ordinary whe
 scrolling continues to move the surrounding page. A link opens a separate tab.
 PNG and source SVG downloads remain available.
 
-Read bases targets 14-pixel nucleotide text. Dense layouts get smaller SVG glyphs
+At overview scale, click anywhere on an RNA card to magnify the nearest drawn base. This first click only navigates the diagram. At reading size, click a nucleotide or verified feature to focus Mol*. Clicks in the small gap next to a base resolve to the nearest drawn nucleotide within 12 screen pixels. Read bases targets 20-pixel nucleotide text. Dense layouts get smaller SVG glyphs
 and feature dots based on local nucleotide spacing, so magnifying the drawing does
 not simply magnify overlapping letters. The nucleotide coordinates, identities,
 features and interactions are unchanged. RNA panels in the source drawing were
@@ -53,8 +53,12 @@ annotations in the mapping build. Their recognition-region labels select only
 modelled residues: A:5–7 in 8r7n/9gcl and R:1–7 in 9gbz/9gbw.
 
 RNA cards expand according to local nucleotide spacing and are arranged
-vertically. Letters have a common size across cards. Selecting an RNA uses the
-same 14-pixel reading scale; Fit deliberately scales its entire layout to the
-viewport. Pan/zoom explore wider cards. Inter-RNA curves are remapped for the
-reflowed overview and hidden when inspecting one RNA. Original downloadable
+in rows and columns to make use of the available viewport. Letters have a common size across cards. Selecting an RNA uses the
+same 20-pixel reading scale; Fit deliberately scales its entire layout to the
+viewport. Pan/zoom explore wider cards. The overview shows all inter-RNA curves. Focusing one RNA retains its incident
+curves. Use **Inter-RNA contacts** to centre a reported cluster, then **Go to**
+to inspect its partner at the same scale. The two circles mark the cluster
+centroids. The ranges use deposited sequence positions and describe clusters,
+not individual residue pairs. “None reported” means the layout contains no
+reported cluster for the selected RNA. Original downloadable
 SVG/PNG assets and biological layouts are unchanged.

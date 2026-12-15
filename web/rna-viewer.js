@@ -30,6 +30,36 @@
   function featureResidues(bases,chain,ranges){
     return [...new Set(bases.filter(b=>b&&b.chain===chain&&ranges.some(([a,z])=>b.seq>=a&&b.seq<=z)).map(b=>b.auth))].sort((a,b)=>a-b);
   }
+  function contactInfo(title){
+    const match=String(title).match(/^([^: ]+):(\d+)-(\d+) to ([^: ]+):(\d+)-(\d+); (\d+) FR3D interactions; (.*)$/);
+    if(!match)return null;
+    const end=(chain,first,last)=>({chain,range:first===last?first:first+'–'+last});
+    return {ends:[end(match[1],match[2],match[3]),end(match[4],match[5],match[6])],count:Number(match[7]),types:match[8]};
+  }
+  function arrangeCards(cards,ratio){
+    let best;
+    for(let cols=1;cols<=cards.length;cols++){
+      const rows=Math.ceil(cards.length/cols);
+      const widths=Array(cols).fill(0),heights=Array(rows).fill(0);
+      cards.forEach((card,i)=>{
+        const col=i%cols,row=Math.floor(i/cols);
+        widths[col]=Math.max(widths[col],card.w);heights[row]=Math.max(heights[row],card.h);
+      });
+      const offsets=(sizes,start)=>sizes.reduce((positions,size)=>[...positions,positions.at(-1)+size+40],[start]);
+      const xs=offsets(widths,40),ys=offsets(heights,100);
+      const w=xs.at(-1),h=ys.at(-1)+160,score=Math.max(w/ratio,h);
+      if(!best||score<best.score)best={w,h,score,positions:cards.map((_,i)=>({x:xs[i%cols],y:ys[Math.floor(i/cols)]}))};
+    }
+    return best;
+  }
+  function nearestPoint(points,position){
+    let best=null,minimum=Infinity;
+    for(const point of points){
+      const distance=(point.x-position.x)**2+(point.y-position.y)**2;
+      if(distance<minimum){best=point;minimum=distance;}
+    }
+    return best;
+  }
   async function start(){
     if(self!==top)document.body.classList.add('embedded');
     const scene=document.getElementById('scene'),chooser=document.getElementById('rna'),status=document.getElementById('status'),tip=document.getElementById('tip');
@@ -64,28 +94,36 @@
       // rather than having their letters squeezed into the same card dimensions.
       if(svg.querySelector('.backbone')&&panels.length>1){
         const ns='http://www.w3.org/2000/svg',cards=[...svg.querySelectorAll('rect[fill="#f8fafc"]')];
-        const transforms=[];let nextY=100,maxW=0;
+        const transforms=[];
         for(let i=0;i<cards.length;i++){
           const rect=cards[i],panel=panels[i+1],old={...panel},scale=12/panel.font;
           const nodes=[];let node=rect;
           while(node&&node!==cards[i+1]&&!node.classList.contains('inter')&&!(node.classList.contains('label')&&node.textContent==='Feature overlays')){nodes.push(node);node=node.nextElementSibling;}
           const group=document.createElementNS(ns,'g');svg.insertBefore(group,rect);
-          group.setAttribute('transform',`translate(40 ${nextY}) scale(${scale}) translate(${-old.x} ${-old.y})`);
+          group.dataset.panel=String(i+1);
+          panel.chain=panel.label.match(/\/([^\s]+)\s+→/)?.[1];
+          panel.name=panel.label.split(' /')[0];
+          panel.scale=scale;panel.originalX=old.x;panel.originalY=old.y;
           nodes.forEach(el=>group.append(el));
           group.querySelectorAll('text').forEach(el=>{const font=el.classList.contains('base')?12:el.classList.contains('label')?16:12;el.style.fontSize=font/scale+'px';});
           group.querySelectorAll('circle').forEach(el=>el.setAttribute('r',String(6/scale)));
           group.querySelectorAll('path,line,polyline,rect').forEach(el=>el.setAttribute('vector-effect','non-scaling-stroke'));
-          panel.x=40;panel.y=nextY;panel.w=old.w*scale;panel.h=old.h*scale;panel.font=12;
-          transforms.push({old,panel,scale});nextY+=panel.h+40;maxW=Math.max(maxW,panel.w);
+          panel.w=old.w*scale;panel.h=old.h*scale;panel.font=12;
+          transforms.push({old,panel,scale,group});
         }
+        const layout=arrangeCards(panels.slice(1),scene.clientWidth/Math.max(1,scene.clientHeight));
+        transforms.forEach(({old,panel,scale,group},i)=>{
+          Object.assign(panel,layout.positions[i]);
+          group.setAttribute('transform',`translate(${panel.x} ${panel.y}) scale(${scale}) translate(${-old.x} ${-old.y})`);
+        });
         function move(x,y){const t=transforms.find(t=>x>=t.old.x&&x<=t.old.x+t.old.w&&y>=t.old.y&&y<=t.old.y+t.old.h);return t?[t.panel.x+(x-t.old.x)*t.scale,t.panel.y+(y-t.old.y)*t.scale]:[x,y];}
         for(const line of svg.querySelectorAll('.inter')){
           const n=(line.getAttribute('d')||'').match(/-?\d+(?:\.\d+)?/g)?.map(Number);
           if(n?.length===6){const [x,y]=move(n[0],n[1]),[a,b]=move(n[4],n[5]);line.setAttribute('d',`M${x},${y} Q${Math.min(x,a)-45},${(y+b)/2} ${a},${b}`);}
         }
         const legend=[...svg.children].find(el=>el.classList.contains('label')&&el.textContent==='Feature overlays');
-        if(legend){const group=document.createElementNS(ns,'g');const y=Number(legend.getAttribute('y'));group.setAttribute('transform',`translate(0 ${nextY-y})`);let node=legend;while(node){const next=node.nextElementSibling;group.append(node);node=next;}svg.append(group);}
-        overview={x:0,y:0,w:maxW+80,h:nextY+160};Object.assign(panels[0],overview,{font:12});
+        if(legend){const group=document.createElementNS(ns,'g');const y=Number(legend.getAttribute('y'));group.setAttribute('transform',`translate(0 ${layout.h-160-y})`);let node=legend;while(node){const next=node.nextElementSibling;group.append(node);node=next;}svg.append(group);}
+        overview={x:0,y:0,w:layout.w,h:layout.h};Object.assign(panels[0],overview,{font:12});
       }
       scene.replaceChildren(document.importNode(svg,true));const drawing=scene.firstElementChild;
       const r2dt=!!drawing.querySelector('.backbone');
@@ -93,6 +131,25 @@
       chooser.replaceChildren(...panels.map((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.label;return o;}));
       const pdb=new URLSearchParams(location.search).get('pdb')||new URL(url).pathname.split('/').pop().slice(0,4);
       const bases=[...drawing.querySelectorAll('text.base')].map(el=>({el,target:baseTarget(el.querySelector('title')?.textContent)}));
+      for(const base of bases){
+        const panel=panels[base.el.closest('[data-panel]')?.dataset.panel];
+        if(!panel)continue;
+        base.x=panel.x+(Number(base.el.getAttribute('x'))-panel.originalX)*panel.scale;
+        base.y=panel.y+(Number(base.el.getAttribute('y'))-panel.originalY)*panel.scale;
+        (panel.bases??=[]).push(base);
+      }
+      const contacts=[];
+      for(const line of drawing.querySelectorAll('.inter')){
+        const info=contactInfo(line.querySelector('title')?.textContent);
+        if(!info)continue;
+        const ends=info.ends.map((end,i)=>{
+          const panel=panels.find(p=>p.chain===end.chain);
+          const point=line.getPointAtLength(i?line.getTotalLength():0);
+          return {...end,panel,x:point.x,y:point.y};
+        });
+        if(ends.some(end=>!end.panel))continue;
+        contacts.push({...info,ends,line});
+      }
       function selectable(el,chain,residues,label){
         if(!residues.length)return;
         el._selection={source:'splicevis-rna-secondary',pdb_id:pdb,chain,auth_residues:residues,label};
@@ -128,16 +185,74 @@
       window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===parent&&event.data?.source==='splicevis-rna-secondary-result'&&event.data.pdb_id===pdb)status.textContent=event.data.message;});
       let view,baseline,drag=null,suppressClick=false;
       function paint(){drawing.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);document.getElementById('zoom').textContent=`${Math.round(baseline/view.w*100)}%`;tip.hidden=true;}
-      function fit(){drawing.querySelectorAll('.inter').forEach(el=>el.style.display=chooser.value==='0'?'':'none');view=fitBox(panels[Number(chooser.value)],scene.clientWidth/Math.max(1,scene.clientHeight));baseline=view.w;paint();}
-      function zoom(factor,px=.5,py=.5){const next=zoomBox(view,factor,px,py);if(next.w<overview.w/200||next.w>overview.w*4)return;view=next;paint();}
-      chooser.addEventListener('change',()=>{document.getElementById('read').disabled=!panels[Number(chooser.value)].font;fit();if(chooser.value!=='0')readBases();status.textContent=chooser.value==='0'?'All RNA layouts. Choose an RNA for a closer view.':`${panels[Number(chooser.value)].label}. Zoom to inspect nucleotides; hover over lines for available annotations.`;});
-      document.getElementById('fit').addEventListener('click',()=>{fit();status.textContent='Layout fitted to the panel. Choose Read bases or zoom for detail.';});
-      function readBases(){
-        const panel=panels[Number(chooser.value)];if(!panel.font)return;
-        const h=scene.clientHeight*panel.font/14,w=h*scene.clientWidth/Math.max(1,scene.clientHeight);
-        view={x:panel.x+(panel.w-w)/2,y:panel.y+(panel.h-h)/2,w,h};paint();
-        status.textContent='Nucleotides at reading size. Drag or use arrow keys to explore the selected RNA; Fit selected RNA restores its overview.';
+      const contactChooser=document.getElementById('contact'),partner=document.getElementById('partner');
+      let activeContact=null,markers=[];
+      const currentPanel=()=>panels[Number(chooser.value)];
+      function clearContact(){
+        activeContact?.line.classList.remove('active-contact');
+        markers.forEach(marker=>marker.remove());markers=[];activeContact=null;
+        partner.hidden=true;contactChooser.value='';
       }
+      function updateContacts(){
+        clearContact();
+        const panel=currentPanel(),relevant=contacts.filter(c=>c.ends.some(e=>e.panel===panel));
+        document.getElementById('contacts').hidden=!panel.chain;
+        contactChooser.replaceChildren(new Option(relevant.length?`Choose a contact (${relevant.length})`:'None reported',''));
+        contactChooser.disabled=!relevant.length;
+        for(const contact of contacts){
+          const visible=panel===panels[0]||relevant.includes(contact);
+          contact.line.style.display=visible?'':'none';
+          if(!relevant.includes(contact))continue;
+          const local=contact.ends.find(e=>e.panel===panel),other=contact.ends.find(e=>e!==local);
+          const label=`${local.range} ↔ ${other.panel.name} /${other.chain}: ${other.range} · ${contact.count} (${contact.types})`;
+          contactChooser.add(new Option(label,String(contacts.indexOf(contact))));
+        }
+      }
+      function fit(){
+        view=fitBox(currentPanel(),scene.clientWidth/Math.max(1,scene.clientHeight));baseline=view.w;paint();
+      }
+      function zoom(factor,px=.5,py=.5){const next=zoomBox(view,factor,px,py);if(next.w<overview.w/200||next.w>overview.w*4)return;view=next;paint();}
+      function readAt(panel,point){
+        const w=scene.clientWidth*panel.font/20,h=scene.clientHeight*panel.font/20;
+        view={x:point.x-w/2,y:point.y-h/2,w,h};paint();
+      }
+      function setPanel(panel){
+        chooser.value=String(panels.indexOf(panel));updateContacts();fit();
+        document.getElementById('read').disabled=!panel.font;
+      }
+      function readBases(){
+        const panel=currentPanel()===panels[0]?panels.slice(1).find(p=>p.bases?.length):currentPanel();
+        if(!panel?.bases?.length)return;
+        if(panel!==currentPanel())setPanel(panel);
+        readAt(panel,nearestPoint(panel.bases,{x:view.x+view.w/2,y:view.y+view.h/2}));
+        status.textContent=`${panel.label}. Click a base or feature for 3D. Drag to pan.`;
+      }
+      function inspectContact(contact,end){
+        setPanel(end.panel);activeContact=contact;contact.line.classList.add('active-contact');
+        contactChooser.value=String(contacts.indexOf(contact));
+        for(const endpoint of contact.ends){
+          const marker=document.createElementNS('http://www.w3.org/2000/svg','circle');
+          marker.setAttribute('class','contact-end');marker.setAttribute('r','9');
+          marker.setAttribute('cx',endpoint.x);marker.setAttribute('cy',endpoint.y);
+          drawing.append(marker);markers.push(marker);
+        }
+        readAt(end.panel,end);
+        const other=contact.ends.find(e=>e!==end);
+        partner.textContent=`Go to ${other.panel.name} /${other.chain}: ${other.range}`;partner.hidden=false;
+        status.textContent=`${end.panel.name} /${end.chain}: ${end.range} ↔ ${other.panel.name} /${other.chain}: ${other.range} (sequence positions). ${contact.count} FR3D interaction${contact.count===1?'':'s'} · ${contact.types}.`;
+      }
+      contactChooser.addEventListener('change',()=>{
+        if(contactChooser.value===''){clearContact();status.textContent=currentPanel().label;return;}
+        const contact=contacts[Number(contactChooser.value)];
+        inspectContact(contact,contact.ends.find(e=>e.panel===currentPanel()));
+      });
+      partner.addEventListener('click',()=>{if(activeContact)inspectContact(activeContact,activeContact.ends.find(e=>e.panel!==currentPanel()));});
+      chooser.addEventListener('change',()=>{
+        setPanel(currentPanel());
+        if(currentPanel().bases?.length)readBases();
+        else status.textContent=currentPanel()===panels[0]?'Click an RNA to magnify nearby bases.':currentPanel().label;
+      });
+      document.getElementById('fit').addEventListener('click',()=>{fit();status.textContent='Click an RNA to magnify nearby bases, or drag to pan.';});
       document.getElementById('read').addEventListener('click',readBases);
       document.getElementById('zoomIn').addEventListener('click',()=>zoom(.8));document.getElementById('zoomOut').addEventListener('click',()=>zoom(1.25));
       scene.addEventListener('wheel',event=>{if(!event.altKey)return;event.preventDefault();const r=scene.getBoundingClientRect();zoom(event.deltaY>0?1.15:1/1.15,(event.clientX-r.left)/r.width,(event.clientY-r.top)/r.height);},{passive:false});
@@ -146,13 +261,26 @@
         if(drag&&event.pointerId===drag.id){if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<5&&!suppressClick)return;suppressClick=true;scene.setPointerCapture(event.pointerId);view={...drag.view,x:drag.view.x-(event.clientX-drag.x)*drag.view.w/scene.clientWidth,y:drag.view.y-(event.clientY-drag.y)*drag.view.h/scene.clientHeight};paint();return;}
         const title=event.target.querySelector?.(':scope > title');if(!title){tip.hidden=true;return;}tip.textContent=title.textContent;tip.hidden=false;tip.style.left=Math.max(8,Math.min(event.clientX+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,Math.min(event.clientY+12,innerHeight-tip.offsetHeight-8))+'px';
       });
-      scene.addEventListener('click',event=>{if(!suppressClick)select(event.target);});
+      scene.addEventListener('click',event=>{
+        if(suppressClick)return;
+        const point=new DOMPoint(event.clientX,event.clientY).matrixTransform(drawing.getScreenCTM().inverse());
+        const panel=panels.slice(1).find(p=>p.bases?.length&&point.x>=p.x&&point.x<=p.x+p.w&&point.y>=p.y&&point.y<=p.y+p.h);
+        if(panel&&panel.font*scene.clientWidth/view.w<14){
+          const base=nearestPoint(panel.bases,point);
+          setPanel(panel);readAt(panel,base);
+          status.textContent=`${panel.label}. Click a base or feature for 3D.`;return;
+        }
+        if(event.target._selection){select(event.target);return;}
+        if(!panel||event.target.closest('.feature-label, text.base'))return;
+        const nearest=nearestPoint(panel.bases,point);
+        if(Math.hypot(nearest.x-point.x,nearest.y-point.y)*scene.clientWidth/view.w<=12)select(nearest.el);
+      });
       const stop=event=>{drag=null;scene.classList.remove('dragging');};scene.addEventListener('pointerup',stop);scene.addEventListener('pointercancel',stop);scene.addEventListener('lostpointercapture',stop);scene.addEventListener('pointerleave',()=>{tip.hidden=true;});
       scene.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){if(event.target._selection){event.preventDefault();select(event.target);return;}}if(['+','=','-','0','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))event.preventDefault();if(['+','='].includes(event.key))zoom(.8);else if(event.key==='-')zoom(1.25);else if(event.key==='0')fit();else if(event.key.startsWith('Arrow')){view.x+=event.key==='ArrowRight'?view.w*.1:event.key==='ArrowLeft'?-view.w*.1:0;view.y+=event.key==='ArrowDown'?view.h*.1:event.key==='ArrowUp'?-view.h*.1:0;paint();}});
       new ResizeObserver(()=>{if(!view)return;const w=view.h*scene.clientWidth/Math.max(1,scene.clientHeight);view.x+=(view.w-w)/2;view.w=w;paint();}).observe(scene);
       document.querySelectorAll('button,select').forEach(el=>el.disabled=false);document.getElementById('read').disabled=!panels[0].font;const download=document.getElementById('download');download.href=url;download.hidden=false;
-      fit();status.textContent='Choose an RNA, then Read bases. Click a nucleotide or feature label to select its modelled residues in 3D.';
+      setPanel(panels[0]);status.textContent=bases.length?'Click an RNA to magnify nearby bases. At reading size, click a nucleotide or feature for 3D.':'This layout has no individually mapped nucleotides.';
     }catch(error){status.textContent=error.message;}
   }
-  return{assetUrl,fitBox,zoomBox,nucleotideSize,baseTarget,featureResidues,start};
+  return{assetUrl,fitBox,zoomBox,nucleotideSize,baseTarget,featureResidues,contactInfo,nearestPoint,arrangeCards,start};
 });
