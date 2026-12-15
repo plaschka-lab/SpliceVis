@@ -6,6 +6,8 @@ from __future__ import annotations
 import json
 import re
 import sys
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from chimerax.core.commands import run
 
@@ -43,6 +45,19 @@ def _model_scope(session, spec, bound_model=_UNBOUND_MODEL):
     if bound_model is not _UNBOUND_MODEL and model is not bound_model:
         raise ValueError(f"Structure #{model_id} has been replaced; reopen its selection browser.")
     return f"#{model_id}"
+
+
+def _alignment_url(spec, model_id):
+    parts = urlsplit(spec["alignment_url"])
+    # The offline installer keeps the HTML two directories above embedded browsers.
+    browser_dir = Path(__file__).resolve().parent
+    if parts.scheme == "https" and browser_dir.name == "selection_browser_scripts":
+        page = browser_dir.parent.parent / "rna_references" / Path(parts.path).name
+        if page.is_file():
+            parts = urlsplit(page.as_uri())._replace(query=parts.query, fragment=parts.fragment)
+    query = dict(parse_qsl(parts.query))
+    query["model_id"] = model_id
+    return urlunsplit(parts._replace(query=urlencode(query)))
 
 
 def ribbon_preset_commands(scope, preset):
@@ -170,7 +185,15 @@ def open_selection_browser(session, spec_path: str) -> None:
                 f"{spec.get('pdb_id', '').upper()} named selections "
                 f"({len(selectors)} total)"
             )
-            layout.addWidget(title)
+            heading = QHBoxLayout()
+            heading.addWidget(title)
+            heading.addStretch()
+            if spec.get("alignment_url"):
+                button = QPushButton("Open alignment", parent)
+                button.setToolTip("Open the annotated pre-mRNA sequence alignment for this model")
+                button.clicked.connect(self._open_alignment)
+                heading.addWidget(button)
+            layout.addLayout(heading)
             presets = QHBoxLayout()
             presets.addWidget(QLabel("Ribbons", parent))
             self.overview_button = QPushButton("Thick", parent)
@@ -240,6 +263,25 @@ def open_selection_browser(session, spec_path: str) -> None:
             self.tree.itemCollapsed.connect(lambda item: self._expansion(item, False))
             self._populate()
             self.tool_window.manage("side")
+
+        def _open_alignment(self):
+            from chimerax.help_viewer.tool import HelpUI
+            from Qt.QtCore import QUrl
+            try:
+                scope = _model_scope(self.session, self.spec, self.bound_model)
+            except ValueError as error:
+                self.session.logger.warning(str(error))
+                return
+            url = _alignment_url(self.spec, scope[1:])
+            viewer = HelpUI.get_viewer(self.session)
+            target = QUrl(url)
+            for i in range(viewer.tabs.count()):
+                tab = viewer.tabs.widget(i)
+                if tab.url() == target or tab.page().requestedUrl() == target and tab.url().isEmpty():
+                    viewer.tabs.setCurrentIndex(i)
+                    viewer.display(True)
+                    return
+            viewer.show(url, new_tab=True)
 
         def _expansion(self, item, opened):
             key = item.data(0, Qt.UserRole)

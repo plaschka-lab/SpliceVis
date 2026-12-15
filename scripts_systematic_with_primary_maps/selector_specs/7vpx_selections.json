@@ -961,5 +961,6 @@
       "feature": "U2_Sm_site",
       "color": "#2F8B4D"
     }
-  ]
+  ],
+  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7vpx_vs_minx_exon_7vpx_259.modelled.html?viewer=chimerax&chain_ids=systematic"
 }

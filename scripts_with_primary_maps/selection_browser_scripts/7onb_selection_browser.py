@@ -6,6 +6,8 @@ from __future__ import annotations
 import json
 import re
 import sys
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from chimerax.core.commands import run
 
@@ -43,6 +45,19 @@ def _model_scope(session, spec, bound_model=_UNBOUND_MODEL):
     if bound_model is not _UNBOUND_MODEL and model is not bound_model:
         raise ValueError(f"Structure #{model_id} has been replaced; reopen its selection browser.")
     return f"#{model_id}"
+
+
+def _alignment_url(spec, model_id):
+    parts = urlsplit(spec["alignment_url"])
+    # The offline installer keeps the HTML two directories above embedded browsers.
+    browser_dir = Path(__file__).resolve().parent
+    if parts.scheme == "https" and browser_dir.name == "selection_browser_scripts":
+        page = browser_dir.parent.parent / "rna_references" / Path(parts.path).name
+        if page.is_file():
+            parts = urlsplit(page.as_uri())._replace(query=parts.query, fragment=parts.fragment)
+    query = dict(parse_qsl(parts.query))
+    query["model_id"] = model_id
+    return urlunsplit(parts._replace(query=urlencode(query)))
 
 
 def ribbon_preset_commands(scope, preset):
@@ -170,7 +185,15 @@ def open_selection_browser(session, spec_path: str) -> None:
                 f"{spec.get('pdb_id', '').upper()} named selections "
                 f"({len(selectors)} total)"
             )
-            layout.addWidget(title)
+            heading = QHBoxLayout()
+            heading.addWidget(title)
+            heading.addStretch()
+            if spec.get("alignment_url"):
+                button = QPushButton("Open alignment", parent)
+                button.setToolTip("Open the annotated pre-mRNA sequence alignment for this model")
+                button.clicked.connect(self._open_alignment)
+                heading.addWidget(button)
+            layout.addLayout(heading)
             presets = QHBoxLayout()
             presets.addWidget(QLabel("Ribbons", parent))
             self.overview_button = QPushButton("Thick", parent)
@@ -240,6 +263,25 @@ def open_selection_browser(session, spec_path: str) -> None:
             self.tree.itemCollapsed.connect(lambda item: self._expansion(item, False))
             self._populate()
             self.tool_window.manage("side")
+
+        def _open_alignment(self):
+            from chimerax.help_viewer.tool import HelpUI
+            from Qt.QtCore import QUrl
+            try:
+                scope = _model_scope(self.session, self.spec, self.bound_model)
+            except ValueError as error:
+                self.session.logger.warning(str(error))
+                return
+            url = _alignment_url(self.spec, scope[1:])
+            viewer = HelpUI.get_viewer(self.session)
+            target = QUrl(url)
+            for i in range(viewer.tabs.count()):
+                tab = viewer.tabs.widget(i)
+                if tab.url() == target or tab.page().requestedUrl() == target and tab.url().isEmpty():
+                    viewer.tabs.setCurrentIndex(i)
+                    viewer.display(True)
+                    return
+            viewer.show(url, new_tab=True)
 
         def _expansion(self, item, opened):
             key = item.data(0, Qt.UserRole)
@@ -426,7 +468,7 @@ def open_selection_browser(session, spec_path: str) -> None:
     session.logger.info(f"Opened spliceosome named selection browser with {len(selectors)} entries.")
 
 # Embedded named-selection specification for remote execution from GitHub.
-_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"7onb\",\"structure_model_id\":\"309.1\",\"structure_group_id\":\"309\",\"selectors\":[{\"name\":\"sv_7onb_protein_0\",\"atomspec\":\"#309.1/D\",\"label\":\"PHF5A\",\"color\":\"#375A40\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_1\",\"atomspec\":\"#309.1/M\",\"label\":\"SF3A2\",\"color\":\"#75A074\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_2\",\"atomspec\":\"#309.1/N\",\"label\":\"SF3A3\",\"color\":\"#9BCF91\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_3\",\"atomspec\":\"#309.1/C\",\"label\":\"SF3B1\",\"color\":\"#D5EAD0\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_4\",\"atomspec\":\"#309.1/I\",\"label\":\"SF3B2\",\"color\":\"#49926C\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_5\",\"atomspec\":\"#309.1/A\",\"label\":\"SF3B3\",\"color\":\"#487957\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_6\",\"atomspec\":\"#309.1/K\",\"label\":\"SF3B4\",\"color\":\"#77B088\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_7\",\"atomspec\":\"#309.1/B\",\"label\":\"SF3B5\",\"color\":\"#92BB8F\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_8\",\"atomspec\":\"#309.1/F\",\"label\":\"UNK\",\"color\":\"#D8DDE4\",\"group\":\"Other / unclassified\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_rna_0\",\"atomspec\":\"#309.1/G\",\"label\":\"Whole (pre-)mRNA\",\"color\":\"#303030\",\"group\":\"(pre-)mRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_rna_1\",\"atomspec\":\"#309.1/H\",\"label\":\"Whole U2 snRNA\",\"color\":\"#71C562\",\"group\":\"U2 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_7ONB_RNA_substrate\",\"label\":\"RNA/substrate\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"RNA/substrate\",\"atomspec\":\"#309.1/G\",\"family\":\"Named groups\",\"group\":\"pre-mRNA features\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#303030\"},{\"name\":\"pdb_7ONB_U2_snRNP\",\"label\":\"U2 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U2 snRNP\",\"atomspec\":\"#309.1/H\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#2F8B4D\"},{\"name\":\"pdb_7ONB_U2_SF3B\",\"label\":\"U2/SF3B\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U2/SF3B\",\"atomspec\":\"#309.1/A,B,C,D,I,K,M,N\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#6DBE70\"},{\"name\":\"pdb_7ONB_other\",\"label\":\"other\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"other\",\"atomspec\":\"#309.1/F\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"U2_snRNP_7ONB_intron\",\"label\":\"intron\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"intron: residues 129-142, manual-review-addition, high confidence, validation validated\",\"atomspec\":\"#309.1/G:129-142\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"intron\",\"color\":\"#303030\",\"label_model_id\":\"309.2.1.1\",\"label_category_model_id\":\"309.2.1\",\"label_group_model_id\":\"309.2\",\"label_default_visible\":\"true\"},{\"name\":\"U2_snRNP_7ONB_branch_region\",\"label\":\"branch point region\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"branch point region: residues 139-142, u2-branch-region-basepair; manual-review-correction, high confidence, validation validated\",\"atomspec\":\"#309.1/G:139-142\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"branch_point_region\",\"color\":\"#303030\",\"label_model_id\":\"309.2.1.2\",\"label_category_model_id\":\"309.2.1\",\"label_group_model_id\":\"309.2\",\"label_default_visible\":\"true\"},{\"name\":\"U2_snRNP_7ONB_U2_branchpoint_pairing_region\",\"label\":\"U2 snRNA branchpoint pairing region\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U2 snRNA branchpoint pairing region: residues 34-41, sequence-motif-neighborhood, medium confidence\",\"atomspec\":\"#309.1/H:34-41\",\"family\":\"RNA\",\"group\":\"U2 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U2_branchpoint_pairing_region\",\"color\":\"#0B6E2D\",\"label_model_id\":\"309.2.2.1\",\"label_category_model_id\":\"309.2.2\",\"label_group_model_id\":\"309.2\",\"label_default_visible\":\"true\"},{\"name\":\"U2_snRNP_7ONB_U2_stem_IIa\",\"label\":\"U2 snRNA stem IIa\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U2 snRNA stem IIa: residues 46-65, review-region, low confidence\",\"atomspec\":\"#309.1/H:46-65\",\"family\":\"RNA\",\"group\":\"U2 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U2_stem_IIa\",\"color\":\"#167A38\",\"label_model_id\":\"309.2.3.1\",\"label_category_model_id\":\"309.2.3\",\"label_group_model_id\":\"309.2\",\"label_default_visible\":\"\"}]}"
+_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"7onb\",\"structure_model_id\":\"309.1\",\"structure_group_id\":\"309\",\"selectors\":[{\"name\":\"sv_7onb_protein_0\",\"atomspec\":\"#309.1/D\",\"label\":\"PHF5A\",\"color\":\"#375A40\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_1\",\"atomspec\":\"#309.1/M\",\"label\":\"SF3A2\",\"color\":\"#75A074\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_2\",\"atomspec\":\"#309.1/N\",\"label\":\"SF3A3\",\"color\":\"#9BCF91\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_3\",\"atomspec\":\"#309.1/C\",\"label\":\"SF3B1\",\"color\":\"#D5EAD0\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_4\",\"atomspec\":\"#309.1/I\",\"label\":\"SF3B2\",\"color\":\"#49926C\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_5\",\"atomspec\":\"#309.1/A\",\"label\":\"SF3B3\",\"color\":\"#487957\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_6\",\"atomspec\":\"#309.1/K\",\"label\":\"SF3B4\",\"color\":\"#77B088\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_7\",\"atomspec\":\"#309.1/B\",\"label\":\"SF3B5\",\"color\":\"#92BB8F\",\"group\":\"U2 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_protein_8\",\"atomspec\":\"#309.1/F\",\"label\":\"UNK\",\"color\":\"#D8DDE4\",\"group\":\"Other / unclassified\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_rna_0\",\"atomspec\":\"#309.1/G\",\"label\":\"Whole (pre-)mRNA\",\"color\":\"#303030\",\"group\":\"(pre-)mRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"sv_7onb_rna_1\",\"atomspec\":\"#309.1/H\",\"label\":\"Whole U2 snRNA\",\"color\":\"#71C562\",\"group\":\"U2 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_7ONB_RNA_substrate\",\"label\":\"RNA/substrate\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"RNA/substrate\",\"atomspec\":\"#309.1/G\",\"family\":\"Named groups\",\"group\":\"pre-mRNA features\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#303030\"},{\"name\":\"pdb_7ONB_U2_snRNP\",\"label\":\"U2 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U2 snRNP\",\"atomspec\":\"#309.1/H\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#2F8B4D\"},{\"name\":\"pdb_7ONB_U2_SF3B\",\"label\":\"U2/SF3B\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U2/SF3B\",\"atomspec\":\"#309.1/A,B,C,D,I,K,M,N\",\"family\":\"Named groups\",\"group\":\"U2/SF3B groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#6DBE70\"},{\"name\":\"pdb_7ONB_other\",\"label\":\"other\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"other\",\"atomspec\":\"#309.1/F\",\"family\":\"Named groups\",\"group\":\"other protein/RNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#9CA3AF\"},{\"name\":\"U2_snRNP_7ONB_intron\",\"label\":\"intron\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"intron: residues 129-142, manual-review-addition, high confidence, validation validated\",\"atomspec\":\"#309.1/G:129-142\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"intron\",\"color\":\"#303030\",\"label_model_id\":\"309.2.1.1\",\"label_category_model_id\":\"309.2.1\",\"label_group_model_id\":\"309.2\",\"label_default_visible\":\"true\"},{\"name\":\"U2_snRNP_7ONB_branch_region\",\"label\":\"branch point region\",\"category\":\"substrate RNA feature\",\"section\":\"Named selections for resolved substrate RNA features.\",\"comment\":\"branch point region: residues 139-142, u2-branch-region-basepair; manual-review-correction, high confidence, validation validated\",\"atomspec\":\"#309.1/G:139-142\",\"family\":\"RNA\",\"group\":\"(pre-)mRNA\",\"group_key\":\"pre_mRNA_features\",\"kind\":\"rna_feature\",\"feature\":\"branch_point_region\",\"color\":\"#303030\",\"label_model_id\":\"309.2.1.2\",\"label_category_model_id\":\"309.2.1\",\"label_group_model_id\":\"309.2\",\"label_default_visible\":\"true\"},{\"name\":\"U2_snRNP_7ONB_U2_branchpoint_pairing_region\",\"label\":\"U2 snRNA branchpoint pairing region\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U2 snRNA branchpoint pairing region: residues 34-41, sequence-motif-neighborhood, medium confidence\",\"atomspec\":\"#309.1/H:34-41\",\"family\":\"RNA\",\"group\":\"U2 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U2_branchpoint_pairing_region\",\"color\":\"#0B6E2D\",\"label_model_id\":\"309.2.2.1\",\"label_category_model_id\":\"309.2.2\",\"label_group_model_id\":\"309.2\",\"label_default_visible\":\"true\"},{\"name\":\"U2_snRNP_7ONB_U2_stem_IIa\",\"label\":\"U2 snRNA stem IIa\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U2 snRNA stem IIa: residues 46-65, review-region, low confidence\",\"atomspec\":\"#309.1/H:46-65\",\"family\":\"RNA\",\"group\":\"U2 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U2_stem_IIa\",\"color\":\"#167A38\",\"label_model_id\":\"309.2.3.1\",\"label_category_model_id\":\"309.2.3\",\"label_group_model_id\":\"309.2\",\"label_default_visible\":\"\"}],\"alignment_url\":\"https://plaschka-lab.github.io/SpliceVis/rna_references/7onb_vs_minx_a3ss_5ss_229.modelled.html?viewer=chimerax\"}"
 _EMBEDDED_SPEC = json.loads(_EMBEDDED_SPEC_JSON)
 
 import os as _os

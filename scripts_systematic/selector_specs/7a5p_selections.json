@@ -986,5 +986,6 @@
       "feature": "U2_Sm_site",
       "color": "#2F8B4D"
     }
-  ]
+  ],
+  "alignment_url": "https://plaschka-lab.github.io/SpliceVis/rna_references/7a5p_vs_minx_m3_324.modelled.html?viewer=chimerax&chain_ids=systematic"
 }

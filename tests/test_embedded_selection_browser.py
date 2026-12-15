@@ -1,5 +1,7 @@
 """Catch stale browser code in the files actually launched by public CXC scripts."""
 import ast
+import json
+import re
 from pathlib import Path
 import unittest
 
@@ -16,7 +18,13 @@ class EmbeddedBrowserTests(unittest.TestCase):
                 with self.subTest(script=str(path.relative_to(ROOT))):
                     text = path.read_text()
                     self.assertEqual(text.split(MARKER, 1)[0].strip(), expected)
-                    ast.parse(text)
+                    tree = ast.parse(text)
+                    pdb = path.name.removesuffix('_selection_browser.py')
+                    script = (ROOT / folder / (pdb + '.cxc')).read_text()
+                    match = re.search(r'^svmodel run open (https://[^\s]+\.modelled\.html\?[^\s]+)&model_id=\$1\.1$', script, re.M)
+                    payload = next(n.value.value for n in tree.body if isinstance(n, ast.Assign)
+                                   and getattr(n.targets[0], 'id', '') == '_EMBEDDED_SPEC_JSON')
+                    self.assertEqual(json.loads(payload).get('alignment_url'), match[1] if match else None)
                     self.assertIn('apply_ribbon_preset(session, spec, "detail", bound_model)', text)
                     self.assertIn('QPushButton("Thick", parent)', text)
                     self.assertIn('QPushButton("Fit structure", parent)', text)

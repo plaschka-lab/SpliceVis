@@ -18,6 +18,14 @@ for (const record of db.records) {
     const slots = cxc.match(/^svmodel begin (.+)$/m)?.[1].split(' ');
     const sourceCommands = slots ? cxc.replace(/^svmodel run (.*)$/gm, (_, command) =>
       command.replace(/\$(\d+)/g, (_, i) => slots[Number(i) - 1])) : cxc;
+    const alignment = cxc.match(/^(?:svmodel run )?open (https:\/\/[^\s]+\.modelled\.html\?[^\s]+)$/m);
+    if (alignment) {
+      const url = new URL(alignment[1]);
+      url.searchParams.delete('model_id');
+      spec.alignment_url = url.href;
+    } else {
+      delete spec.alignment_url;
+    }
     const rename = new Map();
     for (const m of sourceCommands.matchAll(/^changechains\s+#([\d.]+)\s+(\S+)\s+(\S+)/gm)) {
       if (m[1] !== spec.structure_model_id) continue;
