@@ -14,6 +14,7 @@ function fixture(){
  ctx.proximityDisplayResults=()=>ctx.state.proximityResults;
  ctx.updateProximityResultPresentation=()=>{ctx.els.proximityStatus.textContent=ctx.state.proximityQuerySummary;};
  ctx.renderProximityResults=()=>{};
+ ctx.writeRoute=()=>{};
  ctx.proximityChimeraXScript=async()=>'open 6id0';
  ctx.copyText=async(text,button)=>{button.textContent='Copied';};
  vm.runInContext('let proximitySearchIntent=0;',ctx);

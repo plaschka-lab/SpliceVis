@@ -60,7 +60,14 @@ Changing probes alone would leave stale alignment matrices.
 Use ChimeraX for custom anchors, local-domain fits, map inspection and advanced
 representation control.
 
+## Sharing a view
+
+Copy the browser address to share the current atlas page. It records atlas filters and the selected PDB, component searches, the RNA split view, and comparison models and tabs. Back and Forward navigate between views. Camera orientation and transient 3D selections are local to the session.
+
 ## Focused viewing and proximity
+
+In **Protein proximity**, choose **View** on a result to inspect the representative PDB beside the table. The viewer shows the two residues responsible for the reported minimum distance as sticks. Range searches initially frame the searched author-number range on the matching chain together with the nearby residue. **Focus closest contact** zooms to just the pair. Whole-protein searches go directly to the pair. The URL includes the submitted search, species/grouping settings and the open hit. On narrow screens the model opens below the table.
+
 
 **Open in new tab** gives the selected structure its own tab with RNA/protein controls.
 Protein search accepts canonical names and aliases. Check several protein boxes to

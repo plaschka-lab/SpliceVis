@@ -7,7 +7,7 @@
   <title>SpliceVis | Spliceosome Structure Atlas</title>
   <link rel="stylesheet" href="web/vendor/pdbe-molstar.css">
   <script src="web/vendor/pdbe-molstar-plugin.js"></script>
-  <link rel="stylesheet" href="web/dashboard.css?v=20261215-paired">
+  <link rel="stylesheet" href="web/dashboard.css?v=20261215-proximity-links">
 </head>
 <body>
   <div class="app">
@@ -110,7 +110,12 @@
             </div>
             <p class="subtle">Whole protein searches all modelled residues in the available contact index; unresolved regions and unindexed structures are excluded. Ranges use deposited author residue numbers, which may differ between species. Grouped results show the closest deposited heavy-atom contact; uncheck grouping for each structure. Very short distances can reflect model clashes and are not interaction-strength scores.</p><div class="subtle" id="proximityStatus" role="status"></div>
           </div>
-          <div class="proximity-table-wrap"><table><thead><tr><th>Nearby protein</th><th>PDB / state</th><th>Species</th><th>Minimum distance</th><th>Query contact</th><th>Nearby contact</th><th>Structure</th></tr></thead><tbody id="proximityRows"><tr><td colspan="7" class="proximity-empty">Choose a protein and distance; optionally restrict to a residue range.</td></tr></tbody></table></div>
+          <div class="proximity-workspace"><div class="proximity-table-wrap"><table><thead><tr><th>Nearby protein</th><th>PDB / state</th><th>Species</th><th>Minimum distance</th><th>Query contact</th><th>Nearby contact</th><th>Structure</th></tr></thead><tbody id="proximityRows"><tr><td colspan="7" class="proximity-empty">Choose a protein and distance; optionally restrict to a residue range.</td></tr></tbody></table></div>
+            <section id="proximityInspector" aria-labelledby="proximityHitTitle" hidden>
+              <header><h3 id="proximityHitTitle"></h3><button type="button" class="button" id="closeProximityViewer">Close viewer</button></header>
+              <p id="proximityHitResidues"></p><div id="proximityFocus" hidden><button type="button" class="button" data-focus="range">Focus searched range</button> <button type="button" class="button" data-focus="contact">Focus closest contact</button></div><div id="proximityCanvas" aria-label="3D view of the selected contact"></div><p class="subtle" id="proximityViewerStatus" role="status"></p>
+            </section>
+          </div>
         </section>
       </div>
       <div id="rnaFeaturesView" hidden>
@@ -176,6 +181,7 @@ python3 tools/setup_offline.py --dest ~/Documents/SpliceVis</pre></div>
   <script src="web/script-actions.js?v=20261211-maintenance"></script>
   <script src="web/popovers.js?v=20261103"></script>
     <script src="web/rna-tab-link.js?v=20261211"></script>
-    <script src="web/dashboard.js?v=20261215-paired"></script>
+    <script src="web/proximity-viewer.js?v=20261215"></script>
+    <script src="web/dashboard.js?v=20261215-proximity-links"></script>
 </body>
 </html>

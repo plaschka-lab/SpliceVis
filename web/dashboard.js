@@ -57,14 +57,8 @@
       rnaFeatureDefinitions = payload.rna_feature_definitions || [];
       records = DATA.records;
       proteinLookup = DATA.protein_lookup;
-      const params = new URLSearchParams(window.location.search);
-      const panelPdb = String(params.get("panel") || params.get("structure") || "").trim().toLowerCase();
-      const panelRecord = panelPdb ? records.find(r=>String(r.pdb_id).toLowerCase()===panelPdb) : null;
-      state.panelOnly = Boolean(panelRecord && !params.has("atlas"));
-      if(state.panelOnly) document.body.classList.add("structure-only");
-      if(state.panelOnly) state.mobilePane = "detail";
-      state.selected = (panelRecord || records.find(r=>String(r.pdb_id).toLowerCase()==="6ah0") || records.find(r=>String(r.pdb_id).toLowerCase()==="5zya") || records[0])?.pdb_id || "";
-      molstarAutoPreviewEnabled = Boolean(state.selected);
+      atlasDefault=(records.find(r=>r.pdb_id==="6ah0")||records.find(r=>r.pdb_id==="5zya")||records[0])?.pdb_id||"";
+      molstarAutoPreviewEnabled=Boolean(atlasDefault);
       els.family.innerHTML = '<option value="all">All states</option>' + STAGES.map(s=>`<option value="${attr(s)}">${esc(s)}</option>`).join("");
       els.species.innerHTML = '<option value="all">All species</option>' + unique(records.map(r=>r.species)).map(s=>`<option>${esc(s)}</option>`).join("");
       const substrateTypes = unique(records.flatMap(r=>(r.substrate_types||[]).map(item=>item.family||item.type)).filter(value=>value && value!=="Other/unspecified substrate"));
@@ -76,7 +70,112 @@
       updateProximityScope();
       renderRnaFeatureQuickSelect();
       bind();
+      window.addEventListener("popstate",restoreRoute);
+      restoreRoute();
+    }
+    const routeViews={structures:'atlas',proteins:'components',comparison:'compare',proximity:'proximity',rnaFeatures:'rna-features',rnaElements:'rna-elements',cycleStates:'states',complexes:'complexes',documentation:'methods',help:'help',localCopy:'offline'};
+    const atlasFilters=[['mode','searchMode','mode'],['family','family','state'],['species','species','species'],['substrateType','substrateTypeFilter','substrate'],['rnaFeature','rnaFeatureFilter','feature']];
+    let restoringRoute=false,routeVersion=0,atlasDefault='',replaceRoute=false;
+    function writeRoute(){
+      if(restoringRoute||!atlasDefault)return;
+      const params=new URLSearchParams(),tab=state.activeTab;
+      if(state.panelOnly)params.set('panel',state.selected);
+      else if(tab!=='structures'||state.selected!==atlasDefault)params.set('view',routeViews[tab]);
+      if(tab==='structures'){
+        if(!state.panelOnly && state.selected && state.selected!==atlasDefault)params.set('structure',state.selected);
+        if(state.structureQuery)params.set('q',state.structureQuery);
+        for(const [key,,param] of atlasFilters)if(state[key]!=='all')params.set(param,state[key]);
+        if(state.cyclePdbIds.length){params.set('cycle',state.cyclePdbIds.join(','));params.set('cycleLabel',state.cyclePdbLabel);}
+        if(state.sortBy!=='pathway')params.set('sort',state.sortBy);
+        if(state.sortDir!=='asc')params.set('dir',state.sortDir);
+        if(document.getElementById('rnaDiagram')?.hidden===false)params.set('rna','2d');
+      }
+      if(tab==='proteins'){
+        if(state.proteinQuery)params.set('q',state.proteinQuery);
+        if(state.proteinComplex!=='all')params.set('group',state.proteinComplex);
+      }
+      if(['structures','comparison'].includes(tab)&&state.compareIds.length)params.set('models',state.compareIds.join(','));
+      if(tab==='comparison'){
+        if(comparisonView.tab!=='3d')params.set('tab',comparisonView.tab);
+        if(!comparisonView.onlyDifferences)params.set('differences','0');
+        if(comparisonView.tab==='3d'){
+          if(comparison3d.reference && comparison3d.reference!==state.compareIds[0])params.set('reference',comparison3d.reference);
+          if(comparison3d.mode==='overlay'){params.set('layout','overlay');params.set('mobile',comparison3d.mobile);}
+          if(comparison3d.windowOrder==='custom')params.set('order',comparison3d.customOrder.join(','));
+          if(comparison3d.columns!=='auto')params.set('columns',comparison3d.columns);
+        }
+      }
+      if(tab==='proximity' && state.proximityQuery){
+        const {protein,range,distance}=state.proximityQuery;params.set('protein',protein);
+        if(range){params.set('from',range.start);params.set('to',range.end);}
+        params.set('distance',distance);
+        if(els.proximitySpecies.value!=='all')params.set('species',els.proximitySpecies.value);
+        if(!els.proximityDeduplicate.checked)params.set('grouped','0');
+        if(proximityHit){params.set('pdb',proximityHit.pdb_id);params.set('partner',proximityHit.target_protein);}
+      }
+      const url=new URL(location.href);
+      url.search=params.toString();
+      if(url.href!==location.href)history[replaceRoute?'replaceState':'pushState'](null,'',url);
+    }
+    function restoreChoice(control,value,fallback){
+      control.value=value??fallback;
+      if(control.selectedIndex===-1)control.value=fallback;
+      return control.value;
+    }
+    function restoreRoute(){
+      ++routeVersion;++proximitySearchIntent;
+      const version=routeVersion,params=new URLSearchParams(location.search);
+      restoringRoute=true;
+      const tab=Object.keys(routeViews).find(key=>routeViews[key]===params.get('view'))||'structures';
+      const validIds=new Set(records.map(r=>r.pdb_id));
+      const ids=key=>[...new Set((params.get(key)||'').toLowerCase().split(',').filter(id=>validIds.has(id)))];
+      const id=(params.get('panel')||params.get('structure')||'').trim().toLowerCase();
+      state.selected=validIds.has(id)?id:atlasDefault;
+      state.panelOnly=validIds.has(id)&&(params.has('panel')||(!params.has('view')&&!params.has('atlas')));
+      state.activeTab=state.panelOnly?'structures':tab;
+      document.body.classList.toggle('structure-only',state.panelOnly);
+      state.mobilePane=state.panelOnly||id?'detail':params.has('q')?'structures':'cycle';
+      state.structureQuery=tab==='structures'?params.get('q')||'':'';
+      state.proteinQuery=tab==='proteins'?params.get('q')||'':'';
+      for(const [key,control,param] of atlasFilters)state[key]=restoreChoice(els[control],tab==='structures'?params.get(param):null,'all');
+      state.proteinComplex=restoreChoice(els.proteinComplexFilter,params.get('group'),'all');
+      const sort=params.get('sort')||'pathway';
+      state.sortBy=[...document.querySelectorAll('th[data-sort]')].some(th=>th.dataset.sort===sort)?sort:restoreChoice(els.sortBy,sort,'pathway');
+      restoreChoice(els.sortBy,state.sortBy,'pathway');state.sortDir=params.get('dir')==='desc'?'desc':'asc';
+      state.cyclePdbIds=ids('cycle');state.cyclePdbLabel=params.get('cycleLabel')||'Selected cycle states';
+      state.compareIds=ids('models').slice(0,5);
+      comparisonView.tab=['proteins','rna','overview','evidence'].includes(params.get('tab'))?params.get('tab'):'3d';
+      comparisonView.onlyDifferences=params.get('differences')!=='0';
+      comparison3d.mode=params.get('layout')==='overlay'?'overlay':'side';
+      comparison3d.reference=state.compareIds.includes(params.get('reference'))?params.get('reference'):'';
+      comparison3d.mobile=state.compareIds.includes(params.get('mobile'))?params.get('mobile'):'';
+      comparison3d.columns=['1','2','3','4','5'].includes(params.get('columns'))?params.get('columns'):'auto';
+      comparison3d.customOrder=ids('order').filter(id=>state.compareIds.includes(id));
+      comparison3d.windowOrder=comparison3d.customOrder.length?'custom':'cycle';
+      for(const button of els.tabs.querySelectorAll('[data-tab]'))button.classList.toggle('active',button.dataset.tab===state.activeTab);
+      closeProximityHit();state.proximityQuery=null;state.proximityResults=[];state.proximityQuerySummary='';
+      els.proximityProtein.value=params.get('protein')||'';
+      els.proximityScope.value=params.has('from')||params.has('to')?'range':'whole';
+      els.proximityStart.value=params.get('from')||'';els.proximityEnd.value=params.get('to')||'';
+      els.proximityDistance.value=params.get('distance')||'8';els.proximityDeduplicate.checked=params.get('grouped')!=='0';
+      restoreChoice(els.proximitySpecies,tab==='proximity'?params.get('species'):null,'all');
+      updateProximityScope();els.runProximitySearch.disabled=!DATA.proximity.available;
+      els.downloadProximityCsv.disabled=els.copyProximityCxc.disabled=true;
+      renderProximityResults();
+      els.proximityStatus.textContent=DATA.proximity.available?'': 'Proximity payloads are not available in this build.';
       render();
+      if(state.activeTab==='structures')setRnaDiagramOpen(params.get('rna')==='2d');
+      renderRnaFeatureQuickSelect();
+      restoringRoute=false;
+      if(state.activeTab==='proximity'&&params.has('protein')){
+        const pending=runProximitySearch(true),intent=proximitySearchIntent;
+        pending.then(()=>{
+          if(version!==routeVersion||intent!==proximitySearchIntent||state.activeTab!=='proximity')return;
+          const hit=proximityDisplayResults().find(h=>h.pdb_id===params.get('pdb')&&h.target_protein===params.get('partner'));
+          if(hit)showProximityHit(hit,false);
+          else if(params.has('partner'))els.proximityStatus.textContent+=' The linked contact is unavailable for this search.';
+        });
+      }
     }
     function fitCycleArt(){
       const art = els.cycle?.querySelector(".cycle-art");
@@ -157,7 +256,7 @@
         else state.structureQuery=query;
         if(state.activeTab === "structures" && state.structureQuery){ state.family="all"; state.cyclePdbIds=[]; state.cyclePdbLabel=""; els.family.value="all"; }
         if(state.activeTab === "structures" && query) state.mobilePane="structures";
-        render();
+        replaceRoute=true;render();replaceRoute=false;
       });
       els.searchMode.addEventListener("change",()=>{state.mode=els.searchMode.value; render();});
       els.family.addEventListener("change",()=>{state.family=els.family.value; state.cyclePdbIds=[]; state.cyclePdbLabel=""; render();});
@@ -178,14 +277,23 @@
       document.addEventListener("click", event=>{const th=event.target.closest("th[data-sort]"); if(th) activateSort(th);});
       document.addEventListener("keydown", event=>{const th=event.target.closest("th[data-sort]"); if(!th || !["Enter"," "].includes(event.key))return; event.preventDefault(); activateSort(th);});
       if(els.mobileViewSwitch) els.mobileViewSwitch.addEventListener("click",event=>{const button=event.target.closest("button[data-mobile-pane]"); if(button)setMobilePane(button.dataset.mobilePane);});
-      els.runProximitySearch.addEventListener("click", runProximitySearch);
+      els.runProximitySearch.addEventListener("click",()=>runProximitySearch());
       els.copyProximityCxc.addEventListener("click",copyProximityChimeraX);
       els.downloadProximityCsv.addEventListener("click", downloadProximityCsv);
-      els.proximityDeduplicate.addEventListener("change", updateProximityResultPresentation);
-      els.proximitySpecies.addEventListener("change", updateProximityResultPresentation);
+      els.proximityDeduplicate.addEventListener("change",()=>updateProximityResultPresentation());
+      els.proximitySpecies.addEventListener("change",()=>updateProximityResultPresentation());
       for(const input of [els.proximityProtein, els.proximityStart, els.proximityEnd, els.proximityDistance]) input.addEventListener("keydown", event=>{if(event.key==="Enter"){event.preventDefault(); runProximitySearch();}});
       els.proximityScope.addEventListener("change",updateProximityScope);
-      els.proximityRows.addEventListener("click", event=>{const b=event.target.closest("button[data-proximity-pdb]"); if(!b)return; state.selected=b.dataset.proximityPdb; state.activeTab="structures"; for(const x of els.tabs.querySelectorAll("button")) x.classList.toggle("active",x.dataset.tab==="structures"); render();});
+      els.proximityRows.addEventListener("click",event=>{
+        const button=event.target.closest("[data-proximity-row]");
+        if(button)showProximityHit(proximityDisplayResults()[Number(button.dataset.proximityRow)]);
+      });
+      document.getElementById("proximityFocus").addEventListener("click",event=>{
+        const button=event.target.closest('[data-focus]');if(button)proximityViewer?.frame(button.dataset.focus==='range');
+      });
+      document.getElementById("closeProximityViewer").addEventListener("click",()=>{
+        els.proximityRows.querySelector('[aria-pressed=true]')?.focus();closeProximityHit();writeRoute();
+      });
       els.reset.addEventListener("click",()=>{state.structureQuery=""; state.mode="all"; state.family="all"; state.species="all"; state.substrateType="all"; state.rnaFeature="all"; state.rnaFeatureSearch=""; state.cyclePdbIds=[]; state.cyclePdbLabel=""; state.rnaDefinitionQuery=""; state.sortBy="pathway"; state.sortDir="asc"; els.search.value=""; els.searchMode.value="all"; els.family.value="all"; els.species.value="all"; els.substrateTypeFilter.value="all"; els.rnaFeatureFilter.value="all"; els.rnaFeatureQuickSearch.value=""; renderRnaFeatureQuickSelect(); els.rnaDefinitionSearch.value=""; els.sortBy.value="pathway"; render();});
     }
     function fieldsFor(r){
@@ -373,6 +481,11 @@
       });
     }
     function render(){
+      renderWorkspace();
+      writeRoute();
+    }
+    function renderWorkspace(){
+      if(state.activeTab!=='proximity'&&proximityHit)closeProximityHit();
       hideAnnotationHelp();
       renderComparison();
       updateSearchContext();
@@ -595,13 +708,10 @@
       return values.map(value=>value==="Other/unspecified substrate"?"Unspecified":value).join(", ");
     }
     function structurePanelUrl(pdbId){
-      const url = new URL(window.location.href);
-      url.searchParams.delete("atlas");
-      url.searchParams.set("panel", String(pdbId || "").toLowerCase());
-      return url.toString();
+      const url=new URL(location.href);url.search=new URLSearchParams({panel:pdbId});return url.href;
     }
     function atlasUrl(pdbId){
-      const url=new URL(window.location.href);url.searchParams.delete('panel');url.searchParams.set('structure',pdbId);url.searchParams.set('atlas','1');return url.toString();
+      const url=new URL(location.href);url.search=new URLSearchParams({view:'atlas',structure:pdbId});return url.href;
     }
     function stateColor(stage){
       return STATE_COLORS[String(stage || "")] || "#0b5cab";
@@ -661,7 +771,7 @@
       }
       return [...best.values()].sort((a,b)=>a.min_distance_a-b.min_distance_a || String(a.target_protein).localeCompare(String(b.target_protein)) || String(a.pdb_id).localeCompare(String(b.pdb_id)));
     }
-    async function runProximitySearch(){
+    async function runProximitySearch(restoringSearch=false){
       // Every attempt supersedes earlier loads, including invalid newer input.
       const intent=++proximitySearchIntent;
       els.runProximitySearch.disabled=!DATA.proximity.available;
@@ -681,16 +791,18 @@
       try{
         const payload=await loadProximityPayload(entry);
         if(intent!==proximitySearchIntent)return;
+        state.proximityQuery={protein:entry.name,range,distance};
         state.proximityResults=proximityMatches(payload,recordByPdb,entry.name,range,distance);
         state.proximityQuerySummary=`${entry.name} ${range?`residues ${range.start}-${range.end}`:'whole protein (indexed modelled residues)'} within ${distance} Å`;
-        updateProximityResultPresentation();
+        updateProximityResultPresentation(restoringSearch);
       }catch(error){
         if(intent!==proximitySearchIntent)return;
-        state.proximityResults=[];
+        state.proximityQuery=null;state.proximityResults=[];
         renderProximityResults();
         els.downloadProximityCsv.disabled=true;
         els.copyProximityCxc.disabled=true;
         els.proximityStatus.textContent=`Proximity index error: ${error.message}`;
+        if(!restoringSearch)writeRoute();
       }finally{
         if(intent===proximitySearchIntent)els.runProximitySearch.disabled=!DATA.proximity.available;
       }
@@ -709,7 +821,7 @@
       }
       return [...byProtein.values()].map(g=>({...g.representative,associated_pdb_ids:[...g.pdbIds].sort(),associated_pdb_count:g.pdbIds.size})).sort((a,b)=>a.min_distance_a-b.min_distance_a || String(a.target_protein).localeCompare(String(b.target_protein)));
     }
-    function updateProximityResultPresentation(){
+    function updateProximityResultPresentation(restoringSearch=false){
       const rows=proximityDisplayResults();
       const shown=rows.length;
       els.downloadProximityCsv.disabled=!shown;
@@ -719,11 +831,41 @@
       els.copyProximityCxc.title=shown?`Copies scripts for all ${modelCount} representative models shown. Paste into ChimeraX to open them; restrict the species or residue range for fewer models.`:'Copy model-only ChimeraX scripts for the results';
       els.proximityStatus.textContent = state.proximityResults.length ? `${shown} shown for ${state.proximityQuerySummary}.` : `No proteins matched ${state.proximityQuerySummary}.`;
       renderProximityResults();
+      if(!restoringSearch)writeRoute();
+    }
+    let proximityViewer=null,proximityHit=null;
+    function closeProximityHit(){
+      if(!proximityHit)return;
+      proximityViewer?.close();proximityHit=null;
+      document.getElementById('proximityInspector').hidden=true;
+      els.proximityRows.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+    }
+    function showProximityHit(hit,updateUrl=true){
+      if(!hit)return;
+      proximityHit=hit;
+      const inspector=document.getElementById('proximityInspector');
+      inspector.hidden=false;
+      document.getElementById('proximityHitTitle').textContent=hit.pdb_id.toUpperCase()+' · '+hit.query_protein+' and '+hit.target_protein;
+      const region=hit.query_scope==='residue range'?`Searched ${hit.query_protein} ${hit.query_start}–${hit.query_end}. `:'';
+      document.getElementById('proximityHitResidues').textContent=region+`Closest contact: ${hit.source_chain}:${hit.source_auth_seq} ↔ ${hit.target_chain}:${hit.target_auth_seq} · ${hit.min_distance_a.toFixed(3)} Å`;
+      const rows=proximityDisplayResults();
+      for(const b of els.proximityRows.querySelectorAll('[data-proximity-row]')){
+        const row=rows[Number(b.dataset.proximityRow)];
+        b.setAttribute('aria-pressed',String(row?.pdb_id===hit.pdb_id&&row.target_protein===hit.target_protein));
+      }
+      proximityViewer??=SpliceVisProximityViewer.create(document.getElementById('proximityCanvas'),document.getElementById('proximityViewerStatus'));
+      const focus=document.getElementById('proximityFocus');focus.hidden=true;
+      proximityViewer.show(hit,DATA.offline).then(ready=>{
+        if(hit===proximityHit && ready)focus.hidden=hit.query_scope!=='residue range';
+      });
+      if(updateUrl)writeRoute();
+      if(!matchMedia('(min-width:1050px)').matches)inspector.scrollIntoView({block:'start'});
     }
     function renderProximityResults(){
       const rows=proximityDisplayResults();
-      if(!rows.length){ els.proximityRows.innerHTML='<tr><td colspan="7" class="proximity-empty">No proteins matched this query and cutoff.</td></tr>'; return; }
-      els.proximityRows.innerHTML=rows.map(item=>`<tr><td>${comparisonSwatch((item.record?.molstar_color_selections||[]).find(component=>component.auth_asym_id===item.target_chain)?.color)}<strong>${esc(item.target_protein)}</strong>${item.associated_pdb_count>1?`<div class="subtle">${item.associated_pdb_count} PDBs: ${esc(item.associated_pdb_ids.slice(0,5).join(", "))}${item.associated_pdb_count>5?` +${item.associated_pdb_count-5} more (CSV)`:""}</div>`:""}</td><td><span class="pdb">${esc(item.pdb_id.toUpperCase())}</span><br><span class="subtle">${esc(item.record?.state||"")}</span></td><td>${esc(item.record?.species||"")}</td><td class="proximity-distance">${item.min_distance_a.toFixed(3)} A</td><td>${esc(item.query_protein)} / ${esc(item.source_chain)}:${esc(item.source_auth_seq)}</td><td>${esc(item.target_protein)} / ${esc(item.target_chain)}:${esc(item.target_auth_seq)}</td><td><button class="button" type="button" data-proximity-pdb="${attr(item.pdb_id)}">View</button></td></tr>`).join("");
+      closeProximityHit();
+      if(!rows.length){ els.proximityRows.innerHTML=`<tr><td colspan="7" class="proximity-empty">${state.proximityQuery?'No proteins matched this query and cutoff.':'Choose a protein and distance to search.'}</td></tr>`; return; }
+      els.proximityRows.innerHTML=rows.map((item,index)=>`<tr><td>${comparisonSwatch((item.record?.molstar_color_selections||[]).find(component=>component.auth_asym_id===item.target_chain)?.color)}<strong>${esc(item.target_protein)}</strong>${item.associated_pdb_count>1?`<div class="subtle">${item.associated_pdb_count} PDBs: ${esc(item.associated_pdb_ids.slice(0,5).join(", "))}${item.associated_pdb_count>5?` +${item.associated_pdb_count-5} more (CSV)`:""}</div>`:""}</td><td><span class="pdb">${esc(item.pdb_id.toUpperCase())}</span><br><span class="subtle">${esc(item.record?.state||"")}</span></td><td>${esc(item.record?.species||"")}</td><td class="proximity-distance">${item.min_distance_a.toFixed(3)} A</td><td>${esc(item.query_protein)} / ${esc(item.source_chain)}:${esc(item.source_auth_seq)}</td><td>${esc(item.target_protein)} / ${esc(item.target_chain)}:${esc(item.target_auth_seq)}</td><td><button class="button" type="button" data-proximity-row="${index}" aria-controls="proximityInspector" aria-pressed="false" aria-label="View ${attr(item.pdb_id.toUpperCase())} contact with ${attr(item.target_protein)}">View</button></td></tr>`).join("");
     }
     function downloadProximityCsv(){
       const fields=["query_protein","query_scope","query_start","query_end","cutoff_A","nearby_protein","representative_pdb_id","associated_pdb_count","associated_pdb_ids","state","species","min_distance_A","query_chain","query_auth_residue","nearby_chain","nearby_auth_residue"];
@@ -897,6 +1039,7 @@ ${await scriptFor(record,"no_maps")}
       if(!state.compareIds.length){comparison3d.windowOrder='cycle';comparison3d.customOrder=[];comparison3d.reference='';comparison3d.mobile='';}
       else comparison3d.customOrder=comparison3d.customOrder.filter(id=>state.compareIds.includes(id));
       renderComparison();
+      writeRoute();
       for(const button of els.rows.querySelectorAll('[data-compare]')){
         const selected = state.compareIds.includes(button.dataset.compare);
         button.textContent = selected ? "Added" : "Add";
@@ -1065,6 +1208,7 @@ ${await scriptFor(record,"no_maps")}
       const button=document.getElementById("rnaDiagramToggle");
       if(!diagram || !button)return;
       diagram.hidden=!open;
+      writeRoute();
       button.setAttribute("aria-expanded",String(open));
       if(open){
         const frame=diagram.querySelector("iframe");
@@ -2097,14 +2241,14 @@ ${await scriptFor(record,"no_maps")}
     function bindComparison3d(){
       applyComparisonColumns();
       applyComparisonWindowOrder();
-      document.querySelectorAll('[data-move-window]').forEach(button=>button.addEventListener('click',()=>moveComparisonWindow(button.dataset.windowId,Number(button.dataset.moveWindow))));
+      document.querySelectorAll('[data-move-window]').forEach(button=>button.addEventListener('click',()=>{moveComparisonWindow(button.dataset.windowId,Number(button.dataset.moveWindow));writeRoute();}));
       document.getElementById('compare3dWindowOrder')?.addEventListener('change',event=>{
         if(event.target.value==='custom')comparison3d.customOrder=comparisonWindowIds(comparison3dRecords());
-        comparison3d.windowOrder=event.target.value;applyComparisonWindowOrder();
+        comparison3d.windowOrder=event.target.value;applyComparisonWindowOrder();writeRoute();
       });
-      document.getElementById('compare3dColumns')?.addEventListener('change',event=>{comparison3d.columns=event.target.value;applyComparisonColumns();});
+      document.getElementById('compare3dColumns')?.addEventListener('change',event=>{comparison3d.columns=event.target.value;applyComparisonColumns();writeRoute();});
       for(const [id,key] of [['compare3dReference','reference'],['compare3dMobile','mobile'],['compare3dMode','mode']]){
-        document.getElementById(id)?.addEventListener('change',event=>{comparison3d[key]=event.target.value;renderComparison();});
+        document.getElementById(id)?.addEventListener('change',event=>{comparison3d[key]=event.target.value;renderComparison();writeRoute();});
       }
       document.getElementById('loadComparison3d')?.addEventListener('click',loadComparison3d);
       if(state.activeTab==='comparison' && document.getElementById('loadComparison3d'))void loadComparison3d();
@@ -2162,13 +2306,13 @@ ${await scriptFor(record,"no_maps")}
       }));
       panel.querySelector('[data-clear-comparison]')?.addEventListener('click',()=>{clearComparison(); panel.querySelector('[data-comparison-back]')?.focus();});
       panel.querySelector('[data-comparison-differences]')?.addEventListener('change',event=>{
-        comparisonView.onlyDifferences = event.target.checked;
+        comparisonView.onlyDifferences = event.target.checked;writeRoute();
         renderComparison();
         panel.querySelector('[data-comparison-differences]')?.focus();
       });
       const tabs = [...panel.querySelectorAll('[data-comparison-tab]')];
       tabs.forEach((button,index)=>{
-        const activate = id=>{comparisonView.tab=id; renderComparison(); panel.querySelector(`[data-comparison-tab="${id}"]`)?.focus();};
+        const activate = id=>{comparisonView.tab=id; renderComparison();writeRoute(); panel.querySelector(`[data-comparison-tab="${id}"]`)?.focus();};
         button.addEventListener('click',()=>activate(button.dataset.comparisonTab));
         button.addEventListener('keydown',event=>{
           if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;

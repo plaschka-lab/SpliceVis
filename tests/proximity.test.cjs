@@ -24,3 +24,11 @@ test('whole search includes non-numeric author labels; residue ranges exclude th
  assert.equal(ctx.proximityMatches(payload,records,'PRPF8',null,8).length,1);
  assert.equal(ctx.proximityMatches(payload,records,'PRPF8',{start:0,end:20},8).length,0);
 });
+
+test('contact queries use the exact chain and indexed label position on each partner',()=>{
+ const {contactQueries}=require(path.join(root,'web/proximity-viewer.js'));
+ const hit={source_chain:'E',source_label_seq:'92',source_auth_seq:'72',target_chain:'C',target_label_seq:354,target_auth_seq:'786'};
+ assert.deepEqual(contactQueries(hit),[{auth_asym_id:'E',label_seq_id:92},{auth_asym_id:'C',label_seq_id:354}]);
+ assert.deepEqual(contactQueries({...hit,source_label_seq:null,source_auth_seq:'-2'})[0],{auth_asym_id:'E',auth_seq_id:-2});
+ assert.throws(()=>contactQueries({...hit,source_label_seq:'?',source_auth_seq:'32A'}),/unambiguous residue/);
+});
