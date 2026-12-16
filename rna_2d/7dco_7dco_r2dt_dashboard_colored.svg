@@ -412,9 +412,15 @@ text{font-family:Arial,Helvetica,sans-serif} .base{font-size:12px;font-weight:70
 <line x1="1279.8" y1="542.3" x2="1264.6" y2="542.3" class="bp"><title>cWW auth 158-7; seq 158-7</title></line>
 <line x1="1279.8" y1="553.1" x2="1264.6" y2="553.1" class="bp"><title>cWW auth 159-6; seq 159-6</title></line>
 <line x1="1279.8" y1="564.0" x2="1264.6" y2="564.0" class="bp"><title>cWW auth 161-5; seq 161-5</title></line>
-<circle cx="1294.7" cy="186.6" r="9.2" fill="#1b3cd0" opacity="0.22"><title>loop I; confidence medium</title></circle>
-<circle cx="1284.7" cy="182.5" r="9.2" fill="#1b3cd0" opacity="0.22"><title>loop I; confidence medium</title></circle>
-<circle cx="1282.4" cy="171.8" r="9.2" fill="#1b3cd0" opacity="0.22"><title>loop I; confidence medium</title></circle>
+<circle cx="1416.0" cy="421.7" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="1423.2" cy="429.8" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="1423.9" cy="440.6" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="1417.7" cy="449.6" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="1407.3" cy="452.8" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="1397.2" cy="448.8" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="1391.6" cy="439.5" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="1393.0" cy="428.7" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="1400.8" cy="421.1" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
 <text x="1221.1" y="564.0" class="base" fill="#4F9FD3"><title>/B seq 1 auth 1</title>A</text>
 <text x="1232.0" y="564.0" class="base" fill="#4F9FD3"><title>/B seq 2 auth 2</title>A</text>
 <text x="1242.9" y="564.0" class="base" fill="#4F9FD3"><title>/B seq 3 auth 3</title>G</text>
@@ -612,8 +618,8 @@ text{font-family:Arial,Helvetica,sans-serif} .base{font-size:12px;font-weight:70
 <text x="1497.1" y="564.0" class="base" fill="#4F9FD3"><title>/B seq 181 auth 181</title>U</text>
 <text x="1508.0" y="564.0" class="base" fill="#4F9FD3"><title>/B seq 182 auth 182</title>U</text>
 <text x="1518.9" y="564.0" class="base" fill="#4F9FD3"><title>/B seq 183 auth 183</title>C</text>
-<path d="M1287.3,180.3 L1330.8,160.0" class="feature-callout" stroke="#1b3cd0" opacity="0.54"/>
-<text x="1330.8" y="160.0" class="feature-label" text-anchor="start" fill="#1b3cd0">loop I nt 53-55</text>
+<path d="M1407.9,437.0 L1451.4,416.7" class="feature-callout" stroke="#1b3cd0" opacity="0.60"/>
+<text x="1451.4" y="416.7" class="feature-label" text-anchor="start" fill="#1b3cd0">loop I nt 93-101</text>
 <rect x="70.0" y="717.0" width="820.0" height="520.0" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="88.0" y="745.0" class="label" style="font-size:16px;fill:#EF4444">U6 snRNA /F -&gt; 6</text>
 <polyline points="130.7,1049.8 130.7,1038.8 125.8,1028.9 130.7,1018.9 130.7,1007.9 130.7,996.9 130.7,985.8 130.7,974.8 130.7,963.7 130.7,952.7 125.0,943.2 128.3,932.7 138.4,928.2 148.5,932.7 151.8,943.2 146.1,952.7 146.1,963.7 146.1,974.8 146.1,985.8 146.1,996.9 146.1,1007.9 146.1,1018.9 151.0,1028.9 146.1,1038.8 146.1,1049.8 157.2,1049.8 168.2,1049.8 179.2,1049.8 190.3,1049.8 201.3,1049.8 212.4,1049.8 223.4,1049.8 234.4,1049.8 245.5,1049.8 256.5,1049.8 267.6,1049.8 278.6,1049.8 289.6,1049.8 300.7,1049.8 311.7,1049.8 322.8,1049.8 333.8,1049.8 344.8,1049.8 355.9,1049.8 366.9,1049.8 378.0,1049.8 389.0,1049.8 400.0,1049.8 411.1,1049.8 422.1,1049.8 433.2,1049.8 444.2,1049.8 455.2,1049.8 466.3,1049.8 477.3,1049.8 488.4,1049.8 499.4,1049.8 510.4,1049.8 521.5,1049.8 532.5,1049.8 543.5,1049.8 554.6,1049.8 565.6,1049.8 576.7,1049.8 587.7,1049.8 578.1,1044.3 587.7,1038.8 582.9,1028.9 574.2,1022.1 565.4,1015.3 554.5,1013.9 548.2,1004.8 550.8,994.1 560.6,989.0 570.9,992.8 574.9,1003.1 583.7,1009.9 592.4,1016.7 603.2,1018.9 608.0,1028.9 603.2,1038.8 603.2,1049.8 614.2,1049.8 625.2,1049.8 636.3,1049.8 647.3,1049.8 658.4,1049.8 669.4,1049.8 680.4,1049.8 691.5,1049.8 702.5,1049.8 713.6,1049.8 724.6,1049.8 735.6,1049.8 746.7,1049.8 757.7,1049.8 768.8,1049.8 779.8,1049.8 790.8,1049.8 801.9,1049.8 812.9,1049.8 824.0,1049.8 835.0,1049.8" class="backbone"/>

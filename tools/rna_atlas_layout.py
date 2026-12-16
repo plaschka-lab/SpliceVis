@@ -16,6 +16,7 @@ from rna_helix_layout import (
     refine,
     sequences,
 )
+from rna_reviewed_networks import apply_pose, canonical_network
 from rna_open_columns import bulge_single_insertions, coords, score, straighten, update
 
 
@@ -153,6 +154,8 @@ def build(atlas, local, source_dir, out, *, audit=None):
     curated = json.loads(
         Path(__file__).with_name("rna_layouts").joinpath("reviewed.json").read_text()
     )
+    registry_path = Path(__file__).with_name("rna_layouts") / "contact-networks.json"
+    registry = json.loads(registry_path.read_text())
     refs = {p: deepcopy(source[p]) for p in ("5mps", "8i0u", "8h6l")}
     reviewed_pose(refs["5mps"], curated.get("5mps"))
     registers = {p: sequences(r, atlas.parents[1]) for p, r in records.items()}
@@ -164,7 +167,18 @@ def build(atlas, local, source_dir, out, *, audit=None):
         original = source[pdb]
         baseline = score(original)
         network = deepcopy(original)
-        if reviewed_pose(network, curated.get(pdb)):
+        register = registry["registers"].get(pdb)
+        if register:
+            for feature in network["features"]:
+                if (feature["key"] == "U5_loop_I" and feature["chain"] == register["chain"]
+                        and feature["seq"] == register["old"]
+                        and topology(network) == register["topology"]):
+                    feature["seq"] = register["seq"]
+        signature, order = canonical_network(network)
+        if signature in registry["poses"]:
+            apply_pose(network, order, registry["poses"][signature])
+            method = "reviewed contact network"
+        elif reviewed_pose(network, curated.get(pdb)):
             method = "reviewed"
         elif pdb in BACT:
             # Base builder places these five maps on a single union of contacts.

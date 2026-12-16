@@ -121,6 +121,33 @@ map and chain-naming variants. The curation build uses
 `github_tools/named_selection_browser.py` and runs the same regeneration step.
 The single-model and comparison scene exporter shares `web/comparison-scene.py`.
 
+## Reviewing RNA network drawings
+
+The RNA network viewer uses each entry’s modelled nucleotides and reported
+base pairs. The layout builder looks up a reviewed drawing by RNA family,
+backbone order and breaks, and base-pair type and direction. An equivalent
+network reuses the same base positions and backbone paths even if a deposit
+uses different chain names or numbering. Residue labels, sequence, annotations
+and Mol* selection targets come from the individual entry.
+
+For a new contact network, generate a draft with `tools/build_rna_networks.py`.
+Inspect the default view and individual helices at nucleotide scale. Compare it
+with the closest reviewed assembly. Keep standalone folds where their contacts
+allow, turn U5 loop I toward the catalytic core and put the exon on its outer
+face. Draw trans helices with parallel strands and place extra unpaired bases
+outside the helix. Equal unpaired runs occupy opposing columns with no rung.
+Keep free linkers straight where possible, round hairpin caps, and leave space
+across unresolved intervals. Rotate adjacent stems into a common direction or
+a clear angle where the observed contacts allow.
+
+Compare a before-and-after browser rendering. Check crowded junctions, label
+pointers and unresolved gaps at desktop and phone widths, then click a
+nucleotide and an annotated region in the linked viewer. Revise any confusing
+area and repeat the checks. Once the drawing passes, use
+`tools/review_rna_layout.py` to record it. The release tests require a matching
+reviewed pose for each published RNA map and check that all equivalent
+networks reproduce it.
+
 ## Maintenance history
 
 See [the December 2026 maintenance audit](MAINTENANCE_AUDIT.md) for removed paths,

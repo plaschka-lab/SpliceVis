@@ -154,9 +154,9 @@ svmodel run name U5_tri_snRNP_3JCM_U4_Brr2_loading_region #$1.1/E:60-64
 # U4 snRNA Sm site: residues 144-150, sequence-motif, medium confidence
 # selector_meta {"color":"#F5E85A","family":"RNA","feature":"U4_Sm_site","group":"other snRNA regions","group_key":"other_snRNA_regions","kind":"rna_feature"}
 svmodel run name U5_tri_snRNP_3JCM_U4_Sm_site #$1.1/E:144-150
-# U5 snRNA loop I: residues 53, sequence-motif, medium confidence
+# U5 snRNA loop I: residues 93-101, conserved-loop-sequence, high confidence
 # selector_meta {"color":"#1B3CD0","family":"RNA","feature":"U5_loop_I","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-svmodel run name U5_tri_snRNP_3JCM_U5_loop_I #$1.1/F:53
+svmodel run name U5_tri_snRNP_3JCM_U5_loop_I #$1.1/F:93-101
 # U6 snRNA U2/U6 helix I partner: residues 44-52;56-66, motif-neighborhood, medium confidence
 # selector_meta {"color":"#D0183C","family":"RNA","feature":"U6_U2_helix_I_partner","group":"snRNA-snRNA interacting regions","group_key":"snRNA_snRNA_regions","kind":"rna_feature"}
 svmodel run name U5_tri_snRNP_3JCM_U6_U2_helix_I_partner #$1.1/D:44-52,56-66
@@ -207,9 +207,9 @@ svmodel run color #$1.1/E:60-64 #F0DF2E
 svmodel run select #$1.1/E:60-64
 nucleotides sel fill
 select clear
-# U5 loop I: residues 53
-svmodel run color #$1.1/F:53 #1B3CD0
-svmodel run select #$1.1/F:53
+# U5 loop I: residues 93-101
+svmodel run color #$1.1/F:93-101 #1B3CD0
+svmodel run select #$1.1/F:93-101
 nucleotides sel fill
 select clear
 # U2/U6 helix I: residues 44-52;56-66

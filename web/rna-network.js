@@ -76,6 +76,15 @@
       return [x,y,Math.max(...xs)+pad-x,Math.max(...ys)+pad-y];
     }
     const extents=[...nodes.values()];
+    if(!data.pairs.length){
+      for(const ch of data.chains){
+        const first=chains.get(ch.id)[0], text=ch.name+' /'+ch.id+' · '+first.auth+first.ins;
+        const x=first.x-7, y=first.y-14;
+        element('text',{x,y,fill:'#425760','font-size':14,'font-family':'system-ui'},layers.features,text);
+        const width=text.length*8;
+        crowd.push([x,y-14,x+width,y+2]);extents.push({x,y:y-14},{x:x+width,y});
+      }
+    }
     for(const f of data.features){
       const ns=f.seq.map(seq=>nodes.get(id(f.chain,seq)));featureNodes.set(f,ns);ns.forEach(n=>n.features.push(f));
       const mean=ns.reduce((p,n)=>[p[0]+n.x/ns.length,p[1]+n.y/ns.length],[0,0]);
@@ -130,6 +139,23 @@ for(const f of data.features){
     duplexLabels.set(f,{seq:pairs[Math.floor(pairs.length/2)][0],name:f.name.replace(/ partner$/,'')});
   }
 }
+// Measure in screen pixels once per font and label. Measuring transformed SVG
+// text can give different widths during resize and repaint for the same map.
+const labelContext=document.createElement('canvas').getContext('2d');
+const textMetrics=new Map();
+function labelSize(txt,size) {
+  const font=getComputedStyle(txt);
+  const cssFont=font.fontWeight+' '+size+'px '+font.fontFamily;
+  const key=cssFont+'|'+txt.textContent;
+  if(!textMetrics.has(key)){
+    labelContext.font=cssFont;
+    const metrics=labelContext.measureText(txt.textContent);
+    textMetrics.set(key,{half:Math.ceil(metrics.width/2)+3,
+      ascent:Math.ceil(metrics.fontBoundingBoxAscent)+3,
+      descent:Math.ceil(metrics.fontBoundingBoxDescent)+3});
+  }
+  return textMetrics.get(key);
+}
 function placeLabels() {
   const scale=svg.getScreenCTM()?.a;
   if (!scale || !svg.clientWidth) return;
@@ -173,9 +199,7 @@ function placeLabels() {
     g.style.display='';txt.style.fontSize=size/scale+'px';
     txt.textContent=duplex?duplex.name:f.key==='U5_loop_I'?'U5 loop I':f.key==='U6_AGC_catalytic_triad'?'U6 AGC triad':f.name;
     txt.style.strokeWidth=3/scale+'px';line.style.strokeWidth=1/scale+'px';
-    const bounds=txt.getBBox(), half=bounds.width*scale/2+3;
-    const ascent=(+txt.getAttribute('y')-bounds.y)*scale+3;
-    const descent=bounds.height*scale-ascent+6;
+    const {half,ascent,descent}=labelSize(txt,size);
     let best;
     // Search beside the residue first. Use the actual ascent and descent so
     // top, bottom and side placements keep the same clearance at any zoom.
@@ -185,21 +209,31 @@ function placeLabels() {
     const lateral=[0,-half/2,half/2,-side,side,-side-14,side+14,-side-40,side+40];
     if(byId('labels').checked)lateral.push(-side-80,side+80,-side-120,side+120,-side-180,side+180);
     const vertical=[(ascent-descent)/2,-clearance-descent,clearance+ascent,-18,18,-32,32,-52,52,-80,80,-120,120,-155,155];
-    for(const dy of vertical)for(const dx of lateral){
-      const x=Math.min(width-half-2,Math.max(half+2,ax+dx)),y=Math.min(height-descent,Math.max(ascent,ay+dy));
+    function consider(x,y,requireClear=false){
       const r=[x-half,y-ascent,x+half,y+descent];
+      let overlaps=taken.filter(q=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3]).length;
+      if(requireClear&&overlaps)return;
       const end=[Math.max(r[0],Math.min(ax,r[2])),Math.max(r[1],Math.min(ay,r[3]))];
       const seg=[ax,ay,...end];const distance=Math.hypot(ax-end[0],ay-end[1]);let cost=(shortTarget?4:3)*distance+.18*Math.max(0,distance-18)**2+.12*Math.hypot(x-ax,y-ay);
-      for(const q of taken)if(r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3])cost+=100000;
+      cost+=100000*overlaps;
       const rad=7.5*scale+1;
       for(const p of points){
-        if(p.x+rad>r[0]&&p.x-rad<r[2]&&p.y+rad>r[1]&&p.y-rad<r[3])cost+=25000;
+        if(p.x+rad>r[0]&&p.x-rad<r[2]&&p.y+rad>r[1]&&p.y-rad<r[3]){
+          if(requireClear)return;
+          overlaps++;cost+=25000;
+        }
         if(Math.hypot(ax-p.x,ay-p.y)>1 && contact(seg,[p.x-rad,p.y-rad,p.x+rad,p.y+rad]))cost+=15;
       }
       for(const l of lines)if(contact(l,r))cost+=80;
       for(const q of taken)if(contact(seg,q))cost+=200;
       for(const l of leaders)if(contact(l,r))cost+=200;
-      if(!best||cost<best.cost)best={x,y,r,end,cost};
+      if(!best||(requireClear&&best.overlaps)||cost<best.cost)best={x,y,r,end,cost,overlaps};
+    }
+    for(const dy of vertical)for(const dx of lateral){
+      consider(Math.min(width-half-2,Math.max(half+2,ax+dx)),Math.min(height-descent,Math.max(ascent,ay+dy)));
+    }
+    if(best.overlaps&&byId('labels').checked){
+      for(let y=ascent;y<=height-descent;y+=6)for(let x=half+2;x<=width-half-2;x+=10)consider(x,y,true);
     }
     txt.setAttribute('x',left+best.x/scale);txt.setAttribute('y',top+best.y/scale);
     line.setAttribute('x2',left+best.end[0]/scale);line.setAttribute('y2',top+best.end[1]/scale);
@@ -280,7 +314,7 @@ function placeLabels() {
     svg.onfocusin=e=>info(e.target);svg.onfocusout=()=>{tip.hidden=true;};
     for(const ns of chains.values())ns[0].el.setAttribute('tabindex','0');
     paint();
-    status.textContent=nodes.size+' modelled nucleotides · '+data.pairs.length+' reported base pairs · Click a base or drag a range to focus in 3D.';
+    status.textContent=nodes.size+' modelled nucleotides · '+(data.pairs.length?data.pairs.length+' reported base pairs':'Sequence traces only (no reported base pairs)')+' · Click a base or drag a range to focus in 3D.';
     const sourced=data.features.find(f=>f.source);if(sourced){const a=document.createElement('a');a.href=sourced.source;a.target='_blank';a.rel='noopener';a.textContent='Structural evidence for Brr2 loading';byId('reference').append(a);}
   }catch(error){status.textContent=error.message;}
 })();

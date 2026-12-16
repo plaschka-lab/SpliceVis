@@ -665,7 +665,15 @@ text{font-family:Arial,Helvetica,sans-serif} .base{font-size:12px;font-weight:70
 <line x1="440.8" y1="1165.5" x2="424.4" y2="1165.5" class="bp"><title>cWW auth 161-5; seq 161-5</title></line>
 <line x1="440.8" y1="1177.2" x2="424.4" y2="1177.2" class="bp"><title>cWW auth 162-4; seq 162-4</title></line>
 <line x1="440.8" y1="1189.0" x2="424.4" y2="1189.0" class="bp"><title>cWW auth 163-3; seq 163-3</title></line>
-<circle cx="340.3" cy="836.8" r="9.2" fill="#1b3cd0" opacity="0.22"><title>loop I; confidence medium</title></circle>
+<circle cx="606.1" cy="910.8" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="615.9" cy="917.4" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="620.8" cy="928.0" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="619.5" cy="939.7" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="612.2" cy="948.9" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="601.2" cy="953.0" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="589.6" cy="950.7" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="581.0" cy="942.7" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="577.8" cy="931.4" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
 <text x="400.9" y="1189.0" class="base" fill="#4F9FD3"><title>/5 seq 1 auth 1</title>A</text>
 <text x="412.6" y="1189.0" class="base" fill="#4F9FD3"><title>/5 seq 2 auth 2</title>A</text>
 <text x="424.4" y="1189.0" class="base" fill="#4F9FD3"><title>/5 seq 3 auth 3</title>G</text>
@@ -852,8 +860,8 @@ text{font-family:Arial,Helvetica,sans-serif} .base{font-size:12px;font-weight:70
 <text x="593.6" y="1189.0" class="base" fill="#4F9FD3"><title>/5 seq 176 auth 176</title>A</text>
 <text x="605.4" y="1189.0" class="base" fill="#4F9FD3"><title>/5 seq 177 auth 177</title>A</text>
 <text x="617.2" y="1189.0" class="base" fill="#4F9FD3"><title>/5 seq 178 auth 178</title>C</text>
-<path d="M340.3,836.8 L298.7,812.8" class="feature-callout" stroke="#1b3cd0" opacity="0.54"/>
-<text x="298.7" y="812.8" class="feature-label" text-anchor="end" fill="#1b3cd0">loop I nt 53</text>
+<path d="M602.7,935.9 L561.1,911.9" class="feature-callout" stroke="#1b3cd0" opacity="0.60"/>
+<text x="561.1" y="911.9" class="feature-label" text-anchor="end" fill="#1b3cd0">loop I nt 93-101</text>
 <rect x="960.0" y="717.0" width="820.0" height="520.0" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="978.0" y="745.0" class="label" style="font-size:16px;fill:#EF4444">U6 snRNA /6 -&gt; 6</text>
 <polyline points="1019.6,1032.3 1019.6,1021.9 1019.6,1011.5 1019.6,1001.1 1015.0,991.8 1019.6,982.4 1019.6,972.0 1019.6,961.6 1018.1,951.3 1026.9,945.7 1035.6,951.3 1034.1,961.6 1034.1,972.0 1034.1,982.4 1038.7,991.8 1034.1,1001.1 1034.1,1011.5 1034.1,1021.9 1034.1,1032.3 1044.5,1032.3 1054.9,1032.3 1065.3,1032.3 1075.8,1032.3 1086.2,1032.3 1096.6,1032.3 1107.0,1032.3 1117.4,1032.3 1127.8,1032.3 1138.2,1032.3 1138.2,1021.9 1138.2,1011.5 1131.8,1003.3 1132.6,992.9 1140.3,985.9 1150.7,985.9 1158.3,992.9 1159.2,1003.3 1152.7,1011.5 1152.7,1021.9 1152.7,1032.3 1163.2,1032.3 1173.6,1032.3 1184.0,1032.3 1194.4,1032.3 1204.8,1032.3 1215.2,1032.3 1225.6,1032.3 1236.0,1032.3 1246.4,1032.3 1256.8,1032.3 1267.2,1032.3 1277.6,1032.3 1288.0,1032.3 1298.4,1032.3 1308.8,1032.3 1319.2,1032.3 1329.6,1032.3 1340.0,1032.3 1350.4,1032.3 1360.8,1032.3 1371.2,1032.3 1381.6,1032.3 1392.1,1032.3 1402.5,1032.3 1412.9,1032.3 1423.3,1032.3 1433.7,1032.3 1444.1,1032.3 1454.5,1032.3 1464.9,1032.3 1475.3,1032.3 1485.7,1032.3 1496.1,1032.3 1506.5,1032.3 1516.9,1032.3 1527.3,1032.3 1537.7,1032.3 1548.1,1032.3 1558.5,1032.3 1568.9,1032.3 1579.3,1032.3 1589.7,1032.3 1600.1,1032.3 1610.5,1032.3 1621.0,1032.3 1631.4,1032.3 1641.8,1032.3 1652.2,1032.3 1662.6,1032.3 1673.0,1032.3 1683.4,1032.3 1693.8,1032.3 1704.2,1032.3 1714.6,1032.3 1725.0,1032.3" class="backbone"/>

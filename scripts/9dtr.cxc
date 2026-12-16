@@ -204,9 +204,9 @@ svmodel run name P_9DTR_U2_branchpoint_pairing_region #$1.1/2:33-42
 # U2 snRNA stem IIa: residues 46-48, review-region, low confidence
 # selector_meta {"color":"#167A38","family":"RNA","feature":"U2_stem_IIa","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
 svmodel run name P_9DTR_U2_stem_IIa #$1.1/2:46-48
-# U5 snRNA loop I: residues 53-57, sequence-motif, medium confidence
+# U5 snRNA loop I: residues 93-101, conserved-loop-sequence, high confidence
 # selector_meta {"color":"#1B3CD0","family":"RNA","feature":"U5_loop_I","group":"snRNA-pre-mRNA regions","group_key":"snRNA_pre_mRNA_regions","kind":"rna_feature"}
-svmodel run name P_9DTR_U5_loop_I #$1.1/5:53-57
+svmodel run name P_9DTR_U5_loop_I #$1.1/5:93-101
 # U6 snRNA 5' terminal stem-loop: residues 1-30, reference-alignment, high confidence
 # selector_meta {"color":"#DC143C","family":"RNA","feature":"U6_5prime_terminal_stem_loop","group":"internal stem loops","group_key":"internal_stem_loops","kind":"rna_feature"}
 svmodel run name P_9DTR_U6_5_terminal_stem_loop #$1.1/6:1-30
@@ -261,9 +261,9 @@ svmodel run color #$1.1/2:46-48 #167A38
 svmodel run select #$1.1/2:46-48
 nucleotides sel fill
 select clear
-# U5 loop I: residues 53-57
-svmodel run color #$1.1/5:53-57 #1B3CD0
-svmodel run select #$1.1/5:53-57
+# U5 loop I: residues 93-101
+svmodel run color #$1.1/5:93-101 #1B3CD0
+svmodel run select #$1.1/5:93-101
 nucleotides sel fill
 select clear
 # U6 5' terminal SL: residues 1-30

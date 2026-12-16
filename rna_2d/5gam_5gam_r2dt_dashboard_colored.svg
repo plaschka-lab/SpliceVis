@@ -104,7 +104,15 @@ text{font-family:Arial,Helvetica,sans-serif} .base{font-size:12px;font-weight:70
 <line x1="324.0" y1="531.9" x2="301.5" y2="531.9" class="bp"><title>cWW auth 142-6; seq 142-6</title></line>
 <line x1="324.0" y1="547.9" x2="301.5" y2="547.9" class="bp"><title>cWW auth 143-5; seq 143-5</title></line>
 <line x1="324.0" y1="564.0" x2="301.5" y2="564.0" class="bp"><title>cWW auth 144-4; seq 144-4</title></line>
-<circle cx="574.3" cy="168.6" r="9.2" fill="#1b3cd0" opacity="0.22"><title>loop I; confidence medium</title></circle>
+<circle cx="513.1" cy="523.5" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="500.4" cy="533.2" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="484.6" cy="536.2" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="469.2" cy="531.6" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="457.5" cy="520.7" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="452.0" cy="505.6" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="453.9" cy="489.6" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="462.8" cy="476.3" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
+<circle cx="476.8" cy="468.4" r="9.2" fill="#1b3cd0" opacity="0.28"><title>loop I; confidence high</title></circle>
 <text x="301.5" y="564.0" class="base" fill="#4F9FD3"><title>/U seq 4 auth 4</title>C</text>
 <text x="301.5" y="547.9" class="base" fill="#4F9FD3"><title>/U seq 5 auth 5</title>A</text>
 <text x="301.5" y="531.9" class="base" fill="#4F9FD3"><title>/U seq 6 auth 6</title>G</text>
@@ -260,8 +268,8 @@ text{font-family:Arial,Helvetica,sans-serif} .base{font-size:12px;font-weight:70
 <text x="420.3" y="564.0" class="base" fill="#4F9FD3"><title>/U seq 171 auth 171</title>U</text>
 <text x="436.3" y="564.0" class="base" fill="#4F9FD3"><title>/U seq 172 auth 172</title>U</text>
 <text x="452.4" y="564.0" class="base" fill="#4F9FD3"><title>/U seq 173 auth 173</title>U</text>
-<path d="M574.3,168.6 L594.6,212.1" class="feature-callout" stroke="#1b3cd0" opacity="0.54"/>
-<text x="594.6" y="212.1" class="feature-label" text-anchor="start" fill="#1b3cd0">loop I nt 53</text>
+<path d="M474.5,509.5 L494.8,553.0" class="feature-callout" stroke="#1b3cd0" opacity="0.60"/>
+<text x="494.8" y="553.0" class="feature-label" text-anchor="start" fill="#1b3cd0">loop I nt 93-101</text>
 <rect x="960.0" y="92.0" width="820.0" height="520.0" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="978.0" y="120.0" class="label" style="font-size:16px;fill:#EF4444">U6 snRNA /W -&gt; 6</text>
 <polyline points="1202.8,564.0 1202.8,516.0 1181.7,472.8 1202.8,429.6 1202.8,381.6 1202.8,333.6 1202.8,285.5 1202.8,237.5 1196.0,190.0 1236.4,164.0 1276.9,190.0 1270.1,237.5 1270.1,285.5 1270.1,333.6 1270.1,381.6 1270.1,429.6 1291.2,472.8 1270.1,516.0 1270.1,564.0 1318.1,564.0 1366.1,564.0 1414.2,564.0 1462.2,564.0 1510.2,564.0 1558.3,564.0" class="backbone"/>
