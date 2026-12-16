@@ -1,64 +1,21 @@
-# Interactive RNA secondary-structure viewer
+# RNA pairing networks
 
-Choose **Open 2D view** beside the **RNA elements** heading, or **Show RNA secondary structure alongside 3D** above Mol* in the atlas or the individual structure page. At widths of 1100 pixels and above, the diagram opens beside the model. On smaller screens, **Show RNA secondary structure** opens it underneath. You can also reach the linked view from **RNA Annotations**. Closing and reopening the diagram keeps its current RNA and zoom for that structure.
-The embedded SVG viewer supports choosing an individual RNA, zoom buttons,
-**Read bases**, **Fit selected RNA**, drag-to-pan, and Alt+wheel zoom. Arrow keys
-pan the focused diagram; +/− zoom and 0 fits the selected layout. Ordinary wheel
-scrolling continues to move the surrounding page. A link opens a separate tab.
-PNG and source SVG downloads remain available.
+Choose **Open 2D view** beside **RNA elements** to open the network alongside Mol*. On narrow screens the network opens below the model. **Open network in a new tab** links back to the original structure while that tab is open.
 
-At overview scale, click anywhere on an RNA card to magnify the nearest drawn base. This first click only navigates the diagram. At reading size, click a nucleotide or verified feature to focus Mol*. Clicks in the small gap next to a base resolve to the nearest drawn nucleotide within 12 screen pixels. Read bases targets 20-pixel nucleotide text. Dense layouts get smaller SVG glyphs
-and feature dots based on local nucleotide spacing, so magnifying the drawing does
-not simply magnify overlapping letters. The nucleotide coordinates, identities,
-features and interactions are unchanged. RNA panels in the source drawing were
-scaled independently: relative sizes and distances between panels are schematic.
-This viewer navigates the existing layouts; it does not predict new RNA folds.
+Each circle represents a modelled nucleotide. Click it to focus Mol*. Drag from one base to another on the same RNA to select the modelled residues between them, in either direction. Drag the background to pan. The **Focus** menu zooms to a chain or selects an annotated region in both views. Hover over a base or a feature label for its description. Keyboard users can focus a chain’s first base, move with the left/right arrows and press Enter to select. Open the focus menu for features.
 
-## Lines
+Coloured lines trace the backbone. Dashed backbone segments span unresolved polymer sequence positions. **Missing nt counts** shows their lengths. Grey and teal rungs represent reported FR3D base pairs within and between RNAs. Dashed rungs indicate a geometry other than cWW. Where the source reports no mapped base pairs, the map shows the deposited nucleotides and annotations.
 
-- Grey backbone: deposited sequence; dashed backbone: unresolved intervals.
-- Thin black lines: base pairs.
-- Dashed curves between RNAs: clustered FR3D interactions. Thickness increases
-  with reported interaction count, capped at 4.5 SVG units (1.1 + 0.22 × count).
-  Thickness is not interaction strength, binding energy or confidence.
-- Coloured circles/overlays: annotated features; feature dots are resized for
-  readability in the interactive view without changing their colours or opacity.
-- For fallback sequence schematics, thin arcs are intrachain base pairs and dashed
-  links are annotation-derived feature relationships; width does not encode strength.
+## Comparing structures
 
-Existing SVG interaction titles remain available on hover. The standalone viewer
-accepts only same-origin SVG assets inside the release's rna_2d directory and strips
-executable elements and external references before displaying the SVG.
+The five human Bact structures share schematic coordinates for matching nucleotides. The activated yeast reference is 5GMK. Other entries use sequence-matched RNA landmarks and their own reported contacts. The layout fits straight ladders to stacked pairs, rounds terminal hairpins and routes unpaired stretches along curves. In crowded regions the layout keeps the existing route when a proposed curve would overlap nucleotide targets or introduce a crossing. Distances on the diagram are schematic.
 
-## Linked selections and consistent reading scale
+## Rebuilding
 
-The embedded RNA viewer sends exact deposited chain/author-residue selections to
-its parent dashboard. Nucleotides and verified feature labels/overlays support
-click or Enter/Space. Dragging pans without selecting. The parent verifies the
-iframe origin, source, selected PDB and RNA chain before using the existing Mol*
-highlight/focus bridge. A standalone RNA tab opened from the structure page also controls that page’s
-Mol* viewer. A page-specific connection prevents other atlas tabs from receiving
-its selections. The connection indicator updates when the original page closes
-or changes structure/workspace; returning to the same structure reconnects it.
-After reloading the original page, reopen the RNA tab from its link. Direct or
-shared RNA URLs without an active connection still support local selection.
-Browsers without BroadcastChannel retain embedded linking and local selection.
+Install gemmi, Biopython, numpy, scipy and ViennaRNA in the build environment. From the public repository, run the following command after updating the atlas data. The local coordinate and FR3D cache can be reused between builds.
 
-`web/rna-feature-targets.json` is generated by the source dashboard build from
-curated, non-hidden feature sequence ranges and exact SVG labels. Author residue
-IDs are resolved through the modelled base titles, never inferred from the label
-or sequence position. Unsupported insertion-code labels and unmapped features
-are not guessed. The release-only U11 entries (8r7n, 9gcl, 9gbz, 9gbw) use their published curated
-annotations in the mapping build. Their recognition-region labels select only
-modelled residues: A:5–7 in 8r7n/9gcl and R:1–7 in 9gbz/9gbw.
+```sh
+python tools/build_rna_networks.py --atlas data/structures.json --cache /path/to/cache --out web/rna-networks
+```
 
-RNA cards expand according to local nucleotide spacing and are arranged
-in rows and columns to make use of the available viewport. Letters have a common size across cards. Selecting an RNA uses the
-same 20-pixel reading scale; Fit deliberately scales its entire layout to the
-viewport. Pan/zoom explore wider cards. The overview shows all inter-RNA curves. Focusing one RNA retains its incident
-curves. Use **Inter-RNA contacts** to centre a reported cluster, then **Go to**
-to inspect its partner at the same scale. The two circles mark the cluster
-centroids. The ranges use deposited sequence positions and describe clusters,
-not individual residue pairs. “None reported” means the layout contains no
-reported cluster for the selected RNA. Original downloadable
-SVG/PNG assets and biological layouts are unchanged.
+With a local curation checkout, pass `--local /path/to/human_spliceosome_cryoem` to use its original mmCIF files and saved model-1 FR3D calls. Otherwise the generator downloads source files from RCSB PDB and RNA 3D Hub. Coordinates for the two reference schematics are in `tools/rna_layouts/`. The feature descriptions come from the atlas. The U4 Brr2 note distinguishes human and budding-yeast loading and links to the structural evidence in the viewer.

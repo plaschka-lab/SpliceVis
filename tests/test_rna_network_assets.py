@@ -1,0 +1,57 @@
+"""Public release invariants for the linked RNA maps."""
+from pathlib import Path
+import json
+import math
+import unittest
+
+
+class RnaNetworkAssets(unittest.TestCase):
+    def test_all_rna_entries_have_resolvable_networks(self):
+        root=Path(__file__).resolve().parents[1]
+        if not (root/'data/structures.json').exists():
+            self.skipTest('Run this release check in the built public atlas')
+        records=json.loads((root/'data/structures.json').read_text())['records']
+        folder=root/'web/rna-networks'
+        self.assertEqual({p.stem for p in folder.glob('*.json')},{r['pdb_id'] for r in records if r['rnas']})
+        for r in records:
+            if not r['rnas']:continue
+            with self.subTest(pdb=r['pdb_id']):
+                net=json.loads((folder/(r['pdb_id']+'.json')).read_text())
+                self.assertEqual(net['pdb'],r['pdb_id'])
+                ids=set()
+                cells={}
+                for ch in net['chains']:
+                    for seq,auth,ins,base,x,y in ch['nodes']:
+                        self.assertNotIn((ch['id'],seq),ids)
+                        self.assertTrue(math.isfinite(x) and math.isfinite(y))
+                        self.assertIsInstance(auth,int)
+                        ids.add((ch['id'],seq))
+                        cell=(math.floor(x/15),math.floor(y/15))
+                        for dx in (-1,0,1):
+                            for dy in (-1,0,1):
+                                for point in cells.get((cell[0]+dx,cell[1]+dy),()):
+                                    self.assertGreaterEqual(math.dist(point,(x,y)),15)
+                        cells.setdefault(cell,[]).append((x,y))
+                    ends={row[0] for row in ch['nodes'][1:]}
+                    for kind,size in [('backbone_arcs',5),('backbone_cubics',4)]:
+                        for seq,params in ch.get(kind,{}).items():
+                            self.assertIn(int(seq),ends)
+                            self.assertEqual(len(params),size)
+                            self.assertTrue(all(math.isfinite(x) for x in params))
+                self.assertTrue(ids)
+                for a,b,kind in net['pairs']:
+                    self.assertIn(tuple(a),ids);self.assertIn(tuple(b),ids)
+                for f in net['features']:
+                    self.assertTrue(f['tip'] and f['seq'])
+                    self.assertTrue(all((f['chain'],s) in ids for s in f['seq']))
+
+
+    def test_bact_uses_one_reference_map(self):
+        folder=Path(__file__).resolve().parents[1]/'web/rna-networks'
+        if not folder.exists():
+            self.skipTest('Run in the built public atlas')
+        observed={}
+        for pdb in ('8i0r','8i0s','8i0t','8i0u','8i0v'):
+            for chain in json.loads((folder/(pdb+'.json')).read_text())['chains']:
+                for seq,auth,ins,base,x,y in chain['nodes']:
+                    self.assertEqual(observed.setdefault((chain['id'],seq),(x,y)),(x,y))
