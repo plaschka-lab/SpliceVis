@@ -209357,6 +209357,2913 @@
         "image": "thumbnails/129_9r8v_thumbnail.png"
       },
       "composite_groups": []
+    },
+    {
+      "pdb_id": "9zj9",
+      "title": "Structure of the yeast stable-intron complex spliceosome, state I",
+      "state": "Off-cycle",
+      "species": "S. cerevisiae",
+      "species_code": "YEAST",
+      "resolution": "2.74",
+      "year": "2026",
+      "paper_title": "Spliceosomes assemble on excised linear introns to protect them from degradation",
+      "doi": "10.1016/j.molcel.2026.11.016",
+      "pubmed_id": "43172213",
+      "journal": "Molecular Cell",
+      "pdbe_url": "https://www.ebi.ac.uk/pdbe/entry/pdb/9zj9",
+      "rcsb_url": "https://www.rcsb.org/structure/9ZJ9",
+      "emdb_ids": [
+        "EMD-74312"
+      ],
+      "authors": "Li GW; Wilkinson ME; Bartel DP",
+      "authors_short": "Li GW; Wilkinson ME; Bartel DP",
+      "abstract": "",
+      "proteins": [
+        {
+          "name": "pre-mRNA-splicing helicase BRR2",
+          "gene": "BRR2; RSS1; SNU246; SYGP-ORF66; YER172C",
+          "display_name": "BRR2",
+          "chains": "B",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#AFEEEE"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC26",
+          "gene": "BUD13; CWC26; G1642; SLC7; YGL174W",
+          "display_name": "CWC26",
+          "chains": "R1",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#459285"
+        },
+        {
+          "name": "pre-mRNA-splicing factor BUD31",
+          "gene": "BUD31; CWC14; YCR063W; YCR63W; YCR903",
+          "display_name": "BUD31",
+          "chains": "L",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFF584"
+        },
+        {
+          "name": "pre-mRNA-processing factor 17",
+          "gene": "CDC40; D9481.11; PRP17; SLU4; XRS2; YDR364C",
+          "display_name": "PRP17",
+          "chains": "o",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFF7C9"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CEF1",
+          "gene": "CEF1; NTC85; YM8261.07; YMR213W",
+          "display_name": "CEF1",
+          "chains": "O",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#DAA520"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CLF1",
+          "gene": "CLF1; L2952; NTC77; SYF3; YLR117C",
+          "display_name": "CLF1",
+          "chains": "S",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFC388"
+        },
+        {
+          "name": "Cold sensitive U2 snRNA suppressor 1",
+          "gene": "CUS1; YM9408.02C; YMR240C",
+          "display_name": "CUS1",
+          "chains": "B2",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#49926C"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC15",
+          "gene": "CWC15; YD8358.17; YDR163W",
+          "display_name": "CWC15",
+          "chains": "P",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFDEAD"
+        },
+        {
+          "name": "pre-mRNA-splicing factor PRP46",
+          "gene": "CWC1; NTC50; P2594; PRP46; YPL151C",
+          "display_name": "PRP46",
+          "chains": "J",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#F4A460"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC21",
+          "gene": "CWC21; YDR482C",
+          "display_name": "CWC21",
+          "chains": "R",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#BDD6F0"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC22",
+          "gene": "CWC22; YGR278W",
+          "display_name": "CWC22",
+          "chains": "H",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#2C54DD"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC24",
+          "gene": "CWC24; L8543.3; YLR323C",
+          "display_name": "CWC24",
+          "chains": "a",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": ""
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC2",
+          "gene": "CWC2; D1041; NTC40; SLC3; YDL209C",
+          "display_name": "CWC2",
+          "chains": "M",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#E6B566"
+        },
+        {
+          "name": "pre-mRNA-splicing factor PRP11",
+          "gene": "D2711; PRP10; PRP11; RNA11; YDL043C",
+          "display_name": "PRP11",
+          "chains": "A2",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#75A074"
+        },
+        {
+          "name": "pre-mRNA-splicing factor PRP9",
+          "gene": "D2773; PRP9; YDL030W",
+          "display_name": "PRP9",
+          "chains": "A3",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#9BCF91"
+        },
+        {
+          "name": "pre-mRNA-splicing factor 8",
+          "gene": "DBF3; DNA39; PRP8; RNA8; SLT21; USA2; YHR165C",
+          "display_name": "PRP8",
+          "chains": "A",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#BFC3E8"
+        },
+        {
+          "name": "pre-mRNA-splicing factor SLT11",
+          "gene": "ECM2; SLT11; YBR0614; YBR065C",
+          "display_name": "SLT11",
+          "chains": "N",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#DE9A52"
+        },
+        {
+          "name": "pre-mRNA-processing protein 45",
+          "gene": "FUN20; PRP45; YAL032C",
+          "display_name": "PRP45",
+          "chains": "K",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#D49F96"
+        },
+        {
+          "name": "pre-mRNA-splicing factor SNU114",
+          "gene": "GIN10; SNU114; YKL173W; YKL637",
+          "display_name": "SN114",
+          "chains": "C",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#6495ED"
+        },
+        {
+          "name": "U2 snRNP component HSH155",
+          "gene": "HSH155; YM8021.14; YMR288W",
+          "display_name": "SF3B1",
+          "chains": "B1",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#D5EAD0"
+        },
+        {
+          "name": "Protein HSH49",
+          "gene": "HSH49; O6142; YOR319W",
+          "display_name": "HSH49",
+          "chains": "B4",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#77B088"
+        },
+        {
+          "name": "U2 snRNP component IST3",
+          "gene": "IST3; SNU17; YIB5W; YIR005W",
+          "display_name": "IST3",
+          "chains": "R3",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#5FB491"
+        },
+        {
+          "name": "pre-mRNA-splicing factor ISY1",
+          "gene": "ISY1; J1657; NTC30; UTR3; YJR050W",
+          "display_name": "ISY1",
+          "chains": "G",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFEF8C"
+        },
+        {
+          "name": "pre-mRNA leakage protein 1",
+          "gene": "L1591; PML1; YLR016C",
+          "display_name": "PML1",
+          "chains": "R2",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#89BFC8"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein Sm D2",
+          "gene": "L9328.5; SMD2; YLR275W",
+          "display_name": "SMD2",
+          "chains": "j",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein Sm D3",
+          "gene": "L9634.6; SMD3; YLR147C",
+          "display_name": "SMD3",
+          "chains": "d",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "pre-mRNA-splicing factor ATP-dependent RNA helicase-like protein PRP2",
+          "gene": "N2048; PRP2; RNA2; YNR011C",
+          "display_name": "PRP2",
+          "chains": "V",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#E3B296"
+        },
+        {
+          "name": "pre-mRNA-splicing factor NTC20",
+          "gene": "NTC20; SNT384; YBR1316; YBR188C",
+          "display_name": "NTC20",
+          "chains": "Z",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": ""
+        },
+        {
+          "name": "pre-mRNA-splicing factor SNT309",
+          "gene": "NTC25; SNT309; YPR101W",
+          "display_name": "SN309",
+          "chains": "s",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFDAB9"
+        },
+        {
+          "name": "pre-mRNA-splicing factor SYF2",
+          "gene": "NTC31; SYF2; YGR129W",
+          "display_name": "SYF2",
+          "chains": "y",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FF8C00"
+        },
+        {
+          "name": "pre-mRNA-splicing factor SYF1",
+          "gene": "NTC90; SYF1; YDR416W",
+          "display_name": "SYF1",
+          "chains": "T",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FF957B"
+        },
+        {
+          "name": "pre-mRNA-splicing factor RDS3",
+          "gene": "P9513.2; RDS3; YPR094W",
+          "display_name": "RDS3",
+          "chains": "BP",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#375A40"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein F",
+          "gene": "P9705.4; SMX3; YPR182W",
+          "display_name": "RUXF",
+          "chains": "f",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "pre-mRNA-processing factor 19",
+          "gene": "PRP19; PSO4; YLL036C",
+          "display_name": "PRP19",
+          "chains": "t; u; v; w",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFFFAB"
+        },
+        {
+          "name": "RDS3 complex subunit 10",
+          "gene": "RCP10; YNL138W-A; YSF3",
+          "display_name": "YSF3",
+          "chains": "B5",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#92BB8F"
+        },
+        {
+          "name": "pre-mRNA-splicing factor RSE1",
+          "gene": "RSE1; SAP130; YM9827.03C; YML049C",
+          "display_name": "RSE1",
+          "chains": "B3",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#487957"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein-associated protein B",
+          "gene": "SMB1; YER029C",
+          "display_name": "RSMB",
+          "chains": "b",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein Sm D1",
+          "gene": "SMD1; YGR074W",
+          "display_name": "SMD1",
+          "chains": "h",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein E",
+          "gene": "SME1; YOR159C",
+          "display_name": "RUXE",
+          "chains": "e",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein G",
+          "gene": "SMX2; SNP2; YFL017BW; YFL017W-A",
+          "display_name": "RUXG",
+          "chains": "g",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        }
+      ],
+      "rnas": [
+        {
+          "name": "Excised linear SAC6 intron",
+          "gene": "",
+          "display_name": "Excised linear SAC6 intron",
+          "chains": "I",
+          "organisms": "",
+          "color_hex": "#303030"
+        },
+        {
+          "name": "Poly-purine RNA (separate segment)",
+          "gene": "",
+          "display_name": "Poly-purine RNA (separate segment)",
+          "chains": "E",
+          "organisms": "",
+          "color_hex": ""
+        },
+        {
+          "name": "U2 snRNA",
+          "gene": "",
+          "display_name": "U2 snRNA",
+          "chains": "2",
+          "organisms": "",
+          "color_hex": "#71C562"
+        },
+        {
+          "name": "U5 snRNA",
+          "gene": "",
+          "display_name": "U5 snRNA",
+          "chains": "5",
+          "organisms": "",
+          "color_hex": "#4F9FD3"
+        },
+        {
+          "name": "U6 snRNA",
+          "gene": "",
+          "display_name": "U6 snRNA",
+          "chains": "6",
+          "organisms": "",
+          "color_hex": "#EF4444"
+        }
+      ],
+      "comparison_components": [
+        {
+          "key": "protein:BCAS2",
+          "label": "BCAS2",
+          "type": "protein",
+          "chains": [
+            "s"
+          ],
+          "matched": true,
+          "color_hex": "#FFDAB9"
+        },
+        {
+          "key": "protein:BUD13",
+          "label": "BUD13",
+          "type": "protein",
+          "chains": [
+            "R1"
+          ],
+          "matched": true,
+          "color_hex": "#459285"
+        },
+        {
+          "key": "protein:BUD31",
+          "label": "BUD31",
+          "type": "protein",
+          "chains": [
+            "L"
+          ],
+          "matched": true,
+          "color_hex": "#FFF584"
+        },
+        {
+          "key": "protein:CDC5L",
+          "label": "CDC5L",
+          "type": "protein",
+          "chains": [
+            "O"
+          ],
+          "matched": true,
+          "color_hex": "#DAA520"
+        },
+        {
+          "key": "protein:CGI-79",
+          "label": "CGI-79",
+          "type": "protein",
+          "chains": [
+            "R3"
+          ],
+          "matched": true,
+          "color_hex": "#5FB491"
+        },
+        {
+          "key": "protein:CRNKL1",
+          "label": "CRNKL1",
+          "type": "protein",
+          "chains": [
+            "S"
+          ],
+          "matched": true,
+          "color_hex": "#FFC388"
+        },
+        {
+          "key": "protein:CWC15",
+          "label": "CWC15",
+          "type": "protein",
+          "chains": [
+            "P"
+          ],
+          "matched": true,
+          "color_hex": "#FFDEAD"
+        },
+        {
+          "key": "protein:CWC2",
+          "label": "CWC2",
+          "type": "protein",
+          "chains": [
+            "M"
+          ],
+          "matched": true,
+          "color_hex": "#E6B566"
+        },
+        {
+          "key": "protein:CWC22",
+          "label": "CWC22",
+          "type": "protein",
+          "chains": [
+            "H"
+          ],
+          "matched": true,
+          "color_hex": "#2C54DD"
+        },
+        {
+          "key": "protein:DBP2",
+          "label": "DBP2",
+          "type": "protein",
+          "chains": [
+            "V"
+          ],
+          "matched": true,
+          "color_hex": "#E3B296"
+        },
+        {
+          "key": "protein:EFTUD2",
+          "label": "EFTUD2",
+          "type": "protein",
+          "chains": [
+            "C"
+          ],
+          "matched": true,
+          "color_hex": "#6495ED"
+        },
+        {
+          "key": "protein:ISY1",
+          "label": "ISY1",
+          "type": "protein",
+          "chains": [
+            "G"
+          ],
+          "matched": true,
+          "color_hex": "#FFEF8C"
+        },
+        {
+          "key": "protein:PHF5A",
+          "label": "PHF5A",
+          "type": "protein",
+          "chains": [
+            "BP"
+          ],
+          "matched": true,
+          "color_hex": "#375A40"
+        },
+        {
+          "key": "protein:PLRG1",
+          "label": "PLRG1",
+          "type": "protein",
+          "chains": [
+            "J"
+          ],
+          "matched": true,
+          "color_hex": "#F4A460"
+        },
+        {
+          "key": "protein:PRPF17",
+          "label": "PRPF17",
+          "type": "protein",
+          "chains": [
+            "o"
+          ],
+          "matched": true,
+          "color_hex": "#FFF7C9"
+        },
+        {
+          "key": "protein:PRPF19",
+          "label": "PRPF19",
+          "type": "protein",
+          "chains": [
+            "t",
+            "u",
+            "v",
+            "w"
+          ],
+          "matched": true,
+          "color_hex": "#FFFFAB"
+        },
+        {
+          "key": "protein:PRPF8",
+          "label": "PRPF8",
+          "type": "protein",
+          "chains": [
+            "A"
+          ],
+          "matched": true,
+          "color_hex": "#BFC3E8"
+        },
+        {
+          "key": "protein:RBM22",
+          "label": "RBM22",
+          "type": "protein",
+          "chains": [
+            "N"
+          ],
+          "matched": true,
+          "color_hex": "#DE9A52"
+        },
+        {
+          "key": "protein:SF3A2",
+          "label": "SF3A2",
+          "type": "protein",
+          "chains": [
+            "A2"
+          ],
+          "matched": true,
+          "color_hex": "#75A074"
+        },
+        {
+          "key": "protein:SF3A3",
+          "label": "SF3A3",
+          "type": "protein",
+          "chains": [
+            "A3"
+          ],
+          "matched": true,
+          "color_hex": "#9BCF91"
+        },
+        {
+          "key": "protein:SF3B1",
+          "label": "SF3B1",
+          "type": "protein",
+          "chains": [
+            "B1"
+          ],
+          "matched": true,
+          "color_hex": "#D5EAD0"
+        },
+        {
+          "key": "protein:SF3B2",
+          "label": "SF3B2",
+          "type": "protein",
+          "chains": [
+            "B2"
+          ],
+          "matched": true,
+          "color_hex": "#49926C"
+        },
+        {
+          "key": "protein:SF3B3",
+          "label": "SF3B3",
+          "type": "protein",
+          "chains": [
+            "B3"
+          ],
+          "matched": true,
+          "color_hex": "#487957"
+        },
+        {
+          "key": "protein:SF3B4",
+          "label": "SF3B4",
+          "type": "protein",
+          "chains": [
+            "B4"
+          ],
+          "matched": true,
+          "color_hex": "#77B088"
+        },
+        {
+          "key": "protein:SF3B5",
+          "label": "SF3B5",
+          "type": "protein",
+          "chains": [
+            "B5"
+          ],
+          "matched": true,
+          "color_hex": "#92BB8F"
+        },
+        {
+          "key": "protein:SNIP1",
+          "label": "SNIP1",
+          "type": "protein",
+          "chains": [
+            "R2"
+          ],
+          "matched": true,
+          "color_hex": "#89BFC8"
+        },
+        {
+          "key": "protein:SNRNP200",
+          "label": "SNRNP200",
+          "type": "protein",
+          "chains": [
+            "B"
+          ],
+          "matched": true,
+          "color_hex": "#AFEEEE"
+        },
+        {
+          "key": "protein:SNW1",
+          "label": "SNW1",
+          "type": "protein",
+          "chains": [
+            "K"
+          ],
+          "matched": true,
+          "color_hex": "#D49F96"
+        },
+        {
+          "key": "protein:SRRM2",
+          "label": "SRRM2",
+          "type": "protein",
+          "chains": [
+            "R"
+          ],
+          "matched": true,
+          "color_hex": "#BDD6F0"
+        },
+        {
+          "key": "protein:SYF1",
+          "label": "SYF1",
+          "type": "protein",
+          "chains": [
+            "T"
+          ],
+          "matched": true,
+          "color_hex": "#FF957B"
+        },
+        {
+          "key": "protein:SYF2",
+          "label": "SYF2",
+          "type": "protein",
+          "chains": [
+            "y"
+          ],
+          "matched": true,
+          "color_hex": "#FF8C00"
+        },
+        {
+          "key": "protein:U5:SNRPB",
+          "label": "U5:SNRPB",
+          "type": "protein",
+          "chains": [
+            "b"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPD1",
+          "label": "U5:SNRPD1",
+          "type": "protein",
+          "chains": [
+            "h"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPD2",
+          "label": "U5:SNRPD2",
+          "type": "protein",
+          "chains": [
+            "j"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPD3",
+          "label": "U5:SNRPD3",
+          "type": "protein",
+          "chains": [
+            "d"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPE",
+          "label": "U5:SNRPE",
+          "type": "protein",
+          "chains": [
+            "e"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPF",
+          "label": "U5:SNRPF",
+          "type": "protein",
+          "chains": [
+            "f"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPG",
+          "label": "U5:SNRPG",
+          "type": "protein",
+          "chains": [
+            "g"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:YBR188C",
+          "label": "YBR188C",
+          "type": "protein",
+          "chains": [
+            "Z"
+          ],
+          "matched": true,
+          "color_hex": ""
+        },
+        {
+          "key": "protein:YLR323C",
+          "label": "YLR323C",
+          "type": "protein",
+          "chains": [
+            "a"
+          ],
+          "matched": true,
+          "color_hex": ""
+        },
+        {
+          "key": "rna:INTRON",
+          "label": "INTRON",
+          "type": "rna",
+          "chains": [
+            "I"
+          ],
+          "matched": true,
+          "color_hex": "#303030"
+        },
+        {
+          "key": "rna:POLY_PURINE_RNA_SEPARATE_SEGMENT",
+          "label": "POLY_PURINE_RNA_SEPARATE_SEGMENT",
+          "type": "rna",
+          "chains": [
+            "E"
+          ],
+          "matched": true,
+          "color_hex": "#303030"
+        },
+        {
+          "key": "rna:U2 snRNA",
+          "label": "U2 snRNA",
+          "type": "rna",
+          "chains": [
+            "2"
+          ],
+          "matched": true,
+          "color_hex": "#71C562"
+        },
+        {
+          "key": "rna:U5 snRNA",
+          "label": "U5 snRNA",
+          "type": "rna",
+          "chains": [
+            "5"
+          ],
+          "matched": true,
+          "color_hex": "#4F9FD3"
+        },
+        {
+          "key": "rna:U6 snRNA",
+          "label": "U6 snRNA",
+          "type": "rna",
+          "chains": [
+            "6"
+          ],
+          "matched": true,
+          "color_hex": "#EF4444"
+        }
+      ],
+      "molstar_color_selections": [
+        {
+          "auth_asym_id": "A",
+          "color": "#BFC3E8",
+          "label": "PRP8"
+        },
+        {
+          "auth_asym_id": "A2",
+          "color": "#75A074",
+          "label": "PRP11"
+        },
+        {
+          "auth_asym_id": "A3",
+          "color": "#9BCF91",
+          "label": "PRP9"
+        },
+        {
+          "auth_asym_id": "B",
+          "color": "#AFEEEE",
+          "label": "BRR2"
+        },
+        {
+          "auth_asym_id": "B1",
+          "color": "#D5EAD0",
+          "label": "SF3B1"
+        },
+        {
+          "auth_asym_id": "B2",
+          "color": "#49926C",
+          "label": "CUS1"
+        },
+        {
+          "auth_asym_id": "B3",
+          "color": "#487957",
+          "label": "RSE1"
+        },
+        {
+          "auth_asym_id": "B4",
+          "color": "#77B088",
+          "label": "HSH49"
+        },
+        {
+          "auth_asym_id": "B5",
+          "color": "#92BB8F",
+          "label": "YSF3"
+        },
+        {
+          "auth_asym_id": "BP",
+          "color": "#375A40",
+          "label": "RDS3"
+        },
+        {
+          "auth_asym_id": "C",
+          "color": "#6495ED",
+          "label": "SN114"
+        },
+        {
+          "auth_asym_id": "G",
+          "color": "#FFEF8C",
+          "label": "ISY1"
+        },
+        {
+          "auth_asym_id": "H",
+          "color": "#2C54DD",
+          "label": "CWC22"
+        },
+        {
+          "auth_asym_id": "J",
+          "color": "#F4A460",
+          "label": "PRP46"
+        },
+        {
+          "auth_asym_id": "K",
+          "color": "#D49F96",
+          "label": "PRP45"
+        },
+        {
+          "auth_asym_id": "L",
+          "color": "#FFF584",
+          "label": "BUD31"
+        },
+        {
+          "auth_asym_id": "M",
+          "color": "#E6B566",
+          "label": "CWC2"
+        },
+        {
+          "auth_asym_id": "N",
+          "color": "#DE9A52",
+          "label": "SLT11"
+        },
+        {
+          "auth_asym_id": "O",
+          "color": "#DAA520",
+          "label": "CEF1"
+        },
+        {
+          "auth_asym_id": "P",
+          "color": "#FFDEAD",
+          "label": "CWC15"
+        },
+        {
+          "auth_asym_id": "R",
+          "color": "#BDD6F0",
+          "label": "CWC21"
+        },
+        {
+          "auth_asym_id": "R1",
+          "color": "#459285",
+          "label": "CWC26"
+        },
+        {
+          "auth_asym_id": "R2",
+          "color": "#89BFC8",
+          "label": "PML1"
+        },
+        {
+          "auth_asym_id": "R3",
+          "color": "#5FB491",
+          "label": "IST3"
+        },
+        {
+          "auth_asym_id": "S",
+          "color": "#FFC388",
+          "label": "CLF1"
+        },
+        {
+          "auth_asym_id": "T",
+          "color": "#FF957B",
+          "label": "SYF1"
+        },
+        {
+          "auth_asym_id": "V",
+          "color": "#E3B296",
+          "label": "PRP2"
+        },
+        {
+          "auth_asym_id": "b",
+          "color": "#B0C4DE",
+          "label": "RSMB (U5)"
+        },
+        {
+          "auth_asym_id": "d",
+          "color": "#B0C4DE",
+          "label": "SMD3 (U5)"
+        },
+        {
+          "auth_asym_id": "e",
+          "color": "#B0C4DE",
+          "label": "RUXE (U5)"
+        },
+        {
+          "auth_asym_id": "f",
+          "color": "#B0C4DE",
+          "label": "RUXF (U5)"
+        },
+        {
+          "auth_asym_id": "g",
+          "color": "#B0C4DE",
+          "label": "RUXG (U5)"
+        },
+        {
+          "auth_asym_id": "h",
+          "color": "#B0C4DE",
+          "label": "SMD1 (U5)"
+        },
+        {
+          "auth_asym_id": "j",
+          "color": "#B0C4DE",
+          "label": "SMD2 (U5)"
+        },
+        {
+          "auth_asym_id": "o",
+          "color": "#FFF7C9",
+          "label": "PRP17"
+        },
+        {
+          "auth_asym_id": "s",
+          "color": "#FFDAB9",
+          "label": "SN309"
+        },
+        {
+          "auth_asym_id": "t",
+          "color": "#FFFFAB",
+          "label": "PRP19"
+        },
+        {
+          "auth_asym_id": "u",
+          "color": "#FFFFAB",
+          "label": "PRP19"
+        },
+        {
+          "auth_asym_id": "v",
+          "color": "#FFFFAB",
+          "label": "PRP19"
+        },
+        {
+          "auth_asym_id": "w",
+          "color": "#FFFFAB",
+          "label": "PRP19"
+        },
+        {
+          "auth_asym_id": "y",
+          "color": "#FF8C00",
+          "label": "SYF2"
+        },
+        {
+          "auth_asym_id": "2",
+          "color": "#71C562",
+          "label": "U2 snRNA"
+        },
+        {
+          "auth_asym_id": "5",
+          "color": "#4F9FD3",
+          "label": "U5 snRNA"
+        },
+        {
+          "auth_asym_id": "6",
+          "color": "#EF4444",
+          "label": "U6 snRNA"
+        },
+        {
+          "auth_asym_id": "E",
+          "color": "#303030",
+          "label": "Poly-purine RNA (separate segment)"
+        },
+        {
+          "auth_asym_id": "I",
+          "color": "#303030",
+          "label": "Excised linear SAC6 intron"
+        }
+      ],
+      "molstar_feature_selections": [
+        {
+          "kind": "snRNA",
+          "group": "internal stem loops",
+          "feature": "U6_ISL",
+          "label": "U6 snRNA internal stem-loop core",
+          "chain": "6",
+          "residue_ranges": "62-85",
+          "confidence": "high",
+          "method": "reference-alignment",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 62,
+              "end_auth_seq_id": 85
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "other snRNA regions",
+          "feature": "U6_ACAGAGA_box",
+          "label": "U6 snRNA ACAGAGA box",
+          "chain": "6",
+          "residue_ranges": "47-53",
+          "confidence": "high",
+          "method": "sequence-motif",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 47,
+              "end_auth_seq_id": 53
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "other snRNA regions",
+          "feature": "U6_AGC_catalytic_triad",
+          "label": "U6 snRNA AGC catalytic triad",
+          "chain": "6",
+          "residue_ranges": "59-61",
+          "confidence": "high",
+          "method": "reference-alignment",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 59,
+              "end_auth_seq_id": 61
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-pre-mRNA regions",
+          "feature": "U2_branchpoint_pairing_region",
+          "label": "U2 snRNA branchpoint pairing region",
+          "chain": "2",
+          "residue_ranges": "33-42",
+          "confidence": "medium",
+          "method": "sequence-motif-neighborhood",
+          "color": "#0B6E2D",
+          "queries": [
+            {
+              "auth_asym_id": "2",
+              "beg_auth_seq_id": 33,
+              "end_auth_seq_id": 42
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-pre-mRNA regions",
+          "feature": "U5_loop_I",
+          "label": "U5 snRNA loop I",
+          "chain": "5",
+          "residue_ranges": "53-57",
+          "confidence": "medium",
+          "method": "sequence-motif",
+          "color": "#4F9FD3",
+          "queries": [
+            {
+              "auth_asym_id": "5",
+              "beg_auth_seq_id": 53,
+              "end_auth_seq_id": 57
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-pre-mRNA regions",
+          "feature": "U6_5SS_upstream_contact",
+          "label": "U6 snRNA 5' splice-site upstream contact",
+          "chain": "6",
+          "residue_ranges": "44-55",
+          "confidence": "medium",
+          "method": "motif-neighborhood",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 44,
+              "end_auth_seq_id": 55
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-pre-mRNA regions",
+          "feature": "U6_5prime_terminal_stem_loop",
+          "label": "U6 snRNA 5' terminal stem-loop",
+          "chain": "6",
+          "residue_ranges": "1-30",
+          "confidence": "high",
+          "method": "reference-alignment",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 1,
+              "end_auth_seq_id": 30
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-snRNA regions",
+          "feature": "U2_U6_helix_I_partner",
+          "label": "U2 snRNA U2/U6 helix I partner",
+          "chain": "2",
+          "residue_ranges": "26-30",
+          "confidence": "high",
+          "method": "review-region",
+          "color": "#0B6E2D",
+          "queries": [
+            {
+              "auth_asym_id": "2",
+              "beg_auth_seq_id": 26,
+              "end_auth_seq_id": 30
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-snRNA regions",
+          "feature": "U2_stem_IIa",
+          "label": "U2 snRNA stem IIa",
+          "chain": "2",
+          "residue_ranges": "46-67",
+          "confidence": "low",
+          "method": "review-region",
+          "color": "#0B6E2D",
+          "queries": [
+            {
+              "auth_asym_id": "2",
+              "beg_auth_seq_id": 46,
+              "end_auth_seq_id": 67
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-snRNA regions",
+          "feature": "U6_U2_helix_I_partner",
+          "label": "U6 snRNA U2/U6 helix I partner",
+          "chain": "6",
+          "residue_ranges": "41-66",
+          "confidence": "medium",
+          "method": "motif-neighborhood",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 41,
+              "end_auth_seq_id": 66
+            }
+          ]
+        }
+      ],
+      "protein_count": 40,
+      "rna_count": 5,
+      "chain_count": 48,
+      "has_prpf8": true,
+      "has_sf3b1": true,
+      "quality": {
+        "status": "missing",
+        "notes": "No extracted quality metrics."
+      },
+      "curation": {
+        "stage_evidence": "",
+        "curation_summary": "",
+        "stage_confidence": "",
+        "homolog_confidence": "",
+        "color_confidence": "",
+        "rna_identity_confidence": "",
+        "overall_confidence": "",
+        "badges": [],
+        "flags": [],
+        "colored_proteins": "",
+        "protein_count": "",
+        "unassigned_components": "0",
+        "assignment_completeness": "complete",
+        "provisional_rna_features": 5,
+        "annotation_scope": "Reference/motif regions; occupancy and folding require structural inspection. Consistency is not independent validation."
+      },
+      "unassigned_components": [],
+      "substrate_features": [],
+      "substrate_types": [
+        {
+          "type": "Excised linear intron",
+          "family": "Excised linear intron",
+          "confidence": "high",
+          "evidence": "Manual curation (doi:10.1016/j.molcel.2026.11.016, Figs. 1–3, 6–7): SAC6-derived excised linear intron in a remodeling-resistant Bact-like complex from saturated yeast cultures.",
+          "reference_id": "",
+          "reference_label": "",
+          "reference_confidence": "",
+          "reference_evidence": "",
+          "reference_source": "",
+          "reference_url": "",
+          "entity_id": "18",
+          "chains": "I",
+          "molecule_name": "Excised linear SAC6 intron",
+          "reference_genbank": "",
+          "reference_alignment": "",
+          "reference_alignment_html": "",
+          "reference_alignment_stockholm": "",
+          "reference_modelled_fasta": "",
+          "reference_modelled_coverage": "",
+          "reference_feature_table": "",
+          "reference_projection_table": "",
+          "pairwise_alignments": []
+        }
+      ],
+      "substrate_type_summary": {
+        "pdb_id": "9zj9",
+        "has_substrate": "True",
+        "substrate_types": "Excised linear intron",
+        "substrate_families": "Excised linear intron",
+        "entity_count": "1",
+        "confidence": "high",
+        "review_required": "False",
+        "evidence": "Manual curation (doi:10.1016/j.molcel.2026.11.016, Figs. 1–3, 6–7): SAC6-derived excised linear intron in a remodeling-resistant Bact-like complex from saturated yeast cultures."
+      },
+      "snrna_alignments": [],
+      "snrna_features": [
+        {
+          "feature": "U2_U6_helix_I_partner",
+          "label": "U2/U6 helix I partner",
+          "snrna": "U2 snRNA",
+          "entity_id": "1",
+          "molecule_name": "U2 snRNA",
+          "original_chain_id": "2",
+          "seq_start": "26",
+          "seq_end": "30",
+          "auth_residue_ranges": "26-30",
+          "feature_sequence": "GAUCA",
+          "method": "review-region",
+          "confidence": "high"
+        },
+        {
+          "feature": "U2_branchpoint_pairing_region",
+          "label": "branchpoint pairing region",
+          "snrna": "U2 snRNA",
+          "entity_id": "1",
+          "molecule_name": "U2 snRNA",
+          "original_chain_id": "2",
+          "seq_start": "33",
+          "seq_end": "42",
+          "auth_residue_ranges": "33-42",
+          "feature_sequence": "UGUAGUAUCU",
+          "method": "sequence-motif-neighborhood",
+          "confidence": "medium"
+        },
+        {
+          "feature": "U2_stem_IIa",
+          "label": "stem IIa",
+          "snrna": "U2 snRNA",
+          "entity_id": "1",
+          "molecule_name": "U2 snRNA",
+          "original_chain_id": "2",
+          "seq_start": "46",
+          "seq_end": "80",
+          "auth_residue_ranges": "46-67",
+          "feature_sequence": "CUUUUCAGUGUAACAACUGAAAUGACCUCAAUGAG",
+          "method": "review-region",
+          "confidence": "low"
+        },
+        {
+          "feature": "U5_loop_I",
+          "label": "loop I",
+          "snrna": "U5 snRNA",
+          "entity_id": "2",
+          "molecule_name": "U5 snRNA",
+          "original_chain_id": "5",
+          "seq_start": "53",
+          "seq_end": "57",
+          "auth_residue_ranges": "53-57",
+          "feature_sequence": "CCUUU",
+          "method": "sequence-motif",
+          "confidence": "medium"
+        },
+        {
+          "feature": "U6_5prime_terminal_stem_loop",
+          "label": "5' terminal stem-loop",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "1",
+          "seq_end": "30",
+          "auth_residue_ranges": "1-30",
+          "feature_sequence": "GUUCGCGAAGUAACCCUUCGUGGACAUUUG",
+          "method": "reference-alignment",
+          "confidence": "high"
+        },
+        {
+          "feature": "U6_U2_helix_I_partner",
+          "label": "U2/U6 helix I partner",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "41",
+          "seq_end": "66",
+          "auth_residue_ranges": "41-66",
+          "feature_sequence": "AACAAUACAGAGAUGAUCAGCAGUUC",
+          "method": "motif-neighborhood",
+          "confidence": "medium"
+        },
+        {
+          "feature": "U6_5SS_upstream_contact",
+          "label": "5' splice-site upstream contact",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "44",
+          "seq_end": "55",
+          "auth_residue_ranges": "44-55",
+          "feature_sequence": "AAUACAGAGAUG",
+          "method": "motif-neighborhood",
+          "confidence": "medium"
+        },
+        {
+          "feature": "U6_ACAGAGA_box",
+          "label": "ACAGAGA box",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "47",
+          "seq_end": "53",
+          "auth_residue_ranges": "47-53",
+          "feature_sequence": "ACAGAGA",
+          "method": "sequence-motif",
+          "confidence": "high"
+        },
+        {
+          "feature": "U6_AGC_catalytic_triad",
+          "label": "AGC catalytic triad",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "59",
+          "seq_end": "61",
+          "auth_residue_ranges": "59-61",
+          "feature_sequence": "AGC",
+          "method": "reference-alignment",
+          "confidence": "high"
+        },
+        {
+          "feature": "U6_ISL",
+          "label": "internal stem-loop core",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "62",
+          "seq_end": "85",
+          "auth_residue_ranges": "62-85",
+          "feature_sequence": "AGUUCCCCUGCAUAAGGAUGAACC",
+          "method": "reference-alignment",
+          "confidence": "high"
+        }
+      ],
+      "script_path": "scripts/9zj9.cxc",
+      "script_systematic_path": "scripts_systematic/9zj9.cxc",
+      "primary_map_script_path": "scripts_with_primary_maps/9zj9.cxc",
+      "primary_map_script_systematic_path": "scripts_systematic_with_primary_maps/9zj9.cxc",
+      "systematic_chain_count": 48,
+      "primary_map": {
+        "emdb_id": "EMD-74312",
+        "annotation": "Stable-intron complex spliceosome state I core refinement map, postprocessed",
+        "contour_level": "0.2"
+      },
+      "rna_2d": {},
+      "thumbnail": {},
+      "composite_groups": []
+    },
+    {
+      "pdb_id": "9zja",
+      "title": "Structure of the yeast stable-intron complex spliceosome, state II",
+      "state": "Off-cycle",
+      "species": "S. cerevisiae",
+      "species_code": "YEAST",
+      "resolution": "2.59",
+      "year": "2026",
+      "paper_title": "Spliceosomes assemble on excised linear introns to protect them from degradation",
+      "doi": "10.1016/j.molcel.2026.11.016",
+      "pubmed_id": "43172213",
+      "journal": "Molecular Cell",
+      "pdbe_url": "https://www.ebi.ac.uk/pdbe/entry/pdb/9zja",
+      "rcsb_url": "https://www.rcsb.org/structure/9ZJA",
+      "emdb_ids": [
+        "EMD-74313"
+      ],
+      "authors": "Li GW; Wilkinson ME; Bartel DP",
+      "authors_short": "Li GW; Wilkinson ME; Bartel DP",
+      "abstract": "",
+      "proteins": [
+        {
+          "name": "pre-mRNA-splicing factor CWC26",
+          "gene": "BUD13; CWC26; G1642; SLC7; YGL174W",
+          "display_name": "CWC26",
+          "chains": "R1",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#459285"
+        },
+        {
+          "name": "pre-mRNA-splicing factor BUD31",
+          "gene": "BUD31; CWC14; YCR063W; YCR63W; YCR903",
+          "display_name": "BUD31",
+          "chains": "L",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFF584"
+        },
+        {
+          "name": "pre-mRNA-processing factor 17",
+          "gene": "CDC40; D9481.11; PRP17; SLU4; XRS2; YDR364C",
+          "display_name": "PRP17",
+          "chains": "o",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFF7C9"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CEF1",
+          "gene": "CEF1; NTC85; YM8261.07; YMR213W",
+          "display_name": "CEF1",
+          "chains": "O",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#DAA520"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CLF1",
+          "gene": "CLF1; L2952; NTC77; SYF3; YLR117C",
+          "display_name": "CLF1",
+          "chains": "S",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFC388"
+        },
+        {
+          "name": "Cold sensitive U2 snRNA suppressor 1",
+          "gene": "CUS1; YM9408.02C; YMR240C",
+          "display_name": "CUS1",
+          "chains": "B2",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#49926C"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC15",
+          "gene": "CWC15; YD8358.17; YDR163W",
+          "display_name": "CWC15",
+          "chains": "P",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFDEAD"
+        },
+        {
+          "name": "pre-mRNA-splicing factor PRP46",
+          "gene": "CWC1; NTC50; P2594; PRP46; YPL151C",
+          "display_name": "PRP46",
+          "chains": "J",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#F4A460"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC21",
+          "gene": "CWC21; YDR482C",
+          "display_name": "CWC21",
+          "chains": "R",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#BDD6F0"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC22",
+          "gene": "CWC22; YGR278W",
+          "display_name": "CWC22",
+          "chains": "H",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#2C54DD"
+        },
+        {
+          "name": "pre-mRNA-splicing factor CWC2",
+          "gene": "CWC2; D1041; NTC40; SLC3; YDL209C",
+          "display_name": "CWC2",
+          "chains": "M",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#E6B566"
+        },
+        {
+          "name": "pre-mRNA-splicing factor PRP11",
+          "gene": "D2711; PRP10; PRP11; RNA11; YDL043C",
+          "display_name": "PRP11",
+          "chains": "A2",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#75A074"
+        },
+        {
+          "name": "pre-mRNA-splicing factor PRP9",
+          "gene": "D2773; PRP9; YDL030W",
+          "display_name": "PRP9",
+          "chains": "A3",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#9BCF91"
+        },
+        {
+          "name": "pre-mRNA-splicing factor 8",
+          "gene": "DBF3; DNA39; PRP8; RNA8; SLT21; USA2; YHR165C",
+          "display_name": "PRP8",
+          "chains": "A",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#BFC3E8"
+        },
+        {
+          "name": "pre-mRNA-splicing factor SLT11",
+          "gene": "ECM2; SLT11; YBR0614; YBR065C",
+          "display_name": "SLT11",
+          "chains": "N",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#DE9A52"
+        },
+        {
+          "name": "pre-mRNA-processing protein 45",
+          "gene": "FUN20; PRP45; YAL032C",
+          "display_name": "PRP45",
+          "chains": "K",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#D49F96"
+        },
+        {
+          "name": "pre-mRNA-splicing factor SNU114",
+          "gene": "GIN10; SNU114; YKL173W; YKL637",
+          "display_name": "SN114",
+          "chains": "C",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#6495ED"
+        },
+        {
+          "name": "U2 snRNP component HSH155",
+          "gene": "HSH155; YM8021.14; YMR288W",
+          "display_name": "SF3B1",
+          "chains": "B1",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#D5EAD0"
+        },
+        {
+          "name": "Protein HSH49",
+          "gene": "HSH49; O6142; YOR319W",
+          "display_name": "HSH49",
+          "chains": "B4",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#77B088"
+        },
+        {
+          "name": "U2 snRNP component IST3",
+          "gene": "IST3; SNU17; YIB5W; YIR005W",
+          "display_name": "IST3",
+          "chains": "R3",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#5FB491"
+        },
+        {
+          "name": "pre-mRNA-splicing factor ISY1",
+          "gene": "ISY1; J1657; NTC30; UTR3; YJR050W",
+          "display_name": "ISY1",
+          "chains": "G",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFEF8C"
+        },
+        {
+          "name": "pre-mRNA leakage protein 1",
+          "gene": "L1591; PML1; YLR016C",
+          "display_name": "PML1",
+          "chains": "R2",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#89BFC8"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein Sm D2",
+          "gene": "L9328.5; SMD2; YLR275W",
+          "display_name": "SMD2",
+          "chains": "j",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein Sm D3",
+          "gene": "L9634.6; SMD3; YLR147C",
+          "display_name": "SMD3",
+          "chains": "d",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "pre-mRNA-splicing factor ATP-dependent RNA helicase-like protein PRP2",
+          "gene": "N2048; PRP2; RNA2; YNR011C",
+          "display_name": "PRP2",
+          "chains": "V",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#E3B296"
+        },
+        {
+          "name": "pre-mRNA-splicing factor NTC20",
+          "gene": "NTC20; SNT384; YBR1316; YBR188C",
+          "display_name": "NTC20",
+          "chains": "Z",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": ""
+        },
+        {
+          "name": "pre-mRNA-splicing factor SNT309",
+          "gene": "NTC25; SNT309; YPR101W",
+          "display_name": "SN309",
+          "chains": "s",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFDAB9"
+        },
+        {
+          "name": "pre-mRNA-splicing factor SYF2",
+          "gene": "NTC31; SYF2; YGR129W",
+          "display_name": "SYF2",
+          "chains": "y",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FF8C00"
+        },
+        {
+          "name": "pre-mRNA-splicing factor SYF1",
+          "gene": "NTC90; SYF1; YDR416W",
+          "display_name": "SYF1",
+          "chains": "T",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FF957B"
+        },
+        {
+          "name": "pre-mRNA-splicing factor RDS3",
+          "gene": "P9513.2; RDS3; YPR094W",
+          "display_name": "RDS3",
+          "chains": "BP",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#375A40"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein F",
+          "gene": "P9705.4; SMX3; YPR182W",
+          "display_name": "RUXF",
+          "chains": "f",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "pre-mRNA-processing factor 19",
+          "gene": "PRP19; PSO4; YLL036C",
+          "display_name": "PRP19",
+          "chains": "t; u; v; w",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#FFFFAB"
+        },
+        {
+          "name": "RDS3 complex subunit 10",
+          "gene": "RCP10; YNL138W-A; YSF3",
+          "display_name": "YSF3",
+          "chains": "B5",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#92BB8F"
+        },
+        {
+          "name": "pre-mRNA-splicing factor RSE1",
+          "gene": "RSE1; SAP130; YM9827.03C; YML049C",
+          "display_name": "RSE1",
+          "chains": "B3",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#487957"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein-associated protein B",
+          "gene": "SMB1; YER029C",
+          "display_name": "RSMB",
+          "chains": "b",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein Sm D1",
+          "gene": "SMD1; YGR074W",
+          "display_name": "SMD1",
+          "chains": "h",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein E",
+          "gene": "SME1; YOR159C",
+          "display_name": "RUXE",
+          "chains": "e",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "name": "Small nuclear ribonucleoprotein G",
+          "gene": "SMX2; SNP2; YFL017BW; YFL017W-A",
+          "display_name": "RUXG",
+          "chains": "g",
+          "organisms": "Saccharomyces cerevisiae",
+          "color_hex": "#B0C4DE"
+        }
+      ],
+      "rnas": [
+        {
+          "name": "Excised linear SAC6 intron",
+          "gene": "",
+          "display_name": "Excised linear SAC6 intron",
+          "chains": "I",
+          "organisms": "",
+          "color_hex": "#303030"
+        },
+        {
+          "name": "Poly-purine RNA (separate segment)",
+          "gene": "",
+          "display_name": "Poly-purine RNA (separate segment)",
+          "chains": "E",
+          "organisms": "",
+          "color_hex": ""
+        },
+        {
+          "name": "U2 snRNA",
+          "gene": "",
+          "display_name": "U2 snRNA",
+          "chains": "2",
+          "organisms": "",
+          "color_hex": "#71C562"
+        },
+        {
+          "name": "U5 snRNA",
+          "gene": "",
+          "display_name": "U5 snRNA",
+          "chains": "5",
+          "organisms": "",
+          "color_hex": "#4F9FD3"
+        },
+        {
+          "name": "U6 snRNA",
+          "gene": "",
+          "display_name": "U6 snRNA",
+          "chains": "6",
+          "organisms": "",
+          "color_hex": "#EF4444"
+        }
+      ],
+      "comparison_components": [
+        {
+          "key": "protein:BCAS2",
+          "label": "BCAS2",
+          "type": "protein",
+          "chains": [
+            "s"
+          ],
+          "matched": true,
+          "color_hex": "#FFDAB9"
+        },
+        {
+          "key": "protein:BUD13",
+          "label": "BUD13",
+          "type": "protein",
+          "chains": [
+            "R1"
+          ],
+          "matched": true,
+          "color_hex": "#459285"
+        },
+        {
+          "key": "protein:BUD31",
+          "label": "BUD31",
+          "type": "protein",
+          "chains": [
+            "L"
+          ],
+          "matched": true,
+          "color_hex": "#FFF584"
+        },
+        {
+          "key": "protein:CDC5L",
+          "label": "CDC5L",
+          "type": "protein",
+          "chains": [
+            "O"
+          ],
+          "matched": true,
+          "color_hex": "#DAA520"
+        },
+        {
+          "key": "protein:CGI-79",
+          "label": "CGI-79",
+          "type": "protein",
+          "chains": [
+            "R3"
+          ],
+          "matched": true,
+          "color_hex": "#5FB491"
+        },
+        {
+          "key": "protein:CRNKL1",
+          "label": "CRNKL1",
+          "type": "protein",
+          "chains": [
+            "S"
+          ],
+          "matched": true,
+          "color_hex": "#FFC388"
+        },
+        {
+          "key": "protein:CWC15",
+          "label": "CWC15",
+          "type": "protein",
+          "chains": [
+            "P"
+          ],
+          "matched": true,
+          "color_hex": "#FFDEAD"
+        },
+        {
+          "key": "protein:CWC2",
+          "label": "CWC2",
+          "type": "protein",
+          "chains": [
+            "M"
+          ],
+          "matched": true,
+          "color_hex": "#E6B566"
+        },
+        {
+          "key": "protein:CWC22",
+          "label": "CWC22",
+          "type": "protein",
+          "chains": [
+            "H"
+          ],
+          "matched": true,
+          "color_hex": "#2C54DD"
+        },
+        {
+          "key": "protein:DBP2",
+          "label": "DBP2",
+          "type": "protein",
+          "chains": [
+            "V"
+          ],
+          "matched": true,
+          "color_hex": "#E3B296"
+        },
+        {
+          "key": "protein:EFTUD2",
+          "label": "EFTUD2",
+          "type": "protein",
+          "chains": [
+            "C"
+          ],
+          "matched": true,
+          "color_hex": "#6495ED"
+        },
+        {
+          "key": "protein:ISY1",
+          "label": "ISY1",
+          "type": "protein",
+          "chains": [
+            "G"
+          ],
+          "matched": true,
+          "color_hex": "#FFEF8C"
+        },
+        {
+          "key": "protein:PHF5A",
+          "label": "PHF5A",
+          "type": "protein",
+          "chains": [
+            "BP"
+          ],
+          "matched": true,
+          "color_hex": "#375A40"
+        },
+        {
+          "key": "protein:PLRG1",
+          "label": "PLRG1",
+          "type": "protein",
+          "chains": [
+            "J"
+          ],
+          "matched": true,
+          "color_hex": "#F4A460"
+        },
+        {
+          "key": "protein:PRPF17",
+          "label": "PRPF17",
+          "type": "protein",
+          "chains": [
+            "o"
+          ],
+          "matched": true,
+          "color_hex": "#FFF7C9"
+        },
+        {
+          "key": "protein:PRPF19",
+          "label": "PRPF19",
+          "type": "protein",
+          "chains": [
+            "t",
+            "u",
+            "v",
+            "w"
+          ],
+          "matched": true,
+          "color_hex": "#FFFFAB"
+        },
+        {
+          "key": "protein:PRPF8",
+          "label": "PRPF8",
+          "type": "protein",
+          "chains": [
+            "A"
+          ],
+          "matched": true,
+          "color_hex": "#BFC3E8"
+        },
+        {
+          "key": "protein:RBM22",
+          "label": "RBM22",
+          "type": "protein",
+          "chains": [
+            "N"
+          ],
+          "matched": true,
+          "color_hex": "#DE9A52"
+        },
+        {
+          "key": "protein:SF3A2",
+          "label": "SF3A2",
+          "type": "protein",
+          "chains": [
+            "A2"
+          ],
+          "matched": true,
+          "color_hex": "#75A074"
+        },
+        {
+          "key": "protein:SF3A3",
+          "label": "SF3A3",
+          "type": "protein",
+          "chains": [
+            "A3"
+          ],
+          "matched": true,
+          "color_hex": "#9BCF91"
+        },
+        {
+          "key": "protein:SF3B1",
+          "label": "SF3B1",
+          "type": "protein",
+          "chains": [
+            "B1"
+          ],
+          "matched": true,
+          "color_hex": "#D5EAD0"
+        },
+        {
+          "key": "protein:SF3B2",
+          "label": "SF3B2",
+          "type": "protein",
+          "chains": [
+            "B2"
+          ],
+          "matched": true,
+          "color_hex": "#49926C"
+        },
+        {
+          "key": "protein:SF3B3",
+          "label": "SF3B3",
+          "type": "protein",
+          "chains": [
+            "B3"
+          ],
+          "matched": true,
+          "color_hex": "#487957"
+        },
+        {
+          "key": "protein:SF3B4",
+          "label": "SF3B4",
+          "type": "protein",
+          "chains": [
+            "B4"
+          ],
+          "matched": true,
+          "color_hex": "#77B088"
+        },
+        {
+          "key": "protein:SF3B5",
+          "label": "SF3B5",
+          "type": "protein",
+          "chains": [
+            "B5"
+          ],
+          "matched": true,
+          "color_hex": "#92BB8F"
+        },
+        {
+          "key": "protein:SNIP1",
+          "label": "SNIP1",
+          "type": "protein",
+          "chains": [
+            "R2"
+          ],
+          "matched": true,
+          "color_hex": "#89BFC8"
+        },
+        {
+          "key": "protein:SNW1",
+          "label": "SNW1",
+          "type": "protein",
+          "chains": [
+            "K"
+          ],
+          "matched": true,
+          "color_hex": "#D49F96"
+        },
+        {
+          "key": "protein:SRRM2",
+          "label": "SRRM2",
+          "type": "protein",
+          "chains": [
+            "R"
+          ],
+          "matched": true,
+          "color_hex": "#BDD6F0"
+        },
+        {
+          "key": "protein:SYF1",
+          "label": "SYF1",
+          "type": "protein",
+          "chains": [
+            "T"
+          ],
+          "matched": true,
+          "color_hex": "#FF957B"
+        },
+        {
+          "key": "protein:SYF2",
+          "label": "SYF2",
+          "type": "protein",
+          "chains": [
+            "y"
+          ],
+          "matched": true,
+          "color_hex": "#FF8C00"
+        },
+        {
+          "key": "protein:U5:SNRPB",
+          "label": "U5:SNRPB",
+          "type": "protein",
+          "chains": [
+            "b"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPD1",
+          "label": "U5:SNRPD1",
+          "type": "protein",
+          "chains": [
+            "h"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPD2",
+          "label": "U5:SNRPD2",
+          "type": "protein",
+          "chains": [
+            "j"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPD3",
+          "label": "U5:SNRPD3",
+          "type": "protein",
+          "chains": [
+            "d"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPE",
+          "label": "U5:SNRPE",
+          "type": "protein",
+          "chains": [
+            "e"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPF",
+          "label": "U5:SNRPF",
+          "type": "protein",
+          "chains": [
+            "f"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:U5:SNRPG",
+          "label": "U5:SNRPG",
+          "type": "protein",
+          "chains": [
+            "g"
+          ],
+          "matched": true,
+          "color_hex": "#B0C4DE"
+        },
+        {
+          "key": "protein:YBR188C",
+          "label": "YBR188C",
+          "type": "protein",
+          "chains": [
+            "Z"
+          ],
+          "matched": true,
+          "color_hex": ""
+        },
+        {
+          "key": "rna:INTRON",
+          "label": "INTRON",
+          "type": "rna",
+          "chains": [
+            "I"
+          ],
+          "matched": true,
+          "color_hex": "#303030"
+        },
+        {
+          "key": "rna:POLY_PURINE_RNA_SEPARATE_SEGMENT",
+          "label": "POLY_PURINE_RNA_SEPARATE_SEGMENT",
+          "type": "rna",
+          "chains": [
+            "E"
+          ],
+          "matched": true,
+          "color_hex": "#303030"
+        },
+        {
+          "key": "rna:U2 snRNA",
+          "label": "U2 snRNA",
+          "type": "rna",
+          "chains": [
+            "2"
+          ],
+          "matched": true,
+          "color_hex": "#71C562"
+        },
+        {
+          "key": "rna:U5 snRNA",
+          "label": "U5 snRNA",
+          "type": "rna",
+          "chains": [
+            "5"
+          ],
+          "matched": true,
+          "color_hex": "#4F9FD3"
+        },
+        {
+          "key": "rna:U6 snRNA",
+          "label": "U6 snRNA",
+          "type": "rna",
+          "chains": [
+            "6"
+          ],
+          "matched": true,
+          "color_hex": "#EF4444"
+        }
+      ],
+      "molstar_color_selections": [
+        {
+          "auth_asym_id": "A",
+          "color": "#BFC3E8",
+          "label": "PRP8"
+        },
+        {
+          "auth_asym_id": "A2",
+          "color": "#75A074",
+          "label": "PRP11"
+        },
+        {
+          "auth_asym_id": "A3",
+          "color": "#9BCF91",
+          "label": "PRP9"
+        },
+        {
+          "auth_asym_id": "B1",
+          "color": "#D5EAD0",
+          "label": "SF3B1"
+        },
+        {
+          "auth_asym_id": "B2",
+          "color": "#49926C",
+          "label": "CUS1"
+        },
+        {
+          "auth_asym_id": "B3",
+          "color": "#487957",
+          "label": "RSE1"
+        },
+        {
+          "auth_asym_id": "B4",
+          "color": "#77B088",
+          "label": "HSH49"
+        },
+        {
+          "auth_asym_id": "B5",
+          "color": "#92BB8F",
+          "label": "YSF3"
+        },
+        {
+          "auth_asym_id": "BP",
+          "color": "#375A40",
+          "label": "RDS3"
+        },
+        {
+          "auth_asym_id": "C",
+          "color": "#6495ED",
+          "label": "SN114"
+        },
+        {
+          "auth_asym_id": "G",
+          "color": "#FFEF8C",
+          "label": "ISY1"
+        },
+        {
+          "auth_asym_id": "H",
+          "color": "#2C54DD",
+          "label": "CWC22"
+        },
+        {
+          "auth_asym_id": "J",
+          "color": "#F4A460",
+          "label": "PRP46"
+        },
+        {
+          "auth_asym_id": "K",
+          "color": "#D49F96",
+          "label": "PRP45"
+        },
+        {
+          "auth_asym_id": "L",
+          "color": "#FFF584",
+          "label": "BUD31"
+        },
+        {
+          "auth_asym_id": "M",
+          "color": "#E6B566",
+          "label": "CWC2"
+        },
+        {
+          "auth_asym_id": "N",
+          "color": "#DE9A52",
+          "label": "SLT11"
+        },
+        {
+          "auth_asym_id": "O",
+          "color": "#DAA520",
+          "label": "CEF1"
+        },
+        {
+          "auth_asym_id": "P",
+          "color": "#FFDEAD",
+          "label": "CWC15"
+        },
+        {
+          "auth_asym_id": "R",
+          "color": "#BDD6F0",
+          "label": "CWC21"
+        },
+        {
+          "auth_asym_id": "R1",
+          "color": "#459285",
+          "label": "CWC26"
+        },
+        {
+          "auth_asym_id": "R2",
+          "color": "#89BFC8",
+          "label": "PML1"
+        },
+        {
+          "auth_asym_id": "R3",
+          "color": "#5FB491",
+          "label": "IST3"
+        },
+        {
+          "auth_asym_id": "S",
+          "color": "#FFC388",
+          "label": "CLF1"
+        },
+        {
+          "auth_asym_id": "T",
+          "color": "#FF957B",
+          "label": "SYF1"
+        },
+        {
+          "auth_asym_id": "V",
+          "color": "#E3B296",
+          "label": "PRP2"
+        },
+        {
+          "auth_asym_id": "b",
+          "color": "#B0C4DE",
+          "label": "RSMB (U5)"
+        },
+        {
+          "auth_asym_id": "d",
+          "color": "#B0C4DE",
+          "label": "SMD3 (U5)"
+        },
+        {
+          "auth_asym_id": "e",
+          "color": "#B0C4DE",
+          "label": "RUXE (U5)"
+        },
+        {
+          "auth_asym_id": "f",
+          "color": "#B0C4DE",
+          "label": "RUXF (U5)"
+        },
+        {
+          "auth_asym_id": "g",
+          "color": "#B0C4DE",
+          "label": "RUXG (U5)"
+        },
+        {
+          "auth_asym_id": "h",
+          "color": "#B0C4DE",
+          "label": "SMD1 (U5)"
+        },
+        {
+          "auth_asym_id": "j",
+          "color": "#B0C4DE",
+          "label": "SMD2 (U5)"
+        },
+        {
+          "auth_asym_id": "o",
+          "color": "#FFF7C9",
+          "label": "PRP17"
+        },
+        {
+          "auth_asym_id": "s",
+          "color": "#FFDAB9",
+          "label": "SN309"
+        },
+        {
+          "auth_asym_id": "t",
+          "color": "#FFFFAB",
+          "label": "PRP19"
+        },
+        {
+          "auth_asym_id": "u",
+          "color": "#FFFFAB",
+          "label": "PRP19"
+        },
+        {
+          "auth_asym_id": "v",
+          "color": "#FFFFAB",
+          "label": "PRP19"
+        },
+        {
+          "auth_asym_id": "w",
+          "color": "#FFFFAB",
+          "label": "PRP19"
+        },
+        {
+          "auth_asym_id": "y",
+          "color": "#FF8C00",
+          "label": "SYF2"
+        },
+        {
+          "auth_asym_id": "2",
+          "color": "#71C562",
+          "label": "U2 snRNA"
+        },
+        {
+          "auth_asym_id": "5",
+          "color": "#4F9FD3",
+          "label": "U5 snRNA"
+        },
+        {
+          "auth_asym_id": "6",
+          "color": "#EF4444",
+          "label": "U6 snRNA"
+        },
+        {
+          "auth_asym_id": "E",
+          "color": "#303030",
+          "label": "Poly-purine RNA (separate segment)"
+        },
+        {
+          "auth_asym_id": "I",
+          "color": "#303030",
+          "label": "Excised linear SAC6 intron"
+        }
+      ],
+      "molstar_feature_selections": [
+        {
+          "kind": "snRNA",
+          "group": "internal stem loops",
+          "feature": "U6_ISL",
+          "label": "U6 snRNA internal stem-loop core",
+          "chain": "6",
+          "residue_ranges": "62-85",
+          "confidence": "high",
+          "method": "reference-alignment",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 62,
+              "end_auth_seq_id": 85
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "other snRNA regions",
+          "feature": "U6_ACAGAGA_box",
+          "label": "U6 snRNA ACAGAGA box",
+          "chain": "6",
+          "residue_ranges": "47-53",
+          "confidence": "high",
+          "method": "sequence-motif",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 47,
+              "end_auth_seq_id": 53
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "other snRNA regions",
+          "feature": "U6_AGC_catalytic_triad",
+          "label": "U6 snRNA AGC catalytic triad",
+          "chain": "6",
+          "residue_ranges": "59-61",
+          "confidence": "high",
+          "method": "reference-alignment",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 59,
+              "end_auth_seq_id": 61
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-pre-mRNA regions",
+          "feature": "U2_branchpoint_pairing_region",
+          "label": "U2 snRNA branchpoint pairing region",
+          "chain": "2",
+          "residue_ranges": "33-42",
+          "confidence": "medium",
+          "method": "sequence-motif-neighborhood",
+          "color": "#0B6E2D",
+          "queries": [
+            {
+              "auth_asym_id": "2",
+              "beg_auth_seq_id": 33,
+              "end_auth_seq_id": 42
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-pre-mRNA regions",
+          "feature": "U5_loop_I",
+          "label": "U5 snRNA loop I",
+          "chain": "5",
+          "residue_ranges": "53-57",
+          "confidence": "medium",
+          "method": "sequence-motif",
+          "color": "#4F9FD3",
+          "queries": [
+            {
+              "auth_asym_id": "5",
+              "beg_auth_seq_id": 53,
+              "end_auth_seq_id": 57
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-pre-mRNA regions",
+          "feature": "U6_5SS_upstream_contact",
+          "label": "U6 snRNA 5' splice-site upstream contact",
+          "chain": "6",
+          "residue_ranges": "44-55",
+          "confidence": "medium",
+          "method": "motif-neighborhood",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 44,
+              "end_auth_seq_id": 55
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-pre-mRNA regions",
+          "feature": "U6_5prime_terminal_stem_loop",
+          "label": "U6 snRNA 5' terminal stem-loop",
+          "chain": "6",
+          "residue_ranges": "1-30",
+          "confidence": "high",
+          "method": "reference-alignment",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 1,
+              "end_auth_seq_id": 30
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-snRNA regions",
+          "feature": "U2_U6_helix_I_partner",
+          "label": "U2 snRNA U2/U6 helix I partner",
+          "chain": "2",
+          "residue_ranges": "26-30",
+          "confidence": "high",
+          "method": "review-region",
+          "color": "#0B6E2D",
+          "queries": [
+            {
+              "auth_asym_id": "2",
+              "beg_auth_seq_id": 26,
+              "end_auth_seq_id": 30
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-snRNA regions",
+          "feature": "U2_stem_IIa",
+          "label": "U2 snRNA stem IIa",
+          "chain": "2",
+          "residue_ranges": "46-67",
+          "confidence": "low",
+          "method": "review-region",
+          "color": "#0B6E2D",
+          "queries": [
+            {
+              "auth_asym_id": "2",
+              "beg_auth_seq_id": 46,
+              "end_auth_seq_id": 67
+            }
+          ]
+        },
+        {
+          "kind": "snRNA",
+          "group": "snRNA-snRNA regions",
+          "feature": "U6_U2_helix_I_partner",
+          "label": "U6 snRNA U2/U6 helix I partner",
+          "chain": "6",
+          "residue_ranges": "41-66",
+          "confidence": "medium",
+          "method": "motif-neighborhood",
+          "color": "#EF4444",
+          "queries": [
+            {
+              "auth_asym_id": "6",
+              "beg_auth_seq_id": 41,
+              "end_auth_seq_id": 66
+            }
+          ]
+        }
+      ],
+      "protein_count": 38,
+      "rna_count": 5,
+      "chain_count": 46,
+      "has_prpf8": true,
+      "has_sf3b1": true,
+      "quality": {
+        "status": "missing",
+        "notes": "No extracted quality metrics."
+      },
+      "curation": {
+        "stage_evidence": "",
+        "curation_summary": "",
+        "stage_confidence": "",
+        "homolog_confidence": "",
+        "color_confidence": "",
+        "rna_identity_confidence": "",
+        "overall_confidence": "",
+        "badges": [],
+        "flags": [],
+        "colored_proteins": "",
+        "protein_count": "",
+        "unassigned_components": "0",
+        "assignment_completeness": "complete",
+        "provisional_rna_features": 5,
+        "annotation_scope": "Reference/motif regions; occupancy and folding require structural inspection. Consistency is not independent validation."
+      },
+      "unassigned_components": [],
+      "substrate_features": [],
+      "substrate_types": [
+        {
+          "type": "Excised linear intron",
+          "family": "Excised linear intron",
+          "confidence": "high",
+          "evidence": "Manual curation (doi:10.1016/j.molcel.2026.11.016, Figs. 1–3, 6–7): SAC6-derived excised linear intron in a remodeling-resistant Bact-like complex from saturated yeast cultures.",
+          "reference_id": "",
+          "reference_label": "",
+          "reference_confidence": "",
+          "reference_evidence": "",
+          "reference_source": "",
+          "reference_url": "",
+          "entity_id": "17",
+          "chains": "I",
+          "molecule_name": "Excised linear SAC6 intron",
+          "reference_genbank": "",
+          "reference_alignment": "",
+          "reference_alignment_html": "",
+          "reference_alignment_stockholm": "",
+          "reference_modelled_fasta": "",
+          "reference_modelled_coverage": "",
+          "reference_feature_table": "",
+          "reference_projection_table": "",
+          "pairwise_alignments": []
+        }
+      ],
+      "substrate_type_summary": {
+        "pdb_id": "9zja",
+        "has_substrate": "True",
+        "substrate_types": "Excised linear intron",
+        "substrate_families": "Excised linear intron",
+        "entity_count": "1",
+        "confidence": "high",
+        "review_required": "False",
+        "evidence": "Manual curation (doi:10.1016/j.molcel.2026.11.016, Figs. 1–3, 6–7): SAC6-derived excised linear intron in a remodeling-resistant Bact-like complex from saturated yeast cultures."
+      },
+      "snrna_alignments": [],
+      "snrna_features": [
+        {
+          "feature": "U2_U6_helix_I_partner",
+          "label": "U2/U6 helix I partner",
+          "snrna": "U2 snRNA",
+          "entity_id": "1",
+          "molecule_name": "U2 snRNA",
+          "original_chain_id": "2",
+          "seq_start": "26",
+          "seq_end": "30",
+          "auth_residue_ranges": "26-30",
+          "feature_sequence": "GAUCA",
+          "method": "review-region",
+          "confidence": "high"
+        },
+        {
+          "feature": "U2_branchpoint_pairing_region",
+          "label": "branchpoint pairing region",
+          "snrna": "U2 snRNA",
+          "entity_id": "1",
+          "molecule_name": "U2 snRNA",
+          "original_chain_id": "2",
+          "seq_start": "33",
+          "seq_end": "42",
+          "auth_residue_ranges": "33-42",
+          "feature_sequence": "UGUAGUAUCU",
+          "method": "sequence-motif-neighborhood",
+          "confidence": "medium"
+        },
+        {
+          "feature": "U2_stem_IIa",
+          "label": "stem IIa",
+          "snrna": "U2 snRNA",
+          "entity_id": "1",
+          "molecule_name": "U2 snRNA",
+          "original_chain_id": "2",
+          "seq_start": "46",
+          "seq_end": "80",
+          "auth_residue_ranges": "46-67",
+          "feature_sequence": "CUUUUCAGUGUAACAACUGAAAUGACCUCAAUGAG",
+          "method": "review-region",
+          "confidence": "low"
+        },
+        {
+          "feature": "U5_loop_I",
+          "label": "loop I",
+          "snrna": "U5 snRNA",
+          "entity_id": "2",
+          "molecule_name": "U5 snRNA",
+          "original_chain_id": "5",
+          "seq_start": "53",
+          "seq_end": "57",
+          "auth_residue_ranges": "53-57",
+          "feature_sequence": "CCUUU",
+          "method": "sequence-motif",
+          "confidence": "medium"
+        },
+        {
+          "feature": "U6_5prime_terminal_stem_loop",
+          "label": "5' terminal stem-loop",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "1",
+          "seq_end": "30",
+          "auth_residue_ranges": "1-30",
+          "feature_sequence": "GUUCGCGAAGUAACCCUUCGUGGACAUUUG",
+          "method": "reference-alignment",
+          "confidence": "high"
+        },
+        {
+          "feature": "U6_U2_helix_I_partner",
+          "label": "U2/U6 helix I partner",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "41",
+          "seq_end": "66",
+          "auth_residue_ranges": "41-66",
+          "feature_sequence": "AACAAUACAGAGAUGAUCAGCAGUUC",
+          "method": "motif-neighborhood",
+          "confidence": "medium"
+        },
+        {
+          "feature": "U6_5SS_upstream_contact",
+          "label": "5' splice-site upstream contact",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "44",
+          "seq_end": "55",
+          "auth_residue_ranges": "44-55",
+          "feature_sequence": "AAUACAGAGAUG",
+          "method": "motif-neighborhood",
+          "confidence": "medium"
+        },
+        {
+          "feature": "U6_ACAGAGA_box",
+          "label": "ACAGAGA box",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "47",
+          "seq_end": "53",
+          "auth_residue_ranges": "47-53",
+          "feature_sequence": "ACAGAGA",
+          "method": "sequence-motif",
+          "confidence": "high"
+        },
+        {
+          "feature": "U6_AGC_catalytic_triad",
+          "label": "AGC catalytic triad",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "59",
+          "seq_end": "61",
+          "auth_residue_ranges": "59-61",
+          "feature_sequence": "AGC",
+          "method": "reference-alignment",
+          "confidence": "high"
+        },
+        {
+          "feature": "U6_ISL",
+          "label": "internal stem-loop core",
+          "snrna": "U6 snRNA",
+          "entity_id": "3",
+          "molecule_name": "U6 snRNA",
+          "original_chain_id": "6",
+          "seq_start": "62",
+          "seq_end": "85",
+          "auth_residue_ranges": "62-85",
+          "feature_sequence": "AGUUCCCCUGCAUAAGGAUGAACC",
+          "method": "reference-alignment",
+          "confidence": "high"
+        }
+      ],
+      "script_path": "scripts/9zja.cxc",
+      "script_systematic_path": "scripts_systematic/9zja.cxc",
+      "primary_map_script_path": "scripts_with_primary_maps/9zja.cxc",
+      "primary_map_script_systematic_path": "scripts_systematic_with_primary_maps/9zja.cxc",
+      "systematic_chain_count": 46,
+      "primary_map": {
+        "emdb_id": "EMD-74313",
+        "annotation": "Stable-intron complex spliceosome state II core refinement map, postprocessed",
+        "contour_level": "0.2"
+      },
+      "rna_2d": {},
+      "thumbnail": {},
+      "composite_groups": []
     }
   ],
   "primary_map_scripts": {
@@ -209508,7 +212415,9 @@
     "9gbz": "# Lightweight ChimeraX script for 9GBZ\n# Models are downloaded directly by ChimeraX from the PDB.\n# Primary maps, when requested, are downloaded directly from EMDB.\n# Original deposited chain identifiers are used.\n\n# Each structure takes the lowest free group number. Its coordinates are child .1.\n\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py\nsvmodel begin 604\nsvmodel run open 9gbz id $1.1 name 9GBZ\nsvmodel run open emdb:51225 id $1.3.1 name U11_snRNP_9gbz_EMD-51225_primary_map\nsvmodel run volume #$1.3.1 color #ffffff80\nsvmodel run rename #$1 U11_snRNP_9gbz_structure\n\n\n# Remove implausibly long deposited covalent bonds before styling.\n# Fetch and run the implausible-bond pruning helper from GitHub.\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/prune_implausible_bonds.py\n\nhide atoms\ncartoon\n# Default display style.\nstyle (protein|nucleic|solvent) & @@draw_mode=0 stick\ncartoon style modeh def arrows t arrowshelix f arrowscale 3 wid 4 thick 3 sides 12 div 20\ncartoon style ~(nucleic|strand) x round\ncartoon style (nucleic|strand) x rect\ncartoon style nucleic x round width 4 thick 4\nlighting shadows false\nlighting simple\ncamera ortho\nlighting soft intensity 0.2 fillIntensity 0.5 ambientIntensity 1\nlighting soft\n\n# bg and model colors\nset bgColor white\nstyle nucleic stick\ngraphics silhouettes true\ncartoon style arrowScale 1.5\ncolor byhetero\n# Subunit colors from color_code/subunit_color_code.csv.\n# C16ORF33\nsvmodel run color #$1.1/B #A458BB\n# HM1\nsvmodel run color #$1.1/C #BFA1D9\n# mRNA\nsvmodel run color #$1.1/G #303030\n# U11 snRNA\nsvmodel run color #$1.1/R #D46BB8\n# Named selections for subcomplexes using original deposited chain IDs.\n# RNA/substrate\n# selector_meta {\"color\":\"#303030\",\"family\":\"RNA\",\"group\":\"pre-mRNA features\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GBZ_RNA_substrate #$1.1/G\n# U11/U12 snRNP\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"Protein/RNP groups\",\"group\":\"U1 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GBZ_U11_U12_snRNP #$1.1/R\n# other\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GBZ_other #$1.1/B,C\n# Named selections for resolved snRNA functional regions.\n# U11 snRNA 5' splice-site recognition region: residues 1-7, reference-alignment, high confidence\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"RNA\",\"feature\":\"U11_5prime_5SS_recognition\",\"group\":\"snRNA-pre-mRNA regions\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name U11_snRNP_9GBZ_U11_5_5SS_recognition #$1.1/R:1-7\n# RNA feature nucleotide display.\nsvmodel run select #$1.1 & nucleic\nnucleotides sel atoms\nselect clear\n# U11 5'SS recog.: residues 1-7\nsvmodel run color #$1.1/R:1-7 #B66AAE\nsvmodel run select #$1.1/R:1-7\nnucleotides sel fill\nselect clear\n# RNA feature 3D residue labels.\n# Labels are created as independent grouped models under #604.2.\n# Fetch and run the self-contained RNA label script from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9gbz_rna_labels.py\n# Online component hierarchy\nsvmodel run name sv_9gbz_protein_0 #$1.1/B\nsvmodel run name sv_9gbz_protein_1 #$1.1/C\nsvmodel run name sv_9gbz_rna_0 #$1.1/G\nsvmodel run name sv_9gbz_rna_1 #$1.1/R\n# End online component hierarchy\n# Searchable named selection browser.\n# In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.\n# Fetch and open the self-contained named selection browser from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9gbz_selection_browser.py\nview\nshow nucleic\n",
     "9gc0": "# Lightweight ChimeraX script for 9GC0\n# Models are downloaded directly by ChimeraX from the PDB.\n# Primary maps, when requested, are downloaded directly from EMDB.\n# Original deposited chain identifiers are used.\n\n# Each structure takes the lowest free group number. Its coordinates are child .1.\n\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py\nsvmodel begin 605\nsvmodel run open 9gc0 id $1.1 name 9GC0\nsvmodel run open emdb:51226 id $1.3.1 name U11_snRNP_9gc0_EMD-51226_primary_map\nsvmodel run volume #$1.3.1 color #ffffff80\nsvmodel run rename #$1 U11_snRNP_9gc0_structure\n\n\n# Remove implausibly long deposited covalent bonds before styling.\n# Fetch and run the implausible-bond pruning helper from GitHub.\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/prune_implausible_bonds.py\n\nhide atoms\ncartoon\n# Default display style.\nstyle (protein|nucleic|solvent) & @@draw_mode=0 stick\ncartoon style modeh def arrows t arrowshelix f arrowscale 3 wid 4 thick 3 sides 12 div 20\ncartoon style ~(nucleic|strand) x round\ncartoon style (nucleic|strand) x rect\ncartoon style nucleic x round width 4 thick 4\nlighting shadows false\nlighting simple\ncamera ortho\nlighting soft intensity 0.2 fillIntensity 0.5 ambientIntensity 1\nlighting soft\n\n# bg and model colors\nset bgColor white\nstyle nucleic stick\ngraphics silhouettes true\ncartoon style arrowScale 1.5\ncolor byhetero\n# Subunit colors from color_code/subunit_color_code.csv.\n# ZMAT5\nsvmodel run color #$1.1/E #67A6C1\n# PDCD7\nsvmodel run color #$1.1/D #CFC7DB\n# U1-Sm SNRPD1\nsvmodel run color #$1.1/h #EAD7E8\n# U1-Sm SNRPD3\nsvmodel run color #$1.1/j #EAD7E8\n# U1-Sm SNRPB\nsvmodel run color #$1.1/k #EAD7E8\n# U1-Sm SNRPE\nsvmodel run color #$1.1/l #EAD7E8\n# U1-Sm SNRPF\nsvmodel run color #$1.1/m #EAD7E8\n# U1-Sm SNRPG\nsvmodel run color #$1.1/n #EAD7E8\n# U11 snRNA\nsvmodel run color #$1.1/Q #D46BB8\n# C6ORF151\nsvmodel run color #$1.1/F #CA7DCA\n# U1-Sm SNRPD2\nsvmodel run color #$1.1/i #EAD7E8\n# Named selections for subcomplexes using original deposited chain IDs.\n# RNA-binding\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GC0_RNA_binding #$1.1/E\n# U1 Sm ring\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"Protein/RNP groups\",\"group\":\"U1 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GC0_U1_Sm_ring #$1.1/h,i,j,k,l,m,n\n# U11/U12 snRNP\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"Protein/RNP groups\",\"group\":\"U1 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GC0_U11_U12_snRNP #$1.1/Q\n# other\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GC0_other #$1.1/D,F\n# Online component hierarchy\nsvmodel run name sv_9gc0_protein_0 #$1.1/F\nsvmodel run name sv_9gc0_protein_1 #$1.1/D\nsvmodel run name sv_9gc0_protein_2 #$1.1/l\nsvmodel run name sv_9gc0_protein_3 #$1.1/m\nsvmodel run name sv_9gc0_protein_4 #$1.1/n\nsvmodel run name sv_9gc0_protein_5 #$1.1/h\nsvmodel run name sv_9gc0_protein_6 #$1.1/i\nsvmodel run name sv_9gc0_protein_7 #$1.1/j\nsvmodel run name sv_9gc0_protein_8 #$1.1/k\nsvmodel run name sv_9gc0_protein_9 #$1.1/E\nsvmodel run name sv_9gc0_rna_0 #$1.1/Q\n# End online component hierarchy\n# Searchable named selection browser.\n# In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.\n# Fetch and open the self-contained named selection browser from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9gc0_selection_browser.py\nview\nshow nucleic\n",
     "9gcl": "# Lightweight ChimeraX script for 9GCL\n# Models are downloaded directly by ChimeraX from the PDB.\n# Primary maps, when requested, are downloaded directly from EMDB.\n# Original deposited chain identifiers are used.\n\n# Each structure takes the lowest free group number. Its coordinates are child .1.\n\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py\nsvmodel begin 606\nsvmodel run open 9gcl id $1.1 name 9GCL\nsvmodel run open emdb:51233 id $1.3.1 name U11_snRNP_9gcl_EMD-51233_primary_map\nsvmodel run volume #$1.3.1 color #ffffff80\nsvmodel run rename #$1 U11_snRNP_9gcl_structure\n\n\n# Remove implausibly long deposited covalent bonds before styling.\n# Fetch and run the implausible-bond pruning helper from GitHub.\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/prune_implausible_bonds.py\n\nhide atoms\ncartoon\n# Default display style.\nstyle (protein|nucleic|solvent) & @@draw_mode=0 stick\ncartoon style modeh def arrows t arrowshelix f arrowscale 3 wid 4 thick 3 sides 12 div 20\ncartoon style ~(nucleic|strand) x round\ncartoon style (nucleic|strand) x rect\ncartoon style nucleic x round width 4 thick 4\nlighting shadows false\nlighting simple\ncamera ortho\nlighting soft intensity 0.2 fillIntensity 0.5 ambientIntensity 1\nlighting soft\n\n# bg and model colors\nset bgColor white\nstyle nucleic stick\ngraphics silhouettes true\ncartoon style arrowScale 1.5\ncolor byhetero\n# Subunit colors from color_code/subunit_color_code.csv.\n# ZMAT5\nsvmodel run color #$1.1/E #67A6C1\n# U1-Sm SNRPD1\nsvmodel run color #$1.1/h #EAD7E8\n# U1-Sm SNRPD3\nsvmodel run color #$1.1/j #EAD7E8\n# U1-Sm SNRPB\nsvmodel run color #$1.1/k #EAD7E8\n# U1-Sm SNRPE\nsvmodel run color #$1.1/l #EAD7E8\n# U1-Sm SNRPF\nsvmodel run color #$1.1/m #EAD7E8\n# U1-Sm SNRPG\nsvmodel run color #$1.1/n #EAD7E8\n# C6ORF151\nsvmodel run color #$1.1/F #CA7DCA\n# U1-Sm SNRPD2\nsvmodel run color #$1.1/i #EAD7E8\n# U11 snRNA\nsvmodel run color #$1.1/A #D46BB8\n# Named selections for subcomplexes using original deposited chain IDs.\n# RNA-binding\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GCL_RNA_binding #$1.1/E\n# U1 Sm ring\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"Protein/RNP groups\",\"group\":\"U1 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GCL_U1_Sm_ring #$1.1/h,i,j,k,l,m,n\n# U11/U12 snRNP\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"Protein/RNP groups\",\"group\":\"U1 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GCL_U11_U12_snRNP #$1.1/A\n# other\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GCL_other #$1.1/F\n# Named selections for resolved snRNA functional regions.\n# U11 snRNA 5' splice-site recognition region: residues 5-7, reference-alignment, high confidence\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"RNA\",\"feature\":\"U11_5prime_5SS_recognition\",\"group\":\"snRNA-pre-mRNA regions\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name U11_snRNP_9GCL_U11_5_5SS_recognition #$1.1/A:5-7\n# RNA feature nucleotide display.\nsvmodel run select #$1.1 & nucleic\nnucleotides sel atoms\nselect clear\n# U11 5'SS recog.: residues 5-7\nsvmodel run color #$1.1/A:5-7 #B66AAE\nsvmodel run select #$1.1/A:5-7\nnucleotides sel fill\nselect clear\n# RNA feature 3D residue labels.\n# Labels are created as independent grouped models under #606.2.\n# Fetch and run the self-contained RNA label script from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9gcl_rna_labels.py\n# Online component hierarchy\nsvmodel run name sv_9gcl_protein_0 #$1.1/F\nsvmodel run name sv_9gcl_protein_1 #$1.1/l\nsvmodel run name sv_9gcl_protein_2 #$1.1/m\nsvmodel run name sv_9gcl_protein_3 #$1.1/n\nsvmodel run name sv_9gcl_protein_4 #$1.1/h\nsvmodel run name sv_9gcl_protein_5 #$1.1/i\nsvmodel run name sv_9gcl_protein_6 #$1.1/j\nsvmodel run name sv_9gcl_protein_7 #$1.1/k\nsvmodel run name sv_9gcl_protein_8 #$1.1/E\nsvmodel run name sv_9gcl_rna_0 #$1.1/A\n# End online component hierarchy\n# Searchable named selection browser.\n# In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.\n# Fetch and open the self-contained named selection browser from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9gcl_selection_browser.py\nview\nshow nucleic\n",
-    "9gcm": "# Lightweight ChimeraX script for 9GCM\n# Models are downloaded directly by ChimeraX from the PDB.\n# Primary maps, when requested, are downloaded directly from EMDB.\n# Original deposited chain identifiers are used.\n\n# Each structure takes the lowest free group number. Its coordinates are child .1.\n\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py\nsvmodel begin 607\nsvmodel run open 9gcm id $1.1 name 9GCM\nsvmodel run open emdb:51234 id $1.3.1 name U11_snRNP_9gcm_EMD-51234_primary_map\nsvmodel run volume #$1.3.1 color #ffffff80\nsvmodel run rename #$1 U11_snRNP_9gcm_structure\n\n\n# Remove implausibly long deposited covalent bonds before styling.\n# Fetch and run the implausible-bond pruning helper from GitHub.\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/prune_implausible_bonds.py\n\nhide atoms\ncartoon\n# Default display style.\nstyle (protein|nucleic|solvent) & @@draw_mode=0 stick\ncartoon style modeh def arrows t arrowshelix f arrowscale 3 wid 4 thick 3 sides 12 div 20\ncartoon style ~(nucleic|strand) x round\ncartoon style (nucleic|strand) x rect\ncartoon style nucleic x round width 4 thick 4\nlighting shadows false\nlighting simple\ncamera ortho\nlighting soft intensity 0.2 fillIntensity 0.5 ambientIntensity 1\nlighting soft\n\n# bg and model colors\nset bgColor white\nstyle nucleic stick\ngraphics silhouettes true\ncartoon style arrowScale 1.5\ncolor byhetero\n# Subunit colors from color_code/subunit_color_code.csv.\n# U11 snRNA\nsvmodel run color #$1.1/A #D46BB8\n# C16ORF33\nsvmodel run color #$1.1/B #A458BB\n# HM1\nsvmodel run color #$1.1/C #BFA1D9\n# PDCD7\nsvmodel run color #$1.1/D #CFC7DB\n# Named selections for subcomplexes using original deposited chain IDs.\n# U11/U12 snRNP\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"Protein/RNP groups\",\"group\":\"U1 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GCM_U11_U12_snRNP #$1.1/A\n# other\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GCM_other #$1.1/B,C,D\n# Online component hierarchy\nsvmodel run name sv_9gcm_protein_0 #$1.1/B\nsvmodel run name sv_9gcm_protein_1 #$1.1/C\nsvmodel run name sv_9gcm_protein_2 #$1.1/D\nsvmodel run name sv_9gcm_rna_0 #$1.1/A\n# End online component hierarchy\n# Searchable named selection browser.\n# In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.\n# Fetch and open the self-contained named selection browser from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9gcm_selection_browser.py\nview\nshow nucleic\n"
+    "9gcm": "# Lightweight ChimeraX script for 9GCM\n# Models are downloaded directly by ChimeraX from the PDB.\n# Primary maps, when requested, are downloaded directly from EMDB.\n# Original deposited chain identifiers are used.\n\n# Each structure takes the lowest free group number. Its coordinates are child .1.\n\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py\nsvmodel begin 607\nsvmodel run open 9gcm id $1.1 name 9GCM\nsvmodel run open emdb:51234 id $1.3.1 name U11_snRNP_9gcm_EMD-51234_primary_map\nsvmodel run volume #$1.3.1 color #ffffff80\nsvmodel run rename #$1 U11_snRNP_9gcm_structure\n\n\n# Remove implausibly long deposited covalent bonds before styling.\n# Fetch and run the implausible-bond pruning helper from GitHub.\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/prune_implausible_bonds.py\n\nhide atoms\ncartoon\n# Default display style.\nstyle (protein|nucleic|solvent) & @@draw_mode=0 stick\ncartoon style modeh def arrows t arrowshelix f arrowscale 3 wid 4 thick 3 sides 12 div 20\ncartoon style ~(nucleic|strand) x round\ncartoon style (nucleic|strand) x rect\ncartoon style nucleic x round width 4 thick 4\nlighting shadows false\nlighting simple\ncamera ortho\nlighting soft intensity 0.2 fillIntensity 0.5 ambientIntensity 1\nlighting soft\n\n# bg and model colors\nset bgColor white\nstyle nucleic stick\ngraphics silhouettes true\ncartoon style arrowScale 1.5\ncolor byhetero\n# Subunit colors from color_code/subunit_color_code.csv.\n# U11 snRNA\nsvmodel run color #$1.1/A #D46BB8\n# C16ORF33\nsvmodel run color #$1.1/B #A458BB\n# HM1\nsvmodel run color #$1.1/C #BFA1D9\n# PDCD7\nsvmodel run color #$1.1/D #CFC7DB\n# Named selections for subcomplexes using original deposited chain IDs.\n# U11/U12 snRNP\n# selector_meta {\"color\":\"#B66AAE\",\"family\":\"Protein/RNP groups\",\"group\":\"U1 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GCM_U11_U12_snRNP #$1.1/A\n# other\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9GCM_other #$1.1/B,C,D\n# Online component hierarchy\nsvmodel run name sv_9gcm_protein_0 #$1.1/B\nsvmodel run name sv_9gcm_protein_1 #$1.1/C\nsvmodel run name sv_9gcm_protein_2 #$1.1/D\nsvmodel run name sv_9gcm_rna_0 #$1.1/A\n# End online component hierarchy\n# Searchable named selection browser.\n# In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.\n# Fetch and open the self-contained named selection browser from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9gcm_selection_browser.py\nview\nshow nucleic\n",
+    "9zj9": "# Lightweight ChimeraX script for 9ZJ9\n# Models are downloaded directly by ChimeraX from the PDB.\n# Primary maps, when requested, are downloaded directly from EMDB.\n# Original deposited chain identifiers are used.\n\n# Shared anchor frame: 8H6L\n# Each structure takes the lowest free group number. Its coordinates are child .1.\n\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py\nsvmodel begin 451\nsvmodel run open 8h6l id $1.9 name 8H6L_anchor\nsvmodel run open 9zj9 id $1.1 name 9ZJ9\nsvmodel run open emdb:74312 id $1.3.1 name Off_cycle_9zj9_EMD-74312_primary_map\nsvmodel run volume #$1.3.1 color #ffffff80\nsvmodel run rename #$1 Off_cycle_9zj9_structure\n\n# Align on PRPF8.\nsvmodel run matchmaker #$1.1/A to #$1.9/5B bring #$1.3.1\nsvmodel run close #$1.9\n\n# Remove implausibly long deposited covalent bonds before styling.\n# Fetch and run the implausible-bond pruning helper from GitHub.\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/prune_implausible_bonds.py\n\nhide atoms\ncartoon\n# Default display style.\nstyle (protein|nucleic|solvent) & @@draw_mode=0 stick\ncartoon style modeh def arrows t arrowshelix f arrowscale 3 wid 4 thick 3 sides 12 div 20\ncartoon style ~(nucleic|strand) x round\ncartoon style (nucleic|strand) x rect\ncartoon style nucleic x round width 4 thick 4\nlighting shadows false\nlighting simple\ncamera ortho\nlighting soft intensity 0.2 fillIntensity 0.5 ambientIntensity 1\nlighting soft\n\n# bg and model colors\nset bgColor white\nstyle nucleic stick\ngraphics silhouettes true\ncartoon style arrowScale 1.5\ncolor byhetero\n# Subunit colors from color_code/subunit_color_code.csv.\n# U2 snRNA\nsvmodel run color #$1.1/2 #71C562\n# U5 snRNA\nsvmodel run color #$1.1/5 #4F9FD3\n# U6 snRNA\nsvmodel run color #$1.1/6 #EF4444\n# PRPF8\nsvmodel run color #$1.1/A #BFC3E8\n# SF3A2\nsvmodel run color #$1.1/A2 #75A074\n# SF3A3\nsvmodel run color #$1.1/A3 #9BCF91\n# SNRNP200\nsvmodel run color #$1.1/B #AFEEEE\n# SF3B1\nsvmodel run color #$1.1/B1 #D5EAD0\n# SF3B2\nsvmodel run color #$1.1/B2 #49926C\n# SF3B3\nsvmodel run color #$1.1/B3 #487957\n# SF3B4\nsvmodel run color #$1.1/B4 #77B088\n# SF3B5\nsvmodel run color #$1.1/B5 #92BB8F\n# PHF5A\nsvmodel run color #$1.1/BP #375A40\n# EFTUD2\nsvmodel run color #$1.1/C #6495ED\n# ISY1\nsvmodel run color #$1.1/G #FFEF8C\n# CWC22\nsvmodel run color #$1.1/H #2C54DD\n# INTRON\nsvmodel run color #$1.1/I #303030\n# PLRG1\nsvmodel run color #$1.1/J #F4A460\n# SNW1\nsvmodel run color #$1.1/K #D49F96\n# BUD31\nsvmodel run color #$1.1/L #FFF584\n# CWC2\nsvmodel run color #$1.1/M #E6B566\n# RBM22\nsvmodel run color #$1.1/N #DE9A52\n# CDC5L\nsvmodel run color #$1.1/O #DAA520\n# CWC15\nsvmodel run color #$1.1/P #FFDEAD\n# SRRM2\nsvmodel run color #$1.1/R #BDD6F0\n# BUD13\nsvmodel run color #$1.1/R1 #459285\n# SNIP1\nsvmodel run color #$1.1/R2 #89BFC8\n# CGI-79\nsvmodel run color #$1.1/R3 #5FB491\n# CRNKL1\nsvmodel run color #$1.1/S #FFC388\n# SYF1\nsvmodel run color #$1.1/T #FF957B\n# DBP2\nsvmodel run color #$1.1/V #E3B296\n# U5-Sm SNRPB\nsvmodel run color #$1.1/b #B0C4DE\n# U5-Sm SNRPD3\nsvmodel run color #$1.1/d #B0C4DE\n# U5-Sm SNRPE\nsvmodel run color #$1.1/e #B0C4DE\n# U5-Sm SNRPF\nsvmodel run color #$1.1/f #B0C4DE\n# U5-Sm SNRPG\nsvmodel run color #$1.1/g #B0C4DE\n# U5-Sm SNRPD1\nsvmodel run color #$1.1/h #B0C4DE\n# U5-Sm SNRPD2\nsvmodel run color #$1.1/j #B0C4DE\n# PRPF17\nsvmodel run color #$1.1/o #FFF7C9\n# BCAS2\nsvmodel run color #$1.1/s #FFDAB9\n# PRPF19\nsvmodel run color #$1.1/t #FFFFAB\n# PRPF19\nsvmodel run color #$1.1/u #FFFFAB\n# PRPF19\nsvmodel run color #$1.1/v #FFFFAB\n# PRPF19\nsvmodel run color #$1.1/w #FFFFAB\n# SYF2\nsvmodel run color #$1.1/y #FF8C00\n# Named selections for subcomplexes using original deposited chain IDs.\n# EJC/mRNP\n# selector_meta {\"color\":\"#EAA439\",\"family\":\"Protein/RNP groups\",\"group\":\"EJC/mRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_EJC_mRNP #$1.1/H\n# NTC/NTR related\n# selector_meta {\"color\":\"#F4BF67\",\"family\":\"Protein/RNP groups\",\"group\":\"NTC/NTR groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_NTC_NTR_related #$1.1/G,K,L,M,N,S,T,y\n# NTC/PRP19\n# selector_meta {\"color\":\"#F4BF67\",\"family\":\"Protein/RNP groups\",\"group\":\"NTC/NTR groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_NTC_PRP19 #$1.1/J,O,P,s,t,u,v,w\n# RNA/substrate\n# selector_meta {\"color\":\"#303030\",\"family\":\"RNA\",\"group\":\"pre-mRNA features\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_RNA_substrate #$1.1/E,I\n# SR proteins\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_SR_proteins #$1.1/R\n# Second step factors\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_Second_step_factors #$1.1/o\n# U2 snRNP\n# selector_meta {\"color\":\"#2F8B4D\",\"family\":\"Protein/RNP groups\",\"group\":\"U2/SF3B groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_U2_snRNP #$1.1/2\n# U2/SF3B\n# selector_meta {\"color\":\"#6DBE70\",\"family\":\"Protein/RNP groups\",\"group\":\"U2/SF3B groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_U2_SF3B #$1.1/A2,A3,B1,B2,B3,B4,B5,BP\n# U5 Sm ring\n# selector_meta {\"color\":\"#BFC3E8\",\"family\":\"Protein/RNP groups\",\"group\":\"U5 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_U5_Sm_ring #$1.1/b,d,e,f,g,h,j\n# U5 snRNP\n# selector_meta {\"color\":\"#0000CD\",\"family\":\"Protein/RNP groups\",\"group\":\"U5 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_U5_snRNP #$1.1/5,A,B,C\n# U6 snRNP\n# selector_meta {\"color\":\"#DC143C\",\"family\":\"Protein/RNP groups\",\"group\":\"U6 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_U6_snRNP #$1.1/6\n# other\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJ9_other #$1.1/R1,R2,R3,V,Z,a\n# Named selections for resolved snRNA functional regions.\n# U2 snRNA U2/U6 helix I partner: residues 26-30, review-region, high confidence\n# selector_meta {\"color\":\"#047857\",\"family\":\"RNA\",\"feature\":\"U2_U6_helix_I_partner\",\"group\":\"snRNA-snRNA interacting regions\",\"group_key\":\"snRNA_snRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U2_U6_helix_I_partner #$1.1/2:26-30\n# U2 snRNA branchpoint pairing region: residues 33-42, sequence-motif-neighborhood, medium confidence\n# selector_meta {\"color\":\"#0B6E2D\",\"family\":\"RNA\",\"feature\":\"U2_branchpoint_pairing_region\",\"group\":\"snRNA-pre-mRNA regions\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U2_branchpoint_pairing_region #$1.1/2:33-42\n# U2 snRNA stem IIa: residues 46-67, review-region, low confidence\n# selector_meta {\"color\":\"#167A38\",\"family\":\"RNA\",\"feature\":\"U2_stem_IIa\",\"group\":\"internal stem loops\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U2_stem_IIa #$1.1/2:46-67\n# U5 snRNA loop I: residues 53-57, sequence-motif, medium confidence\n# selector_meta {\"color\":\"#1B3CD0\",\"family\":\"RNA\",\"feature\":\"U5_loop_I\",\"group\":\"snRNA-pre-mRNA regions\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U5_loop_I #$1.1/5:53-57\n# U6 snRNA 5' terminal stem-loop: residues 1-30, reference-alignment, high confidence\n# selector_meta {\"color\":\"#DC143C\",\"family\":\"RNA\",\"feature\":\"U6_5prime_terminal_stem_loop\",\"group\":\"internal stem loops\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U6_5_terminal_stem_loop #$1.1/6:1-30\n# U6 snRNA U2/U6 helix I partner: residues 41-66, motif-neighborhood, medium confidence\n# selector_meta {\"color\":\"#D0183C\",\"family\":\"RNA\",\"feature\":\"U6_U2_helix_I_partner\",\"group\":\"snRNA-snRNA interacting regions\",\"group_key\":\"snRNA_snRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U6_U2_helix_I_partner #$1.1/6:41-66\n# U6 snRNA 5' splice-site upstream contact: residues 44-55, motif-neighborhood, medium confidence\n# selector_meta {\"color\":\"#E01842\",\"family\":\"RNA\",\"feature\":\"U6_5SS_upstream_contact\",\"group\":\"other snRNA regions\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U6_5SS_upstream_contact #$1.1/6:44-55\n# U6 snRNA ACAGAGA box: residues 47-53, sequence-motif, high confidence\n# selector_meta {\"color\":\"#DC143C\",\"family\":\"RNA\",\"feature\":\"U6_ACAGAGA_box\",\"group\":\"other snRNA regions\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U6_ACAGAGA_box #$1.1/6:47-53\n# U6 snRNA AGC catalytic triad: residues 59-61, reference-alignment, high confidence\n# selector_meta {\"color\":\"#C91236\",\"family\":\"RNA\",\"feature\":\"U6_AGC_catalytic_triad\",\"group\":\"catalytic core regions\",\"group_key\":\"catalytic_core_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U6_AGC_catalytic_triad #$1.1/6:59-61\n# U6 snRNA internal stem-loop core: residues 62-85, reference-alignment, high confidence\n# selector_meta {\"color\":\"#D61A3D\",\"family\":\"RNA\",\"feature\":\"U6_ISL\",\"group\":\"internal stem loops\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJ9_U6_ISL #$1.1/6:62-85\n# RNA feature nucleotide display.\nsvmodel run select #$1.1 & nucleic\nnucleotides sel atoms\nselect clear\n# U2/U6 helix I: residues 26-30\nsvmodel run color #$1.1/2:26-30 #047857\nsvmodel run select #$1.1/2:26-30\nnucleotides sel fill\nselect clear\n# U2 BP pairing: residues 33-42\nsvmodel run color #$1.1/2:33-42 #0B6E2D\nsvmodel run select #$1.1/2:33-42\nnucleotides sel fill\nselect clear\n# U2 stem IIa: residues 46-67\nsvmodel run color #$1.1/2:46-67 #167A38\nsvmodel run select #$1.1/2:46-67\nnucleotides sel fill\nselect clear\n# U5 loop I: residues 53-57\nsvmodel run color #$1.1/5:53-57 #1B3CD0\nsvmodel run select #$1.1/5:53-57\nnucleotides sel fill\nselect clear\n# U6 5' terminal SL: residues 1-30\nsvmodel run color #$1.1/6:1-30 #DC143C\nsvmodel run select #$1.1/6:1-30\nnucleotides sel fill\nselect clear\n# U2/U6 helix I: residues 41-66\nsvmodel run color #$1.1/6:41-66 #D0183C\nsvmodel run select #$1.1/6:41-66\nnucleotides sel fill\nselect clear\n# U6 5'SS contact: residues 44-55\nsvmodel run color #$1.1/6:44-55 #E01842\nsvmodel run select #$1.1/6:44-55\nnucleotides sel fill\nselect clear\n# U6 ACAGAGA: residues 47-53\nsvmodel run color #$1.1/6:47-53 #DC143C\nsvmodel run select #$1.1/6:47-53\nnucleotides sel fill\nselect clear\n# U6 AGC triad: residues 59-61\nsvmodel run color #$1.1/6:59-61 #C91236\nsvmodel run select #$1.1/6:59-61\nnucleotides sel fill\nselect clear\n# U6 ISL: residues 62-85\nsvmodel run color #$1.1/6:62-85 #D61A3D\nsvmodel run select #$1.1/6:62-85\nnucleotides sel fill\nselect clear\n# RNA feature 3D residue labels.\n# Labels are created as independent grouped models under #451.2.\n# Fetch and run the self-contained RNA label script from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9zj9_rna_labels.py\n# Online component hierarchy\nsvmodel run name sv_9zj9_protein_0 #$1.1/s\nsvmodel run name sv_9zj9_protein_1 #$1.1/R1\nsvmodel run name sv_9zj9_protein_2 #$1.1/L\nsvmodel run name sv_9zj9_protein_3 #$1.1/O\nsvmodel run name sv_9zj9_protein_4 #$1.1/R3\nsvmodel run name sv_9zj9_protein_5 #$1.1/S\nsvmodel run name sv_9zj9_protein_6 #$1.1/M\nsvmodel run name sv_9zj9_protein_7 #$1.1/P\nsvmodel run name sv_9zj9_protein_8 #$1.1/H\nsvmodel run name sv_9zj9_protein_9 #$1.1/V\nsvmodel run name sv_9zj9_protein_10 #$1.1/C\nsvmodel run name sv_9zj9_protein_11 #$1.1/G\nsvmodel run name sv_9zj9_protein_12 #$1.1/BP\nsvmodel run name sv_9zj9_protein_13 #$1.1/J\nsvmodel run name sv_9zj9_protein_14 #$1.1/A\nsvmodel run name sv_9zj9_protein_15 #$1.1/o\nsvmodel run name sv_9zj9_protein_16 #$1.1/t,u,v,w\nsvmodel run name sv_9zj9_protein_17 #$1.1/N\nsvmodel run name sv_9zj9_protein_18 #$1.1/A2\nsvmodel run name sv_9zj9_protein_19 #$1.1/A3\nsvmodel run name sv_9zj9_protein_20 #$1.1/B1\nsvmodel run name sv_9zj9_protein_21 #$1.1/B2\nsvmodel run name sv_9zj9_protein_22 #$1.1/B3\nsvmodel run name sv_9zj9_protein_23 #$1.1/B4\nsvmodel run name sv_9zj9_protein_24 #$1.1/B5\nsvmodel run name sv_9zj9_protein_25 #$1.1/R2\nsvmodel run name sv_9zj9_protein_26 #$1.1/B\nsvmodel run name sv_9zj9_protein_27 #$1.1/K\nsvmodel run name sv_9zj9_protein_28 #$1.1/R\nsvmodel run name sv_9zj9_protein_29 #$1.1/T\nsvmodel run name sv_9zj9_protein_30 #$1.1/y\nsvmodel run name sv_9zj9_protein_31 #$1.1/b\nsvmodel run name sv_9zj9_protein_32 #$1.1/h\nsvmodel run name sv_9zj9_protein_33 #$1.1/j\nsvmodel run name sv_9zj9_protein_34 #$1.1/d\nsvmodel run name sv_9zj9_protein_35 #$1.1/e\nsvmodel run name sv_9zj9_protein_36 #$1.1/f\nsvmodel run name sv_9zj9_protein_37 #$1.1/g\nsvmodel run name sv_9zj9_protein_38 #$1.1/Z\nsvmodel run name sv_9zj9_protein_39 #$1.1/a\nsvmodel run name sv_9zj9_rna_0 #$1.1/I\nsvmodel run name sv_9zj9_rna_1 #$1.1/E\nsvmodel run name sv_9zj9_rna_2 #$1.1/2\nsvmodel run name sv_9zj9_rna_3 #$1.1/5\nsvmodel run name sv_9zj9_rna_4 #$1.1/6\n# End online component hierarchy\n# Searchable named selection browser.\n# In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.\n# Fetch and open the self-contained named selection browser from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9zj9_selection_browser.py\nview\nshow nucleic\n",
+    "9zja": "# Lightweight ChimeraX script for 9ZJA\n# Models are downloaded directly by ChimeraX from the PDB.\n# Primary maps, when requested, are downloaded directly from EMDB.\n# Original deposited chain identifiers are used.\n\n# Shared anchor frame: 8H6L\n# Each structure takes the lowest free group number. Its coordinates are child .1.\n\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/model_ids.py\nsvmodel begin 452\nsvmodel run open 8h6l id $1.9 name 8H6L_anchor\nsvmodel run open 9zja id $1.1 name 9ZJA\nsvmodel run open emdb:74313 id $1.3.1 name Off_cycle_9zja_EMD-74313_primary_map\nsvmodel run volume #$1.3.1 color #ffffff80\nsvmodel run rename #$1 Off_cycle_9zja_structure\n\n# Align on PRPF8.\nsvmodel run matchmaker #$1.1/A to #$1.9/5B bring #$1.3.1\nsvmodel run close #$1.9\n\n# Remove implausibly long deposited covalent bonds before styling.\n# Fetch and run the implausible-bond pruning helper from GitHub.\nopen https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/prune_implausible_bonds.py\n\nhide atoms\ncartoon\n# Default display style.\nstyle (protein|nucleic|solvent) & @@draw_mode=0 stick\ncartoon style modeh def arrows t arrowshelix f arrowscale 3 wid 4 thick 3 sides 12 div 20\ncartoon style ~(nucleic|strand) x round\ncartoon style (nucleic|strand) x rect\ncartoon style nucleic x round width 4 thick 4\nlighting shadows false\nlighting simple\ncamera ortho\nlighting soft intensity 0.2 fillIntensity 0.5 ambientIntensity 1\nlighting soft\n\n# bg and model colors\nset bgColor white\nstyle nucleic stick\ngraphics silhouettes true\ncartoon style arrowScale 1.5\ncolor byhetero\n# Subunit colors from color_code/subunit_color_code.csv.\n# U2 snRNA\nsvmodel run color #$1.1/2 #71C562\n# U5 snRNA\nsvmodel run color #$1.1/5 #4F9FD3\n# U6 snRNA\nsvmodel run color #$1.1/6 #EF4444\n# PRPF8\nsvmodel run color #$1.1/A #BFC3E8\n# SF3A2\nsvmodel run color #$1.1/A2 #75A074\n# SF3A3\nsvmodel run color #$1.1/A3 #9BCF91\n# SF3B1\nsvmodel run color #$1.1/B1 #D5EAD0\n# SF3B2\nsvmodel run color #$1.1/B2 #49926C\n# SF3B3\nsvmodel run color #$1.1/B3 #487957\n# SF3B4\nsvmodel run color #$1.1/B4 #77B088\n# SF3B5\nsvmodel run color #$1.1/B5 #92BB8F\n# PHF5A\nsvmodel run color #$1.1/BP #375A40\n# EFTUD2\nsvmodel run color #$1.1/C #6495ED\n# ISY1\nsvmodel run color #$1.1/G #FFEF8C\n# CWC22\nsvmodel run color #$1.1/H #2C54DD\n# INTRON\nsvmodel run color #$1.1/I #303030\n# PLRG1\nsvmodel run color #$1.1/J #F4A460\n# SNW1\nsvmodel run color #$1.1/K #D49F96\n# BUD31\nsvmodel run color #$1.1/L #FFF584\n# CWC2\nsvmodel run color #$1.1/M #E6B566\n# RBM22\nsvmodel run color #$1.1/N #DE9A52\n# CDC5L\nsvmodel run color #$1.1/O #DAA520\n# CWC15\nsvmodel run color #$1.1/P #FFDEAD\n# SRRM2\nsvmodel run color #$1.1/R #BDD6F0\n# BUD13\nsvmodel run color #$1.1/R1 #459285\n# SNIP1\nsvmodel run color #$1.1/R2 #89BFC8\n# CGI-79\nsvmodel run color #$1.1/R3 #5FB491\n# CRNKL1\nsvmodel run color #$1.1/S #FFC388\n# SYF1\nsvmodel run color #$1.1/T #FF957B\n# DBP2\nsvmodel run color #$1.1/V #E3B296\n# U5-Sm SNRPB\nsvmodel run color #$1.1/b #B0C4DE\n# U5-Sm SNRPD3\nsvmodel run color #$1.1/d #B0C4DE\n# U5-Sm SNRPE\nsvmodel run color #$1.1/e #B0C4DE\n# U5-Sm SNRPF\nsvmodel run color #$1.1/f #B0C4DE\n# U5-Sm SNRPG\nsvmodel run color #$1.1/g #B0C4DE\n# U5-Sm SNRPD1\nsvmodel run color #$1.1/h #B0C4DE\n# U5-Sm SNRPD2\nsvmodel run color #$1.1/j #B0C4DE\n# PRPF17\nsvmodel run color #$1.1/o #FFF7C9\n# BCAS2\nsvmodel run color #$1.1/s #FFDAB9\n# PRPF19\nsvmodel run color #$1.1/t #FFFFAB\n# PRPF19\nsvmodel run color #$1.1/u #FFFFAB\n# PRPF19\nsvmodel run color #$1.1/v #FFFFAB\n# PRPF19\nsvmodel run color #$1.1/w #FFFFAB\n# SYF2\nsvmodel run color #$1.1/y #FF8C00\n# Named selections for subcomplexes using original deposited chain IDs.\n# EJC/mRNP\n# selector_meta {\"color\":\"#EAA439\",\"family\":\"Protein/RNP groups\",\"group\":\"EJC/mRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_EJC_mRNP #$1.1/H\n# NTC/NTR related\n# selector_meta {\"color\":\"#F4BF67\",\"family\":\"Protein/RNP groups\",\"group\":\"NTC/NTR groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_NTC_NTR_related #$1.1/G,K,L,M,N,S,T,y\n# NTC/PRP19\n# selector_meta {\"color\":\"#F4BF67\",\"family\":\"Protein/RNP groups\",\"group\":\"NTC/NTR groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_NTC_PRP19 #$1.1/J,O,P,s,t,u,v,w\n# RNA/substrate\n# selector_meta {\"color\":\"#303030\",\"family\":\"RNA\",\"group\":\"pre-mRNA features\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_RNA_substrate #$1.1/E,I\n# SR proteins\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_SR_proteins #$1.1/R\n# Second step factors\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_Second_step_factors #$1.1/o\n# U2 snRNP\n# selector_meta {\"color\":\"#2F8B4D\",\"family\":\"Protein/RNP groups\",\"group\":\"U2/SF3B groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_U2_snRNP #$1.1/2\n# U2/SF3B\n# selector_meta {\"color\":\"#6DBE70\",\"family\":\"Protein/RNP groups\",\"group\":\"U2/SF3B groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_U2_SF3B #$1.1/A2,A3,B1,B2,B3,B4,B5,BP\n# U5 Sm ring\n# selector_meta {\"color\":\"#BFC3E8\",\"family\":\"Protein/RNP groups\",\"group\":\"U5 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_U5_Sm_ring #$1.1/b,d,e,f,g,h,j\n# U5 snRNP\n# selector_meta {\"color\":\"#0000CD\",\"family\":\"Protein/RNP groups\",\"group\":\"U5 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_U5_snRNP #$1.1/5,A,C\n# U6 snRNP\n# selector_meta {\"color\":\"#DC143C\",\"family\":\"Protein/RNP groups\",\"group\":\"U6 snRNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_U6_snRNP #$1.1/6\n# other\n# selector_meta {\"color\":\"#9CA3AF\",\"family\":\"Protein/RNP groups\",\"group\":\"other protein/RNP groups\",\"kind\":\"subcomplex\"}\nsvmodel run name pdb_9ZJA_other #$1.1/R1,R2,R3,V,Z\n# Named selections for resolved snRNA functional regions.\n# U2 snRNA U2/U6 helix I partner: residues 26-30, review-region, high confidence\n# selector_meta {\"color\":\"#047857\",\"family\":\"RNA\",\"feature\":\"U2_U6_helix_I_partner\",\"group\":\"snRNA-snRNA interacting regions\",\"group_key\":\"snRNA_snRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U2_U6_helix_I_partner #$1.1/2:26-30\n# U2 snRNA branchpoint pairing region: residues 33-42, sequence-motif-neighborhood, medium confidence\n# selector_meta {\"color\":\"#0B6E2D\",\"family\":\"RNA\",\"feature\":\"U2_branchpoint_pairing_region\",\"group\":\"snRNA-pre-mRNA regions\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U2_branchpoint_pairing_region #$1.1/2:33-42\n# U2 snRNA stem IIa: residues 46-67, review-region, low confidence\n# selector_meta {\"color\":\"#167A38\",\"family\":\"RNA\",\"feature\":\"U2_stem_IIa\",\"group\":\"internal stem loops\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U2_stem_IIa #$1.1/2:46-67\n# U5 snRNA loop I: residues 53-57, sequence-motif, medium confidence\n# selector_meta {\"color\":\"#1B3CD0\",\"family\":\"RNA\",\"feature\":\"U5_loop_I\",\"group\":\"snRNA-pre-mRNA regions\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U5_loop_I #$1.1/5:53-57\n# U6 snRNA 5' terminal stem-loop: residues 1-30, reference-alignment, high confidence\n# selector_meta {\"color\":\"#DC143C\",\"family\":\"RNA\",\"feature\":\"U6_5prime_terminal_stem_loop\",\"group\":\"internal stem loops\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U6_5_terminal_stem_loop #$1.1/6:1-30\n# U6 snRNA U2/U6 helix I partner: residues 41-66, motif-neighborhood, medium confidence\n# selector_meta {\"color\":\"#D0183C\",\"family\":\"RNA\",\"feature\":\"U6_U2_helix_I_partner\",\"group\":\"snRNA-snRNA interacting regions\",\"group_key\":\"snRNA_snRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U6_U2_helix_I_partner #$1.1/6:41-66\n# U6 snRNA 5' splice-site upstream contact: residues 44-55, motif-neighborhood, medium confidence\n# selector_meta {\"color\":\"#E01842\",\"family\":\"RNA\",\"feature\":\"U6_5SS_upstream_contact\",\"group\":\"other snRNA regions\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U6_5SS_upstream_contact #$1.1/6:44-55\n# U6 snRNA ACAGAGA box: residues 47-53, sequence-motif, high confidence\n# selector_meta {\"color\":\"#DC143C\",\"family\":\"RNA\",\"feature\":\"U6_ACAGAGA_box\",\"group\":\"other snRNA regions\",\"group_key\":\"other_snRNA_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U6_ACAGAGA_box #$1.1/6:47-53\n# U6 snRNA AGC catalytic triad: residues 59-61, reference-alignment, high confidence\n# selector_meta {\"color\":\"#C91236\",\"family\":\"RNA\",\"feature\":\"U6_AGC_catalytic_triad\",\"group\":\"catalytic core regions\",\"group_key\":\"catalytic_core_regions\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U6_AGC_catalytic_triad #$1.1/6:59-61\n# U6 snRNA internal stem-loop core: residues 62-85, reference-alignment, high confidence\n# selector_meta {\"color\":\"#D61A3D\",\"family\":\"RNA\",\"feature\":\"U6_ISL\",\"group\":\"internal stem loops\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\"}\nsvmodel run name Off_cycle_9ZJA_U6_ISL #$1.1/6:62-85\n# RNA feature nucleotide display.\nsvmodel run select #$1.1 & nucleic\nnucleotides sel atoms\nselect clear\n# U2/U6 helix I: residues 26-30\nsvmodel run color #$1.1/2:26-30 #047857\nsvmodel run select #$1.1/2:26-30\nnucleotides sel fill\nselect clear\n# U2 BP pairing: residues 33-42\nsvmodel run color #$1.1/2:33-42 #0B6E2D\nsvmodel run select #$1.1/2:33-42\nnucleotides sel fill\nselect clear\n# U2 stem IIa: residues 46-67\nsvmodel run color #$1.1/2:46-67 #167A38\nsvmodel run select #$1.1/2:46-67\nnucleotides sel fill\nselect clear\n# U5 loop I: residues 53-57\nsvmodel run color #$1.1/5:53-57 #1B3CD0\nsvmodel run select #$1.1/5:53-57\nnucleotides sel fill\nselect clear\n# U6 5' terminal SL: residues 1-30\nsvmodel run color #$1.1/6:1-30 #DC143C\nsvmodel run select #$1.1/6:1-30\nnucleotides sel fill\nselect clear\n# U2/U6 helix I: residues 41-66\nsvmodel run color #$1.1/6:41-66 #D0183C\nsvmodel run select #$1.1/6:41-66\nnucleotides sel fill\nselect clear\n# U6 5'SS contact: residues 44-55\nsvmodel run color #$1.1/6:44-55 #E01842\nsvmodel run select #$1.1/6:44-55\nnucleotides sel fill\nselect clear\n# U6 ACAGAGA: residues 47-53\nsvmodel run color #$1.1/6:47-53 #DC143C\nsvmodel run select #$1.1/6:47-53\nnucleotides sel fill\nselect clear\n# U6 AGC triad: residues 59-61\nsvmodel run color #$1.1/6:59-61 #C91236\nsvmodel run select #$1.1/6:59-61\nnucleotides sel fill\nselect clear\n# U6 ISL: residues 62-85\nsvmodel run color #$1.1/6:62-85 #D61A3D\nsvmodel run select #$1.1/6:62-85\nnucleotides sel fill\nselect clear\n# RNA feature 3D residue labels.\n# Labels are created as independent grouped models under #452.2.\n# Fetch and run the self-contained RNA label script from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/label_scripts/9zja_rna_labels.py\n# Online component hierarchy\nsvmodel run name sv_9zja_protein_0 #$1.1/s\nsvmodel run name sv_9zja_protein_1 #$1.1/R1\nsvmodel run name sv_9zja_protein_2 #$1.1/L\nsvmodel run name sv_9zja_protein_3 #$1.1/O\nsvmodel run name sv_9zja_protein_4 #$1.1/R3\nsvmodel run name sv_9zja_protein_5 #$1.1/S\nsvmodel run name sv_9zja_protein_6 #$1.1/M\nsvmodel run name sv_9zja_protein_7 #$1.1/P\nsvmodel run name sv_9zja_protein_8 #$1.1/H\nsvmodel run name sv_9zja_protein_9 #$1.1/V\nsvmodel run name sv_9zja_protein_10 #$1.1/C\nsvmodel run name sv_9zja_protein_11 #$1.1/G\nsvmodel run name sv_9zja_protein_12 #$1.1/BP\nsvmodel run name sv_9zja_protein_13 #$1.1/J\nsvmodel run name sv_9zja_protein_14 #$1.1/A\nsvmodel run name sv_9zja_protein_15 #$1.1/o\nsvmodel run name sv_9zja_protein_16 #$1.1/t,u,v,w\nsvmodel run name sv_9zja_protein_17 #$1.1/N\nsvmodel run name sv_9zja_protein_18 #$1.1/A2\nsvmodel run name sv_9zja_protein_19 #$1.1/A3\nsvmodel run name sv_9zja_protein_20 #$1.1/B1\nsvmodel run name sv_9zja_protein_21 #$1.1/B2\nsvmodel run name sv_9zja_protein_22 #$1.1/B3\nsvmodel run name sv_9zja_protein_23 #$1.1/B4\nsvmodel run name sv_9zja_protein_24 #$1.1/B5\nsvmodel run name sv_9zja_protein_25 #$1.1/R2\nsvmodel run name sv_9zja_protein_26 #$1.1/K\nsvmodel run name sv_9zja_protein_27 #$1.1/R\nsvmodel run name sv_9zja_protein_28 #$1.1/T\nsvmodel run name sv_9zja_protein_29 #$1.1/y\nsvmodel run name sv_9zja_protein_30 #$1.1/b\nsvmodel run name sv_9zja_protein_31 #$1.1/h\nsvmodel run name sv_9zja_protein_32 #$1.1/j\nsvmodel run name sv_9zja_protein_33 #$1.1/d\nsvmodel run name sv_9zja_protein_34 #$1.1/e\nsvmodel run name sv_9zja_protein_35 #$1.1/f\nsvmodel run name sv_9zja_protein_36 #$1.1/g\nsvmodel run name sv_9zja_protein_37 #$1.1/Z\nsvmodel run name sv_9zja_rna_0 #$1.1/I\nsvmodel run name sv_9zja_rna_1 #$1.1/E\nsvmodel run name sv_9zja_rna_2 #$1.1/2\nsvmodel run name sv_9zja_rna_3 #$1.1/5\nsvmodel run name sv_9zja_rna_4 #$1.1/6\n# End online component hierarchy\n# Searchable named selection browser.\n# In GUI ChimeraX this opens a small panel for selecting, zooming, and toggling RNA labels.\n# Fetch and open the self-contained named selection browser from GitHub.\nsvmodel run open https://raw.githubusercontent.com/plaschka-lab/SpliceVis/main/scripts/selection_browser_scripts/9zja_selection_browser.py\nview\nshow nucleic\n"
   },
   "protein_lookup": [
     {

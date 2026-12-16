@@ -175,6 +175,7 @@
     .compare-toggle.active { background:#eaf4ff; border-color:#9fc6ef; color:#0b5cab; font-weight:700; }
     .badge-row { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
     .badge.minor-spliceosome, .badge.trans-spliceosome { background:#fdf0f7; border-color:#e7a8c9; color:#92275d; font-weight:700; }
+    .badge.stable-intron { background:#fff4e6; border-color:#daa66b; color:#7c410c; font-weight:700; }
     .active-filter-panel { margin-bottom:14px; }
     .active-filter-panel .panel-body { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
     .active-filter-panel strong { font-size:13px; }
