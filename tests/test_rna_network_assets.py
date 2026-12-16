@@ -69,3 +69,19 @@ class RnaNetworkAssets(unittest.TestCase):
             for chain in json.loads((folder/(pdb+'.json')).read_text())['chains']:
                 for seq,auth,ins,base,x,y in chain['nodes']:
                     self.assertEqual(observed.setdefault((chain['id'],seq),(x,y)),(x,y))
+
+    def test_equal_unpaired_columns_in_the_6exn_branch_helix(self):
+        path = Path(__file__).resolve().parents[1] / 'web/rna-networks/6exn.json'
+        if not path.exists():
+            self.skipTest('Run in the built public atlas')
+        net = json.loads(path.read_text())
+        xy = {(ch['id'], n[0]): n[4:] for ch in net['chains'] for n in ch['nodes']}
+        contacts = {frozenset((tuple(a), tuple(b))) for a, b, _ in net['pairs']}
+        for start, opposite in [(39, 65), (42, 62), (44, 60)]:
+            for chain, n, direction in [('2', start, 1), ('I', opposite, -1)]:
+                left, middle, right = [xy[chain, n + i * direction] for i in range(3)]
+                midpoint = [(a + b) / 2 for a, b in zip(left, right)]
+                self.assertLess(math.dist(middle, midpoint), 0.2)
+            for i in range(3):
+                rung = frozenset((('2', start + i), ('I', opposite - i)))
+                self.assertEqual(rung in contacts, i != 1)

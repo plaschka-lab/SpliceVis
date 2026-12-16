@@ -6,6 +6,8 @@ from collections import defaultdict
 from functools import lru_cache
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from rna_atlas_layout import build as layout_atlas
 import re
 from urllib.request import urlopen
 
@@ -251,7 +253,7 @@ def layout(chains,pairs,refs,pdb,species):
     return dict(zip(keys,pts))
 
 
-def build(atlas,local,cache,out,template_dir):
+def build_inputs(atlas,local,cache,out,template_dir):
     data=json.loads(atlas.read_text());defs={f['feature']:f['definition'] for f in data['rna_feature_definitions']}
     targets_file=atlas.parents[1]/'web/rna-feature-targets.json'
     targets=json.loads(targets_file.read_text()) if targets_file.is_file() else {}
@@ -314,6 +316,12 @@ def build(atlas,local,cache,out,template_dir):
         result=dict(pdb=pdb,chains=list(chains.values()),pairs=pairs,features=features)
         (out/f'{pdb}.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
     print(f'{len(records)} RNA networks for {len(data["records"])} entries',flush=True)
+
+
+def build(atlas, local, cache, out, template_dir):
+    with TemporaryDirectory(prefix="splicevis-rna-") as staging:
+        build_inputs(atlas, local, cache, Path(staging), template_dir)
+        layout_atlas(atlas, local, Path(staging), out)
 
 
 if __name__=='__main__':

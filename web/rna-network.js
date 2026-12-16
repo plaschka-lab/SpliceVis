@@ -105,8 +105,111 @@
     }
     picker.disabled=false;
     const full=bounds(extents),active=new Set();let view=full.slice(),drag=null,moved=false,activeFeature=null;
-    function paint(){svg.setAttribute('viewBox',view.join(' '));}
-    function labels(){for(const f of data.features)f.tag.style.display=byId('labels').checked||f===activeFeature||landmarks.has(f.key)?'':'none';}
+    const triadPartners=new Set();
+    const u2Ids=new Set(data.chains.filter(c=>c.family==='U2').map(c=>c.id));
+    for(const [a,b,t] of data.pairs)if(t==='cWW'){
+      if(u2Ids.has(a[0]))triadPartners.add(id(...b));
+      if(u2Ids.has(b[0]))triadPartners.add(id(...a));
+    }
+    const labelSegments=[];
+    for(const path of svg.querySelectorAll('.backbone,.pair')){
+      const length=path.getTotalLength(), steps=/[AC]/.test(path.getAttribute('d'))?Math.max(1,Math.ceil(length/10)):1;
+      let p=path.getPointAtLength(0);
+      for(let j=1;j<=steps;j++){const q=path.getPointAtLength(length*j/steps);labelSegments.push([p.x,p.y,q.x,q.y]);p=q;}
+    }
+// Coordinates used here are CSS pixels, so overview type stays readable as map size changes.
+const duplexLabels=new Map();
+for(const f of data.features){
+  if(!/^U4_U6_stem_I{1,2}_partner$/.test(f.key))continue;
+  const u6=new Set(data.chains.filter(c=>c.family==='U6').map(c=>c.id)), positions=new Set(f.seq);
+  const pairs=data.pairs.filter(([a,b,t])=>t==='cWW' &&
+    ((a[0]===f.chain && positions.has(a[1]) && u6.has(b[0])) ||
+     (b[0]===f.chain && positions.has(b[1]) && u6.has(a[0]))))
+    .map(([a,b])=>a[0]===f.chain?[a[1],b[1]]:[b[1],a[1]]).sort((a,b)=>a[0]-b[0]);
+  if(pairs.filter(([i,j],k)=>k && pairs[k-1][0]===i-1 && pairs[k-1][1]===j+1).length>=2){
+    duplexLabels.set(f,{seq:pairs[Math.floor(pairs.length/2)][0],name:f.name.replace(/ partner$/,'')});
+  }
+}
+function placeLabels() {
+  const scale=svg.getScreenCTM()?.a;
+  if (!scale || !svg.clientWidth) return;
+  const [vx,vy,vw,vh]=view;
+  const width=svg.clientWidth,height=svg.clientHeight;
+  const left=vx+(vw-width/scale)/2,top=vy+(vh-height/scale)/2;
+  const X=x=>(x-left)*scale,Y=y=>(y-top)*scale;
+  const points=[...nodes.values()].map(n=>({x:X(n.x),y:Y(n.y),n}));
+  const lines=labelSegments.map(([x,y,u,v])=>[X(x),Y(y),X(u),Y(v)]);
+  const taken=[],leaders=[];
+  const compact=width<650;
+  const size=compact?10:11;
+  const priority=['branch_point_adenosine','five_prime_splice_site','three_prime_splice_site','U5_loop_I','U4_Brr2_loading_region','U6_AGC_catalytic_triad','U6_ACAGAGA_box'];
+  const rank=f=>f===activeFeature?-1:priority.includes(f.key)?priority.indexOf(f.key):100;
+  const features=data.features.slice().sort((a,b)=>rank(a)-rank(b));
+  function contact(line,r) {
+    // Clip a segment to an axis-aligned rectangle.
+    let lo=0,hi=1;
+    for(let i=0;i<2;i++){
+      const d=line[i+2]-line[i];
+      if(!d){if(line[i]<r[i]||line[i]>r[i+2])return false;continue;}
+      const a=(r[i]-line[i])/d,b=(r[i+2]-line[i])/d;
+      lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+      if(lo>hi)return false;
+    }
+    return true;
+  }
+  for(const f of features){
+    const g=f.tag,txt=g.querySelector('text'),line=g.querySelector('line');
+    let show=byId('labels').checked||activeFeature===f||landmarks.has(f.key)||f.key==='three_prime_splice_site';
+    // The triad is an overview landmark when deposited U2 partners support the active-site helix.
+    if(f.key==='U6_AGC_catalytic_triad' && featureNodes.get(f).every(n=>triadPartners.has(id(n.ch,n.seq))))show=true;
+    const duplex=duplexLabels.get(f);
+    if(duplex){
+      show=true;
+      const n=nodes.get(id(f.chain,duplex.seq));
+      line.setAttribute('x1',n.x);line.setAttribute('y1',n.y);
+    }
+    const ax=X(+line.getAttribute('x1')),ay=Y(+line.getAttribute('y1'));
+    if(!show||ax<0||ax>width||ay<0||ay>height){g.style.display='none';continue;}
+    g.style.display='';txt.style.fontSize=size/scale+'px';
+    txt.textContent=duplex?duplex.name:f.key==='U5_loop_I'?'U5 loop I':f.key==='U6_AGC_catalytic_triad'?'U6 AGC triad':f.name;
+    txt.style.strokeWidth=3/scale+'px';line.style.strokeWidth=1/scale+'px';
+    const bounds=txt.getBBox(), half=bounds.width*scale/2+3;
+    const ascent=(+txt.getAttribute('y')-bounds.y)*scale+3;
+    const descent=bounds.height*scale-ascent+6;
+    let best;
+    // Search beside the residue first. Use the actual ascent and descent so
+    // top, bottom and side placements keep the same clearance at any zoom.
+    const shortTarget=chains.get(f.chain).length<=25 || featureNodes.get(f).length<=5;
+    const clearance=7.5*scale+1;
+    const side=half+clearance+1;
+    const lateral=[0,-half/2,half/2,-side,side,-side-14,side+14,-side-40,side+40];
+    if(byId('labels').checked)lateral.push(-side-80,side+80,-side-120,side+120,-side-180,side+180);
+    const vertical=[(ascent-descent)/2,-clearance-descent,clearance+ascent,-18,18,-32,32,-52,52,-80,80,-120,120,-155,155];
+    for(const dy of vertical)for(const dx of lateral){
+      const x=Math.min(width-half-2,Math.max(half+2,ax+dx)),y=Math.min(height-descent,Math.max(ascent,ay+dy));
+      const r=[x-half,y-ascent,x+half,y+descent];
+      const end=[Math.max(r[0],Math.min(ax,r[2])),Math.max(r[1],Math.min(ay,r[3]))];
+      const seg=[ax,ay,...end];const distance=Math.hypot(ax-end[0],ay-end[1]);let cost=(shortTarget?4:3)*distance+.18*Math.max(0,distance-18)**2+.12*Math.hypot(x-ax,y-ay);
+      for(const q of taken)if(r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3])cost+=100000;
+      const rad=7.5*scale+1;
+      for(const p of points){
+        if(p.x+rad>r[0]&&p.x-rad<r[2]&&p.y+rad>r[1]&&p.y-rad<r[3])cost+=25000;
+        if(Math.hypot(ax-p.x,ay-p.y)>1 && contact(seg,[p.x-rad,p.y-rad,p.x+rad,p.y+rad]))cost+=15;
+      }
+      for(const l of lines)if(contact(l,r))cost+=80;
+      for(const q of taken)if(contact(seg,q))cost+=200;
+      for(const l of leaders)if(contact(l,r))cost+=200;
+      if(!best||cost<best.cost)best={x,y,r,end,cost};
+    }
+    txt.setAttribute('x',left+best.x/scale);txt.setAttribute('y',top+best.y/scale);
+    line.setAttribute('x2',left+best.end[0]/scale);line.setAttribute('y2',top+best.end[1]/scale);
+    taken.push(best.r);leaders.push([ax,ay,...best.end]);
+  }
+}
+
+    function paint(){svg.setAttribute('viewBox',view.join(' '));placeLabels();}
+    function labels(){placeLabels();}
+    new ResizeObserver(paint).observe(svg);
     function mark(ns){for(const n of active)n.el.classList.remove('selected');active.clear();for(const n of ns){n.el.classList.add('selected');active.add(n);}}
     function focus(ns,label){
       mark(ns);const payload={source:'splicevis-rna-secondary',pdb_id:pdb,chain:ns[0].ch,
@@ -115,14 +218,14 @@
       else if(link)link.select(payload);else status.textContent=label+' · Open this map from the atlas to link Mol*.';
     }
     function feature(f){
-      const ns=featureNodes.get(f);activeFeature=f;labels();view=bounds(ns,40);paint();picker.value='f:'+data.features.indexOf(f);
+      const ns=featureNodes.get(f);activeFeature=f;view=bounds(ns,40);paint();picker.value='f:'+data.features.indexOf(f);
       focus(ns,f.name);info(f.tag);
     }
-    function reset(){tip.hidden=true;view=full.slice();activeFeature=null;labels();picker.value='all';paint();}
+    function reset(){tip.hidden=true;view=full.slice();activeFeature=null;picker.value='all';paint();}
     picker.onchange=()=>{
       if(picker.value.startsWith('f:'))feature(data.features[Number(picker.value.slice(2))]);
       else if(picker.value==='all')reset();
-      else{view=bounds(chains.get(picker.value.slice(2)));activeFeature=null;labels();paint();}
+      else{view=bounds(chains.get(picker.value.slice(2)));activeFeature=null;paint();}
     };
     function zoom(f){if(view[2]*f<35||view[2]*f>full[2]*3)return;view=[view[0]+view[2]*(1-f)/2,view[1]+view[3]*(1-f)/2,view[2]*f,view[3]*f];paint();}
     byId('plus').onclick=()=>zoom(.7);byId('minus').onclick=()=>zoom(1/.7);byId('fit').onclick=reset;
@@ -176,7 +279,7 @@
     });
     svg.onfocusin=e=>info(e.target);svg.onfocusout=()=>{tip.hidden=true;};
     for(const ns of chains.values())ns[0].el.setAttribute('tabindex','0');
-    labels();paint();
+    paint();
     status.textContent=nodes.size+' modelled nucleotides · '+data.pairs.length+' reported base pairs · Click a base or drag a range to focus in 3D.';
     const sourced=data.features.find(f=>f.source);if(sourced){const a=document.createElement('a');a.href=sourced.source;a.target='_blank';a.rel='noopener';a.textContent='Structural evidence for Brr2 loading';byId('reference').append(a);}
   }catch(error){status.textContent=error.message;}
