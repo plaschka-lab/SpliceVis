@@ -3,10 +3,10 @@ from itertools import accumulate, pairwise
 from math import dist
 import numpy as np
 from scipy.spatial import cKDTree
-from rna_geometry import circular_hairpin, open_connector
+from rna_geometry import circular_hairpin
 
 
-def route_network(chains, pairs, keep_stems=False):
+def route_network(chains, pairs, keep_stems=False, preserve_loops=False):
     nodes = {(ch['id'], row[0]): row for ch in chains for row in ch['nodes']}
     xy = {k: np.array(row[4:6], dtype=float) for k,row in nodes.items()}
     # Some imported reference schematics have compressed glyphs. Separate those
@@ -77,14 +77,22 @@ def route_network(chains, pairs, keep_stems=False):
     for ch in chains:
         keys = ordered[ch['id']]
         anchors = [i for i,k in enumerate(keys) if k in paired]
-        for left,right in pairwise(anchors):
+        # No pair anchors: the generator supplies separate straight tracks.
+        if not anchors:
+            continue
+        runs = list(pairwise(anchors))
+        if anchors[0]>0:
+            runs.append((0,anchors[0]))
+        if anchors[-1]<len(keys)-1:
+            runs.append((anchors[-1],len(keys)-1))
+        for left,right in runs:
             inside = keys[left+1:right]
             if not inside:continue
             a,b = keys[left],keys[right]
             span = keys[left:right+1]
             steps = [k[1] for k in span]
             # Large unresolved spans have no observed path to constrain a curve.
-            if any(j-i>12 for i,j in pairwise(steps)):continue
+
             is_loop = (a,b) in contacts or (b,a) in contacts
             start,end = xy[a],xy[b]
             width = dist(start,end)
@@ -93,6 +101,7 @@ def route_network(chains, pairs, keep_stems=False):
             following = xy[keys[right+1]] if right+1<len(keys) else None
             middle = np.mean([xy[k] for k in inside],axis=0)
             if is_loop:
+                if preserve_loops or any(j-i>12 for i,j in pairwise(steps)):continue
                 outward = middle-(start+end)/2
                 if previous is not None and keys[left-1] in paired:
                     outward = start-previous
@@ -100,37 +109,46 @@ def route_network(chains, pairs, keep_stems=False):
                 options = (circular_hairpin(start,end,direction,offsets) for direction in (outward,-outward))
                 field = 'backbone_arcs'
             else:
-                if previous is None or following is None:continue
-                incoming,outgoing = start-previous,following-end
-                if min(np.linalg.norm(incoming),np.linalg.norm(outgoing))<1:continue
-                offsets = list(accumulate((min(5,j-i) for i,j in pairwise(steps)),initial=0))
-                handle = min(width*.8,max(width/3,19*offsets[-1]*.32))
-                options = (open_connector(start,end,incoming,outgoing,(handle*f,handle*f),offsets)
-                           for f in (1.,.65,1.35,.35))
-                field = 'backbone_cubics'
+                offsets=np.array(list(accumulate((min(5,j-i) for i,j in pairwise(steps)),initial=0)))
+                def candidates():
+                    # A free terminus can move, so extend it outwards at normal base spacing.
+                    if a not in paired or b not in paired:
+                        forward=b not in paired
+                        origin=start if forward else end
+                        direction=(end-start)/width if forward else (start-end)/width
+                        angle=np.arctan2(direction[1],direction[0])
+                        distances=19*(offsets if forward else offsets[-1]-offsets)
+                        for turn in (0,15,-15,30,-30,45,-45,60,-60,90,-90,120,-120,180):
+                            rad=angle+np.deg2rad(turn)
+                            yield origin+distances[:,None]*[np.cos(rad),np.sin(rad)], []
+                    else:
+                        t=(offsets/offsets[-1])[:,None]
+                        line=start+t*(end-start)
+                        normal=(end-start)[::-1]*[-1,1]/width
+                        for fraction in (0,.08,-.08,.16,-.16,.24,-.24):
+                            yield line+4*t*(1-t)*min(85,width*.7)*fraction*normal, []
+                options=candidates()
+                field=None
             active=set(span)
             outside=[(u,v) for u,v in edges if u not in active and v not in active]
             starts=np.array([xy[u] for u,v in outside]).reshape(-1,2)
             ends=np.array([xy[v] for u,v in outside]).reshape(-1,2)
             old_hits=hits(np.array([xy[k] for k in span]),starts,ends)
+            movable=set(inside)
+            if a not in paired:movable.add(a)
+            if b not in paired:movable.add(b)
             for coords,segments in options:
+                proposal=[pt for key,pt in zip(span,coords) if key in movable]
                 spacing = [dist(p,q) for p,q in pairwise(coords)]
                 if max(spacing)>max(44, max(dist(xy[p],xy[q]) for p,q in pairwise(span))*1.15):continue
-                if not clear(set(inside),coords[1:-1]):continue
-                samples=[]
-                for p,q,seg in zip(coords,coords[1:],segments):
-                    samples.append(p)
-                    if is_loop:
-                        samples.append(seg[-2:])
-                    else:
-                        p,q=np.asarray(p),np.asarray(q)
-                        c1,c2=np.array(seg).reshape(2,2)
-                        for t in (.25,.5,.75):
-                            u=1-t
-                            samples.append(u**3*p+3*u*u*t*c1+3*u*t*t*c2+t**3*q)
-                if np.any(hits(np.array([*samples,coords[-1]]),starts,ends) & ~old_hits):continue
-                xy.update((key,np.array(point)) for key,point in zip(inside,coords[1:-1]))
-                ch.setdefault(field,{}).update((key[1],seg) for key,seg in zip(span[1:],segments))
+                if not clear(movable,proposal):continue
+                samples=list(coords)
+                if is_loop:
+                    samples=[p for point,seg in zip(coords,segments) for p in (point,seg[-2:])]+[coords[-1]]
+                if np.any(hits(np.array(samples),starts,ends) & ~old_hits):continue
+                xy.update((key,np.array(point)) for key,point in zip(span,coords) if key in movable)
+                if field:
+                    ch.setdefault(field,{}).update((key[1],seg) for key,seg in zip(span[1:],segments))
                 break
     for key,point in xy.items():
         nodes[key][4:]=[round(float(v),1) for v in point]

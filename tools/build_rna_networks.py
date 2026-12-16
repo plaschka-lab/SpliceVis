@@ -68,10 +68,26 @@ def network(record,local,cache,definitions):
     cif=resource([local/'mmcif'/f'{pdb}.{ext}' for ext in ('cif.gz','cif')],cache,f'{pdb}.cif.gz',
                  f'https://files.rcsb.org/download/{pdb.upper()}.cif.gz')
     block=gemmi.cif.read(str(cif)).sole_block()
+    # Resolve by deposited chain ID, as the atlas comparison and Mol* views do.
+    # An entity description may name the source chromosome instead of its snRNA.
+    identities={chain:item['label'] for item in record.get('comparison_components',[])
+                if item['type']=='rna' and item['matched'] for chain in item['chains']}
+    for item in record['snrna_alignments']:
+        for c in re.split(r';\s*',item['chains']):
+            identities[c]=item['snrna']
+    palette={item['auth_asym_id']:item['color'] for item in record['molstar_color_selections']}
     chains={}
     for item in record['rnas']:
         for c in re.split(r';\s*',item['chains']):
-            chains[c]=dict(id=c,name=item['display_name'],family=family(item['display_name']),color=item['color_hex'] or '#64748b',full=[],nodes=[])
+            name=identities.get(c) or item['display_name']
+            fam=family(name)
+            if fam!='substrate':
+                name=fam+' snRNA'
+            elif name.upper() in ('EXON','INTRON'):
+                name=name.capitalize()
+            else:
+                name=item['display_name']
+            chains[c]=dict(id=c,name=name,family=fam,color=palette.get(c) or item['color_hex'] or '#64748b',full=[],nodes=[])
     lookup={}
     for c,seq,auth,ins,mon,present in block.find('_pdbx_poly_seq_scheme.',['pdb_strand_id','seq_id','auth_seq_num','pdb_ins_code','mon_id','pdb_mon_id']):
         if c not in chains:continue
@@ -290,6 +306,9 @@ def build(atlas,local,cache,out,template_dir):
                             ch.setdefault(field,{})[b[0]]=segments[b[0]]
         elif pdb=='5gmk':
             yeast_reference_layout(chains.values(),pairs)
+            for ch in chains.values():
+                ch.pop('backbone_cubics',None)
+            route_network(list(chains.values()),pairs,keep_stems=True,preserve_loops=True)
         else:
             route_network(list(chains.values()),pairs,keep_stems=pdb in ('8h6l','8i0r','8i0s','8i0t','8i0u','8i0v'))
         result=dict(pdb=pdb,chains=list(chains.values()),pairs=pairs,features=features)

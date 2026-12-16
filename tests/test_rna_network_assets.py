@@ -46,6 +46,20 @@ class RnaNetworkAssets(unittest.TestCase):
                     self.assertTrue(all((f['chain'],s) in ids for s in f['seq']))
 
 
+    def test_5mps_uses_curated_chain_identity_and_colour(self):
+        path = Path(__file__).resolve().parents[1] / 'web/rna-networks/5mps.json'
+        if not path.exists():
+            self.skipTest('Run in the built public atlas')
+        net = json.loads(path.read_text())
+        chains = {ch['id']: ch for ch in net['chains']}
+        self.assertEqual(chains['6']['family'], 'U6')
+        self.assertEqual(chains['6']['name'], 'U6 snRNA')
+        self.assertEqual(chains['6']['color'].upper(), '#EF4444')
+        self.assertEqual(chains['I']['color'].upper(), '#303030')
+        self.assertTrue(any(f['chain'] == 'E' and f.get('color') == '#FF9D00'
+                            for f in net['features']))
+
+
     def test_bact_uses_one_reference_map(self):
         folder=Path(__file__).resolve().parents[1]/'web/rna-networks'
         if not folder.exists():

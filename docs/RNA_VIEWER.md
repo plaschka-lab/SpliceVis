@@ -8,7 +8,7 @@ Coloured lines trace the backbone. Dashed backbone segments span unresolved poly
 
 ## Comparing structures
 
-The five human Bact structures share schematic coordinates for matching nucleotides. The activated yeast reference is 5GMK. Other entries use sequence-matched RNA landmarks and their own reported contacts. The layout fits straight ladders to stacked pairs, rounds terminal hairpins and routes unpaired stretches along curves. In crowded regions the layout keeps the existing route when a proposed curve would overlap nucleotide targets or introduce a crossing. Distances on the diagram are schematic.
+The five human Bact structures share schematic coordinates for matching nucleotides. The activated yeast reference is 5GMK. Other entries use sequence-matched RNA landmarks and their own reported contacts. The layout fits straight ladders to stacked pairs, rounds hairpins closed by a reported base pair and favours straight runs for other unpaired stretches. Open stretches can bend slightly for clearance or retain their original route in crowded regions. Chain identities and colours follow the atlas assignments used for comparisons and Mol*. Distances on the diagram are schematic.
 
 ## Rebuilding
 

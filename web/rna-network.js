@@ -35,7 +35,7 @@
     }
     for(const f of data.features)if(f.color)for(const seq of f.seq)colors.set(id(f.chain,seq),f.color);
     for(const ch of data.chains){
-      key(ch.name,ch.color);
+      if(ch.nodes.some(([seq])=>!colors.has(id(ch.id,seq))))key(ch.name,ch.color);
       const members=[];
       for(const [seq,auth,ins,base,x,y] of ch.nodes){
         const code=id(ch.id,seq),color=colors.get(code)||ch.color;
