@@ -101,8 +101,11 @@
         if(comparisonView.tab!=='3d')params.set('tab',comparisonView.tab);
         if(!comparisonView.onlyDifferences)params.set('differences','0');
         if(comparisonView.tab==='3d'){
+          if(comparison3d.mode==='side'&&comparison3d.showRna)params.set('rna','2d');
           if(comparison3d.reference && comparison3d.reference!==state.compareIds[0])params.set('reference',comparison3d.reference);
           if(comparison3d.mode==='overlay'){params.set('layout','overlay');params.set('mobile',comparison3d.mobile);}
+        }
+        if(['3d','2d'].includes(comparisonView.tab)){
           if(comparison3d.windowOrder==='custom')params.set('order',comparison3d.customOrder.join(','));
           if(comparison3d.columns!=='auto')params.set('columns',comparison3d.columns);
         }
@@ -146,7 +149,8 @@
       restoreChoice(els.sortBy,state.sortBy,'pathway');state.sortDir=params.get('dir')==='desc'?'desc':'asc';
       state.cyclePdbIds=ids('cycle');state.cyclePdbLabel=params.get('cycleLabel')||'Selected cycle states';
       state.compareIds=ids('models').slice(0,5);
-      comparisonView.tab=['proteins','rna','overview','evidence'].includes(params.get('tab'))?params.get('tab'):'3d';
+      comparison3d.showRna=params.get('rna')==='2d';
+      comparisonView.tab=['2d','proteins','rna','overview','evidence'].includes(params.get('tab'))?params.get('tab'):'3d';
       comparisonView.onlyDifferences=params.get('differences')!=='0';
       comparison3d.mode=params.get('layout')==='overlay'?'overlay':'side';
       comparison3d.reference=state.compareIds.includes(params.get('reference'))?params.get('reference'):'';
@@ -1872,13 +1876,18 @@ ${await scriptFor(record,"no_maps")}
       if(!items.length) return `<h3>Unassigned Components</h3><div class="subtle">No unresolved components in the generated audit.</div>`;
       return `<h3>Unassigned Components (${items.length})</h3><div class="mini-list">${items.map(i=>`<div><strong>${esc(i.gene_name||i.molecule_name)}</strong> <span class="subtle">${esc(i.chains)} · ${esc(i.issue)}</span></div>`).join("")}</div>`;
     }
+    function rnaDrawingUrl(pdbId){
+      const human=records.find(r=>r.pdb_id===pdbId)?.species==='Human';
+      return 'web/'+(human?'human-series':'rna-network')+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-human1';
+    }
     function rna2dPanel(item,pdbId){
-      const viewer=`web/rna-network.html?pdb=${encodeURIComponent(pdbId)}`;
+      const viewer=rnaDrawingUrl(pdbId);
       const linked=viewer+"&link="+encodeURIComponent(rnaTabToken);
       const links=[`<a href="${attr(linked)}" target="_blank" rel="noopener">Open network in a new tab ↗</a>`];
+      if(viewer.includes('human-series'))links.push(`<a href="web/rna-network.html?pdb=${attr(pdbId)}&amp;link=${attr(rnaTabToken)}" target="_blank" rel="noopener">Modelled bases only ↗</a>`);
       if(item.svg)links.push(`<a href="${attr(item.svg)}">Original SVG</a>`);
       if(item.png)links.push(`<a href="${attr(item.png)}">Original PNG</a>`);
-      return `<section id="rnaDiagram" aria-label="RNA secondary structure" hidden><iframe class="rna-2d-viewer" data-src="${attr(viewer)}" title="Interactive RNA secondary-structure viewer" loading="lazy"></iframe><div class="subtle">${links.join(" · ")}</div></section>`;
+      return `<section id="rnaDiagram" aria-label="RNA secondary structure" hidden><iframe class="rna-2d-viewer" data-src="${attr(viewer+'&embed=1')}" title="Interactive RNA secondary-structure viewer" loading="lazy"></iframe><div class="subtle">${links.join(" · ")}</div></section>`;
     }
     function substrateTypePanel(items){
       if(!items.length) return "";
@@ -1997,7 +2006,7 @@ ${await scriptFor(record,"no_maps")}
       ];
       return '<p class="comparison-note">Use these values and source links to assess comparability. Missing metrics are unavailable, not zero; annotation confidence is not experimental model quality.</p>' + comparisonTable(selected,'Evidence & links',fields.map(([label,read])=>({label:esc(label),values:selected.map(read)})));
     }
-    const comparison3d = {reference:'',mobile:'',mode:'side',columns:'auto',windowOrder:'cycle',customOrder:[],manifest:null,controller:null,abort:null};
+    const comparison3d = {showRna:false,reference:'',mobile:'',mode:'side',columns:'auto',windowOrder:'cycle',customOrder:[],manifest:null,controller:null,abort:null};
     function disposeComparison3d(){
       comparison3d.abort?.abort();
       comparison3d.controller?.dispose();
@@ -2028,7 +2037,9 @@ ${await scriptFor(record,"no_maps")}
       ids.forEach((id,index)=>{
         const section=sections.get(id);if(!section)return;
         // Move the existing viewer, including component controls, without reloading it.
-        grid.appendChild(section);
+        if(grid.moveBefore)grid.moveBefore(section,null);
+        else if(section.querySelector?.('.comparison-map iframe'))section.style.order=index;
+        else grid.appendChild(section);
         section.querySelectorAll('[data-move-window]').forEach(button=>{
           button.disabled=Number(button.dataset.moveWindow)<0?index===0:index===ids.length-1;
         });
@@ -2150,7 +2161,7 @@ ${await scriptFor(record,"no_maps")}
       const chooser=(id,value,label)=>`<label>${label}<select id="${id}">${selected.map(r=>`<option value="${attr(r.pdb_id)}" ${r.pdb_id===value?'selected':''}>${esc(r.pdb_id.toUpperCase())} · ${esc(r.state)} · ${esc(r.species)}</option>`).join('')}</select></label>`;
       const compared=comparison3dRecords(),[reference,mobile]=compared;
       const common=componentDifferenceRows(compared).filter(row=>row.type==='protein' && row.matched && row.entries.size===compared.length);
-      return `<p class="comparison-note">Align deposited models using a shared protein anchor. This helps inspect structural changes; the Proteins tab remains the quickest way to identify reported gains or losses.</p><div class="comparison-3d-controls">${chooser('compare3dReference',comparison3d.reference,'Reference')}${comparison3d.mode==='overlay'?chooser('compare3dMobile',comparison3d.mobile,'Compare with'):''}<label>View<select id="compare3dMode"><option value="side" ${comparison3d.mode==='side'?'selected':''}>Side by side</option><option value="overlay" ${comparison3d.mode==='overlay'?'selected':''}>Overlay</option></select></label>${comparison3d.mode==='side'?`<label>Columns<select id="compare3dColumns">${['auto','1','2','3','4','5'].map(value=>`<option value="${value}" ${comparison3d.columns===value?'selected':''}>${value==='auto'?'Auto':value}</option>`).join('')}</select></label><label>Window order<select id="compare3dWindowOrder"><option value="cycle" ${comparison3d.windowOrder==='cycle'?'selected':''}>Cycle order</option><option value="custom" ${comparison3d.windowOrder==='custom'?'selected':''}>Custom order</option></select></label>`:''}<button class="comparison-load-primary" type="button" id="loadComparison3d">Align and view</button></div><p id="comparison3dStatus" role="status">Loading the selected structures automatically…</p><div id="comparison3dTools" class="comparison-3d-tools" hidden><label><input id="comparisonCameraSync" type="checkbox" checked>Synchronize views</label><label>Shared protein<select id="comparisonSharedProtein"><option value="">Choose a protein</option>${common.map(row=>`<option value="${attr(row.key)}">${esc(row.label)}</option>`).join('')}</select></label><button type="button" id="alignComparisonProtein" disabled>Align on selected protein</button><button type="button" id="restoreComparisonAlignment" hidden>Default alignment</button><span id="comparisonAlignmentLabel" class="subtle">Alignment: automatic</span><span id="comparisonAlignmentHint" class="subtle"></span><label><input id="comparisonOnlyProtein" type="checkbox">Show only this protein</label><button type="button" id="resetComparison3d">Reset views</button><button type="button" id="exportComparisonChimeraX" title="Download a ChimeraX Python script with the current alignment, colours, applied highlights and saved camera views">Export to ChimeraX</button></div><p id="comparisonExportStatus" class="subtle" role="status"></p><div class="comparison-canvases ${comparison3d.mode==='overlay'?'overlay':''}" id="comparisonCanvases" hidden>${(comparison3d.mode==='overlay'?[reference]:compared).map((r,i)=>`<section data-window-pdb="${attr(r.pdb_id)}"><div class="comparison-window-heading"><h3 title="${attr(r.title||r.pdb_id.toUpperCase())}">${esc(r.pdb_id.toUpperCase())} · ${esc(r.state || "State unspecified")}${comparison3d.mode==='overlay'?` + ${esc(mobile.pdb_id.toUpperCase())} · ${esc(mobile.state || "State unspecified")}`:i===0?' · reference':''}<span class="comparison-window-title">${esc(r.title||'')}</span></h3>${comparison3d.mode==='side'?`<span class="comparison-window-moves">${[-1,1].map(direction=>`<button type="button" data-window-id="${attr(r.pdb_id)}" data-move-window="${direction}" aria-label="Move ${attr(r.pdb_id.toUpperCase())} ${direction<0?'earlier':'later'}" title="Move ${direction<0?'left / earlier':'right / later'} without changing alignment">${direction<0?'←':'→'}</button>`).join('')}</span>`:''}</div><div id="${i===0?'comparisonLeft':i===1?'comparisonRight':`comparisonExtra${i}`}" class="comparison-canvas"></div>${comparison3d.mode==='overlay'?compared.map((entry,index)=>comparisonSelectionPanel(entry,index)).join(''):comparisonSelectionPanel(r,i)}</section>`).join('')}</div><p class="subtle">For detailed fitting, maps and measurements, use ChimeraX: ${compared.map(r=>`<a href="${attr(r.script_path || '')}" download>${esc(r.pdb_id.toUpperCase())} script</a>`).join(' · ')}. Side-by-side shows all selected structures (up to five), each fitted to the reference. Windows follow atlas cycle order by default; use the header arrows to rearrange them without changing alignment or highlights. Same-state entries keep their selection order; unassigned states appear last. Overlay retains component colours; use Show only this protein to reduce overlap.</p>`;
+      return `<p class="comparison-note">Align deposited models using a shared protein anchor. This helps inspect structural changes; the Proteins tab remains the quickest way to identify reported gains or losses.</p><div class="comparison-3d-controls">${chooser('compare3dReference',comparison3d.reference,'Reference')}${comparison3d.mode==='overlay'?chooser('compare3dMobile',comparison3d.mobile,'Compare with'):''}<label>View<select id="compare3dMode"><option value="side" ${comparison3d.mode==='side'?'selected':''}>Side by side</option><option value="overlay" ${comparison3d.mode==='overlay'?'selected':''}>Overlay</option></select></label>${comparison3d.mode==='side'?`<label>Columns<select id="compare3dColumns">${['auto','1','2','3','4','5'].map(value=>`<option value="${value}" ${comparison3d.columns===value?'selected':''}>${value==='auto'?'Auto':value}</option>`).join('')}</select></label><label>Window order<select id="compare3dWindowOrder"><option value="cycle" ${comparison3d.windowOrder==='cycle'?'selected':''}>Cycle order</option><option value="custom" ${comparison3d.windowOrder==='custom'?'selected':''}>Custom order</option></select></label><label class="comparison-rna-toggle"><input type="checkbox" id="compareShowRna" ${comparison3d.showRna?'checked':''}>Show RNA 2D</label>`:''}<button class="comparison-load-primary" type="button" id="loadComparison3d">Align and view</button></div><p id="comparison3dStatus" role="status">Loading the selected structures automatically…</p><div id="comparison3dTools" class="comparison-3d-tools" hidden><label><input id="comparisonCameraSync" type="checkbox" checked>Synchronize views</label><label>Shared protein<select id="comparisonSharedProtein"><option value="">Choose a protein</option>${common.map(row=>`<option value="${attr(row.key)}">${esc(row.label)}</option>`).join('')}</select></label><button type="button" id="alignComparisonProtein" disabled>Align on selected protein</button><button type="button" id="restoreComparisonAlignment" hidden>Default alignment</button><span id="comparisonAlignmentLabel" class="subtle">Alignment: automatic</span><span id="comparisonAlignmentHint" class="subtle"></span><label><input id="comparisonOnlyProtein" type="checkbox">Show only this protein</label><button type="button" id="resetComparison3d">Reset views</button><button type="button" id="exportComparisonChimeraX" title="Download a ChimeraX Python script with the current alignment, colours, applied highlights and saved camera views">Export to ChimeraX</button></div><p id="comparisonExportStatus" class="subtle" role="status"></p><div class="comparison-canvases ${comparison3d.mode==='overlay'?'overlay':''}" id="comparisonCanvases" hidden>${(comparison3d.mode==='overlay'?[reference]:compared).map((r,i)=>`<section data-window-pdb="${attr(r.pdb_id)}"><div class="comparison-window-heading"><h3 title="${attr(r.title||r.pdb_id.toUpperCase())}">${esc(r.pdb_id.toUpperCase())} · ${esc(r.state || "State unspecified")}${comparison3d.mode==='overlay'?` + ${esc(mobile.pdb_id.toUpperCase())} · ${esc(mobile.state || "State unspecified")}`:i===0?' · reference':''}<span class="comparison-window-title">${esc(r.title||'')}</span></h3>${comparison3d.mode==='side'?`<span class="comparison-window-moves">${[-1,1].map(direction=>`<button type="button" data-window-id="${attr(r.pdb_id)}" data-move-window="${direction}" aria-label="Move ${attr(r.pdb_id.toUpperCase())} ${direction<0?'earlier':'later'}" title="Move ${direction<0?'left / earlier':'right / later'} without changing alignment">${direction<0?'←':'→'}</button>`).join('')}</span>`:''}</div><div id="${i===0?'comparisonLeft':i===1?'comparisonRight':`comparisonExtra${i}`}" class="comparison-canvas"></div>${comparison3d.mode==='side'?'<div class="comparison-map" hidden></div>':''}${comparison3d.mode==='overlay'?compared.map((entry,index)=>comparisonSelectionPanel(entry,index)).join(''):comparisonSelectionPanel(r,i)}</section>`).join('')}</div><p class="subtle">For detailed fitting, maps and measurements, use ChimeraX: ${compared.map(r=>`<a href="${attr(r.script_path || '')}" download>${esc(r.pdb_id.toUpperCase())} script</a>`).join(' · ')}. Side-by-side shows all selected structures (up to five), each fitted to the reference. Windows follow atlas cycle order by default; use the header arrows to rearrange them without changing alignment or highlights. Same-state entries keep their selection order; unassigned states appear last. Overlay retains component colours; use Show only this protein to reduce overlap.</p>`;
     }
     async function loadComparison3d(){
       disposeComparison3d();
@@ -2176,7 +2187,8 @@ ${await scriptFor(record,"no_maps")}
         });
         const matrix=fits[0].matrix;
         const evidence=fits.map(({record,pair})=>`${record.pdb_id.toUpperCase()}: ${pair.anchor} · ${pair.fit_residues}/${pair.matched_residues} Cα atoms · RMSD ${pair.rmsd.toFixed(2)} Å (all matched ${pair.all_matched_rmsd.toFixed(2)} Å; ${(100*pair.sequence_identity).toFixed(0)}% identity)${pair.warning ? ` — ${pair.warning}` : ""}`).join(' | ') + '. Each fit uses its stated anchor against the reference, not the whole spliceosome.';
-        document.getElementById('comparisonCanvases').hidden=false;
+        const grid=document.getElementById('comparisonCanvases');
+        grid.classList.remove('alignment-unavailable');grid.hidden=false;
         const controller=await SpliceVisComparisonViewer.create({leftElement:document.getElementById('comparisonLeft'),rightElement:document.getElementById('comparisonRight'),reference,mobile,referenceProbes:comparison3d.manifest.probes?.[reference.pdb_id],mobileProbes:comparison3d.manifest.probes?.[mobile.pdb_id],matrix,additional:fits.slice(1).map((fit,i)=>({element:document.getElementById(`comparisonExtra${i+2}`),record:fit.record,transform:fit.matrix,probes:comparison3d.manifest.probes?.[fit.record.pdb_id]})),overlay:comparison3d.mode==='overlay',offline:!!DATA.offline,signal:abort.signal,onStatus:message=>{if(!abort.signal.aborted)status.textContent=message;}});
         if(abort.signal.aborted){controller.dispose();return;}
         comparison3d.controller=controller;
@@ -2189,7 +2201,7 @@ ${await scriptFor(record,"no_maps")}
         document.getElementById('comparison3dTools').hidden=false;
         document.getElementById('comparisonCameraSync').closest('label').hidden=comparison3d.mode==='overlay';
       }catch(error){
-        if(!abort.signal.aborted){status.textContent=error.message;document.getElementById('comparisonCanvases').hidden=true;document.getElementById('comparison3dTools').hidden=true;}
+        if(!abort.signal.aborted){status.textContent=error.message;const grid=document.getElementById('comparisonCanvases');grid.classList.add('alignment-unavailable');grid.hidden=!document.getElementById('compareShowRna')?.checked;document.getElementById('comparison3dTools').hidden=true;}
       }finally{if(!abort.signal.aborted){button.disabled=false;button.textContent=comparison3d.controller?"Reload aligned views":"Retry alignment";}}
     }
     async function exportComparisonChimeraX(){
@@ -2259,7 +2271,68 @@ ${await scriptFor(record,"no_maps")}
       grid.style.gridTemplateColumns=comparison3d.mode==='side' && Number.isInteger(count) && count>=1 ? `repeat(${count}, minmax(0, 1fr))` : '';
       comparison3d.controller?.resize();
     }
+    function comparison2dPanel(selected){
+      const windows=comparisonWindowIds(selected).map(id=>{
+        const r=selected.find(entry=>entry.pdb_id===id);
+        return `<section data-window-pdb="${attr(id)}"><h3>${esc(id.toUpperCase())} · ${esc(r.state)} · ${esc(r.species)}</h3><div class="comparison-map"></div></section>`;
+      });
+      return `<p class="comparison-note">Human networks share focus and display settings where available. Select a base to see its matching snRNA position in other human panels.</p><div id="comparisonCanvases" class="comparison-canvases maps-only">${windows.join('')}</div>`;
+    }
+    function showComparisonMaps(enabled){
+      const grid=document.getElementById('comparisonCanvases');
+      if(!grid||state.activeTab!=='comparison')return;
+      const only=comparisonView.tab==='2d';
+      if(only){
+        const count=Math.min(Number(comparison3d.columns),state.compareIds.length);
+        if(count>0)grid.style.gridTemplateColumns=`repeat(${count},minmax(0,1fr))`;
+      }
+      grid.classList.toggle('with-rna',enabled&&!only);
+      if(enabled)grid.hidden=false;
+      else if(grid.classList.contains('alignment-unavailable'))grid.hidden=true;
+      for(const slot of grid.querySelectorAll('.comparison-map')){
+        slot.hidden=!enabled;
+        if(!enabled||slot.childElementCount)continue;
+        const pdb=slot.closest('[data-window-pdb]').dataset.windowPdb;
+        const frame=document.createElement('iframe');
+        frame.title=pdb.toUpperCase()+' RNA secondary structure';
+        if(!records.find(r=>r.pdb_id===pdb)?.rnas?.length){
+          slot.textContent='This entry contains no RNA.';
+          continue;
+        }
+        frame.src=rnaDrawingUrl(pdb)+'&embed=1&only2d='+(only?'1':'0');
+        frame.onload=()=>{
+          const peers=()=>[...grid.querySelectorAll('.comparison-map iframe')]
+            .filter(f=>f!==frame).map(f=>f.contentWindow?.rnaSeries).filter(Boolean);
+          frame.contentWindow.rnaSeries?.connect(peers);
+        };
+        slot.append(frame);
+      }
+      comparison3d.controller?.resize();
+    }
+    window.addEventListener('message',event=>{
+      const msg=event.data;
+      if(event.origin!==location.origin||msg?.source!=='splicevis-rna-secondary'||state.activeTab!=='comparison'||comparisonView.tab!=='3d'||!comparison3d.showRna)return;
+      const frame=[...document.querySelectorAll('#comparisonCanvases .comparison-map iframe')].find(f=>f.contentWindow===event.source);
+      if(!frame||frame.closest('[data-window-pdb]').dataset.windowPdb!==msg.pdb_id)return;
+      const entries=comparison3dRecords(),index=entries.findIndex(r=>r.pdb_id===msg.pdb_id);
+      if(!entries[index]?.rnas?.some(r=>String(r.chains).split(/;\s*/).includes(msg.chain)))return;
+      if(!Array.isArray(msg.label_seq_ids)||!msg.label_seq_ids.length||!msg.label_seq_ids.every(i=>Number.isSafeInteger(i)&&i>0))return;
+      const queries=compactNumericRanges(msg.label_seq_ids).map(([start,end])=>({auth_asym_id:msg.chain,beg_label_seq_id:start,end_label_seq_id:end}));
+      let message='The aligned 3D view is not ready.';
+      if(comparison3d.controller){
+        try{
+          comparison3d.controller.focusInView(index,queries);
+          message=`Focused ${msg.label} in ${msg.pdb_id.toUpperCase()} in 3D.`;
+        }catch(error){message=error.message;}
+      }
+      event.source.postMessage({source:'splicevis-rna-secondary-result',pdb_id:msg.pdb_id,message},location.origin);
+    });
     function bindComparison3d(){
+      const toggle=document.getElementById('compareShowRna');
+      toggle?.addEventListener('change',()=>{
+        comparison3d.showRna=toggle.checked;showComparisonMaps(toggle.checked);writeRoute();
+      });
+      if(toggle?.checked)showComparisonMaps(true);
       applyComparisonColumns();
       applyComparisonWindowOrder();
       document.querySelectorAll('[data-move-window]').forEach(button=>button.addEventListener('click',()=>{moveComparisonWindow(button.dataset.windowId,Number(button.dataset.moveWindow));writeRoute();}));
@@ -2292,9 +2365,10 @@ ${await scriptFor(record,"no_maps")}
       const chips = selected.map(r=>`<span class="comparison-chip"><a href="${attr(structurePanelUrl(r.pdb_id))}" target="_blank" rel="noopener" title="Open ${attr(r.pdb_id.toUpperCase())} in a separate viewer">${esc(r.pdb_id.toUpperCase())}</a><button type="button" data-remove-comparison="${attr(r.pdb_id)}" aria-label="Remove ${attr(r.pdb_id.toUpperCase())} from comparison">×</button></span>`).join('');
       const controls = `<div class="comparison-heading"><h2>Compare structures</h2><button class="button" type="button" data-comparison-back>Back to atlas</button></div><div class="comparison-selection">${chips}${selected.length ? '<button class="button" type="button" data-clear-comparison>Clear comparison</button>' : ''}<span class="subtle">${selected.length}/5 selected${selected.length===5 ? ' · remove one to add another' : ''}</span></div>`;
       if(selected.length<2) return controls + '<p>Add at least two structures using the Compare column in the atlas. Selections stay when you search or filter.</p>';
-      const tabs = [['3d','Aligned 3D'],['proteins','Proteins'],['rna','RNA & substrate'],['overview','Overview'],['evidence','Evidence & links']];
+      const tabs = [['3d','Aligned 3D'],['2d','RNA 2D'],['proteins','Proteins'],['rna','RNA & substrate'],['overview','Overview'],['evidence','Evidence & links']];
       let content;
       if(comparisonView.tab==='3d') content=comparison3dPanel(selected);
+      else if(comparisonView.tab==='2d') content=comparison2dPanel(selected);
       else if(comparisonView.tab==='overview') content = comparisonOverview(selected);
       else if(comparisonView.tab==='evidence') content = comparisonEvidence(selected);
       else if(selected.some(r=>!Array.isArray(r.comparison_components))) content = '<p>Component comparison data is unavailable for an entry.</p>';
@@ -2320,6 +2394,7 @@ ${await scriptFor(record,"no_maps")}
       if(!panel) return;
       panel.innerHTML = comparisonPanel();
       if(comparisonView.tab==='3d')bindComparison3d();
+      if(comparisonView.tab==='2d'&&state.activeTab==='comparison')showComparisonMaps(true);
       panel.querySelector('[data-comparison-back]')?.addEventListener('click',()=>showStartTab('structures'));
       panel.querySelectorAll('[data-remove-comparison]').forEach(button=>button.addEventListener('click',()=>{
         toggleCompare(button.dataset.removeComparison);

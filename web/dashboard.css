@@ -705,3 +705,15 @@
 .rna-elements-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 8px; margin-bottom:6px; }
 .rna-elements-heading h3 { margin:0; }
 .rna-elements-heading .rna-diagram-link { padding:3px 8px; }
+
+.comparison-3d-controls .comparison-rna-toggle{display:flex;align-items:center;padding:8px 0}
+.comparison-canvases>section{min-width:0}
+/* Two independent RNA drawings also fit in the narrow atlas preview. */
+.comparison-canvases.maps-only{grid-template-columns:repeat(auto-fit,minmax(min(100%,234px),1fr));gap:8px}
+.comparison-canvases.maps-only h3{line-height:1.35;min-height:1.35em}
+.comparison-map iframe{display:block;width:100%;height:clamp(490px,72vh,850px);border:1px solid var(--line);border-radius:8px;background:white;box-sizing:border-box}
+.with-rna .comparison-map iframe{margin-top:8px;height:clamp(420px,50vh,650px)}
+.with-rna .comparison-canvas{height:clamp(280px,36vh,440px)}
+.alignment-unavailable .comparison-canvas,.alignment-unavailable .comparison-components{display:none}
+.comparison-3d-controls .comparison-rna-toggle{white-space:nowrap;align-self:center}
+.comparison-rna-toggle input[type=checkbox]{flex:none;width:15px;height:15px;min-height:0;margin:0}
