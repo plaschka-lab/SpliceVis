@@ -226,7 +226,7 @@ def _open_rna_panel(session, model, pdb, viewer, chains=None):
         if getattr(tool, "_sv_rna_model", None) is model:
             tool.display(True)
             return tool
-    if viewer not in {"human-series", "yeast-series", "rna-network", "elegans-series"}:
+    if viewer not in {"human-series", "yeast-series", "rna-network", "elegans-series", "remaining-series"}:
         return
     pdb = pdb.lower()
     if len(pdb) != 4 or not pdb.isalnum():

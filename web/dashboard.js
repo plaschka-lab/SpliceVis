@@ -1311,7 +1311,7 @@ ${await scriptFor(record,"no_maps")}
         const scene=SpliceVisSingleExport.scene(instance,record,SpliceVisInteractions.snapshot(instance));
         scene.entries[0].components=SpliceVisComparisonExport.components(record,proteinLookup);
         addRnaViewers(scene);
-        const response=await fetch('web/comparison-scene.py?v=20261217-rna2d');
+        const response=await fetch('web/comparison-scene.py?v=20261217-species');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(viewer!==currentMolstarViewerElement()||record.pdb_id!==state.selected)return;
@@ -1884,10 +1884,11 @@ ${await scriptFor(record,"no_maps")}
       const species=records.find(r=>r.pdb_id===pdbId)?.species;
       const yeast=['S. cerevisiae','S. pombe'];
       const mixed=state.activeTab==='comparison'&&state.compareIds.some(p=>yeast.includes(records.find(r=>r.pdb_id===p)?.species));
+      if(['Chaetomium thermophilum','C. reinhardtii','L. tarentolae'].includes(species))return 'remaining-series';
       return species==='C. elegans'?'elegans-series':species==='Human'?(mixed?'yeast-series':'human-series'):yeast.includes(species)?'yeast-series':'rna-network';
     }
     function rnaDrawingUrl(pdbId){
-      return 'web/'+rnaViewerName(pdbId)+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-elegans';
+      return 'web/'+rnaViewerName(pdbId)+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-species';
     }
     function rna2dPanel(item,pdbId){
       const viewer=rnaDrawingUrl(pdbId);
@@ -2223,7 +2224,7 @@ ${await scriptFor(record,"no_maps")}
         const order=comparison3d.mode==='side'?comparisonWindowIds(comparison3dRecords()):comparison3dRecords().map(r=>r.pdb_id);
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
         addRnaViewers(scene);
-        const response=await fetch('web/comparison-scene.py?v=20261217-rna2d');
+        const response=await fetch('web/comparison-scene.py?v=20261217-species');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;

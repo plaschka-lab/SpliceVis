@@ -1106,7 +1106,7 @@
   ],
   "alignments": [],
   "rna_2d": {
-    "viewer": "rna-network",
+    "viewer": "remaining-series",
     "chains": {
       "7": "M"
     }

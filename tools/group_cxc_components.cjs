@@ -43,7 +43,7 @@ for (const record of db.records) {
       for(const [a,b] of step) if(!rename.has(a)) rename.set(a,b);
     }
     if(record.rnas?.length) {
-      const viewer=record.species==='C. elegans'?'elegans-series':record.species==='Human'?'human-series':['S. cerevisiae','S. pombe'].includes(record.species)?'yeast-series':'rna-network';
+      const viewer=['Chaetomium thermophilum','C. reinhardtii','L. tarentolae'].includes(record.species)?'remaining-series':record.species==='C. elegans'?'elegans-series':record.species==='Human'?'human-series':['S. cerevisiae','S. pombe'].includes(record.species)?'yeast-series':'rna-network';
       const rnaIds=new Set(record.rnas.flatMap(r=>r.chains.split(';').map(k=>k.trim())));
       const chains=Object.fromEntries([...rename].filter(([a,b])=>a!==b && rnaIds.has(a)));
       spec.rna_2d={viewer,chains};
