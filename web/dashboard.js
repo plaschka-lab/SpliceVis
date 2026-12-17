@@ -1874,14 +1874,17 @@ ${await scriptFor(record,"no_maps")}
       return `<h3>Unassigned Components (${items.length})</h3><div class="mini-list">${items.map(i=>`<div><strong>${esc(i.gene_name||i.molecule_name)}</strong> <span class="subtle">${esc(i.chains)} · ${esc(i.issue)}</span></div>`).join("")}</div>`;
     }
     function rnaDrawingUrl(pdbId){
-      const human=records.find(r=>r.pdb_id===pdbId)?.species==='Human';
-      return 'web/'+(human?'human-series':'rna-network')+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-drag2';
+      const species=records.find(r=>r.pdb_id===pdbId)?.species;
+      const yeast=['S. cerevisiae','S. pombe'];
+      const mixed=state.activeTab==='comparison'&&state.compareIds.some(p=>yeast.includes(records.find(r=>r.pdb_id===p)?.species));
+      const series=species==='Human'?(mixed?'yeast-series':'human-series'):yeast.includes(species)?'yeast-series':'rna-network';
+      return 'web/'+series+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-yeast';
     }
     function rna2dPanel(item,pdbId){
       const viewer=rnaDrawingUrl(pdbId);
       const linked=viewer+"&link="+encodeURIComponent(rnaTabToken);
       const links=[`<a href="${attr(linked)}" target="_blank" rel="noopener">Open network in a new tab ↗</a>`];
-      if(viewer.includes('human-series'))links.push(`<a href="web/rna-network.html?pdb=${attr(pdbId)}&amp;link=${attr(rnaTabToken)}" target="_blank" rel="noopener">Modelled bases only ↗</a>`);
+      if(viewer.includes('-series.html'))links.push(`<a href="web/rna-network.html?pdb=${attr(pdbId)}&amp;link=${attr(rnaTabToken)}" target="_blank" rel="noopener">Modelled bases only ↗</a>`);
       if(item.svg)links.push(`<a href="${attr(item.svg)}">Original SVG</a>`);
       if(item.png)links.push(`<a href="${attr(item.png)}">Original PNG</a>`);
       return `<section id="rnaDiagram" aria-label="RNA secondary structure" hidden><iframe class="rna-2d-viewer" data-src="${attr(viewer+'&embed=1')}" title="Interactive RNA secondary-structure viewer" loading="lazy"></iframe><div class="subtle">${links.join(" · ")}</div></section>`;
@@ -2273,7 +2276,7 @@ ${await scriptFor(record,"no_maps")}
         const r=selected.find(entry=>entry.pdb_id===id);
         return `<section data-window-pdb="${attr(id)}"><h3>${esc(id.toUpperCase())} · ${esc(r.state)} · ${esc(r.species)}</h3><div class="comparison-map"></div></section>`;
       });
-      return `<p class="comparison-note">Human networks share focus and display settings where available. Select a base to see its matching snRNA position in other human panels.</p><div id="comparisonCanvases" class="comparison-canvases maps-only">${windows.join('')}</div>`;
+      return `<p class="comparison-note">Human and yeast networks share focus and display settings where available. Select an snRNA base to mark its reference position in other panels of the same species.</p><div id="comparisonCanvases" class="comparison-canvases maps-only">${windows.join('')}</div>`;
     }
     function showComparisonMaps(enabled){
       const grid=document.getElementById('comparisonCanvases');
@@ -2299,7 +2302,13 @@ ${await scriptFor(record,"no_maps")}
         frame.src=rnaDrawingUrl(pdb)+'&embed=1&only2d='+(only?'1':'0');
         frame.onload=()=>{
           const peers=()=>[...grid.querySelectorAll('.comparison-map iframe')]
-            .filter(f=>f!==frame).map(f=>f.contentWindow?.rnaSeries).filter(Boolean);
+            .filter(f=>f!==frame).map(f=>{
+              const api=f.contentWindow?.rnaSeries;
+              const other=f.closest('[data-window-pdb]').dataset.windowPdb;
+              if(!api||records.find(r=>r.pdb_id===other)?.species===records.find(r=>r.pdb_id===pdb)?.species)return api;
+              // Share display controls across species without treating equal residue numbers as homologues.
+              return {...api,markPeer:()=>api.markPeer(null,null)};
+            }).filter(Boolean);
           frame.contentWindow.rnaSeries?.connect(peers);
         };
         slot.append(frame);
