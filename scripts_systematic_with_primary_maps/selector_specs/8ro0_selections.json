@@ -1062,5 +1062,9 @@
       "label_default_visible": ""
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "elegans-series",
+    "chains": {}
+  }
 }

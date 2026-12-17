@@ -1045,5 +1045,9 @@
       "label": "U6 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8c6j_vs_HUMAN_U6.modelled.html?viewer=chimerax"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {}
+  }
 }

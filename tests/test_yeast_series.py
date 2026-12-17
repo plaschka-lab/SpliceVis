@@ -38,3 +38,26 @@ class YeastSeries(unittest.TestCase):
                     if t == 'cWW' and x[4] != y[4]:
                         self.assertTrue(visible)
                         self.assertAlmostEqual((x[0]-y[0])**2 + (x[1]-y[1])**2, 4, places=4)
+
+    def test_elegans_register(self):
+        db = series('elegans')
+        worm = {k: v for k,v in db.items() if v.get('species') == 'C. elegans'}
+        self.assertEqual(set(worm), {'8ro0','8ro1'})
+        coordinates = {}
+        for pdb, row in worm.items():
+            net = json.loads((ROOT / f'web/rna-networks/{pdb}.json').read_text())
+            self.assertFalse(row['unusual'])
+            self.assertEqual(Counter((c['id'], seq, str(auth)+ins)
+                                     for c in net['chains'] for seq,auth,ins,*_ in c['nodes']),
+                             Counter((n[4], n[6], n[7]) for n in row['nodes'] if n[8]))
+            for v in row['nodes']:
+                if v[3].startswith('U'):
+                    if v[8]:
+                        self.assertEqual(v[5], int(v[7]))
+                    self.assertEqual(coordinates.setdefault((v[3],v[5]),v[:2]),v[:2])
+            for (i,j,t,show), pair in zip(row['edges'],net['pairs'],strict=True):
+                a,b = row['nodes'][i],row['nodes'][j]
+                self.assertEqual(pair, [[a[4],a[6]],[b[4],b[6]],t])
+                if t == 'cWW':
+                    self.assertTrue(show)
+                    self.assertAlmostEqual((a[0]-b[0])**2 + (a[1]-b[1])**2,4,places=4)

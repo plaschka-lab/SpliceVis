@@ -721,5 +721,12 @@
       "label": "U1 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/6n7r_vs_YEAST_U1.modelled.html?viewer=chimerax&chain_ids=systematic"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "yeast-series",
+    "chains": {
+      "R": "1",
+      "r": "M"
+    }
+  }
 }

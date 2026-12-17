@@ -119,6 +119,155 @@ def reset_structure_view(session, spec, bound_model=_UNBOUND_MODEL, *, clear_sel
     run(session, f"view {scope}")
 
 
+# Shared RNA 2D panel. Keep identical in the two self-contained ChimeraX templates.
+def _open_rna_panel(session, model, pdb, viewer, chains=None):
+    """Connect the existing atlas selection channel to one live atomic model."""
+    from uuid import uuid4
+    from chimerax.core.tools import ToolInstance
+    from chimerax.ui import MainToolWindow
+    from Qt.QtCore import QUrl, QUrlQuery
+    from Qt.QtWidgets import QVBoxLayout, QLabel, QPushButton
+    from Qt.QtWebEngineWidgets import QWebEngineView
+    from Qt.QtWebEngineCore import QWebEnginePage
+    from chimerax.atomic import Residues
+    from chimerax.geometry import Bounds
+    import numpy as np
+
+    if model is None or model.deleted:
+        session.logger.warning("This structure has been closed.")
+        return
+    for tool in session.tools.list():
+        if getattr(tool, "_sv_rna_model", None) is model:
+            tool.display(True)
+            return tool
+    if viewer not in {"human-series", "yeast-series", "rna-network", "elegans-series"}:
+        return
+    pdb = pdb.lower()
+    if len(pdb) != 4 or not pdb.isalnum():
+        return
+    token = uuid4().hex
+    filename = viewer + ".html"
+    folder = Path(__file__).resolve().parent
+    if folder.name == "selection_browser_scripts":
+        folder = folder.parent.parent / "web"
+    local = folder / filename
+    url = "https://plaschka-lab.github.io/SpliceVis/web/" + filename
+    if folder.name == "web" and local.is_file() and (folder / "rna-tab-link.js").is_file():
+        url = local.as_uri()
+    target = QUrl(url + "?pdb=" + pdb + "&link=" + token)
+    bridge = """
+    (() => {
+        if (!window.SpliceVisRnaTabLink) return false;
+        document.body.classList.add('embedded');
+        const args = new URLSearchParams(location.search);
+        const pdb = args.get('pdb'), token = args.get('link');
+        window.svHost = SpliceVisRnaTabLink.host({
+            token, current:()=>({pdb,active:true}),
+            focus: p => {
+                console.info(token + JSON.stringify([p.pdb_id,p.chain,p.auth_residues]));
+                return true;
+            }
+        });
+        return !!window.svHost;
+    })()
+    """
+
+    class MapPage(QWebEnginePage):
+        def valid(self, url):
+            query = QUrlQuery(url)
+            return (url.scheme() == target.scheme() and url.authority() == target.authority()
+                    and url.path() == target.path() and query.queryItemValue("pdb") == pdb
+                    and query.queryItemValue("link") == token)
+
+        def acceptNavigationRequest(self, url, kind, main):
+            return main and self.valid(url)
+
+        def javaScriptConsoleMessage(self, level, message, line, source):
+            if self.panel and message.startswith(token) and self.valid(self.url()):
+                try:
+                    self.panel.focus_bases(*json.loads(message[len(token):]))
+                except (ValueError, TypeError, RuntimeError) as error:
+                    self.panel.status.setText("Cannot focus these bases. " + str(error))
+
+    class RnaPanel(ToolInstance):
+        SESSION_SAVE = False
+
+        def __init__(self):
+            super().__init__(session, "RNA 2D · " + pdb.upper() + " #" + model.id_string)
+            self._sv_rna_model = model
+            self.tool_window = MainToolWindow(self)
+            layout = QVBoxLayout(self.tool_window.ui_area)
+            self.view = QWebEngineView()
+            page = MapPage(self.view)
+            page.panel = self
+            self.view.setPage(page)
+            self.view.setMinimumSize(360, 370)
+            self.status = QLabel("Loading RNA network…")
+            self.status.setWordWrap(True)
+            self.status.setMinimumHeight(20)
+            self.retry = QPushButton("Reload RNA network")
+            self.retry.clicked.connect(lambda *_: self.view.load(target))
+            self.retry.hide()
+            layout.addWidget(self.view, 1)
+            layout.addWidget(self.status)
+            layout.addWidget(self.retry)
+            self.tool_window.manage(placement=None)
+            self.tool_window.ui_area.window().resize(750, 650)
+            self.view.loadFinished.connect(self.loaded)
+            self.view.load(target)
+            self.handler = session.triggers.add_handler("remove models", self.removed)
+
+        def removed(self, trigger, removed):
+            if model in removed:
+                self.delete()
+
+        def delete(self):
+            self.handler.remove()
+            self.view.page().panel = None
+            self.view.stop()
+            super().delete()
+
+        def loaded(self, ok):
+            if ok:
+                self.view.page().runJavaScript(bridge, self.connected)
+            else:
+                self.connected(False)
+
+        def connected(self, ok):
+            self.retry.setVisible(not ok)
+            self.status.setText("Click a base or drag a range to focus in ChimeraX." if ok else
+                                "RNA network unavailable. Check your connection and retry.")
+
+        def focus_bases(self, entry, chain, numbers):
+            if (model.deleted or entry != pdb or not isinstance(chain, str)
+                    or not isinstance(numbers, list) or not 1 <= len(numbers) <= 10000
+                    or not all(type(i) is int for i in numbers)):
+                return
+            chain = (chains or {}).get(chain, chain)
+            wanted = set(numbers)
+            matches = [r for r in model.residues if r.chain_id == chain
+                       and r.number in wanted and r.polymer_type == r.PT_NUCLEIC]
+            if not matches:
+                self.status.setText("No matching RNA coordinates in this model.")
+                return
+            atoms = Residues(matches).atoms
+            xyz = atoms.scene_coords
+            lo, hi = xyz.min(axis=0), xyz.max(axis=0)
+            center, half = (lo + hi) / 2, np.maximum((hi - lo) / 2, 8.)
+            model.display = True
+            model.atoms.selected = False
+            atoms.selected = True
+            view = session.main_view
+            view.clip_planes.clear()
+            view.view_all(Bounds(center - half, center + half), pad=.15)
+            view.center_of_rotation = center
+            count = "1 base selected" if len(matches) == len(wanted) == 1 else f"{len(matches)} of {len(wanted)} bases selected"
+            self.status.setText(f"#{model.id_string} /{chain} · {count}")
+
+    return RnaPanel()
+# End shared RNA 2D panel
+
+
 def open_selection_browser(session, spec_path: str) -> None:
     with open(spec_path, "r", encoding="utf-8") as handle:
         spec = json.load(handle)
@@ -206,6 +355,13 @@ def open_selection_browser(session, spec_path: str) -> None:
                         action.triggered.connect(lambda _, url=page["url"]: self._open_alignment(url))
                     button.setMenu(menu)
                 heading.addWidget(button)
+            panel = spec.get("rna_2d")
+            if panel:
+                self.rna_button = QPushButton("RNA 2D", parent)
+                self.rna_button.setToolTip("Open the RNA network and focus bases in this model")
+                self.rna_button.clicked.connect(lambda *_: _open_rna_panel(
+                    self.session, self.bound_model, spec["pdb_id"], panel["viewer"], panel["chains"]))
+                heading.addWidget(self.rna_button)
             layout.addLayout(heading)
             presets = QHBoxLayout()
             presets.addWidget(QLabel("Ribbons", parent))
@@ -481,7 +637,7 @@ def open_selection_browser(session, spec_path: str) -> None:
     session.logger.info(f"Opened spliceosome named selection browser with {len(selectors)} entries.")
 
 # Embedded named-selection specification for remote execution from GitHub.
-_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"3cw1\",\"structure_model_id\":\"301.1\",\"structure_group_id\":\"301\",\"selectors\":[{\"name\":\"sv_3cw1_protein_0\",\"atomspec\":\"#301.1/6,7,8,K\",\"label\":\"SNRNP70\",\"color\":\"#8C3D78\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_1\",\"atomspec\":\"#301.1/0,9,L,l\",\"label\":\"SNRPC\",\"color\":\"#D7A3CF\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_2\",\"atomspec\":\"#301.1/A,H,I,J\",\"label\":\"U1:SNRPB\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_3\",\"atomspec\":\"#301.1/B,M,N,O\",\"label\":\"U1:SNRPD1\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_4\",\"atomspec\":\"#301.1/C,P,Q,R\",\"label\":\"U1:SNRPD2\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_5\",\"atomspec\":\"#301.1/D,S,T,U\",\"label\":\"U1:SNRPD3\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_6\",\"atomspec\":\"#301.1/E,W,X,Y\",\"label\":\"U1:SNRPE\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_7\",\"atomspec\":\"#301.1/1,2,F,Z\",\"label\":\"U1:SNRPF\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_8\",\"atomspec\":\"#301.1/3,4,5,G\",\"label\":\"U1:SNRPG\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_rna_0\",\"atomspec\":\"#301.1/V,v,w,x\",\"label\":\"Whole U1 snRNA\",\"color\":\"#D46BB8\",\"group\":\"U1 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_3CW1_U1_Sm_ring\",\"label\":\"U1 Sm ring\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U1 Sm ring\",\"atomspec\":\"#301.1/1,2,3,4,5,A,B,C,D,E,F,G,H,I,J,M,N,O,P,Q,R,S,T,U,W,X,Y,Z\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"pdb_3CW1_U1_snRNP\",\"label\":\"U1 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U1 snRNP\",\"atomspec\":\"#301.1/0,6,7,8,9,K,L,V,l,v,w,x\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"U1_snRNP_3CW1_U1_5_5SS_recognition\",\"label\":\"U1 snRNA 5' splice-site recognition region\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA 5' splice-site recognition region: residues 1-10; 201-210; 401-410; 601-610, review-region, medium confidence\",\"atomspec\":\"#301.1/V:1-10|#301.1/v:201-210|#301.1/w:401-410|#301.1/x:601-610\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U1_5prime_5SS_recognition\",\"color\":\"#B66AAE\",\"label_model_id\":\"301.2.1.1\",\"label_category_model_id\":\"301.2.1\",\"label_group_model_id\":\"301.2\",\"label_default_visible\":\"true\"},{\"name\":\"U1_snRNP_3CW1_U1_SL1\",\"label\":\"U1 snRNA stem-loop 1\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA stem-loop 1: residues 11-45; 211-245; 411-445; 611-645, review-region, low confidence\",\"atomspec\":\"#301.1/V:11-45|#301.1/v:211-245|#301.1/w:411-445|#301.1/x:611-645\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U1_SL1\",\"color\":\"#BF72B7\",\"label_model_id\":\"301.2.2.1\",\"label_category_model_id\":\"301.2.2\",\"label_group_model_id\":\"301.2\",\"label_default_visible\":\"\"},{\"name\":\"U1_snRNP_3CW1_U1_SL2\",\"label\":\"U1 snRNA stem-loop 2\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA stem-loop 2: residues 246,247,248,249,250,251,252,253,254,255,256,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321; 446,447,448,449,450,451,452,453,454,455,456,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521; 46,47,48,49,50,51,52,53,54,55,56,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121; 646,647,648,649,650,651,652,653,654,655,656,683,684,685,686,687,688,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721, review-region, low confidence\",\"atomspec\":\"#301.1/V:46,47,48,49,50,51,52,53,54,55,56,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121|#301.1/v:246,247,248,249,250,251,252,253,254,255,256,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321|#301.1/w:446,447,448,449,450,451,452,453,454,455,456,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521|#301.1/x:646,647,648,649,650,651,652,653,654,655,656,683,684,685,686,687,688,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U1_SL2\",\"color\":\"#AD62A6\",\"label_model_id\":\"301.2.2.2\",\"label_category_model_id\":\"301.2.2\",\"label_group_model_id\":\"301.2\",\"label_default_visible\":\"\"}],\"alignments\":[{\"label\":\"U1 snRNA\",\"url\":\"https://plaschka-lab.github.io/SpliceVis/rna_references/3cw1_vs_HUMAN_U1.modelled.html?viewer=chimerax\"}]}"
+_EMBEDDED_SPEC_JSON = "{\"pdb_id\":\"3cw1\",\"structure_model_id\":\"301.1\",\"structure_group_id\":\"301\",\"selectors\":[{\"name\":\"sv_3cw1_protein_0\",\"atomspec\":\"#301.1/6,7,8,K\",\"label\":\"SNRNP70\",\"color\":\"#8C3D78\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_1\",\"atomspec\":\"#301.1/0,9,L,l\",\"label\":\"SNRPC\",\"color\":\"#D7A3CF\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_2\",\"atomspec\":\"#301.1/A,H,I,J\",\"label\":\"U1:SNRPB\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_3\",\"atomspec\":\"#301.1/B,M,N,O\",\"label\":\"U1:SNRPD1\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_4\",\"atomspec\":\"#301.1/C,P,Q,R\",\"label\":\"U1:SNRPD2\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_5\",\"atomspec\":\"#301.1/D,S,T,U\",\"label\":\"U1:SNRPD3\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_6\",\"atomspec\":\"#301.1/E,W,X,Y\",\"label\":\"U1:SNRPE\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_7\",\"atomspec\":\"#301.1/1,2,F,Z\",\"label\":\"U1:SNRPF\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_protein_8\",\"atomspec\":\"#301.1/3,4,5,G\",\"label\":\"U1:SNRPG\",\"color\":\"#EAD7E8\",\"group\":\"U1 snRNP\",\"family\":\"Proteins\",\"kind\":\"viewer_component\"},{\"name\":\"sv_3cw1_rna_0\",\"atomspec\":\"#301.1/V,v,w,x\",\"label\":\"Whole U1 snRNA\",\"color\":\"#D46BB8\",\"group\":\"U1 snRNA\",\"family\":\"RNA\",\"kind\":\"viewer_component\"},{\"name\":\"pdb_3CW1_U1_Sm_ring\",\"label\":\"U1 Sm ring\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U1 Sm ring\",\"atomspec\":\"#301.1/1,2,3,4,5,A,B,C,D,E,F,G,H,I,J,M,N,O,P,Q,R,S,T,U,W,X,Y,Z\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"pdb_3CW1_U1_snRNP\",\"label\":\"U1 snRNP\",\"category\":\"subcomplex\",\"section\":\"Named selections for subcomplexes using original deposited chain IDs.\",\"comment\":\"U1 snRNP\",\"atomspec\":\"#301.1/0,6,7,8,9,K,L,V,l,v,w,x\",\"family\":\"Named groups\",\"group\":\"U1 snRNP groups\",\"group_key\":\"\",\"kind\":\"subcomplex\",\"feature\":\"\",\"color\":\"#B66AAE\"},{\"name\":\"U1_snRNP_3CW1_U1_5_5SS_recognition\",\"label\":\"U1 snRNA 5' splice-site recognition region\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA 5' splice-site recognition region: residues 1-10; 201-210; 401-410; 601-610, review-region, medium confidence\",\"atomspec\":\"#301.1/V:1-10|#301.1/v:201-210|#301.1/w:401-410|#301.1/x:601-610\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"snRNA_pre_mRNA_regions\",\"kind\":\"rna_feature\",\"feature\":\"U1_5prime_5SS_recognition\",\"color\":\"#B66AAE\",\"label_model_id\":\"301.2.1.1\",\"label_category_model_id\":\"301.2.1\",\"label_group_model_id\":\"301.2\",\"label_default_visible\":\"true\"},{\"name\":\"U1_snRNP_3CW1_U1_SL1\",\"label\":\"U1 snRNA stem-loop 1\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA stem-loop 1: residues 11-45; 211-245; 411-445; 611-645, review-region, low confidence\",\"atomspec\":\"#301.1/V:11-45|#301.1/v:211-245|#301.1/w:411-445|#301.1/x:611-645\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U1_SL1\",\"color\":\"#BF72B7\",\"label_model_id\":\"301.2.2.1\",\"label_category_model_id\":\"301.2.2\",\"label_group_model_id\":\"301.2\",\"label_default_visible\":\"\"},{\"name\":\"U1_snRNP_3CW1_U1_SL2\",\"label\":\"U1 snRNA stem-loop 2\",\"category\":\"snRNA feature\",\"section\":\"Named selections for resolved snRNA functional regions.\",\"comment\":\"U1 snRNA stem-loop 2: residues 246,247,248,249,250,251,252,253,254,255,256,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321; 446,447,448,449,450,451,452,453,454,455,456,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521; 46,47,48,49,50,51,52,53,54,55,56,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121; 646,647,648,649,650,651,652,653,654,655,656,683,684,685,686,687,688,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721, review-region, low confidence\",\"atomspec\":\"#301.1/V:46,47,48,49,50,51,52,53,54,55,56,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121|#301.1/v:246,247,248,249,250,251,252,253,254,255,256,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321|#301.1/w:446,447,448,449,450,451,452,453,454,455,456,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521|#301.1/x:646,647,648,649,650,651,652,653,654,655,656,683,684,685,686,687,688,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721\",\"family\":\"RNA\",\"group\":\"U1 snRNA\",\"group_key\":\"internal_stem_loops\",\"kind\":\"rna_feature\",\"feature\":\"U1_SL2\",\"color\":\"#AD62A6\",\"label_model_id\":\"301.2.2.2\",\"label_category_model_id\":\"301.2.2\",\"label_group_model_id\":\"301.2\",\"label_default_visible\":\"\"}],\"alignments\":[{\"label\":\"U1 snRNA\",\"url\":\"https://plaschka-lab.github.io/SpliceVis/rna_references/3cw1_vs_HUMAN_U1.modelled.html?viewer=chimerax\"}],\"rna_2d\":{\"viewer\":\"human-series\",\"chains\":{}}}"
 _EMBEDDED_SPEC = json.loads(_EMBEDDED_SPEC_JSON)
 
 import os as _os

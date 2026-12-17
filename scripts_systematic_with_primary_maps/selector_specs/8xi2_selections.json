@@ -963,5 +963,15 @@
       "label_default_visible": ""
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "rna-network",
+    "chains": {
+      "3": "I",
+      "5": "M",
+      "B": "5",
+      "F": "6",
+      "H": "2"
+    }
+  }
 }

@@ -27,7 +27,19 @@ class EmbeddedBrowserTests(unittest.TestCase):
                     expected_pages.update(a["alignment_html"] for a in record["snrna_alignments"] if a.get("alignment_html"))
                     payload = next(n.value.value for n in tree.body if isinstance(n, ast.Assign)
                                    and getattr(n.targets[0], 'id', '') == '_EMBEDDED_SPEC_JSON')
-                    pages = json.loads(payload)["alignments"]
+                    spec = json.loads(payload)
+                    pages = spec["alignments"]
+                    network = ROOT / "web/rna-networks" / (pdb + ".json")
+                    self.assertEqual("rna_2d" in spec, network.is_file())
+                    if network.is_file():
+                        self.assertIn('QPushButton("RNA 2D", parent)', text)
+                        panel = spec["rna_2d"]
+                        if record["species"] == "C. elegans":
+                            self.assertEqual(panel["viewer"], "elegans-series")
+                        self.assertTrue((ROOT / "web" / (panel["viewer"] + ".html")).is_file())
+                        self.assertTrue(set(panel["chains"]) <= {k.strip() for r in record["rnas"] for k in r["chains"].split(";")})
+                        if not folder.startswith("scripts_systematic"):
+                            self.assertEqual(panel["chains"], {})
                     found = []
                     for page in pages:
                         url = urlsplit(page["url"])
@@ -47,3 +59,9 @@ class EmbeddedBrowserTests(unittest.TestCase):
                     self.assertIn('open_selection_browser(session, _spec_path)', text)
                     count += 1
         self.assertGreater(count, 500)
+
+    def test_rna_panel_matches_scene_export(self):
+        def panel(path):
+            src = (ROOT / path).read_text()
+            return src[src.index("def _open_rna_panel("):src.index("# End shared RNA 2D panel")]
+        self.assertEqual(panel("scripts/named_selection_browser.py"), panel("web/comparison-scene.py"))

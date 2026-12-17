@@ -559,5 +559,14 @@
       "label": "U1 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/3cw1_vs_HUMAN_U1.modelled.html?viewer=chimerax&chain_ids=systematic"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {
+      "V": "1R1",
+      "v": "1R2",
+      "w": "1R3",
+      "x": "1R4"
+    }
+  }
 }

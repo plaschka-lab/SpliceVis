@@ -704,5 +704,9 @@
       "label_default_visible": ""
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "yeast-series",
+    "chains": {}
+  }
 }

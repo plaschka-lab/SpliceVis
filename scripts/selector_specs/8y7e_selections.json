@@ -304,5 +304,9 @@
       "label": "U12 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8y7e_vs_HUMAN_U12.modelled.html?viewer=chimerax"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {}
+  }
 }

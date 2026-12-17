@@ -254,5 +254,9 @@
       "label": "U2 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/6y53_vs_HUMAN_U2.modelled.html?viewer=chimerax"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {}
+  }
 }

@@ -1531,5 +1531,13 @@
       "label": "U6 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8qzs_vs_HUMAN_U6.modelled.html?viewer=chimerax&chain_ids=systematic"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {
+      "Z": "MA",
+      "z1": "MB",
+      "z2": "MC"
+    }
+  }
 }

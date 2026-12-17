@@ -573,5 +573,9 @@
       "label": "U5 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8q91_vs_HUMAN_U5.modelled.html?viewer=chimerax&chain_ids=systematic"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {}
+  }
 }

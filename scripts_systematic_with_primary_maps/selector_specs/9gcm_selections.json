@@ -250,5 +250,11 @@
       "color": "#9CA3AF"
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {
+      "A": "11"
+    }
+  }
 }

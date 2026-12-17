@@ -1079,5 +1079,14 @@
       "label": "U6 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/3jcm_vs_YEAST_U6.modelled.html?viewer=chimerax&chain_ids=systematic"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "yeast-series",
+    "chains": {
+      "C": "M",
+      "D": "6",
+      "E": "4",
+      "F": "5"
+    }
+  }
 }

@@ -618,5 +618,18 @@
       "label": "U1 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/4pjo_vs_HUMAN_U1.modelled.html?viewer=chimerax&chain_ids=systematic"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {
+      "1": "1R1",
+      "2": "1R2",
+      "3": "1R3",
+      "4": "1R4",
+      "X": "MA",
+      "Y": "MB",
+      "x": "MC",
+      "y": "MD"
+    }
+  }
 }

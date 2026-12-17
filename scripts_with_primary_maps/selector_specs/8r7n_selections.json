@@ -195,5 +195,9 @@
       "label_default_visible": "true"
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {}
+  }
 }

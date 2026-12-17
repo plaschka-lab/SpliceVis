@@ -1049,5 +1049,15 @@
       "label_default_visible": ""
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "yeast-series",
+    "chains": {
+      "C": "5",
+      "N": "6",
+      "O": "MA",
+      "P": "2",
+      "Q": "MB"
+    }
+  }
 }

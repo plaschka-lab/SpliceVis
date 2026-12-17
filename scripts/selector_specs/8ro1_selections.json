@@ -784,5 +784,9 @@
       "color": "#E33A55"
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "elegans-series",
+    "chains": {}
+  }
 }

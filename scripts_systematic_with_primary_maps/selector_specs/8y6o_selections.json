@@ -1188,5 +1188,15 @@
       "label": "U6atac snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/8y6o_vs_HUMAN_U6atac.modelled.html?viewer=chimerax&chain_ids=systematic"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {
+      "A": "M",
+      "B": "5",
+      "J": "4AT",
+      "K": "6AT",
+      "P": "11"
+    }
+  }
 }

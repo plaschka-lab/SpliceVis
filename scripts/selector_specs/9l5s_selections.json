@@ -654,5 +654,9 @@
       "color": "#E33A55"
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "rna-network",
+    "chains": {}
+  }
 }

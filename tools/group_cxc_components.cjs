@@ -42,6 +42,12 @@ for (const record of db.records) {
       for(const [old,current] of rename) if(step.has(current)) rename.set(old,step.get(current));
       for(const [a,b] of step) if(!rename.has(a)) rename.set(a,b);
     }
+    if(record.rnas?.length) {
+      const viewer=record.species==='C. elegans'?'elegans-series':record.species==='Human'?'human-series':['S. cerevisiae','S. pombe'].includes(record.species)?'yeast-series':'rna-network';
+      const rnaIds=new Set(record.rnas.flatMap(r=>r.chains.split(';').map(k=>k.trim())));
+      const chains=Object.fromEntries([...rename].filter(([a,b])=>a!==b && rnaIds.has(a)));
+      spec.rna_2d={viewer,chains};
+    } else delete spec.rna_2d;
     const parents = new Map(), rows=[], commands=[];
     for(const c of groups.filter(c=>c.kind==='protein'||c.wholeRna)) {
       const chains=[...new Set(c.queries.map(q=>rename.get(q.auth_asym_id)||q.auth_asym_id))];

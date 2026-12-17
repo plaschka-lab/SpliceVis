@@ -1310,7 +1310,8 @@ ${await scriptFor(record,"no_maps")}
       try{
         const scene=SpliceVisSingleExport.scene(instance,record,SpliceVisInteractions.snapshot(instance));
         scene.entries[0].components=SpliceVisComparisonExport.components(record,proteinLookup);
-        const response=await fetch('web/comparison-scene.py?v=20261211-cartoon-presets');
+        addRnaViewers(scene);
+        const response=await fetch('web/comparison-scene.py?v=20261217-rna2d');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(viewer!==currentMolstarViewerElement()||record.pdb_id!==state.selected)return;
@@ -1873,12 +1874,20 @@ ${await scriptFor(record,"no_maps")}
       if(!items.length) return `<h3>Unassigned Components</h3><div class="subtle">No unresolved components in the generated audit.</div>`;
       return `<h3>Unassigned Components (${items.length})</h3><div class="mini-list">${items.map(i=>`<div><strong>${esc(i.gene_name||i.molecule_name)}</strong> <span class="subtle">${esc(i.chains)} · ${esc(i.issue)}</span></div>`).join("")}</div>`;
     }
-    function rnaDrawingUrl(pdbId){
+    function addRnaViewers(scene){
+      for(const entry of scene.entries){
+        if(records.find(r=>r.pdb_id===entry.pdb_id)?.rnas?.length)
+          entry.rna_viewer=rnaViewerName(entry.pdb_id);
+      }
+    }
+    function rnaViewerName(pdbId){
       const species=records.find(r=>r.pdb_id===pdbId)?.species;
       const yeast=['S. cerevisiae','S. pombe'];
       const mixed=state.activeTab==='comparison'&&state.compareIds.some(p=>yeast.includes(records.find(r=>r.pdb_id===p)?.species));
-      const series=species==='Human'?(mixed?'yeast-series':'human-series'):yeast.includes(species)?'yeast-series':'rna-network';
-      return 'web/'+series+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-yeast';
+      return species==='C. elegans'?'elegans-series':species==='Human'?(mixed?'yeast-series':'human-series'):yeast.includes(species)?'yeast-series':'rna-network';
+    }
+    function rnaDrawingUrl(pdbId){
+      return 'web/'+rnaViewerName(pdbId)+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-elegans';
     }
     function rna2dPanel(item,pdbId){
       const viewer=rnaDrawingUrl(pdbId);
@@ -2213,7 +2222,8 @@ ${await scriptFor(record,"no_maps")}
         for(const entry of scene.entries)entry.components=SpliceVisComparisonExport.components(records.find(r=>r.pdb_id===entry.pdb_id),proteinLookup);
         const order=comparison3d.mode==='side'?comparisonWindowIds(comparison3dRecords()):comparison3dRecords().map(r=>r.pdb_id);
         scene.entries.sort((a,b)=>order.indexOf(a.pdb_id)-order.indexOf(b.pdb_id));
-        const response=await fetch('web/comparison-scene.py?v=20261211-cartoon-presets');
+        addRnaViewers(scene);
+        const response=await fetch('web/comparison-scene.py?v=20261217-rna2d');
         if(!response.ok)throw new Error('Could not load the ChimeraX export template.');
         const script=SpliceVisComparisonExport.script(scene,await response.text());
         if(controller!==comparison3d.controller)return;

@@ -240,5 +240,9 @@
       "label": "U1 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/4pjo_vs_HUMAN_U1.modelled.html?viewer=chimerax"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {}
+  }
 }

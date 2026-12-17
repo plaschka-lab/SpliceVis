@@ -1339,5 +1339,16 @@
       "label_default_visible": "true"
     }
   ],
-  "alignments": []
+  "alignments": [],
+  "rna_2d": {
+    "viewer": "rna-network",
+    "chains": {
+      "LE": "SLE",
+      "LO": "SLO",
+      "N2": "2",
+      "N5": "5",
+      "N6": "6",
+      "RN": "M"
+    }
+  }
 }

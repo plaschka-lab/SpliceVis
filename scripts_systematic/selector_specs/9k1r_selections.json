@@ -537,5 +537,12 @@
       "label": "U2 snRNA",
       "url": "https://plaschka-lab.github.io/SpliceVis/rna_references/9k1r_vs_HUMAN_U2.modelled.html?viewer=chimerax&chain_ids=systematic"
     }
-  ]
+  ],
+  "rna_2d": {
+    "viewer": "human-series",
+    "chains": {
+      "G": "I",
+      "H": "2"
+    }
+  }
 }
