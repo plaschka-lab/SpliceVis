@@ -84,8 +84,10 @@ scale matches the nucleotide cells.
 Selection outlines preserve
 the component colours. Display options can hide or isolate a selection, restore all
 components and toggle depth cue. Ordinary scrolling over the embedded atlas viewer
-moves the page; Alt-scroll or the zoom buttons zoom the structure. The focused
-viewer retains ordinary wheel zoom.
+moves the page. To zoom the structure, hold **⌥ Option** on Mac or **Alt** on
+other keyboards while scrolling, pinch on the trackpad, or use the + and −
+buttons. The standalone, comparison and proximity viewers also accept ordinary
+scrolling to zoom.
 
 Proximity search offers **Whole protein** or a required integer residue range.
 Only indexed modelled heavy-atom coordinates are searched. Unresolved regions and

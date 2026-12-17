@@ -32,6 +32,9 @@ details{margin-top:10px}summary{font-weight:600}details p{margin-top:7px;max-wid
 svg{touch-action:none;user-select:none}
 [data-repeat]{cursor:pointer}
 [data-node].range circle,[data-node].peer circle,[data-node].peer path{stroke:#972ba4;stroke-width:3}
+[data-node].range circle{fill:#fff0a5;stroke:#8423a0;stroke-width:4}
+[data-node].range text{fill:#161122}
+#info.dragging{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tip{position:fixed;z-index:5;pointer-events:none;max-width:min(330px,90vw);border:1px solid #c1d1df;background:#fff;padding:6px;border-radius:6px;font-size:12px}
 #focus{max-width:min(250px,90vw)}
 </style>
@@ -259,5 +262,5 @@ document.addEventListener('click',ev=>{
 });
 render()
 </script>
-<script src="rna-tab-link.js"></script>
-<script src="human-series-link.js?v=20261217-human1"></script></html>
+<script src="rna-pointer.js?v=1"></script><script src="rna-tab-link.js"></script>
+<script src="human-series-link.js?v=20261217-drag2"></script></html>

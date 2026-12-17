@@ -82,7 +82,7 @@
     coordinateSource(reference,offline);coordinateSource(mobile,offline);
     if(!Array.isArray(options.referenceProbes)||options.referenceProbes.length<3||!Array.isArray(options.mobileProbes)||options.mobileProbes.length<3)throw new Error('Coordinate-version checks are unavailable for this alignment.');
     if(signal?.aborted)throw abortError();
-    const instances=[],listeners=[];
+    const instances=[],listeners=[],zoomCleanups=[];
     const elements=overlay?[leftElement]:entries.map(x=>x.element),visibility=elements.map(element=>element.style.visibility);
     elements.forEach(element=>element.style.visibility='hidden');
     const raf=runtime.requestAnimationFrame||root.requestAnimationFrame.bind(root),caf=runtime.cancelAnimationFrame||root.cancelAnimationFrame.bind(root);
@@ -96,6 +96,7 @@
       if(frame!==null)caf(frame);
       signal?.removeEventListener('abort',dispose);
       listeners.forEach(([element,name,fn])=>element.removeEventListener(name,fn));
+      zoomCleanups.forEach(remove=>remove());
       for(const instance of instances)instance.plugin?.dispose();
       elements.forEach(element=>element.replaceChildren());
       elements.forEach((element,index)=>element.style.visibility=visibility[index]);
@@ -280,6 +281,10 @@
         }
       })());guard();
       if(!overlay){synchronize(0);elements.forEach((element,index)=>{const activate=()=>active=index;element.addEventListener('pointerdown',activate);element.addEventListener('wheel',activate,{passive:true});listeners.push([element,'pointerdown',activate],[element,'wheel',activate]);});}
+      elements.forEach((element,index)=>{
+        const remove=root.SpliceVisInteractions?.bindZoom(element,instances[index],{onZoom:()=>active=index});
+        if(remove)zoomCleanups.push(remove);
+      });
       remember();frame=raf(tick);
       elements.forEach((element,index)=>element.style.visibility=visibility[index]);
       onStatus(overlay?'Aligned overlay. The second structure is semi-transparent.':'Aligned models ready. Rotate or zoom any view.');

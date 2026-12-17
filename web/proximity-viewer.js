@@ -34,6 +34,7 @@
       element.className='proximity-instance';host.replaceChildren(element);
       const source=SpliceVisComparisonViewer.coordinateSource(hit.record,offline);
       const options={customData:{url:source.url,format:'cif',binary:!offline},hideControls:true,hideStructure:['water'],bgColor:{r:255,g:255,b:255},subscribeEvents:false,lighting:'flat'};
+      SpliceVisInteractions.bindZoom(element,instance,{signal:abort.signal});
       const ready=SpliceVisViewer.load(instance,element,options,abort.signal);
       return {id:hit.pdb_id,instance,abort,ready,queue:Promise.resolve()};
     }

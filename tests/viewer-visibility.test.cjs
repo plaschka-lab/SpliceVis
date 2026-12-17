@@ -27,7 +27,7 @@ function setup(){
       body:{classList:{remove(){},add(name){width=name==='mobile-pane-detail'?600:0;}}}},
     ResizeObserver:class{constructor(fn){observer=this;this.fn=fn;}observe(t){this.target=t;}disconnect(){calls.push('disconnect');}},
     refreshMolstarVisibilityControls:()=>{},renderMolstarFeatureButtons:()=>calls.push('buttons'),
-    applyMolstarIllustrativeStyle:async()=>{},applyMolstarColors:async()=>{},SpliceVisInteractions:{setDepthCue(){}},
+    applyMolstarIllustrativeStyle:async()=>{},applyMolstarColors:async()=>{},SpliceVisInteractions:{setDepthCue(){},bindZoom(){}},
     PDBeMolstarPlugin:class{constructor(){calls.push('construct');this.plugin={dispose:()=>calls.push('dispose')};}},
     SpliceVisViewer:{load:async()=>calls.push('load')},waitForMolstarComponent:async()=>{},esc:v=>v
   });

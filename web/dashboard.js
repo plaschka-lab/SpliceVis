@@ -1219,7 +1219,7 @@ ${await scriptFor(record,"no_maps")}
       const sidebar = features || legendBlock ? `<aside class="molstar-selection-sidebar"><div class="molstar-selection-tabs" role="tablist" aria-label="Model components">${[["rna","RNA elements",hasFeatures],["protein","Proteins",hasLegend]].filter(x=>x[2]).map(([id,label],index)=>`<button class="molstar-selection-tab ${index===0?'active':''}" type="button" role="tab" id="selection-tab-${id}" aria-controls="selection-${id}" aria-selected="${index===0}" tabindex="${index===0?'0':'-1'}" data-selection-tab="${id}" onclick="switchMolstarSelectionTab('${id}')" onkeydown="selectionTabKey(event,this)">${label}</button>`).join('')}</div><div class="molstar-protein-selection"><span id="molstarProteinCount" role="status" aria-live="polite">No components selected</span><button type="button" id="molstarProteinClear" title="Clear protein and RNA checkboxes; visibility and transparency stay unchanged" disabled onclick="clearMolstarFeature(false)">Clear selection</button></div>${features}${legendBlock}</aside>` : "";
       const diagram=r.rnas?.length ? rna2dPanel(r.rna_2d||{},r.pdb_id) : "";
       const diagramToggle=diagram ? `<button id="rnaDiagramToggle" class="rna-diagram-toggle" type="button" aria-controls="rnaDiagram" aria-expanded="false" onclick="setRnaDiagramOpen(this.getAttribute('aria-expanded')==='false')"><span class="rna-diagram-wide-label">Show RNA secondary structure alongside 3D</span><span class="rna-diagram-narrow-label">Show RNA secondary structure</span><span class="rna-diagram-close-label">Hide RNA secondary structure</span></button>` : "";
-      return `<div class="molstar-panel">${diagramToggle}<div class="molstar-workbench"><div class="molstar-viewer" id="molstarViewer" aria-label="3D structure viewer" tabindex="0" aria-describedby="molstarGestureHint"></div>${diagram}${sidebar}<div class="molstar-toolbar"><span id="molstarGestureHint" class="subtle">${state.panelOnly?'Drag to rotate · scroll to zoom':'Drag to rotate · Alt + scroll to zoom'}</span><button type="button" onclick="zoomMolstar(.8)" aria-label="Zoom in">+</button><button type="button" onclick="zoomMolstar(1.25)" aria-label="Zoom out">−</button><button type="button" onclick="clearMolstarFeature()" title="Reset the camera and clear selection; use Show all to restore hidden or faded components">Reset view</button><div class="viewer-display" role="group" aria-label="Display controls"><div class="viewer-display-actions"><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('highlight')">Highlight selected</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('hide')">Hide selection</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('showOnly')">Show only selection</button><button type="button" onclick="changeMolstarVisibility('showAll')" title="Restore full visibility and opacity without clearing checkboxes">Show all</button><button type="button" onclick="exportSingleChimeraX(this)">Export to ChimeraX</button></div><label><input id="molstarDepthCue" type="checkbox" ${state.depthCue?'checked':''} disabled onchange="setMolstarDepthCue(this)">Depth cue (fade distant parts)</label></div><span class="molstar-status" id="molstarStatus" role="status" aria-live="polite">${count ? `${count} chain-color selections are applied automatically.` : "No chain-color selections are available for this entry."}</span></div></div>${rnaAlignmentPanel(r)}${snrnaAlignmentControl(r)}</div>`;
+      return `<div class="molstar-panel">${diagramToggle}<div class="molstar-workbench"><div class="molstar-viewer" id="molstarViewer" aria-label="3D structure viewer" tabindex="0" aria-describedby="molstarGestureHint"></div>${diagram}${sidebar}<div class="molstar-toolbar"><span id="molstarGestureHint" class="subtle">${SpliceVisInteractions.zoomHint(state.panelOnly)}</span><button type="button" onclick="zoomMolstar(.8)" aria-label="Zoom in">+</button><button type="button" onclick="zoomMolstar(1.25)" aria-label="Zoom out">−</button><button type="button" onclick="clearMolstarFeature()" title="Reset the camera and clear selection; use Show all to restore hidden or faded components">Reset view</button><div class="viewer-display" role="group" aria-label="Display controls"><div class="viewer-display-actions"><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('highlight')">Highlight selected</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('hide')">Hide selection</button><button type="button" data-requires-selection disabled onclick="changeMolstarVisibility('showOnly')">Show only selection</button><button type="button" onclick="changeMolstarVisibility('showAll')" title="Restore full visibility and opacity without clearing checkboxes">Show all</button><button type="button" onclick="exportSingleChimeraX(this)">Export to ChimeraX</button></div><label><input id="molstarDepthCue" type="checkbox" ${state.depthCue?'checked':''} disabled onchange="setMolstarDepthCue(this)">Depth cue (fade distant parts)</label></div><span class="molstar-status" id="molstarStatus" role="status" aria-live="polite">${count ? `${count} chain-color selections are applied automatically.` : "No chain-color selections are available for this entry."}</span></div></div>${rnaAlignmentPanel(r)}${snrnaAlignmentControl(r)}</div>`;
     }
     function setRnaDiagramOpen(open,fromAnnotations=false,shortcut=null){
       const diagram=document.getElementById("rnaDiagram");
@@ -1359,10 +1359,6 @@ ${await scriptFor(record,"no_maps")}
         const liveTarget = document.getElementById("molstarViewer");
         if(liveTarget !== target || !molstarTargetIsVisible(liveTarget)) return;
         liveTarget.innerHTML = "";
-        if(!state.panelOnly)liveTarget.addEventListener('wheel',event=>{
-          // Keep ordinary wheel gestures available for page scrolling.
-          if(!event.altKey)event.stopImmediatePropagation();
-        },{capture:true,passive:true,signal});
         state.molstarViewer = null;
         state.molstarPdbId = "";
         if(signal.aborted) return;
@@ -1375,6 +1371,7 @@ ${await scriptFor(record,"no_maps")}
         state.molstarPdbId = r.pdb_id;
         const instance = new PDBeMolstarPlugin();
         viewer.viewerInstance = instance;
+        SpliceVisInteractions.bindZoom(liveTarget,instance,{guardScroll:!state.panelOnly,signal});
         const options = {assemblyId:"1", hideStructure:["water"], hideControls:!state.panelOnly, selectInteraction:false,
           hideCanvasControls:state.panelOnly?["animation","trajectory","expand"]:["animation","trajectory","controlToggle","controlInfo","selection","expand"],
           sequencePanel:false, pdbeLink:!DATA.offline, loadingOverlay:true,
@@ -1878,7 +1875,7 @@ ${await scriptFor(record,"no_maps")}
     }
     function rnaDrawingUrl(pdbId){
       const human=records.find(r=>r.pdb_id===pdbId)?.species==='Human';
-      return 'web/'+(human?'human-series':'rna-network')+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-human1';
+      return 'web/'+(human?'human-series':'rna-network')+'.html?pdb='+encodeURIComponent(pdbId)+'&v=20261217-drag2';
     }
     function rna2dPanel(item,pdbId){
       const viewer=rnaDrawingUrl(pdbId);

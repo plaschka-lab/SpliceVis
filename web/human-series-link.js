@@ -126,12 +126,45 @@
   $('minus').onclick=()=>zoomBy(1/.72);
   $('fit').onclick=()=>{focus='all';render();peers().forEach(p=>p.apply(settings()));};
   document.addEventListener('pointerout',e=>{if(!e.relatedTarget)tip.hidden=true;});
+  function near(svg,e,chain){
+    const r=row(svg);
+    const n=SpliceVisRnaPointer.nearest(svg,e,r.nodes,v=>[21*v[0],21*v[1],v[4]],chain,chain===undefined?6:9);
+    return n&&svg.querySelector('[data-node="'+r.nodes.indexOf(n)+'"]');
+  }
+  function finish(){
+    drag=null;
+    $('info').classList.remove('dragging');
+    $('info').style.height='';
+  }
+  function updateRange(e){
+    const {svg,start}=drag,r=row(start),a=r.nodes[indexOf(start)];
+    const direct=hit(document.elementFromPoint(e.clientX,e.clientY));
+    const end=direct&&direct.closest('svg')===svg&&r.nodes[indexOf(direct)][4]===a[4]
+      ?direct:near(svg,e,a[4]);
+    if(!end)return;
+    const b=r.nodes[indexOf(end)];
+    if(a[6]==null||b[6]==null){
+      $('info').textContent='Start and finish on the deposited RNA sequence.';
+      return;
+    }
+    if(drag.end===b)return;
+    drag.end=b;
+    const lo=Math.min(a[6],b[6]),hi=Math.max(a[6],b[6]);
+    drag.ns=r.nodes.filter(n=>n[4]===a[4]&&n[6]>=lo&&n[6]<=hi&&n[8]).sort((a,b)=>a[6]-b[6]);
+    drag.label=name(a)+' – '+name(b);
+    clear();paintRange(svg.closest('article'),drag.ns);
+    $('info').textContent=drag.label+' · '+drag.ns.length+' modelled bases';
+  }
   document.addEventListener('pointerdown',e=>{
     const svg=e.target.closest('svg');
-    if(!svg||e.button!==0)return;
+    if(!svg||e.button!==0||drag)return;
     ignoreClick=false;tip.hidden=true;
-    const start=hit(e.target),b=svg.viewBox.baseVal;
+    const start=hit(e.target)||near(svg,e),b=svg.viewBox.baseVal;
     drag={svg,start,x:e.clientX,y:e.clientY,view:[b.x,b.y,b.width,b.height],unit:svg.getScreenCTM().a,id:e.pointerId};
+    // Keep the map stationary when a long selection status wraps.
+    $('info').style.height=$('info').getBoundingClientRect().height+'px';
+    $('info').classList.add('dragging');
+    e.target.setPointerCapture(e.pointerId);
   });
   document.addEventListener('pointermove',e=>{
     if(!drag){
@@ -144,29 +177,24 @@
     }
     if(drag.id!==e.pointerId)return;
     const {svg,start,x,y,view,unit}=drag;
-    if(!ignoreClick&&Math.hypot(e.clientX-x,e.clientY-y)<3)return;
-    ignoreClick=true;svg.setPointerCapture(e.pointerId);
-    if(!start){
-      svg.setAttribute('viewBox',[view[0]-(e.clientX-x)/unit,view[1]-(e.clientY-y)/unit,...view.slice(2)].join(' '));
-      return;
-    }
-    const end=hit(document.elementFromPoint(e.clientX,e.clientY));
-    if(!end||end.closest('svg')!==svg)return;
-    const r=row(start),a=r.nodes[indexOf(start)],b=r.nodes[indexOf(end)];
-    if(a[4]!==b[4]||a[6]==null||b[6]==null)return;
-    const lo=Math.min(a[6],b[6]),hi=Math.max(a[6],b[6]);
-    drag.ns=r.nodes.filter(n=>n[4]===a[4]&&n[6]>=lo&&n[6]<=hi&&n[8]).sort((a,b)=>a[6]-b[6]);
-    drag.label=name(a)+' – '+name(b);
-    clear();paintRange(svg.closest('article'),drag.ns);
-    $('info').textContent=drag.label+' · '+drag.ns.length+' modelled bases';
+    if(!ignoreClick&&Math.hypot(e.clientX-x,e.clientY-y)<2)return;
+    ignoreClick=true;
+    if(start)updateRange(e);
+    else svg.setAttribute('viewBox',[view[0]-(e.clientX-x)/unit,view[1]-(e.clientY-y)/unit,...view.slice(2)].join(' '));
   });
   document.addEventListener('pointerup',e=>{
     if(drag?.id!==e.pointerId)return;
-    if(drag.ns)choose(row(drag.start),drag.ns,drag.label);
-    drag=null;
+    if(drag.start&&(ignoreClick||Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=2)){
+      ignoreClick=true;
+      updateRange(e);
+      if(drag.ns)choose(row(drag.start),drag.ns,drag.label);
+    }
+    finish();
   });
-  window.addEventListener('blur',()=>{drag=null;tip.hidden=true;});
-  document.addEventListener('pointercancel',()=>{drag=null;ignoreClick=false;});
+  window.addEventListener('blur',()=>{finish();tip.hidden=true;});
+  for(const event of ['pointercancel','lostpointercapture'])document.addEventListener(event,e=>{
+    if(drag?.id===e.pointerId){finish();ignoreClick=false;}
+  });
   document.addEventListener('click',e=>{
     if(ignoreClick&&e.target.closest('svg')){ignoreClick=false;e.stopImmediatePropagation();return;}
     if(e.target.closest(bases+',[data-edge],[data-i]'))clear();

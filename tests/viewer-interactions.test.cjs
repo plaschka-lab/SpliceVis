@@ -78,3 +78,54 @@ test('highlight retains colours and records visibility independently of later se
  assert.deepEqual(api.snapshot(instance).opacityOperations.map(x=>x.action),['highlight','hide']);
  await api.showAll(instance);assert.deepEqual(api.snapshot(instance).opacityOperations,[]);
 });
+
+function zoomFixture(guardScroll=true){
+  const events=new Map(),calls=[];
+  const element={
+    addEventListener(name,fn,options){
+      assert.equal(options.capture,true);assert.equal(options.passive,false);
+      events.set(name,fn);
+    },
+    removeEventListener(name,fn,capture){
+      assert.equal(capture,true);assert.equal(events.get(name),fn);events.delete(name);
+    }
+  };
+  const pose={position:[10,20,110],target:[10,20,10]};
+  const camera={getSnapshot:()=>pose,setState(update,time){
+    assert.equal(time,0);assert.deepEqual(Object.keys(update),['position']);
+    Object.assign(pose,update);calls.push('zoom');
+  }};
+  const dispose=api.bindZoom(element,{plugin:{canvas3d:{camera}}},{guardScroll,onZoom:()=>calls.push('activate')});
+  function send(type,extra={}){
+    const event={type,target:{nodeName:'CANVAS'},deltaMode:0,deltaY:-100,
+      preventDefault(){calls.push('cancel');},stopImmediatePropagation(){calls.push('stop');},...extra};
+    calls.length=0;events.get(type)?.(event);return [...calls];
+  }
+  return {pose,send,dispose};
+}
+
+test('atlas wheel scrolls the page while Option/Alt zooms once around the current target',()=>{
+  const {pose,send,dispose}=zoomFixture();
+  assert.match(api.zoomHint(false,'MacIntel'),/⌥ Option/);
+  assert.match(api.zoomHint(false,'Win32'),/Alt/);
+  assert.doesNotMatch(api.zoomHint(true,'MacIntel'),/Option/);
+  assert.deepEqual(send('wheel'),['stop']);
+  assert.deepEqual(send('wheel',{target:{nodeName:'DIV'},altKey:true}),[]);
+  assert.deepEqual(send('wheel',{altKey:true}),['cancel','stop','activate','zoom']);
+  assert.ok(pose.position[2]<110);
+  assert.deepEqual(pose.position.slice(0,2),[10,20]);
+  send('wheel',{altKey:true,deltaY:100});
+  assert.ok(Math.abs(pose.position[2]-110)<1e-6);
+  dispose();assert.deepEqual(send('wheel',{altKey:true}),[]);
+});
+
+test('native viewer wheel is preserved while pinch events use one scale change per step',()=>{
+  const {pose,send}=zoomFixture(false);
+  assert.deepEqual(send('wheel'),[]);
+  send('gesturestart',{scale:1});send('gesturechange',{scale:1.2});
+  send('gesturechange',{scale:1.5});send('gestureend',{scale:1.5});
+  const distance=pose.position[2]-10;
+  assert.ok(Math.abs(distance-100/1.5)<1e-6);
+  assert.deepEqual(send('wheel',{ctrlKey:true,deltaY:-4}),['cancel','stop','activate','zoom']);
+  assert.ok(pose.position[2]-10<distance);
+});

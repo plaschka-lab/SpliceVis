@@ -280,21 +280,25 @@ function placeLabels() {
     function range(start,end){
       return chains.get(start.ch).filter(n=>n.seq>=Math.min(start.seq,end.seq)&&n.seq<=Math.max(start.seq,end.seq));
     }
-    function hit(e){return getNt(document.elementFromPoint(e.clientX,e.clientY));}
+    function hit(e,chain){
+      const n=getNt(document.elementFromPoint(e.clientX,e.clientY));
+      if(n&&(chain===undefined||n.ch===chain))return n;
+      return SpliceVisRnaPointer.nearest(svg,e,nodes.values(),n=>[n.x,n.y,n.ch],chain,chain===undefined?6:9);
+    }
     svg.onpointerdown=e=>{
       if(e.button!==0||drag)return;
-      const start=getNt(e.target);drag={id:e.pointerId,x:e.clientX,y:e.clientY,view:view.slice(),start,end:start};moved=false;
+      const start=hit(e);e.target.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,view:view.slice(),start,end:start};moved=false;
     };
     svg.onpointermove=e=>{
       if(!drag){info(e.target,e);return;}if(drag.id!==e.pointerId)return;
-      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<4)return;
-      moved=true;tip.hidden=true;svg.setPointerCapture(e.pointerId);
-      if(drag.start){const n=hit(e);if(n?.ch===drag.start.ch){drag.end=n;mark(range(drag.start,n));}}
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<2)return;
+      moved=true;tip.hidden=true;
+      if(drag.start){const n=hit(e,drag.start.ch);if(n?.ch===drag.start.ch){drag.end=n;mark(range(drag.start,n));}}
       else {const scale=svg.getScreenCTM().a;view=[drag.view[0]-dx/scale,drag.view[1]-dy/scale,...drag.view.slice(2)];paint();}
     };
     svg.onpointerup=e=>{
       if(drag?.id!==e.pointerId)return;
-      if(moved&&drag.start){const n=hit(e);if(n?.ch===drag.start.ch)drag.end=n;
+      if(drag.start&&(moved||Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=2)){moved=true;const n=hit(e,drag.start.ch);if(n?.ch===drag.start.ch)drag.end=n;
         focus(range(drag.start,drag.end),'chain /'+drag.start.ch+' residues '+drag.start.auth+drag.start.ins+'–'+drag.end.auth+drag.end.ins);}
       drag=null;
     };

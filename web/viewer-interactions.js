@@ -9,6 +9,53 @@
   const state=instance=>{if(!states.has(instance))states.set(instance,{queries:[],opacityOperations:[]});return states.get(instance);};
   const clone=value=>JSON.parse(JSON.stringify(value));
 
+  function zoomHint(panelOnly,platform=globalThis.navigator?.platform){
+    const modifier=/^Mac/.test(platform)?'⌥ Option':'Alt';
+    return 'Drag to rotate · '+(panelOnly?'Scroll or pinch':modifier+' + scroll or pinch')+' to zoom';
+  }
+
+  // Mol* binds zoom to unmodified wheel only. Passing Option/Alt through to
+  // its wheel handler consumes the event without changing the camera.
+  function bindZoom(element,instance,{guardScroll=false,signal,onZoom}={}){
+    const options={capture:true,passive:false,signal};
+    let previousScale;
+    function consume(event){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+    function move(factor){
+      const camera=instance.plugin?.canvas3d?.camera;
+      if(!camera||!Number.isFinite(factor)||factor<=0||factor===1)return;
+      const {target,position}=camera.getSnapshot();
+      const scale=Math.max(.65,Math.min(1.55,factor));
+      onZoom?.();
+      camera.setState({position:position.map((x,i)=>target[i]+(x-target[i])*scale)},0);
+    }
+    function wheel(event){
+      if(event.target.nodeName!=='CANVAS')return;
+      // Chromium and Firefox send trackpad pinch as Ctrl+wheel.
+      if(!event.altKey&&!event.ctrlKey){
+        if(guardScroll)event.stopImmediatePropagation();
+        return;
+      }
+      consume(event);
+      const pixels=event.deltaY*(event.deltaMode===1?32:event.deltaMode===2?120:1);
+      move(Math.exp(pixels*(event.ctrlKey ? .01 : .0018)));
+    }
+    function gesture(event){
+      // Safari sends a scale relative to the beginning of the pinch.
+      if(event.target.nodeName!=='CANVAS')return;
+      consume(event);
+      if(event.type==='gestureend'){previousScale=undefined;return;}
+      if(!(event.scale>0))return;
+      if(event.type==='gesturechange')move((previousScale||1)/event.scale);
+      previousScale=event.scale;
+    }
+    const handlers={wheel,gesturestart:gesture,gesturechange:gesture,gestureend:gesture};
+    for(const [type,fn] of Object.entries(handlers))element.addEventListener(type,fn,options);
+    return ()=>{for(const [type,fn] of Object.entries(handlers))element.removeEventListener(type,fn,true);};
+  }
+
   function ready(instance){
     if(!instance?.plugin?.canvas3d || typeof instance.getLociForParams !== 'function'){
       throw new Error('The 3D viewer is not ready. Wait for the model to finish loading.');
@@ -94,5 +141,5 @@
     plugin.canvas3d.setProps({cameraFog:enabled ? {name:'on',params:{intensity:60}} : {name:'off',params:{}}});
   }
 
-  return Object.freeze({select,focus,clear,hide,showOnly,showAll,highlight,snapshot,setDepthCue});
+  return Object.freeze({bindZoom,zoomHint,select,focus,clear,hide,showOnly,showAll,highlight,snapshot,setDepthCue});
 });
